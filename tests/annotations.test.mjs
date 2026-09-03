@@ -1635,12 +1635,24 @@ test('XR Notes input cannot overwrite the title through stale native field state
     title.value = '';
 
     layer.focusNativeEditor('notes');
-    notes.value = 'New note';
+    // Meta's first keyboard key replaces the populated DOM value with only
+    // that key. BelowJS restores the baseline, then leaves later input native.
+    notes.value = 'X';
     notes.listeners.get('input')({ currentTarget: notes });
 
     assert.equal(fakeDocument.activeElement, notes);
     assert.equal(layer.authoring.state.title, 'Main mast step');
-    assert.equal(layer.authoring.state.notes, 'New note');
+    assert.equal(notes.value, 'Old noteX');
+    assert.equal(layer.authoring.state.notes, 'Old noteX');
+    notes.value = 'Old noteXY';
+    notes.listeners.get('input')({ currentTarget: notes });
+    assert.equal(layer.authoring.state.notes, 'Old noteXY');
+
+    layer.focusNativeEditor('title');
+    title.value = '';
+    title.listeners.get('input')({ currentTarget: title });
+    assert.equal(layer.authoring.state.title, 'Main mast ste',
+      'a first Backspace should remove one character instead of the whole title');
     layer.disposeNativeEditor();
   } finally {
     if (previousDocument === undefined) delete globalThis.document;

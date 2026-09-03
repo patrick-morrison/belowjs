@@ -117,6 +117,7 @@ export class AnnotationXRLayer {
     this.nativeEditor = null;
     this._nativeCaretTimer = null;
     this._nativeSelectionGuard = null;
+    this._nativeKeyboardSession = null;
     this.scaleBarVisuals = new Map();
     this.toolPreview = null;
     this.presenceSprites = new Map();
@@ -2133,8 +2134,11 @@ export class AnnotationXRLayer {
       // may deliver a delayed change/composition event while focus transfers;
       // reading both controls here allowed a stale inactive title input to
       // overwrite the title while the user was editing Notes.
-      if (source === title) state.title = title.value.slice(0, 120);
-      else if (source === notes) state.notes = notes.value.slice(0, 4000);
+      if (source === title) {
+        state.title = this.reconcileNativeKeyboardValue(title).slice(0, 120);
+      } else if (source === notes) {
+        state.notes = this.reconcileNativeKeyboardValue(notes).slice(0, 4000);
+      }
       else {
         state.title = title.value.slice(0, 120);
         state.notes = notes.value.slice(0, 4000);
@@ -2145,7 +2149,10 @@ export class AnnotationXRLayer {
       // update the canvas now so its next compositor frame has current text.
       this.updatePanel(0);
     };
-    const commitAfterKeyboardDismiss = () => {
+    const commitAfterKeyboardDismiss = (event = null) => {
+      if (this._nativeKeyboardSession?.input === event?.currentTarget) {
+        this._nativeKeyboardSession = null;
+      }
       clearTimeout(blurTimer);
       blurTimer = setTimeout(() => {
         if (document.activeElement === title || document.activeElement === notes) return;
@@ -2225,6 +2232,11 @@ export class AnnotationXRLayer {
     // select-all which Meta may emit while attaching; after that, selection,
     // Backspace, dictation and composition remain entirely native.
     this._nativeSelectionGuard = { input };
+    this._nativeKeyboardSession = {
+      input,
+      baseline: String(input.value || ''),
+      receivedInput: false
+    };
     const otherInput = input === this.nativeEditor?.title
       ? this.nativeEditor?.notes
       : this.nativeEditor?.title;
@@ -2241,6 +2253,26 @@ export class AnnotationXRLayer {
     }, 750);
   }
 
+  reconcileNativeKeyboardValue(input) {
+    const value = String(input?.value || '');
+    const session = this._nativeKeyboardSession;
+    if (!session || session.input !== input || session.receivedInput) return value;
+    session.receivedInput = true;
+    const baseline = String(session.baseline || '');
+    if (!baseline || value.startsWith(baseline)) return value;
+
+    // Meta Browser starts every system-keyboard appearance as a new editing
+    // session: its first key replaces the DOM field and no key event is
+    // exposed. Reconcile that one replacement through the only supported
+    // channel, the resulting value. Thereafter the browser owns the field.
+    const merged = value === ''
+      ? Array.from(baseline).slice(0, -1).join('')
+      : `${baseline}${value}`;
+    input.value = merged;
+    input.setSelectionRange?.(merged.length, merged.length);
+    return merged;
+  }
+
   handleNativeEditorSelect(input) {
     if (this._nativeSelectionGuard?.input !== input) return;
     const value = String(input?.value || '');
@@ -2255,6 +2287,7 @@ export class AnnotationXRLayer {
     clearTimeout(this._nativeCaretTimer);
     this._nativeCaretTimer = null;
     this._nativeSelectionGuard = null;
+    this._nativeKeyboardSession = null;
     this.nativeEditor?.cancelPendingBlur?.();
     this.nativeEditor?.root?.remove();
     this.nativeEditor = null;
