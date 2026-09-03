@@ -373,6 +373,28 @@ test('XR marker and halo shaders use upright per-marker facing with stereo proje
     assert.match(material.fragmentShader, /vAnnotationOpacity/);
     assert.equal(material.depthTest, false, 'XR labels should draw whole, then use opacity for occlusion');
   }
+  assert.match(markerMaterial.vertexShader, /attribute vec3 annotationTint/);
+  assert.match(markerMaterial.fragmentShader, /vAnnotationTintAmount/);
+});
+
+test('XR hover gives the marker face the same light-blue treatment as desktop', () => {
+  const annotation = { id: 2, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -3 } };
+  const camera = new THREE.PerspectiveCamera();
+  camera.updateMatrixWorld(true);
+  const layer = new AnnotationXRLayer({
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]]),
+    getCamera: () => camera
+  });
+  const model = new THREE.Group();
+  model.add(layer.group);
+  model.updateMatrixWorld(true);
+  layer.rebuildMarkers([annotation]);
+  layer.hoveredIds.add(annotation.id);
+  layer.updateMarkerTransforms([annotation]);
+
+  assert.ok(Math.abs(layer._markerTintAmount[0] - 0.62) < 1e-6);
+  assert.ok(layer._markerTint[2] > layer._markerTint[0], 'the hover face should tint toward the blue accent');
 });
 
 test('XR marker occlusion uses the shared triangle-grid hit and ignores its own surface', () => {

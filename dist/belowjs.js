@@ -15392,7 +15392,7 @@ function ls() {
 }
 class gd {
   constructor(e, t = {}) {
-    this.system = e, this.enabled = t.enabled !== !1, this.interaction = t.interaction || "select", this.group = new m.Group(), this.group.name = "BelowJSAnnotationsXR", this.group.visible = !1, this.markerMesh = null, this.markerHaloMesh = null, this.markerHitMesh = null, this.markerAtlasTexture = null, this.markerIds = [], this.signature = "", this.panel = null, this.presenceSprites = /* @__PURE__ */ new Map(), this.controllers = [], this._raycaster = new m.Raycaster(), this._matrix = new m.Matrix4(), this._origin = new m.Vector3(), this._direction = new m.Vector3(), this._cameraWorldQuaternion = new m.Quaternion(), this._cameraWorldScale = new m.Vector3(1, 1, 1), this._billboardWorldQuaternion = new m.Quaternion(), this._targetBillboardQuaternion = new m.Quaternion(), this._billboardInitialized = !1, this._billboardFollowing = !1, this._billboardRight = new m.Vector3(1, 0, 0), this._billboardUp = new m.Vector3(0, 1, 0), this._billboardNormal = new m.Vector3(0, 0, 1), this._worldUp = new m.Vector3(0, 1, 0), this._billboardMatrix = new m.Matrix4(), this._cameraWorldPosition = new m.Vector3(), this._parentWorldScale = new m.Vector3(1, 1, 1), this._worldPosition = new m.Vector3(), this._liftDirection = new m.Vector3(), this._localPosition = new m.Vector3(), this._localScale = new m.Vector3(), this._haloScale = new m.Vector3(), this._panelWorldPosition = new m.Vector3(), this._presenceWorldPosition = new m.Vector3(), this._eyeWorldPosition = new m.Vector3(), this._instanceMatrix = new m.Matrix4(), this._identityQuaternion = new m.Quaternion(), this.hoveredIds = /* @__PURE__ */ new Set(), this._theme = ls(), this._haloSelectedColor = new m.Color().setStyle(this._theme.accent), this._haloHoverColor = new m.Color(16777215), this._haloRemoteColor = new m.Color(), this._remoteHighlightColors = /* @__PURE__ */ new Map(), this._markerOpacity = null, this._markerOpacityAttr = null, this._haloOpacityAttr = null, this._occluded = null, this._occlusionVotes = null, this._markerYaw = null, this._markerFollowing = null, this._markerRight = null, this._markerSize = null, this._markerSizeZone = null, this._markerRightAttr = null, this._haloRightAttr = null, this._occTick = 0, this._occDir = new m.Vector3(), this._occAnchorWorld = new m.Vector3(), this._occSampleWorld = new m.Vector3(), this._occRight = new m.Vector3(), this._panelRight = new m.Vector3(1, 0, 0), this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._trackingYaw = 0, this._trackingFollowing = !1, this._rawHeadYaw = Number.NaN, this._settledHeadYaw = Number.NaN, this._headStillFor = 0;
+    this.system = e, this.enabled = t.enabled !== !1, this.interaction = t.interaction || "select", this.group = new m.Group(), this.group.name = "BelowJSAnnotationsXR", this.group.visible = !1, this.markerMesh = null, this.markerHaloMesh = null, this.markerHitMesh = null, this.markerAtlasTexture = null, this.markerIds = [], this.signature = "", this.panel = null, this.presenceSprites = /* @__PURE__ */ new Map(), this.controllers = [], this._raycaster = new m.Raycaster(), this._matrix = new m.Matrix4(), this._origin = new m.Vector3(), this._direction = new m.Vector3(), this._cameraWorldQuaternion = new m.Quaternion(), this._cameraWorldScale = new m.Vector3(1, 1, 1), this._billboardWorldQuaternion = new m.Quaternion(), this._targetBillboardQuaternion = new m.Quaternion(), this._billboardInitialized = !1, this._billboardFollowing = !1, this._billboardRight = new m.Vector3(1, 0, 0), this._billboardUp = new m.Vector3(0, 1, 0), this._billboardNormal = new m.Vector3(0, 0, 1), this._worldUp = new m.Vector3(0, 1, 0), this._billboardMatrix = new m.Matrix4(), this._cameraWorldPosition = new m.Vector3(), this._parentWorldScale = new m.Vector3(1, 1, 1), this._worldPosition = new m.Vector3(), this._liftDirection = new m.Vector3(), this._localPosition = new m.Vector3(), this._localScale = new m.Vector3(), this._haloScale = new m.Vector3(), this._panelWorldPosition = new m.Vector3(), this._presenceWorldPosition = new m.Vector3(), this._eyeWorldPosition = new m.Vector3(), this._instanceMatrix = new m.Matrix4(), this._identityQuaternion = new m.Quaternion(), this.hoveredIds = /* @__PURE__ */ new Set(), this._theme = ls(), this._haloSelectedColor = new m.Color().setStyle(this._theme.accent), this._haloHoverColor = new m.Color(16777215), this._haloRemoteColor = new m.Color(), this._remoteHighlightColors = /* @__PURE__ */ new Map(), this._markerOpacity = null, this._markerOpacityAttr = null, this._haloOpacityAttr = null, this._occluded = null, this._occlusionVotes = null, this._markerYaw = null, this._markerFollowing = null, this._markerRight = null, this._markerTint = null, this._markerTintAmount = null, this._markerSize = null, this._markerSizeZone = null, this._markerRightAttr = null, this._haloRightAttr = null, this._markerTintAttr = null, this._markerTintAmountAttr = null, this._occTick = 0, this._occDir = new m.Vector3(), this._occAnchorWorld = new m.Vector3(), this._occSampleWorld = new m.Vector3(), this._occRight = new m.Vector3(), this._panelRight = new m.Vector3(1, 0, 0), this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._trackingYaw = 0, this._trackingFollowing = !1, this._rawHeadYaw = Number.NaN, this._settledHeadYaw = Number.NaN, this._headStillFor = 0;
   }
   attach(e) {
     this.group.parent !== e && (this.group.removeFromParent(), e?.add?.(this.group)), this.bindControllers(), this.signature = "", this._billboardInitialized = !1, this._billboardFollowing = !1, this._rawHeadYaw = Number.NaN, this._settledHeadYaw = Number.NaN, this._headStillFor = 0;
@@ -15490,7 +15490,7 @@ class gd {
     r !== this.signature && (this.signature = r, this.rebuildMarkers(n)), this._theme = ls(), this._haloSelectedColor.setStyle(this._theme.accent), this.updateFacing(e), this.updateMarkerTransforms(n, e), this.updateControllerInteractions(), this.syncPresence(e), this.updatePanel(e);
   }
   disposeMarkerMeshes() {
-    this.markerMesh && (this.markerMesh.removeFromParent(), this.markerMesh.geometry.dispose(), this.markerMesh.material.dispose()), this.markerHaloMesh && (this.markerHaloMesh.removeFromParent(), this.markerHaloMesh.geometry.dispose(), this.markerHaloMesh.material.dispose()), this.markerHitMesh && (this.markerHitMesh.removeFromParent(), this.markerHitMesh.geometry.dispose(), this.markerHitMesh.material.dispose()), this.markerMesh = null, this.markerHaloMesh = null, this.markerHitMesh = null, this._markerOpacity = null, this._markerOpacityAttr = null, this._haloOpacityAttr = null, this._occluded = null, this._occlusionVotes = null, this._markerYaw = null, this._markerFollowing = null, this._markerRight = null, this._markerSize = null, this._markerSizeZone = null, this._markerRightAttr = null, this._haloRightAttr = null, this.markerAtlasTexture?.dispose(), this.markerAtlasTexture = null;
+    this.markerMesh && (this.markerMesh.removeFromParent(), this.markerMesh.geometry.dispose(), this.markerMesh.material.dispose()), this.markerHaloMesh && (this.markerHaloMesh.removeFromParent(), this.markerHaloMesh.geometry.dispose(), this.markerHaloMesh.material.dispose()), this.markerHitMesh && (this.markerHitMesh.removeFromParent(), this.markerHitMesh.geometry.dispose(), this.markerHitMesh.material.dispose()), this.markerMesh = null, this.markerHaloMesh = null, this.markerHitMesh = null, this._markerOpacity = null, this._markerOpacityAttr = null, this._haloOpacityAttr = null, this._occluded = null, this._occlusionVotes = null, this._markerYaw = null, this._markerFollowing = null, this._markerRight = null, this._markerTint = null, this._markerTintAmount = null, this._markerSize = null, this._markerSizeZone = null, this._markerRightAttr = null, this._haloRightAttr = null, this._markerTintAttr = null, this._markerTintAmountAttr = null, this.markerAtlasTexture?.dispose(), this.markerAtlasTexture = null;
   }
   createMarkerAtlas(e) {
     if (typeof document > "u") return null;
@@ -15517,12 +15517,18 @@ class gd {
         attribute vec2 annotationUvOffset;
         attribute float annotationOpacity;
         attribute vec3 annotationRight;
+        attribute vec3 annotationTint;
+        attribute float annotationTintAmount;
         varying vec2 vAnnotationUv;
         varying float vAnnotationOpacity;
+        varying vec3 vAnnotationTint;
+        varying float vAnnotationTintAmount;
         uniform vec2 atlasScale;
         void main() {
           vAnnotationUv = uv * atlasScale + annotationUvOffset;
           vAnnotationOpacity = annotationOpacity;
+          vAnnotationTint = annotationTint;
+          vAnnotationTintAmount = annotationTintAmount;
           mat4 instanceModel = modelMatrix * instanceMatrix;
           vec4 worldCenter = instanceModel * vec4(0.0, 0.0, 0.0, 1.0);
           vec2 billboardScale = vec2(
@@ -15539,9 +15545,13 @@ class gd {
         uniform sampler2D markerAtlas;
         varying vec2 vAnnotationUv;
         varying float vAnnotationOpacity;
+        varying vec3 vAnnotationTint;
+        varying float vAnnotationTintAmount;
         void main() {
           vec4 marker = texture2D(markerAtlas, vAnnotationUv);
           if (marker.a < 0.08) discard;
+          float paleInk = smoothstep(0.5, 0.86, max(marker.r, max(marker.g, marker.b)));
+          marker.rgb = mix(marker.rgb, vAnnotationTint, vAnnotationTintAmount * (1.0 - paleInk));
           gl_FragColor = vec4(marker.rgb, marker.a * vAnnotationOpacity);
         }
       `,
@@ -15596,7 +15606,7 @@ class gd {
       s[g * 2] = g % n / n, s[g * 2 + 1] = (r - 1 - Math.floor(g / n)) / r;
     }), i.setAttribute("annotationUvOffset", new m.InstancedBufferAttribute(s, 2)), this._markerOpacity = new Float32Array(e.length).fill(1), this._occluded = new Uint8Array(e.length), this._occlusionVotes = new Uint8Array(e.length), this._occTick = 0, this._markerOpacityAttr = new m.InstancedBufferAttribute(this._markerOpacity, 1), this._markerOpacityAttr.setUsage(m.DynamicDrawUsage), i.setAttribute("annotationOpacity", this._markerOpacityAttr), this._markerYaw = new Float32Array(e.length).fill(Number.NaN), this._markerFollowing = new Uint8Array(e.length), this._markerSize = new Float32Array(e.length).fill(Number.NaN), this._markerSizeZone = new Int8Array(e.length).fill(-1), this._markerRight = new Float32Array(e.length * 3);
     for (let f = 0; f < e.length; f += 1) this._markerRight[f * 3] = 1;
-    this._markerRightAttr = new m.InstancedBufferAttribute(this._markerRight, 3), this._markerRightAttr.setUsage(m.DynamicDrawUsage), i.setAttribute("annotationRight", this._markerRightAttr), this.markerAtlasTexture = t?.texture || null;
+    this._markerRightAttr = new m.InstancedBufferAttribute(this._markerRight, 3), this._markerRightAttr.setUsage(m.DynamicDrawUsage), i.setAttribute("annotationRight", this._markerRightAttr), this._markerTint = new Float32Array(e.length * 3), this._markerTintAmount = new Float32Array(e.length), this._markerTintAttr = new m.InstancedBufferAttribute(this._markerTint, 3), this._markerTintAmountAttr = new m.InstancedBufferAttribute(this._markerTintAmount, 1), this._markerTintAttr.setUsage(m.DynamicDrawUsage), this._markerTintAmountAttr.setUsage(m.DynamicDrawUsage), i.setAttribute("annotationTint", this._markerTintAttr), i.setAttribute("annotationTintAmount", this._markerTintAmountAttr), this.markerAtlasTexture = t?.texture || null;
     const o = t ? this.createMarkerMaterial(t.texture, n, r) : new m.MeshBasicMaterial({ color: 1597319, depthTest: !0, side: m.DoubleSide }), a = new m.InstancedMesh(i, o, e.length);
     a.name = "BelowJSAnnotationMarkersXR", a.frustumCulled = !1;
     const l = new m.RingGeometry(0.73, 0.8, 32);
@@ -15705,6 +15715,10 @@ class gd {
       let u = this.stepSize(this._markerSize?.[h], ur[A], t);
       this._markerSize && (this._markerSize[h] = u), l.collapsed && (u *= 0.55), i && (this._liftDirection.copy(this._cameraWorldPosition).sub(this._worldPosition), this._liftDirection.lengthSq() > 1e-10 && (this._liftDirection.normalize(), this._worldPosition.addScaledVector(this._liftDirection, Math.max(6e-3, u * 0.55)), this._localPosition.copy(this._worldPosition), this.group.worldToLocal(this._localPosition))), this._localScale.set(u / s, u / n, u / r), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._localScale), this.markerMesh.setMatrixAt(h, this._instanceMatrix);
       const p = this.system.selection?.includes(l.id), f = this.hoveredIds.has(l.id), g = this._remoteHighlightColors.get(l.id), b = p || f || !!g || !!this.system.markerShouldStayOpaque?.(l.id);
+      if (this._markerTint && this._markerTintAmount) {
+        const y = p || f ? this._haloSelectedColor : this._haloHoverColor;
+        this._markerTint[h * 3] = y.r, this._markerTint[h * 3 + 1] = y.g, this._markerTint[h * 3 + 2] = y.b, this._markerTintAmount[h] = f ? 0.62 : p ? 0.46 : 0;
+      }
       if (this._markerOpacity) {
         if (o)
           if (b)
@@ -15725,7 +15739,7 @@ class gd {
         h,
         f ? this._haloHoverColor : g && !p ? this._haloRemoteColor : this._haloSelectedColor
       ), this._haloScale.copy(this._localScale).multiplyScalar(b ? 1 : 1e-5), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale), this.markerHaloMesh.setMatrixAt(h, this._instanceMatrix), this.markerHitMesh && (this._haloScale.copy(this._localScale).multiplyScalar(2.15), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale), this.markerHitMesh.setMatrixAt(h, this._instanceMatrix));
-    }), this.markerMesh.instanceMatrix.needsUpdate = !0, this.markerHaloMesh.instanceMatrix.needsUpdate = !0, this.markerHitMesh && (this.markerHitMesh.instanceMatrix.needsUpdate = !0), this.markerHaloMesh.instanceColor && (this.markerHaloMesh.instanceColor.needsUpdate = !0), this._markerOpacityAttr && (this._markerOpacityAttr.needsUpdate = !0), this._haloOpacityAttr && (this._haloOpacityAttr.needsUpdate = !0), this._markerRightAttr && (this._markerRightAttr.needsUpdate = !0), this._haloRightAttr && (this._haloRightAttr.needsUpdate = !0);
+    }), this.markerMesh.instanceMatrix.needsUpdate = !0, this.markerHaloMesh.instanceMatrix.needsUpdate = !0, this.markerHitMesh && (this.markerHitMesh.instanceMatrix.needsUpdate = !0), this.markerHaloMesh.instanceColor && (this.markerHaloMesh.instanceColor.needsUpdate = !0), this._markerOpacityAttr && (this._markerOpacityAttr.needsUpdate = !0), this._haloOpacityAttr && (this._haloOpacityAttr.needsUpdate = !0), this._markerRightAttr && (this._markerRightAttr.needsUpdate = !0), this._haloRightAttr && (this._haloRightAttr.needsUpdate = !0), this._markerTintAttr && (this._markerTintAttr.needsUpdate = !0), this._markerTintAmountAttr && (this._markerTintAmountAttr.needsUpdate = !0);
   }
   // Is the model between the headset and this world point? Uses the desktop
   // layer's triangle-grid raycaster (DDA-accelerated) when it is available;

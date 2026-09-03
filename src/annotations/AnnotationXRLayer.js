@@ -129,10 +129,14 @@ export class AnnotationXRLayer {
     this._markerYaw = null;
     this._markerFollowing = null;
     this._markerRight = null;
+    this._markerTint = null;
+    this._markerTintAmount = null;
     this._markerSize = null;
     this._markerSizeZone = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
+    this._markerTintAttr = null;
+    this._markerTintAmountAttr = null;
     this._occTick = 0;
     this._occDir = new THREE.Vector3();
     this._occAnchorWorld = new THREE.Vector3();
@@ -341,10 +345,14 @@ export class AnnotationXRLayer {
     this._markerYaw = null;
     this._markerFollowing = null;
     this._markerRight = null;
+    this._markerTint = null;
+    this._markerTintAmount = null;
     this._markerSize = null;
     this._markerSizeZone = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
+    this._markerTintAttr = null;
+    this._markerTintAmountAttr = null;
     this.markerAtlasTexture?.dispose();
     this.markerAtlasTexture = null;
   }
@@ -404,12 +412,18 @@ export class AnnotationXRLayer {
         attribute vec2 annotationUvOffset;
         attribute float annotationOpacity;
         attribute vec3 annotationRight;
+        attribute vec3 annotationTint;
+        attribute float annotationTintAmount;
         varying vec2 vAnnotationUv;
         varying float vAnnotationOpacity;
+        varying vec3 vAnnotationTint;
+        varying float vAnnotationTintAmount;
         uniform vec2 atlasScale;
         void main() {
           vAnnotationUv = uv * atlasScale + annotationUvOffset;
           vAnnotationOpacity = annotationOpacity;
+          vAnnotationTint = annotationTint;
+          vAnnotationTintAmount = annotationTintAmount;
           mat4 instanceModel = modelMatrix * instanceMatrix;
           vec4 worldCenter = instanceModel * vec4(0.0, 0.0, 0.0, 1.0);
           vec2 billboardScale = vec2(
@@ -426,9 +440,13 @@ export class AnnotationXRLayer {
         uniform sampler2D markerAtlas;
         varying vec2 vAnnotationUv;
         varying float vAnnotationOpacity;
+        varying vec3 vAnnotationTint;
+        varying float vAnnotationTintAmount;
         void main() {
           vec4 marker = texture2D(markerAtlas, vAnnotationUv);
           if (marker.a < 0.08) discard;
+          float paleInk = smoothstep(0.5, 0.86, max(marker.r, max(marker.g, marker.b)));
+          marker.rgb = mix(marker.rgb, vAnnotationTint, vAnnotationTintAmount * (1.0 - paleInk));
           gl_FragColor = vec4(marker.rgb, marker.a * vAnnotationOpacity);
         }
       `,
@@ -510,6 +528,14 @@ export class AnnotationXRLayer {
     this._markerRightAttr = new THREE.InstancedBufferAttribute(this._markerRight, 3);
     this._markerRightAttr.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('annotationRight', this._markerRightAttr);
+    this._markerTint = new Float32Array(annotations.length * 3);
+    this._markerTintAmount = new Float32Array(annotations.length);
+    this._markerTintAttr = new THREE.InstancedBufferAttribute(this._markerTint, 3);
+    this._markerTintAmountAttr = new THREE.InstancedBufferAttribute(this._markerTintAmount, 1);
+    this._markerTintAttr.setUsage(THREE.DynamicDrawUsage);
+    this._markerTintAmountAttr.setUsage(THREE.DynamicDrawUsage);
+    geometry.setAttribute('annotationTint', this._markerTintAttr);
+    geometry.setAttribute('annotationTintAmount', this._markerTintAmountAttr);
     this.markerAtlasTexture = atlas?.texture || null;
     const material = atlas
       ? this.createMarkerMaterial(atlas.texture, columns, rows)
@@ -755,6 +781,13 @@ export class AnnotationXRLayer {
       const hovered = this.hoveredIds.has(annotation.id);
       const remoteColor = this._remoteHighlightColors.get(annotation.id);
       const active = selected || hovered || !!remoteColor || !!this.system.markerShouldStayOpaque?.(annotation.id);
+      if (this._markerTint && this._markerTintAmount) {
+        const tint = selected || hovered ? this._haloSelectedColor : this._haloHoverColor;
+        this._markerTint[index * 3] = tint.r;
+        this._markerTint[index * 3 + 1] = tint.g;
+        this._markerTint[index * 3 + 2] = tint.b;
+        this._markerTintAmount[index] = hovered ? 0.62 : (selected ? 0.46 : 0);
+      }
       // Uniform occlusion fade (like the desktop markers): the whole marker
       // dims to a still-legible XR floor when the model hides it, never a half-covered clip. A
       // selected/hovered marker stays fully opaque so its panel reads clearly.
@@ -806,6 +839,8 @@ export class AnnotationXRLayer {
     if (this._haloOpacityAttr) this._haloOpacityAttr.needsUpdate = true;
     if (this._markerRightAttr) this._markerRightAttr.needsUpdate = true;
     if (this._haloRightAttr) this._haloRightAttr.needsUpdate = true;
+    if (this._markerTintAttr) this._markerTintAttr.needsUpdate = true;
+    if (this._markerTintAmountAttr) this._markerTintAmountAttr.needsUpdate = true;
   }
 
   // Is the model between the headset and this world point? Uses the desktop
