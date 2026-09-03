@@ -355,8 +355,8 @@ test('XR selected panels stay compact and open just above the point under a rota
   const panelWorld = layer.panel.getWorldPosition(new THREE.Vector3());
   const pointWorld = new THREE.Vector3(1, 0, 0).applyMatrix4(model.matrixWorld);
   const cameraUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion).normalize();
-  assert.ok(panelScale.x <= 0.95 + 1e-9, 'panel should never become headset-filling');
-  assert.ok(panelScale.x >= 0.36 - 1e-9, 'panel should remain readable nearby');
+  assert.ok(panelScale.x <= 0.62 + 1e-9, 'panel should never become headset-filling');
+  assert.ok(panelScale.x >= 0.28 - 1e-9, 'panel should remain readable nearby');
   assert.ok(panelWorld.clone().sub(pointWorld).dot(cameraUp) > 0.05, 'panel should open above its point');
 });
 
@@ -414,30 +414,62 @@ test('XR occlusion fades whole inactive markers while selected markers remain op
   assert.equal(layer.markerHaloMesh.geometry.getAttribute('annotationOpacity').array, layer._markerOpacity);
 });
 
-test('XR comfort-facing labels ease toward a new headset direction without inheriting head roll', () => {
-  const camera = new THREE.PerspectiveCamera();
-  camera.updateMatrixWorld(true);
-  const layer = new AnnotationXRLayer({ getCamera: () => camera });
-  layer.updateFacing(1 / 60);
-  const initialRight = layer._billboardRight.clone();
+test('XR labels track the live eye pose every frame without inheriting head roll', () => {
+  const baseCamera = new THREE.PerspectiveCamera();
+  const eyeCamera = new THREE.PerspectiveCamera();
+  const xrCamera = new THREE.ArrayCamera([eyeCamera]);
+  const renderer = { xr: { isPresenting: true, getCamera: () => xrCamera } };
+  const layer = new AnnotationXRLayer({ getCamera: () => baseCamera, getRenderer: () => renderer });
 
-  camera.rotation.set(0, THREE.MathUtils.degToRad(12), 0.4);
-  camera.updateMatrixWorld(true);
-  layer.updateFacing(1 / 60);
-  assert.ok(layer._billboardRight.distanceTo(initialRight) < 1e-12, 'ordinary head movement should stay inside the dead zone');
+  eyeCamera.rotation.set(0, THREE.MathUtils.degToRad(12), 0.4);
+  eyeCamera.updateMatrixWorld(true);
+  layer.updateFacing();
+  const expectedRight = new THREE.Vector3(1, 0, 0)
+    .applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(12));
+  assert.ok(layer._billboardRight.distanceTo(expectedRight) < 1e-9, 'ordinary head movement should remain face-on');
 
-  camera.rotation.set(0, Math.PI / 2, 0.6);
-  camera.updateMatrixWorld(true);
-  layer.updateFacing(1 / 60);
-  const firstStep = layer._billboardRight.clone();
-  const targetRight = new THREE.Vector3(0, 0, -1);
-  assert.ok(firstStep.distanceTo(initialRight) > 0.01, 'label should begin following the new view');
-  assert.ok(firstStep.distanceTo(targetRight) > 0.2, 'label should not snap immediately');
-
-  for (let index = 0; index < 120; index += 1) layer.updateFacing(1 / 60);
-  assert.ok(layer._billboardRight.distanceTo(targetRight) < 0.08, 'label should settle into its quiet stop zone');
-  assert.equal(layer._billboardFollowing, false, 'label should stop updating once comfortably front-on');
+  eyeCamera.rotation.set(0, Math.PI / 2, 0.6);
+  eyeCamera.updateMatrixWorld(true);
+  layer.updateFacing();
+  assert.ok(layer._billboardRight.distanceTo(new THREE.Vector3(0, 0, -1)) < 1e-9, 'large turns should update on the same frame');
+  assert.equal(layer._billboardFollowing, false);
   assert.ok(Math.abs(layer._billboardUp.y - 1) < 0.01, 'world-up locking should remove headset roll');
+});
+
+test('XR presence mirrors remote create cursors and live edit titles', () => {
+  const annotation = { id: 8, title: 'Original', position: { x: 1, y: 2, z: 3 } };
+  const system = {
+    annotations: new Map([[8, annotation]]),
+    userPings: new Map([['creator', 'ping_1']]),
+    pings: new Map([['ping_1', {
+      position: { x: 4, y: 5, z: 6 },
+      titleEl: { textContent: 'New frame' },
+      color: '#ff8800',
+      leaving: false
+    }]]),
+    remoteFocus: new Map([['editor', {
+      editing: 8,
+      title: 'Updated title',
+      color: '#00aaff'
+    }]])
+  };
+  const layer = new AnnotationXRLayer(system);
+  assert.deepEqual(layer.collectPresenceEntries(), [
+    {
+      key: 'create:creator',
+      kind: 'create',
+      position: { x: 4, y: 5, z: 6 },
+      title: 'New frame',
+      color: '#ff8800'
+    },
+    {
+      key: 'edit:editor',
+      kind: 'edit',
+      position: annotation.position,
+      title: 'Updated title',
+      color: '#00aaff'
+    }
+  ]);
 });
 
 test('XR controller rays select a marker and trigger it again to close', () => {

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 const PANEL_WIDTH = 1024;
-const PANEL_HEIGHT = 420;
+const PANEL_INITIAL_HEIGHT = 220;
 const DEFAULT_RAY_LENGTH = 6;
 const MAX_RAY_LENGTH = 30;
 const MARKER_MIN_RADIUS = 0.025;
@@ -10,9 +10,7 @@ const OCCLUDED_MARKER_OPACITY = 0.12; // matches the desktop DOM markers' fade
 const OCCLUSION_EVERY_N_FRAMES = 3;   // recompute visibility every 3rd frame
 const MARKER_ATLAS_CELL = 128;
 const MARKER_ATLAS_COLUMNS = 32;
-const BILLBOARD_RESPONSE = 3.2;
-const BILLBOARD_START_ANGLE = THREE.MathUtils.degToRad(22);
-const BILLBOARD_STOP_ANGLE = THREE.MathUtils.degToRad(4);
+const PRESENCE_MAX_TITLE_LENGTH = 52;
 
 function wrapText(ctx, text, maxWidth) {
   const words = String(text || '').split(/\s+/).filter(Boolean);
@@ -72,6 +70,7 @@ export class AnnotationXRLayer {
     this.markerIds = [];
     this.signature = '';
     this.panel = null;
+    this.presenceSprites = new Map();
     this.controllers = [];
     this._raycaster = new THREE.Raycaster();
     this._matrix = new THREE.Matrix4();
@@ -95,6 +94,8 @@ export class AnnotationXRLayer {
     this._localScale = new THREE.Vector3();
     this._haloScale = new THREE.Vector3();
     this._panelWorldPosition = new THREE.Vector3();
+    this._presenceWorldPosition = new THREE.Vector3();
+    this._eyeWorldPosition = new THREE.Vector3();
     this._instanceMatrix = new THREE.Matrix4();
     this._identityQuaternion = new THREE.Quaternion();
     this.hoveredIds = new Set();
@@ -269,6 +270,7 @@ export class AnnotationXRLayer {
     this.updateFacing(dt);
     this.updateMarkerTransforms(annotations, dt);
     this.updateControllerInteractions();
+    this.syncPresence();
     this.updatePanel();
   }
 
@@ -501,9 +503,29 @@ export class AnnotationXRLayer {
     return renderer.xr.getCamera?.(camera) || camera;
   }
 
-  updateFacing(dt = 0.016) {
+  getHeadPoseCamera() {
     const camera = this.getViewCamera();
+    return camera?.isArrayCamera && camera.cameras?.length ? camera.cameras[0] : camera;
+  }
+
+  getHeadsetWorldPosition(target) {
+    const camera = this.getViewCamera();
+    if (!camera) return target.set(0, 0, 0);
+    if (camera.isArrayCamera && camera.cameras?.length) {
+      target.set(0, 0, 0);
+      for (const eye of camera.cameras) {
+        eye.getWorldPosition(this._eyeWorldPosition);
+        target.add(this._eyeWorldPosition);
+      }
+      return target.multiplyScalar(1 / camera.cameras.length);
+    }
+    return camera.getWorldPosition(target);
+  }
+
+  updateFacing() {
+    const camera = this.getHeadPoseCamera();
     if (!camera) return;
+    camera.updateWorldMatrix?.(true, false);
     camera.getWorldQuaternion(this._cameraWorldQuaternion);
     this._billboardNormal.set(0, 0, 1).applyQuaternion(this._cameraWorldQuaternion).normalize();
     this._billboardRight.crossVectors(this._worldUp, this._billboardNormal);
@@ -514,21 +536,12 @@ export class AnnotationXRLayer {
     this._billboardUp.crossVectors(this._billboardNormal, this._billboardRight).normalize();
     this._billboardMatrix.makeBasis(this._billboardRight, this._billboardUp, this._billboardNormal);
     this._targetBillboardQuaternion.setFromRotationMatrix(this._billboardMatrix);
-    if (!this._billboardInitialized) {
-      this._billboardWorldQuaternion.copy(this._targetBillboardQuaternion);
-      this._billboardInitialized = true;
-    } else {
-      const facingError = this._billboardWorldQuaternion.angleTo(this._targetBillboardQuaternion);
-      if (this._billboardFollowing) {
-        if (facingError <= BILLBOARD_STOP_ANGLE) this._billboardFollowing = false;
-      } else if (facingError >= BILLBOARD_START_ANGLE) {
-        this._billboardFollowing = true;
-      }
-      if (this._billboardFollowing) {
-        const follow = 1 - Math.exp(-BILLBOARD_RESPONSE * Math.max(0, Math.min(0.1, dt)));
-        this._billboardWorldQuaternion.slerp(this._targetBillboardQuaternion, follow);
-      }
-    }
+    // Read the current WebXR eye pose on every frame. A dead zone or eased CPU
+    // quaternion leaves text visibly skewed during ordinary head movement.
+    // World-up locking still removes roll, so labels remain quiet and level.
+    this._billboardWorldQuaternion.copy(this._targetBillboardQuaternion);
+    this._billboardInitialized = true;
+    this._billboardFollowing = false;
     this._billboardRight.set(1, 0, 0).applyQuaternion(this._billboardWorldQuaternion).normalize();
     this._billboardUp.set(0, 1, 0).applyQuaternion(this._billboardWorldQuaternion).normalize();
   }
@@ -538,7 +551,7 @@ export class AnnotationXRLayer {
     const camera = this.getViewCamera();
     this.group.updateWorldMatrix?.(true, false);
     this.group.getWorldScale(this._parentWorldScale);
-    camera?.getWorldPosition(this._cameraWorldPosition);
+    if (camera) this.getHeadsetWorldPosition(this._cameraWorldPosition);
     const sx = Math.max(1e-6, Math.abs(this._parentWorldScale.x));
     const sy = Math.max(1e-6, Math.abs(this._parentWorldScale.y));
     const sz = Math.max(1e-6, Math.abs(this._parentWorldScale.z));
@@ -571,7 +584,7 @@ export class AnnotationXRLayer {
       this.markerMesh.setMatrixAt(index, this._instanceMatrix);
       const selected = this.system.selection?.includes(annotation.id);
       const hovered = this.hoveredIds.has(annotation.id);
-      const active = selected || hovered;
+      const active = selected || hovered || !!this.system.markerShouldStayOpaque?.(annotation.id);
       // Uniform occlusion fade (like the desktop markers): the whole marker
       // dims to ~12% when the model hides it, never a half-covered clip. A
       // selected/hovered marker stays fully opaque so its panel reads clearly.
@@ -661,6 +674,165 @@ export class AnnotationXRLayer {
     }
   }
 
+  collectPresenceEntries() {
+    const entries = [];
+    for (const [participantId, pingKey] of this.system.userPings || []) {
+      const ping = this.system.pings?.get(pingKey);
+      if (!ping || ping.leaving || !ping.position) continue;
+      entries.push({
+        key: `create:${participantId}`,
+        kind: 'create',
+        position: ping.position,
+        title: String(ping.titleEl?.textContent || ''),
+        color: ping.color || this._theme.accent
+      });
+    }
+    for (const [participantId, focus] of this.system.remoteFocus || []) {
+      if (focus?.editing === null || focus?.editing === undefined) continue;
+      const annotation = this.system.annotations?.get(focus.editing);
+      if (!annotation?.position) continue;
+      entries.push({
+        key: `edit:${participantId}`,
+        kind: 'edit',
+        position: annotation.position,
+        title: String(focus.title || annotation.title || ''),
+        color: focus.color || this._theme.accent
+      });
+    }
+    return entries;
+  }
+
+  createPresenceSprite() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 160;
+    canvas.height = 160;
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1);
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false
+    }));
+    sprite.renderOrder = 1002;
+    sprite.userData.canvas = canvas;
+    sprite.userData.signature = '';
+    sprite.userData.aspect = 1;
+    this.group.add(sprite);
+    return sprite;
+  }
+
+  drawPresenceSprite(sprite, entry) {
+    const canvas = sprite.userData.canvas;
+    const rawTitle = String(entry.title || '').trim();
+    const title = rawTitle.length > PRESENCE_MAX_TITLE_LENGTH
+      ? `${rawTitle.slice(0, PRESENCE_MAX_TITLE_LENGTH - 1)}…`
+      : rawTitle;
+    const signature = `${entry.kind}|${entry.color}|${title}`;
+    if (signature === sprite.userData.signature) return;
+    const color = entry.color || this._theme.accent;
+    let ctx = canvas.getContext('2d');
+    if (!title) {
+      canvas.width = 160;
+      canvas.height = 160;
+      ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 160, 160);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(80, 80, 27, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(80, 80, 36, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      ctx.font = '600 46px -apple-system, BlinkMacSystemFont, sans-serif';
+      const textWidth = ctx.measureText(title).width;
+      canvas.width = Math.ceil(THREE.MathUtils.clamp(textWidth + 150, 360, 1024));
+      canvas.height = 150;
+      ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = this._theme.surface;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(4, 4, canvas.width - 8, canvas.height - 8, 40);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(52, 75, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = this._theme.text;
+      ctx.font = '600 46px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(title, 88, 76);
+      const caretX = Math.min(canvas.width - 34, 88 + ctx.measureText(title).width + 12);
+      ctx.fillStyle = color;
+      ctx.fillRect(caretX, 43, 4, 66);
+    }
+    sprite.userData.aspect = canvas.width / canvas.height;
+    sprite.userData.signature = signature;
+    sprite.material.map.needsUpdate = true;
+  }
+
+  disposePresenceSprite(sprite) {
+    sprite.removeFromParent();
+    sprite.material?.map?.dispose();
+    sprite.material?.dispose();
+  }
+
+  syncPresence() {
+    if (typeof document === 'undefined') return;
+    const entries = this.collectPresenceEntries();
+    const activeKeys = new Set(entries.map((entry) => entry.key));
+    for (const [key, sprite] of this.presenceSprites) {
+      if (activeKeys.has(key)) continue;
+      this.disposePresenceSprite(sprite);
+      this.presenceSprites.delete(key);
+    }
+    if (!entries.length) return;
+    const camera = this.getViewCamera();
+    if (!camera) return;
+    this.group.updateWorldMatrix?.(true, false);
+    this.group.getWorldScale(this._parentWorldScale);
+    this.getHeadsetWorldPosition(this._cameraWorldPosition);
+    const sx = Math.max(1e-6, Math.abs(this._parentWorldScale.x));
+    const sy = Math.max(1e-6, Math.abs(this._parentWorldScale.y));
+    for (const entry of entries) {
+      let sprite = this.presenceSprites.get(entry.key);
+      if (!sprite) {
+        sprite = this.createPresenceSprite();
+        this.presenceSprites.set(entry.key, sprite);
+      }
+      this.drawPresenceSprite(sprite, entry);
+      this._presenceWorldPosition
+        .set(entry.position.x, entry.position.y, entry.position.z)
+        .applyMatrix4(this.group.matrixWorld);
+      const distance = this._cameraWorldPosition.distanceTo(this._presenceWorldPosition);
+      const worldHeight = entry.title
+        ? THREE.MathUtils.clamp(distance * 0.045, 0.07, 0.16)
+        : THREE.MathUtils.clamp(distance * 0.024, 0.04, 0.085);
+      this._liftDirection.copy(this._cameraWorldPosition).sub(this._presenceWorldPosition);
+      if (this._liftDirection.lengthSq() > 1e-10) {
+        this._presenceWorldPosition.addScaledVector(this._liftDirection.normalize(), Math.max(0.008, worldHeight * 0.18));
+      }
+      if (entry.title) this._presenceWorldPosition.addScaledVector(this._billboardUp, worldHeight * 0.92);
+      sprite.position.copy(this.group.worldToLocal(this._presenceWorldPosition));
+      sprite.scale.set(worldHeight * sprite.userData.aspect / sx, worldHeight / sy, 1);
+    }
+  }
+
   updatePanel() {
     const annotationId = this.system.selection?.[0];
     const annotation = this.system.annotations.get(annotationId);
@@ -676,14 +848,14 @@ export class AnnotationXRLayer {
     const camera = this.getViewCamera();
     if (camera) {
       this.group.updateWorldMatrix?.(true, false);
-      camera.getWorldPosition(this._cameraWorldPosition);
+      this.getHeadsetWorldPosition(this._cameraWorldPosition);
       this.group.getWorldScale(this._parentWorldScale);
       this._worldPosition
         .set(annotation.position.x, annotation.position.y, annotation.position.z)
         .applyMatrix4(this.group.matrixWorld);
       const distance = this._cameraWorldPosition.distanceTo(this._worldPosition);
-      const worldWidth = THREE.MathUtils.clamp(distance * 0.2, 0.34, 0.8);
-      const worldHeight = worldWidth * (PANEL_HEIGHT / PANEL_WIDTH);
+      const worldWidth = THREE.MathUtils.clamp(distance * 0.16, 0.28, 0.62);
+      const worldHeight = worldWidth * (this.panel.userData.aspect || (PANEL_INITIAL_HEIGHT / PANEL_WIDTH));
       this._panelWorldPosition
         .copy(this._worldPosition)
         .addScaledVector(this._billboardUp, worldHeight * 0.72 + 0.05);
@@ -699,7 +871,7 @@ export class AnnotationXRLayer {
   createPanel() {
     const canvas = document.createElement('canvas');
     canvas.width = PANEL_WIDTH;
-    canvas.height = PANEL_HEIGHT;
+    canvas.height = PANEL_INITIAL_HEIGHT;
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
@@ -745,16 +917,32 @@ export class AnnotationXRLayer {
       toneMapped: false
     });
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
-    panel.scale.set(1, PANEL_HEIGHT / PANEL_WIDTH, 1);
+    panel.scale.set(1, PANEL_INITIAL_HEIGHT / PANEL_WIDTH, 1);
     panel.userData.canvas = canvas;
+    panel.userData.aspect = PANEL_INITIAL_HEIGHT / PANEL_WIDTH;
     panel.renderOrder = 1001;
     return panel;
   }
 
   drawPanel(annotation) {
     const canvas = this.panel.userData.canvas;
-    const ctx = canvas.getContext('2d');
     const theme = this._theme || readAnnotationTheme();
+    let ctx = canvas.getContext('2d');
+    const number = Math.max(1, this.system.sortedAnnotations?.().findIndex((item) => item.id === annotation.id) + 1 || 1);
+    const numLabel = String(number);
+    ctx.font = '650 58px -apple-system, BlinkMacSystemFont, sans-serif';
+    const numW = ctx.measureText(numLabel).width;
+    const titleX = 42 + numW + 20;
+    const titleLines = wrapText(ctx, annotation.title || 'Annotation', canvas.width - titleX - 42).slice(0, 2);
+    ctx.font = '400 40px -apple-system, BlinkMacSystemFont, sans-serif';
+    const notesLines = annotation.notes
+      ? wrapText(ctx, annotation.notes, canvas.width - 84).slice(0, 4)
+      : [];
+    const titleHeight = Math.max(1, titleLines.length) * 64;
+    const notesHeight = notesLines.length ? (30 + notesLines.length * 48) : 0;
+    canvas.height = THREE.MathUtils.clamp(44 + titleHeight + notesHeight + 34, 176, 430);
+    this.panel.userData.aspect = canvas.height / PANEL_WIDTH;
+    ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     // Glass surface: translucent charcoal, hairline white border, and a faint
     // top-edge sheen — no thick saturated frame to shimmer in the lenses.
@@ -769,26 +957,25 @@ export class AnnotationXRLayer {
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(28, 7); ctx.lineTo(canvas.width - 28, 7); ctx.stroke();
-    const number = Math.max(1, this.system.sortedAnnotations?.().findIndex((item) => item.id === annotation.id) + 1 || 1);
     // The index is a quiet neutral prefix, not a filled chip.
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = theme.muted;
-    ctx.font = '600 40px -apple-system, sans-serif';
-    const numLabel = String(number);
-    const numW = ctx.measureText(numLabel).width;
-    ctx.fillText(numLabel, 40, 56);
+    ctx.font = '650 58px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText(numLabel, 42, 88);
     ctx.fillStyle = theme.text;
-    ctx.font = '600 40px -apple-system, sans-serif';
-    const titleX = 40 + numW + 18;
-    wrapText(ctx, annotation.title, canvas.width - titleX - 40).slice(0, 2).forEach((line, index) => ctx.fillText(line, index === 0 ? titleX : 40, 56 + index * 46));
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(36, 116); ctx.lineTo(canvas.width - 36, 116); ctx.stroke();
-    ctx.fillStyle = theme.muted;
-    ctx.font = '30px -apple-system, sans-serif';
-    wrapText(ctx, annotation.notes || 'No notes', 952).slice(0, 4).forEach((line, index) => ctx.fillText(line, 36, 158 + index * 39));
+    ctx.font = '650 58px -apple-system, BlinkMacSystemFont, sans-serif';
+    titleLines.forEach((line, index) => ctx.fillText(line, titleX, 88 + index * 64));
+    if (notesLines.length) {
+      const dividerY = 44 + titleHeight + 6;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(42, dividerY); ctx.lineTo(canvas.width - 42, dividerY); ctx.stroke();
+      ctx.fillStyle = theme.muted;
+      ctx.font = '400 40px -apple-system, BlinkMacSystemFont, sans-serif';
+      notesLines.forEach((line, index) => ctx.fillText(line, 42, dividerY + 54 + index * 48));
+    }
     this.panel.material.uniforms.panelMap.value.needsUpdate = true;
     this.panel.userData.annotationId = annotation.id;
     this.panel.userData.title = annotation.title;
@@ -809,6 +996,8 @@ export class AnnotationXRLayer {
     }
     this.controllers = [];
     this.disposeMarkerMeshes();
+    for (const sprite of this.presenceSprites.values()) this.disposePresenceSprite(sprite);
+    this.presenceSprites.clear();
     this.panel?.material?.uniforms?.panelMap?.value?.dispose();
     this.panel?.geometry?.dispose();
     this.panel?.material?.dispose();
