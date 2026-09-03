@@ -6,16 +6,25 @@ const PANEL_MIN_WIDTH = 420;
 const PANEL_MAX_WIDTH = 920;
 const DEFAULT_RAY_LENGTH = 6;
 const MAX_RAY_LENGTH = 30;
-const MARKER_MIN_RADIUS = 0.03;
-const MARKER_MAX_RADIUS = 0.16;
 const OCCLUDED_MARKER_OPACITY = 0.22;
 const OCCLUSION_EVERY_N_FRAMES = 3;   // recompute visibility every 3rd frame
+const OCCLUSION_CONFIRMATIONS = 3;
 const MARKER_ATLAS_CELL = 128;
 const MARKER_ATLAS_COLUMNS = 32;
 const PRESENCE_MAX_TITLE_LENGTH = 52;
 const TRACK_START_ANGLE = THREE.MathUtils.degToRad(10);
 const TRACK_STOP_ANGLE = THREE.MathUtils.degToRad(1.5);
 const TRACK_RESPONSE = 4.5;
+const HEAD_SETTLE_DELAY = 0.14;
+const HEAD_STILL_RATE = THREE.MathUtils.degToRad(20);
+const CLOSE_DISTANCE = 2.4;
+const FAR_DISTANCE = 6;
+const DISTANCE_HYSTERESIS = 0.35;
+const SIZE_RESPONSE = 5.5;
+const MARKER_RADII = [0.06, 0.145, 0.3];
+const ATTACHED_LABEL_HEIGHTS = [0.11, 0.22, 0.3];
+const CREATE_LABEL_HEIGHTS = [0.15, 0.3, 0.42];
+const CURSOR_HEIGHTS = [0.085, 0.17, 0.24];
 
 function wrapText(ctx, text, maxWidth) {
   const words = String(text || '').split(/\s+/).filter(Boolean);
@@ -82,6 +91,7 @@ export class AnnotationXRLayer {
     this._origin = new THREE.Vector3();
     this._direction = new THREE.Vector3();
     this._cameraWorldQuaternion = new THREE.Quaternion();
+    this._cameraWorldScale = new THREE.Vector3(1, 1, 1);
     this._billboardWorldQuaternion = new THREE.Quaternion();
     this._targetBillboardQuaternion = new THREE.Quaternion();
     this._billboardInitialized = false;
@@ -115,19 +125,29 @@ export class AnnotationXRLayer {
     this._markerOpacityAttr = null;
     this._haloOpacityAttr = null;
     this._occluded = null;             // Uint8Array of last-computed visibility
+    this._occlusionVotes = null;
     this._markerYaw = null;
     this._markerFollowing = null;
     this._markerRight = null;
+    this._markerSize = null;
+    this._markerSizeZone = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
     this._occTick = 0;
     this._occDir = new THREE.Vector3();
     this._occAnchorWorld = new THREE.Vector3();
+    this._occSampleWorld = new THREE.Vector3();
+    this._occRight = new THREE.Vector3();
     this._panelRight = new THREE.Vector3(1, 0, 0);
     this._panelYaw = Number.NaN;
     this._panelFollowing = false;
+    this._panelWorldWidth = Number.NaN;
+    this._panelSizeZone = -1;
     this._trackingYaw = 0;
     this._trackingFollowing = false;
+    this._rawHeadYaw = Number.NaN;
+    this._settledHeadYaw = Number.NaN;
+    this._headStillFor = 0;
   }
 
   attach(model) {
@@ -139,6 +159,9 @@ export class AnnotationXRLayer {
     this.signature = '';
     this._billboardInitialized = false;
     this._billboardFollowing = false;
+    this._rawHeadYaw = Number.NaN;
+    this._settledHeadYaw = Number.NaN;
+    this._headStillFor = 0;
   }
 
   bindControllers() {
@@ -314,9 +337,12 @@ export class AnnotationXRLayer {
     this._markerOpacityAttr = null;
     this._haloOpacityAttr = null;
     this._occluded = null;
+    this._occlusionVotes = null;
     this._markerYaw = null;
     this._markerFollowing = null;
     this._markerRight = null;
+    this._markerSize = null;
+    this._markerSizeZone = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
     this.markerAtlasTexture?.dispose();
@@ -440,7 +466,7 @@ export class AnnotationXRLayer {
         varying vec3 vInstanceColor;
         varying float vAnnotationOpacity;
         void main() {
-          gl_FragColor = vec4(vInstanceColor, 0.24 * vAnnotationOpacity);
+          gl_FragColor = vec4(vInstanceColor, 0.42 * vAnnotationOpacity);
         }
       `,
       transparent: true,
@@ -470,12 +496,15 @@ export class AnnotationXRLayer {
     // Shared per-instance opacity, written each frame from the occlusion test.
     this._markerOpacity = new Float32Array(annotations.length).fill(1);
     this._occluded = new Uint8Array(annotations.length);
+    this._occlusionVotes = new Uint8Array(annotations.length);
     this._occTick = 0;
     this._markerOpacityAttr = new THREE.InstancedBufferAttribute(this._markerOpacity, 1);
     this._markerOpacityAttr.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('annotationOpacity', this._markerOpacityAttr);
     this._markerYaw = new Float32Array(annotations.length).fill(Number.NaN);
     this._markerFollowing = new Uint8Array(annotations.length);
+    this._markerSize = new Float32Array(annotations.length).fill(Number.NaN);
+    this._markerSizeZone = new Int8Array(annotations.length).fill(-1);
     this._markerRight = new Float32Array(annotations.length * 3);
     for (let index = 0; index < annotations.length; index += 1) this._markerRight[index * 3] = 1;
     this._markerRightAttr = new THREE.InstancedBufferAttribute(this._markerRight, 3);
@@ -488,7 +517,10 @@ export class AnnotationXRLayer {
     const mesh = new THREE.InstancedMesh(geometry, material, annotations.length);
     mesh.name = 'BelowJSAnnotationMarkersXR';
     mesh.frustumCulled = false;
-    const haloGeometry = new THREE.RingGeometry(1.08, 1.32, 28);
+    // The atlas disc occupies about 69% of its plane radius. Keep the active
+    // outline tucked onto that edge, matching the desktop marker, while the
+    // much larger controller target remains invisible and forgiving.
+    const haloGeometry = new THREE.RingGeometry(0.73, 0.8, 32);
     this._haloOpacityAttr = new THREE.InstancedBufferAttribute(this._markerOpacity, 1);
     this._haloOpacityAttr.setUsage(THREE.DynamicDrawUsage);
     haloGeometry.setAttribute('annotationOpacity', this._haloOpacityAttr);
@@ -538,26 +570,57 @@ export class AnnotationXRLayer {
     if (camera.isArrayCamera && camera.cameras?.length) {
       target.set(0, 0, 0);
       for (const eye of camera.cameras) {
-        eye.getWorldPosition(this._eyeWorldPosition);
+        // WebXRManager resolves the eye against the user's camera rig into
+        // matrixWorld without parenting the eye Object3D itself. Calling
+        // getWorldPosition() would rebuild that matrix and lose the rig.
+        this._eyeWorldPosition.setFromMatrixPosition(eye.matrixWorld);
         target.add(this._eyeWorldPosition);
       }
       return target.multiplyScalar(1 / camera.cameras.length);
     }
-    return camera.getWorldPosition(target);
+    return target.setFromMatrixPosition(camera.matrixWorld);
   }
 
-  updateFacing() {
+  updateFacing(dt = 0.016) {
     const camera = this.getHeadPoseCamera();
     if (!camera) return;
-    camera.updateWorldMatrix?.(true, false);
-    camera.getWorldQuaternion(this._cameraWorldQuaternion);
-    // Cylindrical billboarding: use headset yaw as a fallback direction but
-    // discard pitch and roll. Spatial labels themselves track the viewer's
-    // position, not every movement of their gaze.
+    // The current XR eye matrix is already resolved against the camera rig by
+    // BelowViewer's XR tick. Do not use getWorldQuaternion() here: XR eyes are
+    // deliberately not Object3D children of the rig, so that helper replaces
+    // the correct matrixWorld with an unparented one.
+    camera.matrixWorld.decompose(
+      this._eyeWorldPosition,
+      this._cameraWorldQuaternion,
+      this._cameraWorldScale
+    );
+    // Comfort-style cylindrical tag-along: keep labels vertical, wait for the
+    // wearer's turn to settle, then ease them onto the current view plane.
+    // This makes a head turn in place readable without making labels twitch
+    // with every small movement of the headset.
     this._billboardNormal.set(0, 0, 1).applyQuaternion(this._cameraWorldQuaternion);
     this._billboardNormal.y = 0;
     if (this._billboardNormal.lengthSq() < 1e-6) this._billboardNormal.set(0, 0, 1);
     this._billboardNormal.normalize();
+    const rawYaw = Math.atan2(this._billboardNormal.x, this._billboardNormal.z);
+    const frameDt = Math.max(1 / 240, Math.min(0.1, dt || 0.016));
+    if (!Number.isFinite(this._rawHeadYaw)) {
+      this._rawHeadYaw = rawYaw;
+      this._settledHeadYaw = rawYaw;
+      this._headStillFor = HEAD_SETTLE_DELAY;
+    } else {
+      const headDelta = Math.atan2(
+        Math.sin(rawYaw - this._rawHeadYaw),
+        Math.cos(rawYaw - this._rawHeadYaw)
+      );
+      const headRate = Math.abs(headDelta) / frameDt;
+      this._headStillFor = headRate <= HEAD_STILL_RATE
+        ? Math.min(HEAD_SETTLE_DELAY, this._headStillFor + frameDt)
+        : 0;
+      this._rawHeadYaw = rawYaw;
+      if (this._headStillFor >= HEAD_SETTLE_DELAY) this._settledHeadYaw = rawYaw;
+    }
+    const settledYaw = Number.isFinite(this._settledHeadYaw) ? this._settledHeadYaw : rawYaw;
+    this._billboardNormal.set(Math.sin(settledYaw), 0, Math.cos(settledYaw));
     this._billboardRight.crossVectors(this._worldUp, this._billboardNormal);
     this._billboardRight.normalize();
     this._billboardUp.copy(this._worldUp);
@@ -571,6 +634,9 @@ export class AnnotationXRLayer {
   }
 
   targetYawForPoint(worldPoint) {
+    // Once XR supplies a settled headset yaw all labels share that view plane.
+    // Fall back to the viewer position for non-XR tests and the first frame.
+    if (Number.isFinite(this._settledHeadYaw)) return this._settledHeadYaw;
     this._liftDirection.copy(this._cameraWorldPosition).sub(worldPoint);
     this._liftDirection.y = 0;
     if (this._liftDirection.lengthSq() < 1e-8) {
@@ -603,6 +669,25 @@ export class AnnotationXRLayer {
     this._trackingYaw = yaw;
     this._trackingFollowing = isFollowing;
     return yaw;
+  }
+
+  distanceSizeZone(distance, currentZone = -1) {
+    if (currentZone === 0) return distance > CLOSE_DISTANCE + DISTANCE_HYSTERESIS ? 1 : 0;
+    if (currentZone === 2) return distance < FAR_DISTANCE - DISTANCE_HYSTERESIS ? 1 : 2;
+    if (currentZone === 1) {
+      if (distance < CLOSE_DISTANCE - DISTANCE_HYSTERESIS) return 0;
+      if (distance > FAR_DISTANCE + DISTANCE_HYSTERESIS) return 2;
+      return 1;
+    }
+    if (distance < CLOSE_DISTANCE) return 0;
+    if (distance > FAR_DISTANCE) return 2;
+    return 1;
+  }
+
+  stepSize(current, target, dt = 0.016) {
+    if (!Number.isFinite(current)) return target;
+    const ease = 1 - Math.exp(-SIZE_RESPONSE * Math.max(0, Math.min(0.1, dt)));
+    return current + (target - current) * ease;
   }
 
   updateMarkerTransforms(annotations, dt = 0.016) {
@@ -649,7 +734,10 @@ export class AnnotationXRLayer {
         this._markerRight[index * 3 + 1] = 0;
         this._markerRight[index * 3 + 2] = -Math.sin(yaw);
       }
-      let worldRadius = THREE.MathUtils.clamp(distance * 0.0145, MARKER_MIN_RADIUS, MARKER_MAX_RADIUS);
+      const sizeZone = this.distanceSizeZone(distance, this._markerSizeZone?.[index] ?? -1);
+      if (this._markerSizeZone) this._markerSizeZone[index] = sizeZone;
+      let worldRadius = this.stepSize(this._markerSize?.[index], MARKER_RADII[sizeZone], dt);
+      if (this._markerSize) this._markerSize[index] = worldRadius;
       if (annotation.collapsed) worldRadius *= 0.55;
       if (camera) {
         this._liftDirection.copy(this._cameraWorldPosition).sub(this._worldPosition);
@@ -672,10 +760,27 @@ export class AnnotationXRLayer {
       // selected/hovered marker stays fully opaque so its panel reads clearly.
       if (this._markerOpacity) {
         if (refreshOcclusion) {
-          this._occluded[index] = (!active && this.isPointOccluded(this._occAnchorWorld)) ? 1 : 0;
+          if (active) {
+            this._occlusionVotes[index] = 0;
+            this._occluded[index] = 0;
+          } else {
+            this._occRight.set(
+              this._markerRight[index * 3],
+              0,
+              this._markerRight[index * 3 + 2]
+            );
+            const blocked = this.isPointOccluded(this._occAnchorWorld, worldRadius, this._occRight);
+            this._occlusionVotes[index] = blocked
+              ? Math.min(OCCLUSION_CONFIRMATIONS, this._occlusionVotes[index] + 1)
+              : 0;
+            this._occluded[index] = this._occlusionVotes[index] >= OCCLUSION_CONFIRMATIONS ? 1 : 0;
+          }
         }
         const target = (active || !this._occluded[index]) ? 1 : OCCLUDED_MARKER_OPACITY;
-        this._markerOpacity[index] += (target - this._markerOpacity[index]) * opacityEase;
+        const ease = target === 1
+          ? 1 - Math.exp(-18 * Math.max(0, Math.min(0.1, dt)))
+          : opacityEase;
+        this._markerOpacity[index] += (target - this._markerOpacity[index]) * ease;
       }
       // Ring only appears while hovered (white) or selected (accent); otherwise
       // it is scaled to nothing so the resting marker is just the disc.
@@ -684,7 +789,7 @@ export class AnnotationXRLayer {
         index,
         hovered ? this._haloHoverColor : (remoteColor && !selected ? this._haloRemoteColor : this._haloSelectedColor)
       );
-      this._haloScale.copy(this._localScale).multiplyScalar(active ? 1.7 : 0.00001);
+      this._haloScale.copy(this._localScale).multiplyScalar(active ? 1 : 0.00001);
       this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale);
       this.markerHaloMesh.setMatrixAt(index, this._instanceMatrix);
       if (this.markerHitMesh) {
@@ -706,14 +811,25 @@ export class AnnotationXRLayer {
   // Is the model between the headset and this world point? Uses the desktop
   // layer's triangle-grid raycaster (DDA-accelerated) when it is available;
   // if the grid has not been built the marker simply stays fully visible.
-  isPointOccluded(worldPoint) {
+  isPointOccluded(worldPoint, markerRadius = 0, right = this._billboardRight) {
     const dist = worldPoint.distanceTo(this._cameraWorldPosition);
     if (dist < 1e-4) return false;
     // Reuse the desktop layer's segment test when available. It deliberately
     // clears about 35 cm at the annotation end, so the rough photogrammetry
     // surface holding a marker cannot be mistaken for foreground geometry.
     if (typeof this.system?.triRayBlocked === 'function') {
-      return this.system.triRayBlocked(worldPoint, this._cameraWorldPosition, dist);
+      const sampleRadius = Math.max(0.001, markerRadius * 0.42);
+      let blocked = 0;
+      for (let index = 0; index < 5; index += 1) {
+        this._occSampleWorld.copy(worldPoint);
+        if (index === 1) this._occSampleWorld.addScaledVector(right, sampleRadius);
+        if (index === 2) this._occSampleWorld.addScaledVector(right, -sampleRadius);
+        if (index === 3) this._occSampleWorld.addScaledVector(this._worldUp, sampleRadius);
+        if (index === 4) this._occSampleWorld.addScaledVector(this._worldUp, -sampleRadius);
+        if (this.system.triRayBlocked(this._occSampleWorld, this._cameraWorldPosition, dist)) blocked += 1;
+      }
+      // A thin edge crossing the marker is not enough to wash it out.
+      return blocked >= 4;
     }
     const raycast = this.system?.raycastTriGrids;
     if (typeof raycast !== 'function') return false;
@@ -808,16 +924,31 @@ export class AnnotationXRLayer {
     return entries;
   }
 
-  createPresenceSprite() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 160;
-    canvas.height = 160;
+  createUiCanvasTexture(canvas) {
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.magFilter = THREE.LinearFilter;
     texture.generateMipmaps = true;
     texture.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1);
+    return texture;
+  }
+
+  updateUiCanvasTexture(material, uniformName, canvas, resized) {
+    if (resized) {
+      const previous = material.uniforms[uniformName].value;
+      material.uniforms[uniformName].value = this.createUiCanvasTexture(canvas);
+      previous?.dispose?.();
+    } else {
+      material.uniforms[uniformName].value.needsUpdate = true;
+    }
+  }
+
+  createPresenceSprite() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 160;
+    canvas.height = 160;
+    const texture = this.createUiCanvasTexture(canvas);
     const right = new THREE.Vector3(1, 0, 0);
     const material = new THREE.ShaderMaterial({
       uniforms: {
@@ -860,12 +991,16 @@ export class AnnotationXRLayer {
     sprite.userData.right = right;
     sprite.userData.yaw = Number.NaN;
     sprite.userData.following = false;
+    sprite.userData.worldHeight = Number.NaN;
+    sprite.userData.sizeZone = -1;
     this.group.add(sprite);
     return sprite;
   }
 
   drawPresenceSprite(sprite, entry) {
     const canvas = sprite.userData.canvas;
+    const previousWidth = canvas.width;
+    const previousHeight = canvas.height;
     const rawTitle = String(entry.title || '').trim();
     const title = rawTitle.length > PRESENCE_MAX_TITLE_LENGTH
       ? `${rawTitle.slice(0, PRESENCE_MAX_TITLE_LENGTH - 1)}…`
@@ -933,7 +1068,12 @@ export class AnnotationXRLayer {
     }
     sprite.userData.aspect = canvas.width / canvas.height;
     sprite.userData.signature = signature;
-    sprite.material.uniforms.presenceMap.value.needsUpdate = true;
+    this.updateUiCanvasTexture(
+      sprite.material,
+      'presenceMap',
+      canvas,
+      canvas.width !== previousWidth || canvas.height !== previousHeight
+    );
   }
 
   disposePresenceSprite(sprite) {
@@ -982,22 +1122,30 @@ export class AnnotationXRLayer {
       sprite.userData.following = this._trackingFollowing;
       sprite.userData.right.set(Math.cos(yaw), 0, -Math.sin(yaw));
       const attachedToMarker = entry.kind === 'hover' || entry.kind === 'edit';
-      const worldHeight = entry.title
-        ? THREE.MathUtils.clamp(distance * (attachedToMarker ? 0.028 : 0.04), 0.055, attachedToMarker ? 0.11 : 0.15)
-        : THREE.MathUtils.clamp(distance * 0.024, 0.04, 0.085);
+      const sizeZone = this.distanceSizeZone(distance, sprite.userData.sizeZone);
+      sprite.userData.sizeZone = sizeZone;
+      const targetHeights = !entry.title
+        ? CURSOR_HEIGHTS
+        : (attachedToMarker ? ATTACHED_LABEL_HEIGHTS : CREATE_LABEL_HEIGHTS);
+      const sizedWorldHeight = this.stepSize(
+        sprite.userData.worldHeight,
+        targetHeights[sizeZone],
+        dt
+      );
+      sprite.userData.worldHeight = sizedWorldHeight;
       this._liftDirection.copy(this._cameraWorldPosition).sub(this._presenceWorldPosition);
       if (this._liftDirection.lengthSq() > 1e-10) {
-        this._presenceWorldPosition.addScaledVector(this._liftDirection.normalize(), Math.max(0.008, worldHeight * 0.18));
+        this._presenceWorldPosition.addScaledVector(this._liftDirection.normalize(), Math.max(0.008, sizedWorldHeight * 0.18));
       }
-      const worldWidth = worldHeight * sprite.userData.aspect;
+      const worldWidth = sizedWorldHeight * sprite.userData.aspect;
       if (attachedToMarker) {
-        const markerRadius = THREE.MathUtils.clamp(distance * 0.0145, MARKER_MIN_RADIUS, MARKER_MAX_RADIUS);
+        const markerRadius = MARKER_RADII[sizeZone];
         this._presenceWorldPosition.addScaledVector(sprite.userData.right, markerRadius * 0.82 + worldWidth * 0.5 + 0.008);
       } else if (entry.title) {
-        this._presenceWorldPosition.addScaledVector(this._worldUp, worldHeight * 0.92);
+        this._presenceWorldPosition.addScaledVector(this._worldUp, sizedWorldHeight * 0.92);
       }
       sprite.position.copy(this.group.worldToLocal(this._presenceWorldPosition));
-      sprite.scale.set(worldWidth / sx, worldHeight / sy, 1);
+      sprite.scale.set(worldWidth / sx, sizedWorldHeight / sy, 1);
     }
   }
 
@@ -1008,6 +1156,8 @@ export class AnnotationXRLayer {
       this.panel?.removeFromParent();
       this._panelYaw = Number.NaN;
       this._panelFollowing = false;
+      this._panelWorldWidth = Number.NaN;
+      this._panelSizeZone = -1;
       return;
     }
     if (!this.panel) this.panel = this.createPanel();
@@ -1033,7 +1183,19 @@ export class AnnotationXRLayer {
       this._panelFollowing = this._trackingFollowing;
       this._panelRight.set(Math.cos(this._panelYaw), 0, -Math.sin(this._panelYaw));
       const canvas = this.panel.userData.canvas;
-      const worldWidth = THREE.MathUtils.clamp(distance * 0.00016 * (canvas?.width || PANEL_MIN_WIDTH), 0.2, 0.58);
+      const canvasWidth = canvas?.width || PANEL_MIN_WIDTH;
+      this._panelSizeZone = this.distanceSizeZone(distance, this._panelSizeZone);
+      const panelTargets = [0.00095, 0.0014, 0.0028].map((scale) => THREE.MathUtils.clamp(
+        canvasWidth * scale,
+        0.4,
+        1.45
+      ));
+      this._panelWorldWidth = this.stepSize(
+        this._panelWorldWidth,
+        panelTargets[this._panelSizeZone],
+        dt
+      );
+      const worldWidth = this._panelWorldWidth;
       const worldHeight = worldWidth * (this.panel.userData.aspect || (PANEL_INITIAL_HEIGHT / PANEL_WIDTH));
       this._panelWorldPosition
         .copy(this._worldPosition)
@@ -1051,12 +1213,7 @@ export class AnnotationXRLayer {
     const canvas = document.createElement('canvas');
     canvas.width = PANEL_WIDTH;
     canvas.height = PANEL_INITIAL_HEIGHT;
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.minFilter = THREE.LinearMipmapLinearFilter;
-    texture.magFilter = THREE.LinearFilter;
-    texture.generateMipmaps = true;
-    texture.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1);
+    const texture = this.createUiCanvasTexture(canvas);
     const material = new THREE.ShaderMaterial({
       uniforms: {
         panelMap: { value: texture },
@@ -1105,6 +1262,8 @@ export class AnnotationXRLayer {
 
   drawPanel(annotation) {
     const canvas = this.panel.userData.canvas;
+    const previousWidth = canvas.width;
+    const previousHeight = canvas.height;
     const theme = this._theme || readAnnotationTheme();
     let ctx = canvas.getContext('2d');
     const changedAnnotation = this.panel.userData.annotationId !== annotation.id;
@@ -1141,6 +1300,8 @@ export class AnnotationXRLayer {
     if (changedAnnotation) {
       this._panelYaw = Number.NaN;
       this._panelFollowing = false;
+      this._panelWorldWidth = Number.NaN;
+      this._panelSizeZone = -1;
     }
     ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1176,7 +1337,12 @@ export class AnnotationXRLayer {
       ctx.font = '500 34px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.fillText(meta, 42, cursorY + 34);
     }
-    this.panel.material.uniforms.panelMap.value.needsUpdate = true;
+    this.updateUiCanvasTexture(
+      this.panel.material,
+      'panelMap',
+      canvas,
+      canvas.width !== previousWidth || canvas.height !== previousHeight
+    );
     this.panel.userData.annotationId = annotation.id;
     this.panel.userData.title = annotation.title;
     this.panel.userData.notes = annotation.notes;

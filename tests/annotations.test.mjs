@@ -11,6 +11,7 @@ import { AnnotationSystem } from '../src/annotations/AnnotationSystem.js';
 import { AnnotationDesktopLayer } from '../src/annotations/AnnotationDesktopLayer.js';
 import { AnnotationXRLayer } from '../src/annotations/AnnotationXRLayer.js';
 import { MeasurementSystem } from '../src/measurement/MeasurementSystem.js';
+import { BelowViewer } from '../src/core/BelowViewer.js';
 
 const fixture = {
   format: 'belowjs-annotations',
@@ -355,8 +356,8 @@ test('XR selected panels stay compact and open just above the point under a rota
   const panelWorld = layer.panel.getWorldPosition(new THREE.Vector3());
   const pointWorld = new THREE.Vector3(1, 0, 0).applyMatrix4(model.matrixWorld);
   const cameraUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion).normalize();
-  assert.ok(panelScale.x <= 0.58 + 1e-9, 'panel should never become headset-filling');
-  assert.ok(panelScale.x >= 0.2 - 1e-9, 'panel should remain readable nearby');
+  assert.ok(panelScale.x <= 1.45 + 1e-9, 'panel should remain bounded in XR');
+  assert.ok(panelScale.x >= 0.4 - 1e-9, 'panel should remain readable nearby');
   assert.ok(panelWorld.clone().sub(pointWorld).dot(cameraUp) > 0.05, 'panel should open above its point');
 });
 
@@ -388,6 +389,19 @@ test('XR marker occlusion uses the shared triangle-grid hit and ignores its own 
   assert.equal(layer.isPointOccluded(new THREE.Vector3(0, 0, -5)), false);
 });
 
+test('XR triangle occlusion ignores thin edge hits but accepts broad blocking geometry', () => {
+  let sample = 0;
+  const layer = new AnnotationXRLayer({
+    triRayBlocked: () => (sample++ % 5) < 3
+  });
+  layer._cameraWorldPosition.set(0, 0, 0);
+  assert.equal(layer.isPointOccluded(new THREE.Vector3(0, 0, -5), 0.15), false);
+
+  sample = 0;
+  layer.system.triRayBlocked = () => (sample++ % 5) < 4;
+  assert.equal(layer.isPointOccluded(new THREE.Vector3(0, 0, -5), 0.15), true);
+});
+
 test('XR occlusion fades whole inactive markers while selected markers remain opaque', () => {
   const annotation = { id: 1, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -5 } };
   const camera = new THREE.PerspectiveCamera();
@@ -414,7 +428,7 @@ test('XR occlusion fades whole inactive markers while selected markers remain op
   assert.equal(layer.markerHaloMesh.geometry.getAttribute('annotationOpacity').array, layer._markerOpacity);
 });
 
-test('XR fallback facing uses headset yaw without inheriting pitch or roll', () => {
+test('XR facing waits for a head turn to settle and never inherits pitch or roll', () => {
   const baseCamera = new THREE.PerspectiveCamera();
   const eyeCamera = new THREE.PerspectiveCamera();
   const xrCamera = new THREE.ArrayCamera([eyeCamera]);
@@ -430,10 +444,33 @@ test('XR fallback facing uses headset yaw without inheriting pitch or roll', () 
 
   eyeCamera.rotation.set(0, Math.PI / 2, 0.6);
   eyeCamera.updateMatrixWorld(true);
-  layer.updateFacing();
-  assert.ok(layer._billboardRight.distanceTo(new THREE.Vector3(0, 0, -1)) < 1e-9, 'large turns should update on the same frame');
+  layer.updateFacing(1 / 90);
+  assert.ok(layer._billboardRight.distanceTo(expectedRight) < 1e-9, 'labels should hold still during a head turn');
+  for (let frame = 0; frame < 14; frame += 1) layer.updateFacing(1 / 90);
+  assert.ok(layer._billboardRight.distanceTo(new THREE.Vector3(0, 0, -1)) < 1e-9, 'labels should retarget after the headset settles');
   assert.equal(layer._billboardFollowing, false);
   assert.ok(Math.abs(layer._billboardUp.y - 1) < 0.01, 'world-up locking should remove headset roll');
+});
+
+test('XR facing reads the parent-resolved eye matrix without destroying the rig transform', () => {
+  const baseCamera = new THREE.PerspectiveCamera();
+  const eyeCamera = new THREE.PerspectiveCamera();
+  eyeCamera.matrix.identity();
+  eyeCamera.matrixWorld.compose(
+    new THREE.Vector3(7, 2, -3),
+    new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2),
+    new THREE.Vector3(1, 1, 1)
+  );
+  const xrCamera = new THREE.ArrayCamera([eyeCamera]);
+  const renderer = { xr: { isPresenting: true, getCamera: () => xrCamera } };
+  const layer = new AnnotationXRLayer({ getCamera: () => baseCamera, getRenderer: () => renderer });
+
+  layer.updateFacing();
+  const position = layer.getHeadsetWorldPosition(new THREE.Vector3());
+
+  assert.ok(layer._billboardRight.distanceTo(new THREE.Vector3(0, 0, -1)) < 1e-9);
+  assert.deepEqual(position.toArray(), [7, 2, -3]);
+  assert.deepEqual(eyeCamera.matrix.elements, new THREE.Matrix4().elements, 'reading the pose must not rewrite the XR eye object');
 });
 
 test('XR spatial label tracking ignores small motion and takes the shortest turn without flipping', () => {
@@ -449,6 +486,17 @@ test('XR spatial label tracking ignores small motion and takes the shortest turn
   layer.stepTrackedYaw(start, acrossWrap, false, 1 / 60);
   assert.equal(layer._trackingFollowing, true);
   assert.ok(layer._trackingYaw > start, 'the first step should follow the 20 degree route, not flip 340 degrees');
+});
+
+test('XR size bands stay stable within each range and use hysteresis at their edges', () => {
+  const layer = new AnnotationXRLayer({});
+  assert.equal(layer.distanceSizeZone(1, -1), 0);
+  assert.equal(layer.distanceSizeZone(4, -1), 1);
+  assert.equal(layer.distanceSizeZone(8, -1), 2);
+  assert.equal(layer.distanceSizeZone(2.5, 0), 0, 'small movement should not leave the close band');
+  assert.equal(layer.distanceSizeZone(2.8, 0), 1, 'crossing the hysteresis should start one transition');
+  assert.equal(layer.distanceSizeZone(5.8, 2), 2, 'small movement should not leave the far band');
+  assert.equal(layer.distanceSizeZone(5.6, 2), 1);
 });
 
 test('XR markers face the viewer position while remaining exactly world-upright', () => {
@@ -745,9 +793,57 @@ test('XR marker size stays readable under non-identity model scale', () => {
   const localScale = new THREE.Vector3();
   layer.markerMesh.getMatrixAt(0, matrix);
   matrix.decompose(new THREE.Vector3(), new THREE.Quaternion(), localScale);
-  assert.ok(Math.abs(localScale.x * 3 - 0.145) < 1e-8);
-  assert.ok(Math.abs(localScale.y * 2 - 0.145) < 1e-8);
-  assert.ok(Math.abs(localScale.z * 4 - 0.145) < 1e-8);
+  assert.ok(Math.abs(localScale.x * 3 - 0.3) < 2e-8);
+  assert.ok(Math.abs(localScale.y * 2 - 0.3) < 2e-8);
+  assert.ok(Math.abs(localScale.z * 4 - 0.3) < 2e-8);
+});
+
+test('XR canvas labels replace resized GPU textures instead of retaining old-width pixels', () => {
+  let disposed = false;
+  const oldTexture = { dispose() { disposed = true; } };
+  const replacement = { replacement: true };
+  const layer = new AnnotationXRLayer({});
+  layer.createUiCanvasTexture = () => replacement;
+  const material = { uniforms: { presenceMap: { value: oldTexture } } };
+
+  layer.updateUiCanvasTexture(material, 'presenceMap', { width: 200, height: 100 }, true);
+
+  assert.equal(disposed, true);
+  assert.equal(material.uniforms.presenceMap.value, replacement);
+});
+
+test('BelowViewer resolves the current XR camera before frame consumers run', () => {
+  const calls = [];
+  let animate;
+  const camera = new THREE.PerspectiveCamera();
+  const viewer = Object.create(BelowViewer.prototype);
+  viewer.renderer = {
+    xr: {
+      isPresenting: true,
+      cameraAutoUpdate: true,
+      updateCamera(received) {
+        assert.equal(received, camera);
+        calls.push('xr-camera');
+      },
+      getSession: () => null
+    },
+    setAnimationLoop(callback) { animate = callback; },
+    render() { calls.push('render'); }
+  };
+  viewer.sceneManager = { scene: new THREE.Scene() };
+  viewer.cameraManager = { camera, update() { calls.push('camera-manager'); } };
+  viewer.emit = (event) => { if (event === 'before-render') calls.push('before-render'); };
+  viewer.skipRenderDuringLoad = false;
+  viewer.stereoEnabled = false;
+  viewer.tilesetLoader = null;
+  viewer.vrManager = null;
+  viewer.arManager = null;
+  viewer.perfMonitor = null;
+
+  viewer.startRenderLoop();
+  animate(16);
+
+  assert.deepEqual(calls, ['camera-manager', 'xr-camera', 'before-render', 'render']);
 });
 
 test('XR marker transforms use the live headset camera and lift targets off the model surface', () => {

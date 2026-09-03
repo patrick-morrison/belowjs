@@ -971,11 +971,19 @@ export class BelowViewer extends EventSystem {
       if (this.cameraManager) {
         this.cameraManager.update();
       }
-      
+
+      const isXRPresenting = this.renderer?.xr?.isPresenting;
+      // WebXRManager receives the current viewer pose before this animation
+      // callback, but normally resolves its world matrices only inside
+      // renderer.render(). Frame consumers run from `before-render`, so give
+      // them the same current, parent-aware XR camera that rendering will use.
+      // WebGLRenderer performs this idempotent update again before drawing.
+      if (isXRPresenting && this.renderer.xr.cameraAutoUpdate !== false && this.cameraManager?.camera) {
+        this.renderer.xr.updateCamera(this.cameraManager.camera);
+      }
 
       this.emit('before-render', deltaTime);
-      
-      const isXRPresenting = this.renderer?.xr?.isPresenting;
+
       if (this.renderer && this.sceneManager && this.cameraManager) {
         const renderScene = () => {
           if (!this.skipRenderDuringLoad || isXRPresenting) {
