@@ -2235,7 +2235,7 @@ export class AnnotationXRLayer {
     this._nativeKeyboardSession = {
       input,
       baseline: String(input.value || ''),
-      receivedInput: false
+      replacementPrefix: null
     };
     const otherInput = input === this.nativeEditor?.title
       ? this.nativeEditor?.notes
@@ -2256,18 +2256,32 @@ export class AnnotationXRLayer {
   reconcileNativeKeyboardValue(input) {
     const value = String(input?.value || '');
     const session = this._nativeKeyboardSession;
-    if (!session || session.input !== input || session.receivedInput) return value;
-    session.receivedInput = true;
+    if (!session || session.input !== input) return value;
     const baseline = String(session.baseline || '');
-    if (!baseline || value.startsWith(baseline)) return value;
+    if (!baseline) return value;
+
+    // Once Meta starts a replacement session, its internal buffer continues
+    // to contain only the text entered since the keyboard appeared. Keep
+    // reconciling every event until blur; otherwise the second key discards
+    // the baseline again even though the first event was repaired.
+    if (session.replacementPrefix !== null) {
+      if (value.startsWith(session.replacementPrefix)) return value;
+      const merged = `${session.replacementPrefix}${value}`;
+      input.value = merged;
+      input.setSelectionRange?.(merged.length, merged.length);
+      return merged;
+    }
+
+    if (value.startsWith(baseline)) return value;
 
     // Meta Browser starts every system-keyboard appearance as a new editing
     // session: its first key replaces the DOM field and no key event is
     // exposed. Reconcile that one replacement through the only supported
     // channel, the resulting value. Thereafter the browser owns the field.
-    const merged = value === ''
+    session.replacementPrefix = value === ''
       ? Array.from(baseline).slice(0, -1).join('')
-      : `${baseline}${value}`;
+      : baseline;
+    const merged = `${session.replacementPrefix}${value}`;
     input.value = merged;
     input.setSelectionRange?.(merged.length, merged.length);
     return merged;

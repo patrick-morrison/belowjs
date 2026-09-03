@@ -1644,8 +1644,10 @@ test('XR Notes input cannot overwrite the title through stale native field state
     assert.equal(layer.authoring.state.title, 'Main mast step');
     assert.equal(notes.value, 'Old noteX');
     assert.equal(layer.authoring.state.notes, 'Old noteX');
-    notes.value = 'Old noteXY';
+    // Meta's next event still contains only its private replacement buffer.
+    notes.value = 'XY';
     notes.listeners.get('input')({ currentTarget: notes });
+    assert.equal(notes.value, 'Old noteXY');
     assert.equal(layer.authoring.state.notes, 'Old noteXY');
 
     layer.focusNativeEditor('title');
