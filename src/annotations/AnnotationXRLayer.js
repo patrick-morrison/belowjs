@@ -114,7 +114,7 @@ export class AnnotationXRLayer {
     this.signature = '';
     this.panel = null;
     this.nativeEditor = null;
-    this._nativeKeyboardSession = null;
+    this._nativeKeyboardState = null;
     this.scaleBarVisuals = new Map();
     this.toolPreview = null;
     this.presenceSprites = new Map();
@@ -2127,14 +2127,15 @@ export class AnnotationXRLayer {
       const state = this.authoring.state;
       if (state.mode !== 'create' && state.mode !== 'edit') return;
       const source = event?.currentTarget || document.activeElement;
-      // Only the native field which emitted this event owns that value. Meta
-      // may deliver a delayed change/composition event while focus transfers;
-      // reading both controls here allowed a stale inactive title input to
-      // overwrite the title while the user was editing Notes.
+      // Only the native field which emitted this event owns that value. This
+      // prevents an inactive field from overwriting the one being replaced.
+      if (this._nativeKeyboardState?.input === source) {
+        this._nativeKeyboardState.started = true;
+      }
       if (source === title) {
-        state.title = this.reconcileNativeKeyboardValue(title).slice(0, 120);
+        state.title = title.value.slice(0, 120);
       } else if (source === notes) {
-        state.notes = this.reconcileNativeKeyboardValue(notes).slice(0, 4000);
+        state.notes = notes.value.slice(0, 4000);
       }
       else {
         state.title = title.value.slice(0, 120);
@@ -2147,8 +2148,8 @@ export class AnnotationXRLayer {
       this.updatePanel(0);
     };
     const commitAfterKeyboardDismiss = (event = null) => {
-      if (this._nativeKeyboardSession?.input === event?.currentTarget) {
-        this._nativeKeyboardSession = null;
+      if (this._nativeKeyboardState?.input === event?.currentTarget) {
+        this._nativeKeyboardState = null;
       }
       clearTimeout(blurTimer);
       blurTimer = setTimeout(() => {
@@ -2212,7 +2213,7 @@ export class AnnotationXRLayer {
       return;
     }
     const editor = this.nativeEditor || this.createNativeEditor();
-    const keyboardInput = this._nativeKeyboardSession?.input;
+    const keyboardInput = this._nativeKeyboardState?.input;
     if (document.activeElement !== editor.title && keyboardInput !== editor.title) {
       editor.title.value = state.title || '';
     }
@@ -2227,15 +2228,10 @@ export class AnnotationXRLayer {
     if (!input) return;
     // Plain focus() is the documented Meta Browser trigger for the WebXR
     // system keyboard. It must be populated before focus, but after focus its
-    // value belongs entirely to Meta's editing session. Do not write the
-    // reconstructed annotation back into this field while the keyboard is
-    // open: Quest maintains a private replacement buffer and will otherwise
-    // overwrite our repair again on its next input event.
-    this._nativeKeyboardSession = {
-      input,
-      baseline: String(input.value || ''),
-      replacementPrefix: null
-    };
+    // value belongs entirely to Meta's replacement session. Deliberately
+    // select the whole populated field: Quest's documented first-key replace
+    // behaviour is the operation the UI promises, not something to disguise.
+    this._nativeKeyboardState = { input, started: false };
     const otherInput = input === this.nativeEditor?.title
       ? this.nativeEditor?.notes
       : this.nativeEditor?.title;
@@ -2243,38 +2239,12 @@ export class AnnotationXRLayer {
       otherInput.blur?.();
     }
     input.focus?.();
-  }
-
-  reconcileNativeKeyboardValue(input) {
-    const value = String(input?.value || '');
-    const session = this._nativeKeyboardSession;
-    if (!session || session.input !== input) return value;
-    const baseline = String(session.baseline || '');
-    if (!baseline) return value;
-
-    // Once Meta starts a replacement session, its internal buffer continues
-    // to contain only the text entered since the keyboard appeared. Keep
-    // reconciling every event until blur; otherwise the second key discards
-    // the baseline again even though the first event was repaired.
-    if (session.replacementPrefix !== null) {
-      if (value.startsWith(session.replacementPrefix)) return value;
-      return `${session.replacementPrefix}${value}`;
-    }
-
-    if (value.startsWith(baseline)) return value;
-
-    // Meta Browser starts every system-keyboard appearance as a new editing
-    // session: its first key replaces the DOM field and no key event is
-    // exposed. Reconcile that one replacement through the only supported
-    // channel, the resulting value. Thereafter the browser owns the field.
-    session.replacementPrefix = value === ''
-      ? Array.from(baseline).slice(0, -1).join('')
-      : baseline;
-    return `${session.replacementPrefix}${value}`;
+    input.select?.();
+    if (this.panel) this.panel.userData.signature = '';
   }
 
   disposeNativeEditor() {
-    this._nativeKeyboardSession = null;
+    this._nativeKeyboardState = null;
     this.nativeEditor?.cancelPendingBlur?.();
     this.nativeEditor?.root?.remove();
     this.nativeEditor = null;
@@ -2367,7 +2337,8 @@ export class AnnotationXRLayer {
     const signature = [panelState.mode, annotation.id, annotation.title, annotation.notes,
       annotation.created_by, annotation.created_at, this.canAuthor,
       this.authoring.state.field, this.panel.userData.hoverAction,
-      this.controllers.some((record) => record.gripMove)].join('|');
+      this.controllers.some((record) => record.gripMove),
+      this._nativeKeyboardState?.started ? 1 : 0].join('|');
     if (this.panel.userData.canvas && signature !== this.panel.userData.signature) {
       this.drawPanel(annotation, panelState.mode, signature);
     }
@@ -2649,7 +2620,7 @@ export class AnnotationXRLayer {
     } else if (editing) {
       ctx.fillStyle = theme.text;
       ctx.font = '650 48px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText('Edit annotation', 42, 74);
+      ctx.fillText('Replace annotation text', 42, 74);
       cursorY = 102;
       const fieldWidth = canvas.width - 84;
       const fields = [
@@ -2657,24 +2628,33 @@ export class AnnotationXRLayer {
         { action: 'field-notes', y: cursorY + 98, h: 116, placeholder: 'Notes (optional)', value: annotation.notes }
       ];
       for (const field of fields) {
-        const active = this.authoring.state.field === (field.action === 'field-title' ? 'title' : 'notes');
+        const fieldName = field.action === 'field-title' ? 'title' : 'notes';
+        const active = this.authoring.state.field === fieldName;
+        const nativeInput = fieldName === 'title' ? this.nativeEditor?.title : this.nativeEditor?.notes;
+        const replacing = active && !!field.value &&
+          this._nativeKeyboardState?.input === nativeInput &&
+          !this._nativeKeyboardState.started;
         ctx.fillStyle = active ? 'rgba(100, 181, 246, 0.12)' : 'rgba(255, 255, 255, 0.045)';
         ctx.strokeStyle = active ? theme.accent : 'rgba(255, 255, 255, 0.18)';
         ctx.lineWidth = active ? 4 : 2;
         ctx.beginPath(); ctx.roundRect(42, field.y, fieldWidth, field.h, 18); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = active ? theme.accent : theme.muted;
+        ctx.font = '650 18px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(`REPLACE ${fieldName.toUpperCase()}`, 62, field.y + 26);
         ctx.fillStyle = field.value ? theme.text : 'rgba(255,255,255,0.38)';
-        ctx.font = `${field.value && active ? 'italic ' : ''}500 36px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = '500 34px -apple-system, BlinkMacSystemFont, sans-serif';
         const display = String(field.value || field.placeholder).replace(/\n/g, ' ');
-        const shown = fitCanvasText(ctx, display, fieldWidth - 40, active && !!field.value);
-        const baseline = field.y + field.h * 0.5 + 12;
-        ctx.fillText(shown, 62, baseline);
-        if (active) {
-          const caretX = field.value
-            ? Math.min(canvas.width - 62, 62 + ctx.measureText(shown).width + 8)
-            : 62;
-          ctx.fillStyle = theme.accent;
-          ctx.fillRect(caretX, baseline - 37, 4, 44);
+        const shown = fitCanvasText(ctx, display, fieldWidth - 48);
+        const baseline = field.y + 66;
+        if (replacing) {
+          const selectionWidth = Math.min(fieldWidth - 28, ctx.measureText(shown).width + 18);
+          ctx.fillStyle = 'rgba(100, 181, 246, 0.42)';
+          ctx.beginPath();
+          ctx.roundRect(54, baseline - 38, selectionWidth, 49, 7);
+          ctx.fill();
+          ctx.fillStyle = theme.text;
         }
+        ctx.fillText(shown, 62, baseline);
         regions.push({ x: 42, y: field.y, w: fieldWidth, h: field.h, action: field.action });
       }
       cursorY += 232;

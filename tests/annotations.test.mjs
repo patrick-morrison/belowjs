@@ -585,6 +585,22 @@ test('XR creation uses a compact keyboard-confirmed title chip with no unreachab
     ['delete', 'measure', 'edit'],
     'collapse belongs to a scale bar, not an ordinary marker card'
   );
+
+  drawnText.length = 0;
+  const titleInput = {};
+  layer.nativeEditor = { title: titleInput, notes: {} };
+  layer._nativeKeyboardState = { input: titleInput, started: false };
+  layer.authoring.state.field = 'title';
+  layer.drawPanel({
+    id: 4, title: 'Main mast step', notes: 'Frame', position: { x: 0, y: 0, z: 0 }
+  }, 'edit', 'replace-fields');
+  assert.ok(drawnText.includes('Replace annotation text'));
+  assert.ok(drawnText.includes('REPLACE TITLE'));
+  assert.ok(drawnText.includes('REPLACE NOTES'));
+  assert.deepEqual(
+    layer.panel.userData.hitRegions.map(({ action }) => action).filter((action) => action !== 'noop'),
+    ['field-title', 'field-notes', 'cancel', 'save']
+  );
 });
 
 test('XR completed creation cards stay put, then dismiss on deliberate locomotion', () => {
@@ -615,7 +631,7 @@ test('XR completed creation cards stay put, then dismiss on deliberate locomotio
   layer.panel.userData.signature = [
     'view', annotation.id, annotation.title, annotation.notes,
     annotation.created_by, annotation.created_at, layer.canAuthor,
-    layer.authoring.state.field, layer.panel.userData.hoverAction, false
+    layer.authoring.state.field, layer.panel.userData.hoverAction, false, 0
   ].join('|');
   layer._panelWorldPosition.set(0, 1.6, -0.9);
   layer._cameraWorldPosition.copy(camera.position);
@@ -1474,11 +1490,13 @@ test('XR Edit lets the user choose a field before opening the Quest keyboard', (
   assert.equal(focused, 'notes');
 });
 
-test('XR text focus hands the populated field directly to the Quest keyboard', () => {
+test('XR text focus selects the populated field for explicit Quest replacement', () => {
   let valueAtFocus = null;
+  let selected = false;
   const title = {
     value: 'Main mast step',
-    focus() { valueAtFocus = this.value; }
+    focus() { valueAtFocus = this.value; },
+    select() { selected = true; }
   };
   const layer = new AnnotationXRLayer({});
   layer.nativeEditor = { title, notes: title };
@@ -1488,6 +1506,7 @@ test('XR text focus hands the populated field directly to the Quest keyboard', (
 
   assert.equal(valueAtFocus, 'Main mast step', 'Quest keyboard should receive and display the existing title');
   assert.equal(title.value, 'Main mast step');
+  assert.equal(selected, true, 'the whole value should visibly present as the replacement target');
 });
 
 test('XR finished creation cards use the explicit open-panel id when selection reconciles', () => {
@@ -1564,7 +1583,7 @@ test('XR system keyboard streams input and commits a titled draft when Done blur
   }
 });
 
-test('XR Notes input cannot overwrite the title through stale native field state', () => {
+test('XR field replacement uses Quest values without touching the other field', () => {
   const previousDocument = globalThis.document;
   const host = { appendChild: () => {} };
   const makeInput = () => ({
@@ -1620,30 +1639,29 @@ test('XR Notes input cannot overwrite the title through stale native field state
     title.value = '';
 
     layer.focusNativeEditor('notes');
-    // Meta owns a private replacement buffer for the whole keyboard session.
-    // Leave that raw buffer untouched and compose it into BelowJS state.
+    // Meta's first value is the replacement. BelowJS accepts it directly and
+    // never lets the inactive title field contaminate Notes.
     notes.value = 'X';
     notes.listeners.get('input')({ currentTarget: notes });
 
     assert.equal(fakeDocument.activeElement, notes);
     assert.equal(layer.authoring.state.title, 'Main mast step');
     assert.equal(notes.value, 'X');
-    assert.equal(layer.authoring.state.notes, 'Old noteX');
-    // Meta's next event still contains only its private replacement buffer.
+    assert.equal(layer.authoring.state.notes, 'X');
     notes.value = 'XY';
     notes.listeners.get('input')({ currentTarget: notes });
     assert.equal(notes.value, 'XY');
-    assert.equal(layer.authoring.state.notes, 'Old noteXY');
+    assert.equal(layer.authoring.state.notes, 'XY');
     fakeDocument.activeElement = null;
     layer.syncNativeEditor();
     assert.equal(notes.value, 'XY',
-      'render updates must not write reconstructed text into Meta\'s live keyboard buffer');
+      'render updates must not write into Meta\'s live keyboard field');
 
     layer.focusNativeEditor('title');
     title.value = '';
     title.listeners.get('input')({ currentTarget: title });
-    assert.equal(layer.authoring.state.title, 'Main mast ste',
-      'a first Backspace should remove one character instead of the whole title');
+    assert.equal(layer.authoring.state.title, '',
+      'Backspace on the selected value should clear it for replacement');
     assert.equal(title.value, '', 'BelowJS must not mutate the focused Quest field');
     layer.disposeNativeEditor();
   } finally {
