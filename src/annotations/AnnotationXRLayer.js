@@ -22,8 +22,8 @@ const FAR_DISTANCE = 6;
 const DISTANCE_HYSTERESIS = 0.35;
 const SIZE_RESPONSE = 5.5;
 const MARKER_RADII = [0.06, 0.145, 0.3];
-const ATTACHED_LABEL_HEIGHTS = [0.11, 0.22, 0.3];
-const CREATE_LABEL_HEIGHTS = [0.15, 0.3, 0.42];
+const ATTACHED_LABEL_HEIGHTS = MARKER_RADII.map((radius) => radius * 2);
+const CREATE_LABEL_HEIGHTS = [0.15, 0.3, 0.6];
 const CURSOR_HEIGHTS = [0.085, 0.17, 0.24];
 
 function wrapText(ctx, text, maxWidth) {
@@ -962,9 +962,11 @@ export class AnnotationXRLayer {
   createUiCanvasTexture(canvas) {
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    // These surfaces remain nearly face-on in XR. Direct linear sampling is
+    // crisper on Quest than selecting a reduced mip for small text.
+    texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
-    texture.generateMipmaps = true;
+    texture.generateMipmaps = false;
     texture.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1);
     return texture;
   }

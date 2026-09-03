@@ -834,6 +834,14 @@ test('XR canvas labels replace resized GPU textures instead of retaining old-wid
   assert.equal(material.uniforms.presenceMap.value, replacement);
 });
 
+test('XR UI canvas textures keep small Quest text crisp without reduced mip levels', () => {
+  const layer = new AnnotationXRLayer({});
+  const texture = layer.createUiCanvasTexture({});
+  assert.equal(texture.minFilter, THREE.LinearFilter);
+  assert.equal(texture.generateMipmaps, false);
+  texture.dispose();
+});
+
 test('BelowViewer resolves the current XR camera before frame consumers run', () => {
   const calls = [];
   let animate;
