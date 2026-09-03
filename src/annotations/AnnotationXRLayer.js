@@ -115,6 +115,8 @@ export class AnnotationXRLayer {
     this.signature = '';
     this.panel = null;
     this.nativeEditor = null;
+    this._nativeCaretTimer = null;
+    this._nativeSelectionGuard = null;
     this.scaleBarVisuals = new Map();
     this.toolPreview = null;
     this.presenceSprites = new Map();
@@ -2142,6 +2144,7 @@ export class AnnotationXRLayer {
       input.addEventListener('change', syncFromDom);
       input.addEventListener('compositionend', syncFromDom);
       input.addEventListener('blur', commitAfterKeyboardDismiss);
+      input.addEventListener('select', () => this.handleNativeEditorSelect(input));
       // Physical keyboards still expose key events. Quest's system keyboard
       // does not, so blur above is the authoritative Done path.
       input.addEventListener('keydown', (event) => {
@@ -2181,15 +2184,37 @@ export class AnnotationXRLayer {
   focusNativeEditor(field = 'title') {
     this.syncNativeEditor();
     const input = field === 'notes' ? this.nativeEditor?.notes : this.nativeEditor?.title;
+    if (!input) return;
     // Plain focus() is the documented Meta Browser trigger for the WebXR
-    // system keyboard. The field is already at viewport origin, so no scroll
-    // suppression option is needed.
-    input?.focus?.();
-    const caret = String(input?.value || '').length;
-    input?.setSelectionRange?.(caret, caret);
+    // system keyboard. It must be populated before focus so Quest's own small
+    // keyboard field shows the existing text. Guard only the automatic
+    // select-all which Meta may emit while attaching; after that, selection,
+    // Backspace, dictation and composition remain entirely native.
+    this._nativeSelectionGuard = { input };
+    input.focus?.();
+    const caret = String(input.value || '').length;
+    input.setSelectionRange?.(caret, caret);
+    clearTimeout(this._nativeCaretTimer);
+    this._nativeCaretTimer = setTimeout(() => {
+      this._nativeCaretTimer = null;
+      if (this._nativeSelectionGuard?.input === input) this._nativeSelectionGuard = null;
+    }, 750);
+  }
+
+  handleNativeEditorSelect(input) {
+    if (this._nativeSelectionGuard?.input !== input) return;
+    const value = String(input?.value || '');
+    if (!value || input.selectionStart !== 0 || input.selectionEnd !== value.length) return;
+    // Clear before setSelectionRange because browsers may emit another select
+    // event for the corrected range.
+    this._nativeSelectionGuard = null;
+    input.setSelectionRange?.(value.length, value.length);
   }
 
   disposeNativeEditor() {
+    clearTimeout(this._nativeCaretTimer);
+    this._nativeCaretTimer = null;
+    this._nativeSelectionGuard = null;
     this.nativeEditor?.root?.remove();
     this.nativeEditor = null;
   }
@@ -2205,7 +2230,11 @@ export class AnnotationXRLayer {
         }
       };
     }
-    const annotationId = state.annotationId ?? this.system.selection?.[0];
+    // `openPanelFor` survives the optimistic temporary-id -> server-id
+    // reconciliation. Selection can be momentarily empty during that swap, so
+    // it cannot be the sole source of truth for a card that was explicitly
+    // asked to remain open after creation.
+    const annotationId = state.annotationId ?? this.system.openPanelFor ?? this.system.selection?.[0];
     const source = this.system.annotations.get(annotationId);
     if (!source) return null;
     if (state.mode === 'edit') {
@@ -2214,11 +2243,12 @@ export class AnnotationXRLayer {
     return { mode: state.mode === 'idle' ? 'view' : state.mode, annotation: source };
   }
 
-  beginCreationPanelSettle(annotation) {
+  beginCreationPanelSettle(annotation, { snapToViewSize = false } = {}) {
     this._creationPanelSettle = {
       from: this._panelWorldPosition.clone(),
       headsetOrigin: this._cameraWorldPosition.clone(),
       annotationPosition: { ...annotation.position },
+      snapToViewSize,
       locomotionSeen: false,
       released: false,
       progress: 0
@@ -2328,11 +2358,22 @@ export class AnnotationXRLayer {
       const panelTargets = ATTACHED_LABEL_HEIGHTS.map((height) =>
         canvasWidth * height / 128 * PANEL_WORLD_SCALE
       );
-      this._panelWorldWidth = this.stepSize(
-        this._panelWorldWidth,
-        panelTargets[this._panelSizeZone],
-        dt
-      );
+      const panelTargetWidth = panelTargets[this._panelSizeZone];
+      // The compact creation chip and finished annotation card have very
+      // different canvas widths. On confirmation, open the finished card at
+      // its real readable size on the exact same spatial centre; easing from
+      // the chip width made the first frames look narrow, stretched and as if
+      // the card had jumped away from where the user was typing.
+      if (this._creationPanelSettle?.snapToViewSize) {
+        this._panelWorldWidth = panelTargetWidth;
+        this._creationPanelSettle.snapToViewSize = false;
+      } else {
+        this._panelWorldWidth = this.stepSize(
+          this._panelWorldWidth,
+          panelTargetWidth,
+          dt
+        );
+      }
       const worldWidth = this._panelWorldWidth;
       const worldHeight = worldWidth *
         (this.panel.userData.aspect || (PANEL_INITIAL_HEIGHT / PANEL_WIDTH));
@@ -2496,7 +2537,7 @@ export class AnnotationXRLayer {
       );
     this.panel.userData.aspect = canvas.height / canvas.width;
     if (completingCreate) {
-      this.beginCreationPanelSettle(annotation);
+      this.beginCreationPanelSettle(annotation, { snapToViewSize: true });
     } else if (changedAnnotation && !continuingCreateSettle) {
       this._creationPanelSettle = null;
       this._panelYaw = Number.NaN;

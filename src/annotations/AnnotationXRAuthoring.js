@@ -111,10 +111,14 @@ export class AnnotationXRAuthoring {
     if (this.state.mode !== 'measure' || annotationId === this.state.annotationId ||
         !this.system?.annotations?.has(annotationId)) return false;
     const anchorId = this.state.annotationId;
-    this.system.select?.([anchorId, annotationId]);
     const result = this.system.createScaleBar?.(anchorId, annotationId);
     if (!result) return false;
     this.setState(idleState());
+    // A completed scale bar is already its own clear visual result. Dismiss
+    // the source marker card instead of leaving an unrelated endpoint panel
+    // floating over it after the second trigger.
+    this.system.select?.([]);
+    this.system.setXRPanelFocus?.(null);
     return true;
   }
 

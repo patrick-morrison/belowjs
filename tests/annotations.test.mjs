@@ -71,6 +71,8 @@ test('XR authoring uses public commands for create, edit, move, delete, and scal
   assert.equal(authoring.beginMeasure(1), true);
   assert.equal(authoring.commitMeasure(2), true);
   assert.ok(calls.some((call) => call[0] === 'scale' && call[1] === 1 && call[2] === 2));
+  assert.deepEqual(calls.at(-2), ['select', []]);
+  assert.deepEqual(calls.at(-1), ['panel', null, undefined]);
 
   assert.equal(authoring.deleteNow(1), true);
   assert.ok(calls.some((call) => call[0] === 'remove' && call[1] === 1));
@@ -602,12 +604,22 @@ test('XR completed creation cards wait for deliberate locomotion before settling
   const model = new THREE.Group();
   model.add(layer.group);
   layer.panel = new THREE.Sprite(new THREE.SpriteMaterial());
-  layer.panel.userData = { annotationId: annotation.id, mode: 'view', aspect: 0.4 };
+  layer.panel.userData = {
+    annotationId: annotation.id,
+    mode: 'view',
+    aspect: 0.4,
+    canvas: { width: 700 }
+  };
+  layer.panel.userData.signature = [
+    'view', annotation.id, annotation.title, annotation.notes,
+    annotation.created_by, annotation.created_at, layer.canAuthor,
+    layer.authoring.state.field, layer.panel.userData.hoverAction, false
+  ].join('|');
   layer._panelWorldPosition.set(0, 1.6, -0.9);
   layer._cameraWorldPosition.copy(camera.position);
   layer._panelWorldWidth = 0.7;
   layer._panelWorldHeight = 0.5;
-  layer.beginCreationPanelSettle(annotation);
+  layer.beginCreationPanelSettle(annotation, { snapToViewSize: true });
   const preserved = layer._panelWorldPosition.clone();
 
   camera.position.x = 0.5;
@@ -617,6 +629,8 @@ test('XR completed creation cards wait for deliberate locomotion before settling
   model.updateMatrixWorld(true);
   assert.ok(layer.panel.getWorldPosition(new THREE.Vector3()).distanceTo(preserved) < 1e-9,
     'room-scale tracking alone should not pull the card away');
+  assert.ok(Math.abs(layer._panelWorldWidth - 0.7875) < 1e-9,
+    'the finished card should open immediately at its real close-range size');
 
   locomotionIntent = true;
   layer.updatePanel(0.1);
@@ -1443,9 +1457,10 @@ test('XR Edit lets the user choose a field before opening the Quest keyboard', (
 test('XR text focus places the caret at the end instead of selecting the whole field', () => {
   let selectedRange = null;
   let selectedAll = false;
+  let valueAtFocus = null;
   const title = {
     value: 'Main mast step',
-    focus() {},
+    focus() { valueAtFocus = this.value; },
     select() { selectedAll = true; },
     setSelectionRange(start, end) { selectedRange = [start, end]; }
   };
@@ -1456,7 +1471,48 @@ test('XR text focus places the caret at the end instead of selecting the whole f
   layer.focusNativeEditor('title');
 
   assert.equal(selectedAll, false);
+  assert.equal(valueAtFocus, 'Main mast step', 'Quest keyboard should receive and display the existing title');
+  assert.equal(title.value, 'Main mast step');
   assert.deepEqual(selectedRange, [14, 14]);
+});
+
+test('XR text focus corrects Meta select-all once without replacing native editing', () => {
+  let selectedRange = null;
+  const title = {
+    value: 'Main mast step',
+    selectionStart: 0,
+    selectionEnd: 14,
+    setSelectionRange(start, end) {
+      selectedRange = [start, end];
+      this.selectionStart = start;
+      this.selectionEnd = end;
+    }
+  };
+  const layer = new AnnotationXRLayer({});
+  layer._nativeSelectionGuard = { input: title };
+
+  layer.handleNativeEditorSelect(title);
+
+  assert.deepEqual(selectedRange, [14, 14]);
+  assert.equal(layer._nativeSelectionGuard, null);
+  title.selectionStart = 0;
+  title.selectionEnd = 4;
+  selectedRange = null;
+  layer.handleNativeEditorSelect(title);
+  assert.equal(selectedRange, null, 'later user selections must remain native');
+});
+
+test('XR finished creation cards use the explicit open-panel id when selection reconciles', () => {
+  const annotation = {
+    id: 12, title: 'Main mast step', notes: '', position: { x: 1, y: 2, z: 3 }
+  };
+  const layer = new AnnotationXRLayer({
+    openPanelFor: annotation.id,
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]])
+  });
+
+  assert.deepEqual(layer.panelState(), { mode: 'view', annotation });
 });
 
 test('XR system keyboard streams input and commits a titled draft when Done blurs it', async () => {
