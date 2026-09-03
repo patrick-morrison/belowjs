@@ -373,28 +373,6 @@ test('XR marker and halo shaders use upright per-marker facing with stereo proje
     assert.match(material.fragmentShader, /vAnnotationOpacity/);
     assert.equal(material.depthTest, false, 'XR labels should draw whole, then use opacity for occlusion');
   }
-  assert.match(markerMaterial.vertexShader, /attribute vec3 annotationTint/);
-  assert.match(markerMaterial.fragmentShader, /vAnnotationTintAmount/);
-});
-
-test('XR hover gives the marker face the same light-blue treatment as desktop', () => {
-  const annotation = { id: 2, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -3 } };
-  const camera = new THREE.PerspectiveCamera();
-  camera.updateMatrixWorld(true);
-  const layer = new AnnotationXRLayer({
-    selection: [],
-    annotations: new Map([[annotation.id, annotation]]),
-    getCamera: () => camera
-  });
-  const model = new THREE.Group();
-  model.add(layer.group);
-  model.updateMatrixWorld(true);
-  layer.rebuildMarkers([annotation]);
-  layer.hoveredIds.add(annotation.id);
-  layer.updateMarkerTransforms([annotation]);
-
-  assert.ok(Math.abs(layer._markerTintAmount[0] - 0.62) < 1e-6);
-  assert.ok(layer._markerTint[2] > layer._markerTint[0], 'the hover face should tint toward the blue accent');
 });
 
 test('XR marker occlusion uses the shared triangle-grid hit and ignores its own surface', () => {
@@ -545,10 +523,15 @@ test('XR size bands stay stable within each range and use hysteresis at their ed
   assert.equal(layer.distanceSizeZone(1, -1), 0);
   assert.equal(layer.distanceSizeZone(4, -1), 1);
   assert.equal(layer.distanceSizeZone(8, -1), 2);
+  assert.equal(layer.distanceSizeZone(16, -1), 3);
   assert.equal(layer.distanceSizeZone(2.5, 0), 0, 'small movement should not leave the close band');
   assert.equal(layer.distanceSizeZone(2.8, 0), 1, 'crossing the hysteresis should start one transition');
   assert.equal(layer.distanceSizeZone(5.8, 2), 2, 'small movement should not leave the far band');
   assert.equal(layer.distanceSizeZone(5.6, 2), 1);
+  assert.equal(layer.distanceSizeZone(12.2, 2), 2, 'small movement should not enter the very-far band');
+  assert.equal(layer.distanceSizeZone(12.5, 2), 3);
+  assert.equal(layer.distanceSizeZone(11.8, 3), 3, 'small movement should not leave the very-far band');
+  assert.equal(layer.distanceSizeZone(11.5, 3), 2);
 });
 
 test('XR markers face the viewer position while remaining exactly world-upright', () => {
@@ -614,8 +597,15 @@ test('XR presence mirrors remote create cursors and live edit titles', () => {
   const layer = new AnnotationXRLayer(system);
   assert.deepEqual(layer.collectPresenceEntries(), [
     {
-      key: 'create:creator',
-      kind: 'create',
+      key: 'create-cursor:creator',
+      kind: 'create-cursor',
+      position: { x: 4, y: 5, z: 6 },
+      title: '',
+      color: '#ff8800'
+    },
+    {
+      key: 'create-title:creator',
+      kind: 'create-title',
       position: { x: 4, y: 5, z: 6 },
       title: 'New frame',
       color: '#ff8800'
@@ -640,7 +630,13 @@ test('XR create presence clears stale streamed text when a remote draft becomes 
       leaving: false
     }]])
   });
-  assert.equal(layer.collectPresenceEntries()[0].title, '');
+  assert.deepEqual(layer.collectPresenceEntries(), [{
+    key: 'create-cursor:creator',
+    kind: 'create-cursor',
+    position: { x: 0, y: 0, z: 0 },
+    title: '',
+    color: layer._theme.accent
+  }]);
 });
 
 test('XR controller hover exposes only the compact annotation title', () => {

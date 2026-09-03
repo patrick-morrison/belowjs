@@ -19,12 +19,15 @@ const HEAD_SETTLE_DELAY = 0.14;
 const HEAD_STILL_RATE = THREE.MathUtils.degToRad(20);
 const CLOSE_DISTANCE = 2.4;
 const FAR_DISTANCE = 6;
+const VERY_FAR_DISTANCE = 12;
 const DISTANCE_HYSTERESIS = 0.35;
 const SIZE_RESPONSE = 5.5;
-const MARKER_RADII = [0.06, 0.145, 0.3];
+// Each tier restores roughly a 3 degree readable footprint near the far edge
+// of its range. The final tier prevents distant markers collapsing into a
+// handful of Quest pixels without making nearer labels continuously breathe.
+const MARKER_RADII = [0.06, 0.145, 0.3, 0.5];
 const ATTACHED_LABEL_HEIGHTS = MARKER_RADII.map((radius) => radius * 2);
-const CREATE_LABEL_HEIGHTS = [0.15, 0.3, 0.6];
-const CURSOR_HEIGHTS = [0.085, 0.17, 0.24];
+const CURSOR_HEIGHTS = [0.085, 0.17, 0.24, 0.4];
 
 function wrapText(ctx, text, maxWidth) {
   const words = String(text || '').split(/\s+/).filter(Boolean);
@@ -131,15 +134,11 @@ export class AnnotationXRLayer {
     this._markerYaw = null;
     this._markerFollowing = null;
     this._markerRight = null;
-    this._markerTint = null;
-    this._markerTintAmount = null;
     this._markerSize = null;
     this._markerSizeZone = null;
     this._markerInView = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
-    this._markerTintAttr = null;
-    this._markerTintAmountAttr = null;
     this._occTick = 0;
     this._occDir = new THREE.Vector3();
     this._occAnchorWorld = new THREE.Vector3();
@@ -349,15 +348,11 @@ export class AnnotationXRLayer {
     this._markerYaw = null;
     this._markerFollowing = null;
     this._markerRight = null;
-    this._markerTint = null;
-    this._markerTintAmount = null;
     this._markerSize = null;
     this._markerSizeZone = null;
     this._markerInView = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
-    this._markerTintAttr = null;
-    this._markerTintAmountAttr = null;
     this.markerAtlasTexture?.dispose();
     this.markerAtlasTexture = null;
   }
@@ -417,18 +412,12 @@ export class AnnotationXRLayer {
         attribute vec2 annotationUvOffset;
         attribute float annotationOpacity;
         attribute vec3 annotationRight;
-        attribute vec3 annotationTint;
-        attribute float annotationTintAmount;
         varying vec2 vAnnotationUv;
         varying float vAnnotationOpacity;
-        varying vec3 vAnnotationTint;
-        varying float vAnnotationTintAmount;
         uniform vec2 atlasScale;
         void main() {
           vAnnotationUv = uv * atlasScale + annotationUvOffset;
           vAnnotationOpacity = annotationOpacity;
-          vAnnotationTint = annotationTint;
-          vAnnotationTintAmount = annotationTintAmount;
           mat4 instanceModel = modelMatrix * instanceMatrix;
           vec4 worldCenter = instanceModel * vec4(0.0, 0.0, 0.0, 1.0);
           vec2 billboardScale = vec2(
@@ -445,13 +434,9 @@ export class AnnotationXRLayer {
         uniform sampler2D markerAtlas;
         varying vec2 vAnnotationUv;
         varying float vAnnotationOpacity;
-        varying vec3 vAnnotationTint;
-        varying float vAnnotationTintAmount;
         void main() {
           vec4 marker = texture2D(markerAtlas, vAnnotationUv);
           if (marker.a < 0.08) discard;
-          float paleInk = smoothstep(0.5, 0.86, max(marker.r, max(marker.g, marker.b)));
-          marker.rgb = mix(marker.rgb, vAnnotationTint, vAnnotationTintAmount * (1.0 - paleInk));
           gl_FragColor = vec4(marker.rgb, marker.a * vAnnotationOpacity);
         }
       `,
@@ -534,14 +519,6 @@ export class AnnotationXRLayer {
     this._markerRightAttr = new THREE.InstancedBufferAttribute(this._markerRight, 3);
     this._markerRightAttr.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('annotationRight', this._markerRightAttr);
-    this._markerTint = new Float32Array(annotations.length * 3);
-    this._markerTintAmount = new Float32Array(annotations.length);
-    this._markerTintAttr = new THREE.InstancedBufferAttribute(this._markerTint, 3);
-    this._markerTintAmountAttr = new THREE.InstancedBufferAttribute(this._markerTintAmount, 1);
-    this._markerTintAttr.setUsage(THREE.DynamicDrawUsage);
-    this._markerTintAmountAttr.setUsage(THREE.DynamicDrawUsage);
-    geometry.setAttribute('annotationTint', this._markerTintAttr);
-    geometry.setAttribute('annotationTintAmount', this._markerTintAmountAttr);
     this.markerAtlasTexture = atlas?.texture || null;
     const material = atlas
       ? this.createMarkerMaterial(atlas.texture, columns, rows)
@@ -716,15 +693,23 @@ export class AnnotationXRLayer {
 
   distanceSizeZone(distance, currentZone = -1) {
     if (currentZone === 0) return distance > CLOSE_DISTANCE + DISTANCE_HYSTERESIS ? 1 : 0;
-    if (currentZone === 2) return distance < FAR_DISTANCE - DISTANCE_HYSTERESIS ? 1 : 2;
     if (currentZone === 1) {
       if (distance < CLOSE_DISTANCE - DISTANCE_HYSTERESIS) return 0;
       if (distance > FAR_DISTANCE + DISTANCE_HYSTERESIS) return 2;
       return 1;
     }
+    if (currentZone === 2) {
+      if (distance < FAR_DISTANCE - DISTANCE_HYSTERESIS) return 1;
+      if (distance > VERY_FAR_DISTANCE + DISTANCE_HYSTERESIS) return 3;
+      return 2;
+    }
+    if (currentZone === 3) {
+      return distance < VERY_FAR_DISTANCE - DISTANCE_HYSTERESIS ? 2 : 3;
+    }
     if (distance < CLOSE_DISTANCE) return 0;
-    if (distance > FAR_DISTANCE) return 2;
-    return 1;
+    if (distance < FAR_DISTANCE) return 1;
+    if (distance < VERY_FAR_DISTANCE) return 2;
+    return 3;
   }
 
   stepSize(current, target, dt = 0.016) {
@@ -803,13 +788,6 @@ export class AnnotationXRLayer {
       const hovered = this.hoveredIds.has(annotation.id);
       const remoteColor = this._remoteHighlightColors.get(annotation.id);
       const active = selected || hovered || !!remoteColor || !!this.system.markerShouldStayOpaque?.(annotation.id);
-      if (this._markerTint && this._markerTintAmount) {
-        const tint = selected || hovered ? this._haloSelectedColor : this._haloHoverColor;
-        this._markerTint[index * 3] = tint.r;
-        this._markerTint[index * 3 + 1] = tint.g;
-        this._markerTint[index * 3 + 2] = tint.b;
-        this._markerTintAmount[index] = hovered ? 0.62 : (selected ? 0.46 : 0);
-      }
       // Uniform occlusion fade (like the desktop markers): the whole marker
       // dims to a still-legible XR floor when the model hides it, never a half-covered clip. A
       // selected/hovered marker stays fully opaque so its panel reads clearly.
@@ -861,8 +839,6 @@ export class AnnotationXRLayer {
     if (this._haloOpacityAttr) this._haloOpacityAttr.needsUpdate = true;
     if (this._markerRightAttr) this._markerRightAttr.needsUpdate = true;
     if (this._haloRightAttr) this._haloRightAttr.needsUpdate = true;
-    if (this._markerTintAttr) this._markerTintAttr.needsUpdate = true;
-    if (this._markerTintAmountAttr) this._markerTintAmountAttr.needsUpdate = true;
   }
 
   // Is the model between the headset and this world point? Uses the desktop
@@ -946,13 +922,27 @@ export class AnnotationXRLayer {
     for (const [participantId, pingKey] of this.system.userPings || []) {
       const ping = this.system.pings?.get(pingKey);
       if (!ping || ping.leaving || !ping.position) continue;
+      const title = String(ping.title ?? ping.titleEl?.textContent ?? '');
+      const color = ping.color || this._theme.accent;
       entries.push({
-        key: `create:${participantId}`,
-        kind: 'create',
+        key: `create-cursor:${participantId}`,
+        kind: 'create-cursor',
         position: ping.position,
-        title: String(ping.title ?? ping.titleEl?.textContent ?? ''),
-        color: ping.color || this._theme.accent
+        title: '',
+        color
       });
+      // Desktop keeps the future marker point still and streams a separate
+      // italic title chip beside it. Keep the two XR surfaces independent too,
+      // so changing text can never stretch or replace the cursor itself.
+      if (title.trim()) {
+        entries.push({
+          key: `create-title:${participantId}`,
+          kind: 'create-title',
+          position: ping.position,
+          title,
+          color
+        });
+      }
     }
     for (const [participantId, focus] of this.system.remoteFocus || []) {
       if (focus?.editing === null || focus?.editing === undefined) continue;
@@ -1075,29 +1065,30 @@ export class AnnotationXRLayer {
       ctx.clearRect(0, 0, 160, 160);
       ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
       ctx.shadowBlur = 18;
+      ctx.globalAlpha = 0.58;
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(80, 80, 27, 0, Math.PI * 2);
+      ctx.arc(80, 80, 24, 0, Math.PI * 2);
       ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.lineWidth = 6;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.arc(80, 80, 36, 0, Math.PI * 2);
+      ctx.arc(80, 80, 32, 0, Math.PI * 2);
       ctx.stroke();
     } else {
       const hover = entry.kind === 'hover';
       const editing = entry.kind === 'edit';
-      const creating = entry.kind === 'create';
       ctx.font = `${hover ? '' : 'italic '}${hover ? 650 : 600} ${hover ? 48 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`;
       const textWidth = ctx.measureText(title).width;
-      const horizontalPadding = hover ? 80 : (editing ? 100 : 150);
+      const horizontalPadding = hover ? 80 : 100;
       canvas.width = Math.ceil(THREE.MathUtils.clamp(textWidth + horizontalPadding, hover ? 260 : 320, 1024));
       canvas.height = hover ? 128 : 150;
       ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = this._theme.surface;
-      ctx.strokeStyle = editing ? color : 'rgba(255, 255, 255, 0.2)';
+      ctx.strokeStyle = editing ? color : 'rgba(255, 255, 255, 0.14)';
       ctx.lineWidth = editing ? 5 : 3;
       ctx.beginPath();
       ctx.roundRect(4, 4, canvas.width - 8, canvas.height - 8, 40);
@@ -1110,15 +1101,9 @@ export class AnnotationXRLayer {
       if (hover) {
         ctx.fillText(title, 40, 65);
       } else {
-        if (creating) {
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(52, 75, 18, 0, Math.PI * 2);
-          ctx.fill();
-        }
         ctx.fillStyle = this._theme.text;
         ctx.font = 'italic 600 46px -apple-system, BlinkMacSystemFont, sans-serif';
-        const textX = creating ? 88 : 38;
+        const textX = 38;
         ctx.fillText(title, textX, 76);
         const caretX = Math.min(canvas.width - 30, textX + ctx.measureText(title).width + 12);
         ctx.fillStyle = color;
@@ -1183,12 +1168,12 @@ export class AnnotationXRLayer {
       sprite.userData.yaw = yaw;
       sprite.userData.following = this._trackingFollowing;
       sprite.userData.right.set(Math.cos(yaw), 0, -Math.sin(yaw));
-      const attachedToMarker = entry.kind === 'hover' || entry.kind === 'edit';
+      const attachedToMarker = entry.kind === 'hover' || entry.kind === 'edit' || entry.kind === 'create-title';
       const sizeZone = this.distanceSizeZone(distance, sprite.userData.sizeZone);
       sprite.userData.sizeZone = sizeZone;
       const targetHeights = !entry.title
         ? CURSOR_HEIGHTS
-        : (attachedToMarker ? ATTACHED_LABEL_HEIGHTS : CREATE_LABEL_HEIGHTS);
+        : ATTACHED_LABEL_HEIGHTS;
       const sizedWorldHeight = this.stepSize(
         sprite.userData.worldHeight,
         targetHeights[sizeZone],
@@ -1201,10 +1186,10 @@ export class AnnotationXRLayer {
       }
       const worldWidth = sizedWorldHeight * sprite.userData.aspect;
       if (attachedToMarker) {
-        const markerRadius = MARKER_RADII[sizeZone];
-        this._presenceWorldPosition.addScaledVector(sprite.userData.right, markerRadius * 0.82 + worldWidth * 0.5 + 0.008);
-      } else if (entry.title) {
-        this._presenceWorldPosition.addScaledVector(this._worldUp, sizedWorldHeight * 0.92);
+        const anchorRadius = entry.kind === 'create-title'
+          ? CURSOR_HEIGHTS[sizeZone] * 0.5
+          : MARKER_RADII[sizeZone];
+        this._presenceWorldPosition.addScaledVector(sprite.userData.right, anchorRadius * 0.82 + worldWidth * 0.5 + 0.008);
       }
       sprite.position.copy(this.group.worldToLocal(this._presenceWorldPosition));
       sprite.scale.set(worldWidth / sx, sizedWorldHeight / sy, 1);
@@ -1256,7 +1241,7 @@ export class AnnotationXRLayer {
       const canvas = this.panel.userData.canvas;
       const canvasWidth = canvas?.width || PANEL_MIN_WIDTH;
       this._panelSizeZone = this.distanceSizeZone(distance, this._panelSizeZone);
-      const panelTargets = [0.00095, 0.0014, 0.0028].map((scale) => THREE.MathUtils.clamp(
+      const panelTargets = [0.00095, 0.0014, 0.0028, 0.0045].map((scale) => THREE.MathUtils.clamp(
         canvasWidth * scale,
         0.4,
         1.45
