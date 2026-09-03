@@ -29,7 +29,6 @@ const VERY_FAR_DISTANCE = 12;
 const DISTANCE_HYSTERESIS = 0.35;
 const SIZE_RESPONSE = 5.5;
 const CREATE_PANEL_DISTANCE = 0.9;
-const CREATE_PANEL_SETTLE_DURATION = 0.7;
 const CREATE_PANEL_REPOSITION_DISTANCE = 0.35;
 // Each tier restores roughly a 3 degree readable footprint near the far edge
 // of its range. The final tier prevents distant markers collapsing into a
@@ -115,8 +114,6 @@ export class AnnotationXRLayer {
     this.signature = '';
     this.panel = null;
     this.nativeEditor = null;
-    this._nativeCaretTimer = null;
-    this._nativeSelectionGuard = null;
     this._nativeKeyboardSession = null;
     this.scaleBarVisuals = new Map();
     this.toolPreview = null;
@@ -2173,10 +2170,7 @@ export class AnnotationXRLayer {
         'font-size:16px', 'pointer-events:auto'
       ].join(';');
       input.addEventListener('input', syncFromDom);
-      input.addEventListener('change', syncFromDom);
-      input.addEventListener('compositionend', syncFromDom);
       input.addEventListener('blur', commitAfterKeyboardDismiss);
-      input.addEventListener('select', () => this.handleNativeEditorSelect(input));
       // Physical keyboards still expose key events. Quest's system keyboard
       // does not, so blur above is the authoritative Done path.
       input.addEventListener('keydown', (event) => {
@@ -2218,8 +2212,13 @@ export class AnnotationXRLayer {
       return;
     }
     const editor = this.nativeEditor || this.createNativeEditor();
-    if (document.activeElement !== editor.title) editor.title.value = state.title || '';
-    if (document.activeElement !== editor.notes) editor.notes.value = state.notes || '';
+    const keyboardInput = this._nativeKeyboardSession?.input;
+    if (document.activeElement !== editor.title && keyboardInput !== editor.title) {
+      editor.title.value = state.title || '';
+    }
+    if (document.activeElement !== editor.notes && keyboardInput !== editor.notes) {
+      editor.notes.value = state.notes || '';
+    }
   }
 
   focusNativeEditor(field = 'title') {
@@ -2227,11 +2226,11 @@ export class AnnotationXRLayer {
     const input = field === 'notes' ? this.nativeEditor?.notes : this.nativeEditor?.title;
     if (!input) return;
     // Plain focus() is the documented Meta Browser trigger for the WebXR
-    // system keyboard. It must be populated before focus so Quest's own small
-    // keyboard field shows the existing text. Guard only the automatic
-    // select-all which Meta may emit while attaching; after that, selection,
-    // Backspace, dictation and composition remain entirely native.
-    this._nativeSelectionGuard = { input };
+    // system keyboard. It must be populated before focus, but after focus its
+    // value belongs entirely to Meta's editing session. Do not write the
+    // reconstructed annotation back into this field while the keyboard is
+    // open: Quest maintains a private replacement buffer and will otherwise
+    // overwrite our repair again on its next input event.
     this._nativeKeyboardSession = {
       input,
       baseline: String(input.value || ''),
@@ -2244,13 +2243,6 @@ export class AnnotationXRLayer {
       otherInput.blur?.();
     }
     input.focus?.();
-    const caret = String(input.value || '').length;
-    input.setSelectionRange?.(caret, caret);
-    clearTimeout(this._nativeCaretTimer);
-    this._nativeCaretTimer = setTimeout(() => {
-      this._nativeCaretTimer = null;
-      if (this._nativeSelectionGuard?.input === input) this._nativeSelectionGuard = null;
-    }, 750);
   }
 
   reconcileNativeKeyboardValue(input) {
@@ -2266,10 +2258,7 @@ export class AnnotationXRLayer {
     // the baseline again even though the first event was repaired.
     if (session.replacementPrefix !== null) {
       if (value.startsWith(session.replacementPrefix)) return value;
-      const merged = `${session.replacementPrefix}${value}`;
-      input.value = merged;
-      input.setSelectionRange?.(merged.length, merged.length);
-      return merged;
+      return `${session.replacementPrefix}${value}`;
     }
 
     if (value.startsWith(baseline)) return value;
@@ -2281,26 +2270,10 @@ export class AnnotationXRLayer {
     session.replacementPrefix = value === ''
       ? Array.from(baseline).slice(0, -1).join('')
       : baseline;
-    const merged = `${session.replacementPrefix}${value}`;
-    input.value = merged;
-    input.setSelectionRange?.(merged.length, merged.length);
-    return merged;
-  }
-
-  handleNativeEditorSelect(input) {
-    if (this._nativeSelectionGuard?.input !== input) return;
-    const value = String(input?.value || '');
-    if (!value || input.selectionStart !== 0 || input.selectionEnd !== value.length) return;
-    // Clear before setSelectionRange because browsers may emit another select
-    // event for the corrected range.
-    this._nativeSelectionGuard = null;
-    input.setSelectionRange?.(value.length, value.length);
+    return `${session.replacementPrefix}${value}`;
   }
 
   disposeNativeEditor() {
-    clearTimeout(this._nativeCaretTimer);
-    this._nativeCaretTimer = null;
-    this._nativeSelectionGuard = null;
     this._nativeKeyboardSession = null;
     this.nativeEditor?.cancelPendingBlur?.();
     this.nativeEditor?.root?.remove();
@@ -2337,9 +2310,7 @@ export class AnnotationXRLayer {
       headsetOrigin: this._cameraWorldPosition.clone(),
       annotationPosition: { ...annotation.position },
       snapToViewSize,
-      locomotionSeen: false,
-      released: false,
-      progress: 0
+      locomotionSeen: false
     };
   }
 
@@ -2352,22 +2323,22 @@ export class AnnotationXRLayer {
       Math.abs(saved.z - current.z) < 1e-6;
   }
 
-  updateCreationPanelSettle(targetPosition, dt = 0.016) {
+  updateCreationPanelSettle() {
     const settle = this._creationPanelSettle;
     if (!settle) return false;
     if (this.system.isVRLocomotionIntent?.()) settle.locomotionSeen = true;
-    if (!settle.released && settle.locomotionSeen &&
+    if (settle.locomotionSeen &&
         this._cameraWorldPosition.distanceTo(settle.headsetOrigin) >= CREATE_PANEL_REPOSITION_DISTANCE) {
-      settle.released = true;
-    }
-    if (!settle.released) {
-      this._panelWorldPosition.copy(settle.from);
+      // The saved card has served its confirmation purpose. Dismiss it after
+      // deliberate locomotion instead of animating a large spatial surface
+      // across the user's view toward a marker which may now be off-screen.
+      this._creationPanelSettle = null;
+      this.system.setXRPanelFocus?.(null);
+      this.system.select?.([]);
+      this.panel?.removeFromParent();
       return true;
     }
-    settle.progress = Math.min(1, settle.progress + Math.max(0, dt) / CREATE_PANEL_SETTLE_DURATION);
-    const eased = settle.progress * settle.progress * (3 - 2 * settle.progress);
-    this._panelWorldPosition.lerpVectors(settle.from, targetPosition, eased);
-    if (settle.progress >= 1) this._creationPanelSettle = null;
+    this._panelWorldPosition.copy(settle.from);
     return true;
   }
 
@@ -2383,6 +2354,13 @@ export class AnnotationXRLayer {
       this._panelInView = false;
       this._creationPanelPlaced = false;
       this._creationPanelSettle = null;
+      return;
+    }
+    if (this.controllers.some((record) => record.gripMove)) {
+      // The numbered marker already becomes the placement orb during a grab.
+      // Keep the large card out of that manipulation and reopen it once at
+      // the committed point instead of letting it fly through the scene.
+      this.panel?.removeFromParent();
       return;
     }
     if (!this.panel) this.panel = this.createPanel();
@@ -2472,7 +2450,7 @@ export class AnnotationXRLayer {
         this._panelAttachedWorldPosition
           .copy(this._worldPosition)
           .addScaledVector(this._worldUp, worldHeight * 0.5 + markerRadius * 0.65 + 0.02);
-        if (!this.updateCreationPanelSettle(this._panelAttachedWorldPosition, dt)) {
+        if (!this.updateCreationPanelSettle()) {
           this._panelWorldPosition.copy(this._panelAttachedWorldPosition);
         }
       }

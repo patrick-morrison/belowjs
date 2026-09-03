@@ -587,7 +587,7 @@ test('XR creation uses a compact keyboard-confirmed title chip with no unreachab
   );
 });
 
-test('XR completed creation cards wait for deliberate locomotion before settling to the marker', () => {
+test('XR completed creation cards stay put, then dismiss on deliberate locomotion', () => {
   const annotation = { id: 9, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -4 } };
   const camera = new THREE.PerspectiveCamera();
   camera.position.set(0, 1.6, 0);
@@ -598,7 +598,9 @@ test('XR completed creation cards wait for deliberate locomotion before settling
     selection: [annotation.id],
     annotations: new Map([[annotation.id, annotation]]),
     getCamera: () => camera,
-    isVRLocomotionIntent: () => locomotionIntent
+    isVRLocomotionIntent: () => locomotionIntent,
+    select(ids) { this.selection = [...ids]; },
+    setXRPanelFocus: () => {}
   };
   const layer = new AnnotationXRLayer(system);
   const model = new THREE.Group();
@@ -635,14 +637,10 @@ test('XR completed creation cards wait for deliberate locomotion before settling
   locomotionIntent = true;
   layer.updatePanel(0.1);
   model.updateMatrixWorld(true);
-  assert.ok(layer.panel.getWorldPosition(new THREE.Vector3()).distanceTo(preserved) > 0.01,
-    'controller locomotion beyond the threshold should begin a smooth settle');
-  assert.ok(layer._creationPanelSettle?.progress > 0 && layer._creationPanelSettle.progress < 1);
-
-  for (let index = 0; index < 8; index += 1) layer.updatePanel(0.1);
   assert.equal(layer._creationPanelSettle, null);
-  const attached = layer.panel.getWorldPosition(new THREE.Vector3());
-  assert.ok(attached.z < -3, 'the settled card should finish above its saved marker');
+  assert.equal(layer.panel.parent, null,
+    'the confirmation card should dismiss instead of flying toward an off-screen marker');
+  assert.deepEqual(system.selection, []);
 });
 
 test('XR marker and halo shaders use upright per-marker facing with stereo projection', () => {
@@ -1235,6 +1233,25 @@ test('XR squeeze directly picks up the pointed selected marker while its card is
   assert.deepEqual(record.pickupFrom, annotation.position);
 });
 
+test('XR hides the annotation card while its marker is being grabbed', () => {
+  const annotation = { id: 6, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -3 } };
+  const system = {
+    selection: [annotation.id],
+    annotations: new Map([[annotation.id, annotation]])
+  };
+  const layer = new AnnotationXRLayer(system);
+  const model = new THREE.Group();
+  layer.panel = new THREE.Object3D();
+  model.add(layer.group);
+  layer.group.add(layer.panel);
+  layer.controllers = [{ gripMove: true }];
+
+  layer.updatePanel(1 / 90);
+
+  assert.equal(layer.panel.parent, null,
+    'the card should reopen once at the final point, not travel with the grabbed marker');
+});
+
 test('XR armed Move accepts a ray squeeze and eases the marker into the controller orb', () => {
   const annotation = { id: 15, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -2 } };
   const controller = new THREE.Object3D();
@@ -1457,15 +1474,11 @@ test('XR Edit lets the user choose a field before opening the Quest keyboard', (
   assert.equal(focused, 'notes');
 });
 
-test('XR text focus places the caret at the end instead of selecting the whole field', () => {
-  let selectedRange = null;
-  let selectedAll = false;
+test('XR text focus hands the populated field directly to the Quest keyboard', () => {
   let valueAtFocus = null;
   const title = {
     value: 'Main mast step',
-    focus() { valueAtFocus = this.value; },
-    select() { selectedAll = true; },
-    setSelectionRange(start, end) { selectedRange = [start, end]; }
+    focus() { valueAtFocus = this.value; }
   };
   const layer = new AnnotationXRLayer({});
   layer.nativeEditor = { title, notes: title };
@@ -1473,36 +1486,8 @@ test('XR text focus places the caret at the end instead of selecting the whole f
 
   layer.focusNativeEditor('title');
 
-  assert.equal(selectedAll, false);
   assert.equal(valueAtFocus, 'Main mast step', 'Quest keyboard should receive and display the existing title');
   assert.equal(title.value, 'Main mast step');
-  assert.deepEqual(selectedRange, [14, 14]);
-});
-
-test('XR text focus corrects Meta select-all once without replacing native editing', () => {
-  let selectedRange = null;
-  const title = {
-    value: 'Main mast step',
-    selectionStart: 0,
-    selectionEnd: 14,
-    setSelectionRange(start, end) {
-      selectedRange = [start, end];
-      this.selectionStart = start;
-      this.selectionEnd = end;
-    }
-  };
-  const layer = new AnnotationXRLayer({});
-  layer._nativeSelectionGuard = { input: title };
-
-  layer.handleNativeEditorSelect(title);
-
-  assert.deepEqual(selectedRange, [14, 14]);
-  assert.equal(layer._nativeSelectionGuard, null);
-  title.selectionStart = 0;
-  title.selectionEnd = 4;
-  selectedRange = null;
-  layer.handleNativeEditorSelect(title);
-  assert.equal(selectedRange, null, 'later user selections must remain native');
 });
 
 test('XR finished creation cards use the explicit open-panel id when selection reconciles', () => {
@@ -1635,26 +1620,31 @@ test('XR Notes input cannot overwrite the title through stale native field state
     title.value = '';
 
     layer.focusNativeEditor('notes');
-    // Meta's first keyboard key replaces the populated DOM value with only
-    // that key. BelowJS restores the baseline, then leaves later input native.
+    // Meta owns a private replacement buffer for the whole keyboard session.
+    // Leave that raw buffer untouched and compose it into BelowJS state.
     notes.value = 'X';
     notes.listeners.get('input')({ currentTarget: notes });
 
     assert.equal(fakeDocument.activeElement, notes);
     assert.equal(layer.authoring.state.title, 'Main mast step');
-    assert.equal(notes.value, 'Old noteX');
+    assert.equal(notes.value, 'X');
     assert.equal(layer.authoring.state.notes, 'Old noteX');
     // Meta's next event still contains only its private replacement buffer.
     notes.value = 'XY';
     notes.listeners.get('input')({ currentTarget: notes });
-    assert.equal(notes.value, 'Old noteXY');
+    assert.equal(notes.value, 'XY');
     assert.equal(layer.authoring.state.notes, 'Old noteXY');
+    fakeDocument.activeElement = null;
+    layer.syncNativeEditor();
+    assert.equal(notes.value, 'XY',
+      'render updates must not write reconstructed text into Meta\'s live keyboard buffer');
 
     layer.focusNativeEditor('title');
     title.value = '';
     title.listeners.get('input')({ currentTarget: title });
     assert.equal(layer.authoring.state.title, 'Main mast ste',
       'a first Backspace should remove one character instead of the whole title');
+    assert.equal(title.value, '', 'BelowJS must not mutate the focused Quest field');
     layer.disposeNativeEditor();
   } finally {
     if (previousDocument === undefined) delete globalThis.document;
