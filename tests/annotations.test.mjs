@@ -1408,7 +1408,7 @@ test('VR locomotion blocks drive-by annotation creation until a fresh trigger pr
     'stopping while still held must not turn locomotion into a create gesture');
 });
 
-test('XR system keyboard focus waits for the completed WebXR select lifecycle', () => {
+test('XR system keyboard focus is consumed once on trigger release', () => {
   const layer = new AnnotationXRLayer({});
   let focused = null;
   layer.focusNativeEditor = (field) => { focused = field; };
@@ -1420,10 +1420,11 @@ test('XR system keyboard focus waits for the completed WebXR select lifecycle', 
   };
 
   layer.onControllerSelectEnd(record);
-  assert.equal(focused, null, 'selectend is too early for Meta Browser keyboard focus');
-  layer.onControllerSelect(record);
-  assert.equal(focused, 'title');
+  assert.equal(focused, 'title', 'trigger release should open the populated native field');
   assert.equal(record.focusEditorOnSelect, null);
+  focused = null;
+  layer.onControllerSelect(record);
+  assert.equal(focused, null, 'a later select callback must not reopen the keyboard');
 });
 
 test('XR Edit lets the user choose a field before opening the Quest keyboard', () => {
@@ -1446,11 +1447,13 @@ test('XR Edit lets the user choose a field before opening the Quest keyboard', (
 
   assert.equal(layer.activatePanelAction('edit', null, record), true);
   assert.equal(layer.authoring.state.mode, 'edit');
-  assert.equal(record.focusEditorOnSelect, null);
+  assert.equal(record.focusEditorOnSelect, 'title');
   assert.equal(focused, null);
+  layer.focusPendingNativeEditor(record);
+  assert.equal(focused, 'title');
   assert.equal(layer.activatePanelAction('field-notes', null, record), true);
   assert.equal(record.focusEditorOnSelect, 'notes');
-  layer.onControllerSelect(record);
+  layer.focusPendingNativeEditor(record);
   assert.equal(focused, 'notes');
 });
 
@@ -1561,7 +1564,7 @@ test('XR system keyboard streams input and commits a titled draft when Done blur
     layer.createNativeEditor();
     fakeDocument.activeElement = title;
     title.value = 'Main mast step';
-    title.listeners.get('input')();
+    title.listeners.get('input')({ currentTarget: title });
     assert.equal(previews.at(-1).value, 'Main mast step');
 
     fakeDocument.activeElement = null;
@@ -1570,6 +1573,75 @@ test('XR system keyboard streams input and commits a titled draft when Done blur
     assert.equal(created.title, 'Main mast step');
     assert.deepEqual(system.selection, [9]);
     assert.equal(layer.authoring.state.mode, 'idle');
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
+});
+
+test('XR Notes input cannot overwrite the title through stale native field state', () => {
+  const previousDocument = globalThis.document;
+  const host = { appendChild: () => {} };
+  const makeInput = () => ({
+    style: {},
+    value: '',
+    listeners: new Map(),
+    selectionStart: 0,
+    selectionEnd: 0,
+    addEventListener(type, listener) { this.listeners.set(type, listener); },
+    focus() { fakeDocument.activeElement = this; },
+    blur() {
+      if (fakeDocument.activeElement === this) fakeDocument.activeElement = null;
+      this.listeners.get('blur')?.({ currentTarget: this });
+    },
+    setSelectionRange(start, end) {
+      this.selectionStart = start;
+      this.selectionEnd = end;
+    }
+  });
+  const title = makeInput();
+  const notes = makeInput();
+  const editor = {
+    style: {},
+    innerHTML: '',
+    querySelector: (selector) => selector === 'input' ? title : notes,
+    remove: () => {}
+  };
+  const fakeDocument = {
+    activeElement: null,
+    body: host,
+    createElement: () => editor
+  };
+  globalThis.document = fakeDocument;
+  try {
+    const annotation = {
+      id: 4, title: 'Main mast step', notes: 'Old note', position: { x: 0, y: 0, z: 0 }
+    };
+    const system = {
+      readOnly: false,
+      container: host,
+      selection: [annotation.id],
+      annotations: new Map([[annotation.id, annotation]]),
+      updateXREditDraft: () => {}
+    };
+    const layer = new AnnotationXRLayer(system);
+    layer.updatePanel = () => {};
+    layer.authoring.state = {
+      mode: 'edit', annotationId: annotation.id,
+      title: annotation.title, notes: annotation.notes, field: 'title'
+    };
+    layer.syncNativeEditor();
+    fakeDocument.activeElement = title;
+    title.value = '';
+
+    layer.focusNativeEditor('notes');
+    notes.value = 'New note';
+    notes.listeners.get('input')({ currentTarget: notes });
+
+    assert.equal(fakeDocument.activeElement, notes);
+    assert.equal(layer.authoring.state.title, 'Main mast step');
+    assert.equal(layer.authoring.state.notes, 'New note');
+    layer.disposeNativeEditor();
   } finally {
     if (previousDocument === undefined) delete globalThis.document;
     else globalThis.document = previousDocument;

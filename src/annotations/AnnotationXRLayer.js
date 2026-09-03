@@ -532,16 +532,28 @@ export class AnnotationXRLayer {
     const press = record.press;
     record.press = null;
     if (!press) return;
-    if (press.longFired) return;
+    if (press.longFired) {
+      this.focusPendingNativeEditor(record);
+      return;
+    }
     const target = this.getControllerTarget(record.controller, false);
     this.activateTarget(target || press.target, record, event);
+    this.focusPendingNativeEditor(record);
   }
 
   onControllerSelect(record, event = null) {
     record.inputSource = this.inputSourceFor(record, event);
+    // Fallback for runtimes which emit their completed select callback after
+    // selectend. The normal Quest path consumes focus on trigger release.
+    this.focusPendingNativeEditor(record);
+  }
+
+  focusPendingNativeEditor(record) {
     const field = record.focusEditorOnSelect;
     record.focusEditorOnSelect = null;
-    if (field) this.focusNativeEditor(field);
+    if (!field) return false;
+    this.focusNativeEditor(field);
+    return true;
   }
 
   onControllerSqueezeStart(record, event = null) {
@@ -679,6 +691,10 @@ export class AnnotationXRLayer {
       }
     } else if (action === 'edit') {
       result = this.authoring.beginEdit(selectedId);
+      if (result) {
+        if (record) record.focusEditorOnSelect = 'title';
+        else this.focusNativeEditor('title');
+      }
     }
     else if (action === 'move') {
       result = this.authoring.beginMove(selectedId);
@@ -2109,11 +2125,20 @@ export class AnnotationXRLayer {
     const title = editor.querySelector('input');
     const notes = editor.querySelector('textarea');
     let blurTimer = null;
-    const syncFromDom = () => {
+    const syncFromDom = (event = null) => {
       const state = this.authoring.state;
       if (state.mode !== 'create' && state.mode !== 'edit') return;
-      state.title = title.value.slice(0, 120);
-      state.notes = notes.value.slice(0, 4000);
+      const source = event?.currentTarget || document.activeElement;
+      // Only the native field which emitted this event owns that value. Meta
+      // may deliver a delayed change/composition event while focus transfers;
+      // reading both controls here allowed a stale inactive title input to
+      // overwrite the title while the user was editing Notes.
+      if (source === title) state.title = title.value.slice(0, 120);
+      else if (source === notes) state.notes = notes.value.slice(0, 4000);
+      else {
+        state.title = title.value.slice(0, 120);
+        state.notes = notes.value.slice(0, 4000);
+      }
       this.authoring.syncDraft();
       this.authoring.onChange?.(state);
       // XR rendering may be throttled while the system keyboard owns focus;
@@ -2165,7 +2190,16 @@ export class AnnotationXRLayer {
       });
     }
     host.appendChild(editor);
-    this.nativeEditor = { root: editor, title, notes, syncFromDom };
+    this.nativeEditor = {
+      root: editor,
+      title,
+      notes,
+      syncFromDom,
+      cancelPendingBlur: () => {
+        clearTimeout(blurTimer);
+        blurTimer = null;
+      }
+    };
     return this.nativeEditor;
   }
 
@@ -2191,6 +2225,12 @@ export class AnnotationXRLayer {
     // select-all which Meta may emit while attaching; after that, selection,
     // Backspace, dictation and composition remain entirely native.
     this._nativeSelectionGuard = { input };
+    const otherInput = input === this.nativeEditor?.title
+      ? this.nativeEditor?.notes
+      : this.nativeEditor?.title;
+    if (typeof document !== 'undefined' && document.activeElement === otherInput) {
+      otherInput.blur?.();
+    }
     input.focus?.();
     const caret = String(input.value || '').length;
     input.setSelectionRange?.(caret, caret);
@@ -2215,6 +2255,7 @@ export class AnnotationXRLayer {
     clearTimeout(this._nativeCaretTimer);
     this._nativeCaretTimer = null;
     this._nativeSelectionGuard = null;
+    this.nativeEditor?.cancelPendingBlur?.();
     this.nativeEditor?.root?.remove();
     this.nativeEditor = null;
   }
