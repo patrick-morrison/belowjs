@@ -1,6 +1,6 @@
-import * as m from "three";
-import { Controls as xo, Vector3 as _, MOUSE as it, TOUCH as Ze, Quaternion as rt, Spherical as hs, Vector2 as V, Ray as fi, Plane as yr, MathUtils as at, TrianglesDrawMode as To, TriangleFanDrawMode as ds, TriangleStripDrawMode as Cr, Loader as _s, LoaderUtils as Mt, FileLoader as Pe, MeshPhysicalMaterial as ge, Color as Me, LinearSRGBColorSpace as ue, SRGBColorSpace as Se, SpotLight as _o, PointLight as Ro, DirectionalLight as Qo, Matrix4 as O, InstancedMesh as Rs, InstancedBufferAttribute as Do, Object3D as mi, TextureLoader as Po, ImageBitmapLoader as Lo, BufferAttribute as ce, InterleavedBuffer as ko, InterleavedBufferAttribute as Ue, LinearMipmapLinearFilter as gi, NearestMipmapLinearFilter as Fo, LinearMipmapNearestFilter as Uo, NearestMipmapNearestFilter as Vo, LinearFilter as Oe, NearestFilter as wr, RepeatWrapping as us, MirroredRepeatWrapping as No, ClampToEdgeWrapping as Oo, PointsMaterial as Er, Material as _i, LineBasicMaterial as Go, MeshStandardMaterial as Qs, DoubleSide as Ho, MeshBasicMaterial as Ve, PropertyBinding as zo, BufferGeometry as bi, SkinnedMesh as qo, Mesh as yi, LineSegments as jo, Line as Wo, LineLoop as Yo, Points as vr, Group as st, PerspectiveCamera as Ko, OrthographicCamera as Sr, Skeleton as Jo, AnimationClip as Xo, Bone as $o, InterpolateDiscrete as Zo, InterpolateLinear as Mr, Texture as js, VectorKeyframeTrack as Ws, NumberKeyframeTrack as Ys, QuaternionKeyframeTrack as Ks, ColorManagement as As, FrontSide as ea, Interpolant as ta, Box3 as lt, Sphere as _t, CompressedCubeTexture as ia, CompressedArrayTexture as sa, CompressedTexture as Ir, NoColorSpace as Js, RGBA_BPTC_Format as ps, RGBA_S3TC_DXT5_Format as fs, RGBA_S3TC_DXT3_Format as Xs, RGB_S3TC_DXT1_Format as $s, RGBA_S3TC_DXT1_Format as ms, RGBA_ASTC_6x6_Format as Zs, RGBA_ASTC_4x4_Format as si, RGBA_ETC2_EAC_Format as Br, RGB_ETC2_Format as xr, RedFormat as wt, RGFormat as Et, RGBAFormat as et, UnsignedByteType as de, HalfFloatType as tt, FloatType as It, DataTexture as Tr, Data3DTexture as na, RGB_PVRTC_4BPPV1_Format as ra, RGB_ETC1_Format as oa, RGBA_PVRTC_4BPPV1_Format as aa, RGB_BPTC_UNSIGNED_Format as la, Euler as ca, TextureUtils as ha, LoadingManager as da, EventDispatcher as kt, Frustum as ua, DefaultLoadingManager as Ci, Matrix3 as _r, Float32BufferAttribute as li, WebGLRenderer as Aa, WebGLRenderTarget as en, ShaderMaterial as Rr, OneFactor as pa, ZeroFactor as fa, CustomBlending as ma, Box2 as ga, Matrix2 as ba, Vector4 as ct, SphereGeometry as Qr, BoxGeometry as ya, DynamicDrawUsage as Ca, InstancedBufferGeometry as wa, InstancedInterleavedBuffer as gs, WireframeGeometry as Ea, ShaderLib as ni, UniformsUtils as Dr, UniformsLib as ri, Line3 as va } from "three";
-class Le {
+import * as f from "three";
+import { Controls as Fo, Vector3 as R, MOUSE as at, TOUCH as nt, Quaternion as ht, Spherical as bs, Vector2 as O, Ray as Ci, Plane as Ir, MathUtils as ut, TrianglesDrawMode as Vo, TriangleFanDrawMode as ys, TriangleStripDrawMode as Br, Loader as Fs, LoaderUtils as _t, FileLoader as Le, MeshPhysicalMaterial as ge, Color as Ie, LinearSRGBColorSpace as ue, SRGBColorSpace as Me, SpotLight as Uo, PointLight as No, DirectionalLight as Oo, Matrix4 as z, InstancedMesh as Vs, InstancedBufferAttribute as Go, Object3D as wi, TextureLoader as Ho, ImageBitmapLoader as zo, BufferAttribute as ce, InterleavedBuffer as qo, InterleavedBufferAttribute as Oe, LinearMipmapLinearFilter as vi, NearestMipmapLinearFilter as jo, LinearMipmapNearestFilter as Wo, NearestMipmapNearestFilter as Yo, LinearFilter as ze, NearestFilter as xr, RepeatWrapping as Cs, MirroredRepeatWrapping as Ko, ClampToEdgeWrapping as Xo, PointsMaterial as Tr, Material as Li, LineBasicMaterial as Jo, MeshStandardMaterial as Us, DoubleSide as $o, MeshBasicMaterial as Ge, PropertyBinding as Zo, BufferGeometry as Ei, SkinnedMesh as ea, Mesh as Si, LineSegments as ta, Line as ia, LineLoop as sa, Points as _r, Group as lt, PerspectiveCamera as na, OrthographicCamera as Rr, Skeleton as ra, AnimationClip as oa, Bone as aa, InterpolateDiscrete as la, InterpolateLinear as Pr, Texture as $s, VectorKeyframeTrack as Zs, NumberKeyframeTrack as en, QuaternionKeyframeTrack as tn, ColorManagement as ws, FrontSide as ca, Interpolant as ha, Box3 as At, Sphere as Lt, CompressedCubeTexture as da, CompressedArrayTexture as ua, CompressedTexture as Dr, NoColorSpace as sn, RGBA_BPTC_Format as vs, RGBA_S3TC_DXT5_Format as Es, RGBA_S3TC_DXT3_Format as nn, RGB_S3TC_DXT1_Format as rn, RGBA_S3TC_DXT1_Format as Ss, RGBA_ASTC_6x6_Format as on, RGBA_ASTC_4x4_Format as li, RGBA_ETC2_EAC_Format as Qr, RGB_ETC2_Format as Lr, RedFormat as Mt, RGFormat as It, RGBAFormat as rt, UnsignedByteType as de, HalfFloatType as ot, FloatType as Rt, DataTexture as kr, Data3DTexture as Aa, RGB_PVRTC_4BPPV1_Format as pa, RGB_ETC1_Format as fa, RGBA_PVRTC_4BPPV1_Format as ma, RGB_BPTC_UNSIGNED_Format as ga, Euler as ba, TextureUtils as ya, LoadingManager as Ca, EventDispatcher as Gt, Frustum as wa, DefaultLoadingManager as Mi, Matrix3 as Fr, Float32BufferAttribute as Ai, WebGLRenderer as va, WebGLRenderTarget as an, ShaderMaterial as Vr, OneFactor as Ea, ZeroFactor as Sa, CustomBlending as Ma, Box2 as Ia, Matrix2 as Ba, Vector4 as pt, SphereGeometry as Ur, BoxGeometry as xa, DynamicDrawUsage as Ta, InstancedBufferGeometry as _a, InstancedInterleavedBuffer as Ms, WireframeGeometry as Ra, ShaderLib as ci, UniformsUtils as Nr, UniformsLib as hi, Line3 as Pa } from "three";
+class ke {
   /**
    * Creates a new EventSystem instance
    */
@@ -96,7 +96,7 @@ class Le {
     return this.events = {}, this;
   }
 }
-class wi {
+class Ii {
   /**
      * @param {object} schema - Defines validation rules for each configuration key.
      */
@@ -116,7 +116,7 @@ class wi {
       const n = this.schema[s], r = i[s];
       if (n.type === "object" && n.schema) {
         const o = r ?? n.default;
-        t[s] = new wi(n.schema).validate(o || {});
+        t[s] = new Ii(n.schema).validate(o || {});
       } else if (r == null)
         t[s] = n.default;
       else if (this.isTypeValid(r, n.type))
@@ -143,13 +143,13 @@ class wi {
     return Array.isArray(t) ? t.some((s) => i(e, s)) : i(e, t);
   }
 }
-class Sa {
+class Da {
   constructor(e = {}) {
-    this.config = e, this.scene = new m.Scene(), this.init();
+    this.config = e, this.scene = new f.Scene(), this.init();
   }
   init() {
     let e = "#001122";
-    this.config.background && (typeof this.config.background == "object" && this.config.background.value ? e = this.config.background.value : typeof this.config.background == "string" && (e = this.config.background)), this.scene.background = new m.Color(e);
+    this.config.background && (typeof this.config.background == "object" && this.config.background.value ? e = this.config.background.value : typeof this.config.background == "string" && (e = this.config.background)), this.scene.background = new f.Color(e);
   }
   add(e) {
     this.scene.add(e);
@@ -164,7 +164,7 @@ class Sa {
     this.scene.clear();
   }
 }
-const tn = { type: "change" }, Ds = { type: "start" }, Pr = { type: "end" }, Ft = new fi(), sn = new yr(), Ma = Math.cos(70 * at.DEG2RAD), W = new _(), te = 2 * Math.PI, N = {
+const ln = { type: "change" }, Ns = { type: "start" }, Or = { type: "end" }, Ht = new Ci(), cn = new Ir(), Qa = Math.cos(70 * ut.DEG2RAD), Y = new R(), ie = 2 * Math.PI, G = {
   NONE: -1,
   ROTATE: 0,
   DOLLY: 1,
@@ -173,8 +173,8 @@ const tn = { type: "change" }, Ds = { type: "start" }, Pr = { type: "end" }, Ft 
   TOUCH_PAN: 4,
   TOUCH_DOLLY_PAN: 5,
   TOUCH_DOLLY_ROTATE: 6
-}, Ri = 1e-6;
-class Ia extends xo {
+}, ki = 1e-6;
+class La extends Fo {
   /**
    * Constructs a new controls instance.
    *
@@ -182,7 +182,7 @@ class Ia extends xo {
    * @param {?HTMLDOMElement} domElement - The HTML element used for event listeners.
    */
   constructor(e, t = null) {
-    super(e, t), this.state = N.NONE, this.target = new _(), this.cursor = new _(), this.minDistance = 0, this.maxDistance = 1 / 0, this.minZoom = 0, this.maxZoom = 1 / 0, this.minTargetRadius = 0, this.maxTargetRadius = 1 / 0, this.minPolarAngle = 0, this.maxPolarAngle = Math.PI, this.minAzimuthAngle = -1 / 0, this.maxAzimuthAngle = 1 / 0, this.enableDamping = !1, this.dampingFactor = 0.05, this.enableZoom = !0, this.zoomSpeed = 1, this.enableRotate = !0, this.rotateSpeed = 1, this.keyRotateSpeed = 1, this.enablePan = !0, this.panSpeed = 1, this.screenSpacePanning = !0, this.keyPanSpeed = 7, this.zoomToCursor = !1, this.autoRotate = !1, this.autoRotateSpeed = 2, this.keys = { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }, this.mouseButtons = { LEFT: it.ROTATE, MIDDLE: it.DOLLY, RIGHT: it.PAN }, this.touches = { ONE: Ze.ROTATE, TWO: Ze.DOLLY_PAN }, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this._domElementKeyEvents = null, this._lastPosition = new _(), this._lastQuaternion = new rt(), this._lastTargetPosition = new _(), this._quat = new rt().setFromUnitVectors(e.up, new _(0, 1, 0)), this._quatInverse = this._quat.clone().invert(), this._spherical = new hs(), this._sphericalDelta = new hs(), this._scale = 1, this._panOffset = new _(), this._rotateStart = new V(), this._rotateEnd = new V(), this._rotateDelta = new V(), this._panStart = new V(), this._panEnd = new V(), this._panDelta = new V(), this._dollyStart = new V(), this._dollyEnd = new V(), this._dollyDelta = new V(), this._dollyDirection = new _(), this._mouse = new V(), this._performCursorZoom = !1, this._pointers = [], this._pointerPositions = {}, this._controlActive = !1, this._onPointerMove = xa.bind(this), this._onPointerDown = Ba.bind(this), this._onPointerUp = Ta.bind(this), this._onContextMenu = ka.bind(this), this._onMouseWheel = Qa.bind(this), this._onKeyDown = Da.bind(this), this._onTouchStart = Pa.bind(this), this._onTouchMove = La.bind(this), this._onMouseDown = _a.bind(this), this._onMouseMove = Ra.bind(this), this._interceptControlDown = Fa.bind(this), this._interceptControlUp = Ua.bind(this), this.domElement !== null && this.connect(this.domElement), this.update();
+    super(e, t), this.state = G.NONE, this.target = new R(), this.cursor = new R(), this.minDistance = 0, this.maxDistance = 1 / 0, this.minZoom = 0, this.maxZoom = 1 / 0, this.minTargetRadius = 0, this.maxTargetRadius = 1 / 0, this.minPolarAngle = 0, this.maxPolarAngle = Math.PI, this.minAzimuthAngle = -1 / 0, this.maxAzimuthAngle = 1 / 0, this.enableDamping = !1, this.dampingFactor = 0.05, this.enableZoom = !0, this.zoomSpeed = 1, this.enableRotate = !0, this.rotateSpeed = 1, this.keyRotateSpeed = 1, this.enablePan = !0, this.panSpeed = 1, this.screenSpacePanning = !0, this.keyPanSpeed = 7, this.zoomToCursor = !1, this.autoRotate = !1, this.autoRotateSpeed = 2, this.keys = { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }, this.mouseButtons = { LEFT: at.ROTATE, MIDDLE: at.DOLLY, RIGHT: at.PAN }, this.touches = { ONE: nt.ROTATE, TWO: nt.DOLLY_PAN }, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this._domElementKeyEvents = null, this._lastPosition = new R(), this._lastQuaternion = new ht(), this._lastTargetPosition = new R(), this._quat = new ht().setFromUnitVectors(e.up, new R(0, 1, 0)), this._quatInverse = this._quat.clone().invert(), this._spherical = new bs(), this._sphericalDelta = new bs(), this._scale = 1, this._panOffset = new R(), this._rotateStart = new O(), this._rotateEnd = new O(), this._rotateDelta = new O(), this._panStart = new O(), this._panEnd = new O(), this._panDelta = new O(), this._dollyStart = new O(), this._dollyEnd = new O(), this._dollyDelta = new O(), this._dollyDirection = new R(), this._mouse = new O(), this._performCursorZoom = !1, this._pointers = [], this._pointerPositions = {}, this._controlActive = !1, this._onPointerMove = Fa.bind(this), this._onPointerDown = ka.bind(this), this._onPointerUp = Va.bind(this), this._onContextMenu = qa.bind(this), this._onMouseWheel = Oa.bind(this), this._onKeyDown = Ga.bind(this), this._onTouchStart = Ha.bind(this), this._onTouchMove = za.bind(this), this._onMouseDown = Ua.bind(this), this._onMouseMove = Na.bind(this), this._interceptControlDown = ja.bind(this), this._interceptControlUp = Wa.bind(this), this.domElement !== null && this.connect(this.domElement), this.update();
   }
   connect(e) {
     super.connect(e), this.domElement.addEventListener("pointerdown", this._onPointerDown), this.domElement.addEventListener("pointercancel", this._onPointerUp), this.domElement.addEventListener("contextmenu", this._onContextMenu), this.domElement.addEventListener("wheel", this._onMouseWheel, { passive: !1 }), this.domElement.getRootNode().addEventListener("keydown", this._interceptControlDown, { passive: !0, capture: !0 }), this.domElement.style.touchAction = "none";
@@ -243,13 +243,13 @@ class Ia extends xo {
    * was called, or the initial state.
    */
   reset() {
-    this.target.copy(this.target0), this.object.position.copy(this.position0), this.object.zoom = this.zoom0, this.object.updateProjectionMatrix(), this.dispatchEvent(tn), this.update(), this.state = N.NONE;
+    this.target.copy(this.target0), this.object.position.copy(this.position0), this.object.zoom = this.zoom0, this.object.updateProjectionMatrix(), this.dispatchEvent(ln), this.update(), this.state = G.NONE;
   }
   update(e = null) {
     const t = this.object.position;
-    W.copy(t).sub(this.target), W.applyQuaternion(this._quat), this._spherical.setFromVector3(W), this.autoRotate && this.state === N.NONE && this._rotateLeft(this._getAutoRotationAngle(e)), this.enableDamping ? (this._spherical.theta += this._sphericalDelta.theta * this.dampingFactor, this._spherical.phi += this._sphericalDelta.phi * this.dampingFactor) : (this._spherical.theta += this._sphericalDelta.theta, this._spherical.phi += this._sphericalDelta.phi);
+    Y.copy(t).sub(this.target), Y.applyQuaternion(this._quat), this._spherical.setFromVector3(Y), this.autoRotate && this.state === G.NONE && this._rotateLeft(this._getAutoRotationAngle(e)), this.enableDamping ? (this._spherical.theta += this._sphericalDelta.theta * this.dampingFactor, this._spherical.phi += this._sphericalDelta.phi * this.dampingFactor) : (this._spherical.theta += this._sphericalDelta.theta, this._spherical.phi += this._sphericalDelta.phi);
     let i = this.minAzimuthAngle, s = this.maxAzimuthAngle;
-    isFinite(i) && isFinite(s) && (i < -Math.PI ? i += te : i > Math.PI && (i -= te), s < -Math.PI ? s += te : s > Math.PI && (s -= te), i <= s ? this._spherical.theta = Math.max(i, Math.min(s, this._spherical.theta)) : this._spherical.theta = this._spherical.theta > (i + s) / 2 ? Math.max(i, this._spherical.theta) : Math.min(s, this._spherical.theta)), this._spherical.phi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this._spherical.phi)), this._spherical.makeSafe(), this.enableDamping === !0 ? this.target.addScaledVector(this._panOffset, this.dampingFactor) : this.target.add(this._panOffset), this.target.sub(this.cursor), this.target.clampLength(this.minTargetRadius, this.maxTargetRadius), this.target.add(this.cursor);
+    isFinite(i) && isFinite(s) && (i < -Math.PI ? i += ie : i > Math.PI && (i -= ie), s < -Math.PI ? s += ie : s > Math.PI && (s -= ie), i <= s ? this._spherical.theta = Math.max(i, Math.min(s, this._spherical.theta)) : this._spherical.theta = this._spherical.theta > (i + s) / 2 ? Math.max(i, this._spherical.theta) : Math.min(s, this._spherical.theta)), this._spherical.phi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this._spherical.phi)), this._spherical.makeSafe(), this.enableDamping === !0 ? this.target.addScaledVector(this._panOffset, this.dampingFactor) : this.target.add(this._panOffset), this.target.sub(this.cursor), this.target.clampLength(this.minTargetRadius, this.maxTargetRadius), this.target.add(this.cursor);
     let n = !1;
     if (this.zoomToCursor && this._performCursorZoom || this.object.isOrthographicCamera)
       this._spherical.radius = this._clampDistance(this._spherical.radius);
@@ -257,31 +257,31 @@ class Ia extends xo {
       const r = this._spherical.radius;
       this._spherical.radius = this._clampDistance(this._spherical.radius * this._scale), n = r != this._spherical.radius;
     }
-    if (W.setFromSpherical(this._spherical), W.applyQuaternion(this._quatInverse), t.copy(this.target).add(W), this.object.lookAt(this.target), this.enableDamping === !0 ? (this._sphericalDelta.theta *= 1 - this.dampingFactor, this._sphericalDelta.phi *= 1 - this.dampingFactor, this._panOffset.multiplyScalar(1 - this.dampingFactor)) : (this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0)), this.zoomToCursor && this._performCursorZoom) {
+    if (Y.setFromSpherical(this._spherical), Y.applyQuaternion(this._quatInverse), t.copy(this.target).add(Y), this.object.lookAt(this.target), this.enableDamping === !0 ? (this._sphericalDelta.theta *= 1 - this.dampingFactor, this._sphericalDelta.phi *= 1 - this.dampingFactor, this._panOffset.multiplyScalar(1 - this.dampingFactor)) : (this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0)), this.zoomToCursor && this._performCursorZoom) {
       let r = null;
       if (this.object.isPerspectiveCamera) {
-        const o = W.length();
+        const o = Y.length();
         r = this._clampDistance(o * this._scale);
         const a = o - r;
         this.object.position.addScaledVector(this._dollyDirection, a), this.object.updateMatrixWorld(), n = !!a;
       } else if (this.object.isOrthographicCamera) {
-        const o = new _(this._mouse.x, this._mouse.y, 0);
+        const o = new R(this._mouse.x, this._mouse.y, 0);
         o.unproject(this.object);
         const a = this.object.zoom;
         this.object.zoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.object.zoom / this._scale)), this.object.updateProjectionMatrix(), n = a !== this.object.zoom;
-        const l = new _(this._mouse.x, this._mouse.y, 0);
-        l.unproject(this.object), this.object.position.sub(l).add(o), this.object.updateMatrixWorld(), r = W.length();
+        const l = new R(this._mouse.x, this._mouse.y, 0);
+        l.unproject(this.object), this.object.position.sub(l).add(o), this.object.updateMatrixWorld(), r = Y.length();
       } else
         console.warn("WARNING: OrbitControls.js encountered an unknown camera type - zoom to cursor disabled."), this.zoomToCursor = !1;
-      r !== null && (this.screenSpacePanning ? this.target.set(0, 0, -1).transformDirection(this.object.matrix).multiplyScalar(r).add(this.object.position) : (Ft.origin.copy(this.object.position), Ft.direction.set(0, 0, -1).transformDirection(this.object.matrix), Math.abs(this.object.up.dot(Ft.direction)) < Ma ? this.object.lookAt(this.target) : (sn.setFromNormalAndCoplanarPoint(this.object.up, this.target), Ft.intersectPlane(sn, this.target))));
+      r !== null && (this.screenSpacePanning ? this.target.set(0, 0, -1).transformDirection(this.object.matrix).multiplyScalar(r).add(this.object.position) : (Ht.origin.copy(this.object.position), Ht.direction.set(0, 0, -1).transformDirection(this.object.matrix), Math.abs(this.object.up.dot(Ht.direction)) < Qa ? this.object.lookAt(this.target) : (cn.setFromNormalAndCoplanarPoint(this.object.up, this.target), Ht.intersectPlane(cn, this.target))));
     } else if (this.object.isOrthographicCamera) {
       const r = this.object.zoom;
       this.object.zoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.object.zoom / this._scale)), r !== this.object.zoom && (this.object.updateProjectionMatrix(), n = !0);
     }
-    return this._scale = 1, this._performCursorZoom = !1, n || this._lastPosition.distanceToSquared(this.object.position) > Ri || 8 * (1 - this._lastQuaternion.dot(this.object.quaternion)) > Ri || this._lastTargetPosition.distanceToSquared(this.target) > Ri ? (this.dispatchEvent(tn), this._lastPosition.copy(this.object.position), this._lastQuaternion.copy(this.object.quaternion), this._lastTargetPosition.copy(this.target), !0) : !1;
+    return this._scale = 1, this._performCursorZoom = !1, n || this._lastPosition.distanceToSquared(this.object.position) > ki || 8 * (1 - this._lastQuaternion.dot(this.object.quaternion)) > ki || this._lastTargetPosition.distanceToSquared(this.target) > ki ? (this.dispatchEvent(ln), this._lastPosition.copy(this.object.position), this._lastQuaternion.copy(this.object.quaternion), this._lastTargetPosition.copy(this.target), !0) : !1;
   }
   _getAutoRotationAngle(e) {
-    return e !== null ? te / 60 * this.autoRotateSpeed * e : te / 60 / 60 * this.autoRotateSpeed;
+    return e !== null ? ie / 60 * this.autoRotateSpeed * e : ie / 60 / 60 * this.autoRotateSpeed;
   }
   _getZoomScale(e) {
     const t = Math.abs(e * 0.01);
@@ -294,18 +294,18 @@ class Ia extends xo {
     this._sphericalDelta.phi -= e;
   }
   _panLeft(e, t) {
-    W.setFromMatrixColumn(t, 0), W.multiplyScalar(-e), this._panOffset.add(W);
+    Y.setFromMatrixColumn(t, 0), Y.multiplyScalar(-e), this._panOffset.add(Y);
   }
   _panUp(e, t) {
-    this.screenSpacePanning === !0 ? W.setFromMatrixColumn(t, 1) : (W.setFromMatrixColumn(t, 0), W.crossVectors(this.object.up, W)), W.multiplyScalar(e), this._panOffset.add(W);
+    this.screenSpacePanning === !0 ? Y.setFromMatrixColumn(t, 1) : (Y.setFromMatrixColumn(t, 0), Y.crossVectors(this.object.up, Y)), Y.multiplyScalar(e), this._panOffset.add(Y);
   }
   // deltaX and deltaY are in pixels; right and down are positive
   _pan(e, t) {
     const i = this.domElement;
     if (this.object.isPerspectiveCamera) {
       const s = this.object.position;
-      W.copy(s).sub(this.target);
-      let n = W.length();
+      Y.copy(s).sub(this.target);
+      let n = Y.length();
       n *= Math.tan(this.object.fov / 2 * Math.PI / 180), this._panLeft(2 * e * n / i.clientHeight, this.object.matrix), this._panUp(2 * t * n / i.clientHeight, this.object.matrix);
     } else this.object.isOrthographicCamera ? (this._panLeft(e * (this.object.right - this.object.left) / this.object.zoom / i.clientWidth, this.object.matrix), this._panUp(t * (this.object.top - this.object.bottom) / this.object.zoom / i.clientHeight, this.object.matrix)) : (console.warn("WARNING: OrbitControls.js encountered an unknown camera type - pan disabled."), this.enablePan = !1);
   }
@@ -340,7 +340,7 @@ class Ia extends xo {
   _handleMouseMoveRotate(e) {
     this._rotateEnd.set(e.clientX, e.clientY), this._rotateDelta.subVectors(this._rotateEnd, this._rotateStart).multiplyScalar(this.rotateSpeed);
     const t = this.domElement;
-    this._rotateLeft(te * this._rotateDelta.x / t.clientHeight), this._rotateUp(te * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd), this.update();
+    this._rotateLeft(ie * this._rotateDelta.x / t.clientHeight), this._rotateUp(ie * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd), this.update();
   }
   _handleMouseMoveDolly(e) {
     this._dollyEnd.set(e.clientX, e.clientY), this._dollyDelta.subVectors(this._dollyEnd, this._dollyStart), this._dollyDelta.y > 0 ? this._dollyOut(this._getZoomScale(this._dollyDelta.y)) : this._dollyDelta.y < 0 && this._dollyIn(this._getZoomScale(this._dollyDelta.y)), this._dollyStart.copy(this._dollyEnd), this.update();
@@ -355,16 +355,16 @@ class Ia extends xo {
     let t = !1;
     switch (e.code) {
       case this.keys.UP:
-        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(te * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, this.keyPanSpeed), t = !0;
+        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(ie * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, this.keyPanSpeed), t = !0;
         break;
       case this.keys.BOTTOM:
-        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(-te * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, -this.keyPanSpeed), t = !0;
+        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(-ie * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, -this.keyPanSpeed), t = !0;
         break;
       case this.keys.LEFT:
-        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(te * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(this.keyPanSpeed, 0), t = !0;
+        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(ie * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(this.keyPanSpeed, 0), t = !0;
         break;
       case this.keys.RIGHT:
-        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(-te * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(-this.keyPanSpeed, 0), t = !0;
+        e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(-ie * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(-this.keyPanSpeed, 0), t = !0;
         break;
     }
     t && (e.preventDefault(), this.update());
@@ -404,7 +404,7 @@ class Ia extends xo {
     }
     this._rotateDelta.subVectors(this._rotateEnd, this._rotateStart).multiplyScalar(this.rotateSpeed);
     const t = this.domElement;
-    this._rotateLeft(te * this._rotateDelta.x / t.clientHeight), this._rotateUp(te * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd);
+    this._rotateLeft(ie * this._rotateDelta.x / t.clientHeight), this._rotateUp(ie * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd);
   }
   _handleTouchMovePan(e) {
     if (this._pointers.length === 1)
@@ -446,7 +446,7 @@ class Ia extends xo {
   }
   _trackPointer(e) {
     let t = this._pointerPositions[e.pointerId];
-    t === void 0 && (t = new V(), this._pointerPositions[e.pointerId] = t), t.set(e.pageX, e.pageY);
+    t === void 0 && (t = new O(), this._pointerPositions[e.pointerId] = t), t.set(e.pageX, e.pageY);
   }
   _getSecondPointerPosition(e) {
     const t = e.pointerId === this._pointers[0] ? this._pointers[1] : this._pointers[0];
@@ -470,16 +470,16 @@ class Ia extends xo {
     return e.ctrlKey && !this._controlActive && (i.deltaY *= 10), i;
   }
 }
-function Ba(c) {
+function ka(c) {
   this.enabled !== !1 && (this._pointers.length === 0 && (this.domElement.setPointerCapture(c.pointerId), this.domElement.addEventListener("pointermove", this._onPointerMove), this.domElement.addEventListener("pointerup", this._onPointerUp)), !this._isTrackingPointer(c) && (this._addPointer(c), c.pointerType === "touch" ? this._onTouchStart(c) : this._onMouseDown(c)));
 }
-function xa(c) {
+function Fa(c) {
   this.enabled !== !1 && (c.pointerType === "touch" ? this._onTouchMove(c) : this._onMouseMove(c));
 }
-function Ta(c) {
+function Va(c) {
   switch (this._removePointer(c), this._pointers.length) {
     case 0:
-      this.domElement.releasePointerCapture(c.pointerId), this.domElement.removeEventListener("pointermove", this._onPointerMove), this.domElement.removeEventListener("pointerup", this._onPointerUp), this.dispatchEvent(Pr), this.state = N.NONE;
+      this.domElement.releasePointerCapture(c.pointerId), this.domElement.removeEventListener("pointermove", this._onPointerMove), this.domElement.removeEventListener("pointerup", this._onPointerUp), this.dispatchEvent(Or), this.state = G.NONE;
       break;
     case 1:
       const e = this._pointers[0], t = this._pointerPositions[e];
@@ -487,7 +487,7 @@ function Ta(c) {
       break;
   }
 }
-function _a(c) {
+function Ua(c) {
   let e;
   switch (c.button) {
     case 0:
@@ -503,122 +503,122 @@ function _a(c) {
       e = -1;
   }
   switch (e) {
-    case it.DOLLY:
+    case at.DOLLY:
       if (this.enableZoom === !1) return;
-      this._handleMouseDownDolly(c), this.state = N.DOLLY;
+      this._handleMouseDownDolly(c), this.state = G.DOLLY;
       break;
-    case it.ROTATE:
+    case at.ROTATE:
       if (c.ctrlKey || c.metaKey || c.shiftKey) {
         if (this.enablePan === !1) return;
-        this._handleMouseDownPan(c), this.state = N.PAN;
+        this._handleMouseDownPan(c), this.state = G.PAN;
       } else {
         if (this.enableRotate === !1) return;
-        this._handleMouseDownRotate(c), this.state = N.ROTATE;
+        this._handleMouseDownRotate(c), this.state = G.ROTATE;
       }
       break;
-    case it.PAN:
+    case at.PAN:
       if (c.ctrlKey || c.metaKey || c.shiftKey) {
         if (this.enableRotate === !1) return;
-        this._handleMouseDownRotate(c), this.state = N.ROTATE;
+        this._handleMouseDownRotate(c), this.state = G.ROTATE;
       } else {
         if (this.enablePan === !1) return;
-        this._handleMouseDownPan(c), this.state = N.PAN;
+        this._handleMouseDownPan(c), this.state = G.PAN;
       }
       break;
     default:
-      this.state = N.NONE;
+      this.state = G.NONE;
   }
-  this.state !== N.NONE && this.dispatchEvent(Ds);
+  this.state !== G.NONE && this.dispatchEvent(Ns);
 }
-function Ra(c) {
+function Na(c) {
   switch (this.state) {
-    case N.ROTATE:
+    case G.ROTATE:
       if (this.enableRotate === !1) return;
       this._handleMouseMoveRotate(c);
       break;
-    case N.DOLLY:
+    case G.DOLLY:
       if (this.enableZoom === !1) return;
       this._handleMouseMoveDolly(c);
       break;
-    case N.PAN:
+    case G.PAN:
       if (this.enablePan === !1) return;
       this._handleMouseMovePan(c);
       break;
   }
 }
-function Qa(c) {
-  this.enabled === !1 || this.enableZoom === !1 || this.state !== N.NONE || (c.preventDefault(), this.dispatchEvent(Ds), this._handleMouseWheel(this._customWheelEvent(c)), this.dispatchEvent(Pr));
+function Oa(c) {
+  this.enabled === !1 || this.enableZoom === !1 || this.state !== G.NONE || (c.preventDefault(), this.dispatchEvent(Ns), this._handleMouseWheel(this._customWheelEvent(c)), this.dispatchEvent(Or));
 }
-function Da(c) {
+function Ga(c) {
   this.enabled !== !1 && this._handleKeyDown(c);
 }
-function Pa(c) {
+function Ha(c) {
   switch (this._trackPointer(c), this._pointers.length) {
     case 1:
       switch (this.touches.ONE) {
-        case Ze.ROTATE:
+        case nt.ROTATE:
           if (this.enableRotate === !1) return;
-          this._handleTouchStartRotate(c), this.state = N.TOUCH_ROTATE;
+          this._handleTouchStartRotate(c), this.state = G.TOUCH_ROTATE;
           break;
-        case Ze.PAN:
+        case nt.PAN:
           if (this.enablePan === !1) return;
-          this._handleTouchStartPan(c), this.state = N.TOUCH_PAN;
+          this._handleTouchStartPan(c), this.state = G.TOUCH_PAN;
           break;
         default:
-          this.state = N.NONE;
+          this.state = G.NONE;
       }
       break;
     case 2:
       switch (this.touches.TWO) {
-        case Ze.DOLLY_PAN:
+        case nt.DOLLY_PAN:
           if (this.enableZoom === !1 && this.enablePan === !1) return;
-          this._handleTouchStartDollyPan(c), this.state = N.TOUCH_DOLLY_PAN;
+          this._handleTouchStartDollyPan(c), this.state = G.TOUCH_DOLLY_PAN;
           break;
-        case Ze.DOLLY_ROTATE:
+        case nt.DOLLY_ROTATE:
           if (this.enableZoom === !1 && this.enableRotate === !1) return;
-          this._handleTouchStartDollyRotate(c), this.state = N.TOUCH_DOLLY_ROTATE;
+          this._handleTouchStartDollyRotate(c), this.state = G.TOUCH_DOLLY_ROTATE;
           break;
         default:
-          this.state = N.NONE;
+          this.state = G.NONE;
       }
       break;
     default:
-      this.state = N.NONE;
+      this.state = G.NONE;
   }
-  this.state !== N.NONE && this.dispatchEvent(Ds);
+  this.state !== G.NONE && this.dispatchEvent(Ns);
 }
-function La(c) {
+function za(c) {
   switch (this._trackPointer(c), this.state) {
-    case N.TOUCH_ROTATE:
+    case G.TOUCH_ROTATE:
       if (this.enableRotate === !1) return;
       this._handleTouchMoveRotate(c), this.update();
       break;
-    case N.TOUCH_PAN:
+    case G.TOUCH_PAN:
       if (this.enablePan === !1) return;
       this._handleTouchMovePan(c), this.update();
       break;
-    case N.TOUCH_DOLLY_PAN:
+    case G.TOUCH_DOLLY_PAN:
       if (this.enableZoom === !1 && this.enablePan === !1) return;
       this._handleTouchMoveDollyPan(c), this.update();
       break;
-    case N.TOUCH_DOLLY_ROTATE:
+    case G.TOUCH_DOLLY_ROTATE:
       if (this.enableZoom === !1 && this.enableRotate === !1) return;
       this._handleTouchMoveDollyRotate(c), this.update();
       break;
     default:
-      this.state = N.NONE;
+      this.state = G.NONE;
   }
 }
-function ka(c) {
+function qa(c) {
   this.enabled !== !1 && c.preventDefault();
 }
-function Fa(c) {
+function ja(c) {
   c.key === "Control" && (this._controlActive = !0, this.domElement.getRootNode().addEventListener("keyup", this._interceptControlUp, { passive: !0, capture: !0 }));
 }
-function Ua(c) {
+function Wa(c) {
   c.key === "Control" && (this._controlActive = !1, this.domElement.getRootNode().removeEventListener("keyup", this._interceptControlUp, { passive: !0, capture: !0 }));
 }
-class Va extends Le {
+class Ya extends ke {
   /**
    * Creates a new Camera instance
    * 
@@ -628,7 +628,7 @@ class Va extends Le {
     super(), this.config = e, this.camera = null, this.controls = null, this.focusAnimation = null, this.init();
   }
   init() {
-    this.camera = new m.PerspectiveCamera(
+    this.camera = new f.PerspectiveCamera(
       this.config.fov || 65,
       window.innerWidth / window.innerHeight,
       this.config.near || 0.05,
@@ -639,7 +639,7 @@ class Va extends Le {
   }
   initControls(e) {
     if (!this.controls) {
-      this.controls = new Ia(this.camera, e);
+      this.controls = new La(this.camera, e);
       const t = this.config.desktop || {};
       this.controls.enableDamping = t.enableDamping ?? !0, this.controls.dampingFactor = t.dampingFactor ?? 0.08, this.controls.maxDistance = t.maxDistance ?? 150, this.controls.minDistance = t.minDistance ?? 0.5, this.controls.addEventListener("change", () => {
         this.emit("change");
@@ -661,10 +661,10 @@ class Va extends Le {
   setOrthographic(e = window.innerWidth, t = window.innerHeight) {
     if (!this.camera || this.camera.isOrthographicCamera)
       return this.camera;
-    const i = e / t, s = this.controls?.target || new m.Vector3(), n = Math.max(this.camera.position.distanceTo(s), 1e-3), r = this.camera.fov || this.config.fov || 65, o = Math.max(
-      Math.tan(m.MathUtils.degToRad(r / 2)) * n,
+    const i = e / t, s = this.controls?.target || new f.Vector3(), n = Math.max(this.camera.position.distanceTo(s), 1e-3), r = this.camera.fov || this.config.fov || 65, o = Math.max(
+      Math.tan(f.MathUtils.degToRad(r / 2)) * n,
       1e-3
-    ), a = new m.OrthographicCamera(
+    ), a = new f.OrthographicCamera(
       -o * i,
       o * i,
       o,
@@ -681,7 +681,7 @@ class Va extends Le {
   setPerspective(e = window.innerWidth, t = window.innerHeight) {
     if (!this.camera || this.camera.isPerspectiveCamera)
       return this.camera;
-    const i = new m.PerspectiveCamera(
+    const i = new f.PerspectiveCamera(
       this.config.fov || 65,
       e / t,
       this.camera.near || this.config.near || 0.05,
@@ -761,8 +761,8 @@ class Va extends Le {
    * @since 1.0.0
    */
   frameObject(e, t) {
-    const i = t && t.isVector3 ? t.clone() : new m.Vector3(t || 1, t || 1, t || 1), s = Math.max(i.x, 1e-3), n = Math.max(i.y, 1e-3), r = Math.max(i.z, 1e-3), o = m.MathUtils.degToRad(this.camera.fov), a = 2 * Math.atan(Math.tan(o / 2) * this.camera.aspect), l = n * 0.5 / Math.tan(o / 2), h = s * 0.5 / Math.tan(a / 2), A = Math.max(l, h) * 1.2 + r * 0.5, u = new m.Vector3(0.7, 0.5, 0.7).normalize(), p = e.clone().add(u.multiplyScalar(A));
-    this.camera.position.copy(p), this.camera.lookAt(e), this.controls && (this.controls.target.copy(e), this.controls.maxDistance = Math.max(this.controls.maxDistance, A * 4), this.controls.minDistance = Math.min(this.controls.minDistance, Math.max(A * 0.02, 0.05)), this.controls.update());
+    const i = t && t.isVector3 ? t.clone() : new f.Vector3(t || 1, t || 1, t || 1), s = Math.max(i.x, 1e-3), n = Math.max(i.y, 1e-3), r = Math.max(i.z, 1e-3), o = f.MathUtils.degToRad(this.camera.fov), a = 2 * Math.atan(Math.tan(o / 2) * this.camera.aspect), l = n * 0.5 / Math.tan(o / 2), h = s * 0.5 / Math.tan(a / 2), u = Math.max(l, h) * 1.2 + r * 0.5, A = new f.Vector3(0.7, 0.5, 0.7).normalize(), p = e.clone().add(A.multiplyScalar(u));
+    this.camera.position.copy(p), this.camera.lookAt(e), this.controls && (this.controls.target.copy(e), this.controls.maxDistance = Math.max(this.controls.maxDistance, u * 4), this.controls.minDistance = Math.min(this.controls.minDistance, Math.max(u * 0.02, 0.05)), this.controls.update());
   }
   /**
    * Smoothly focus the camera on a target point
@@ -795,8 +795,8 @@ class Va extends Le {
     };
     this.controls.addEventListener("start", l, { once: !0 });
     const h = () => {
-      const d = performance.now() - a, A = Math.min(d / o, 1), u = 1 - Math.pow(1 - A, 3);
-      this.controls.target.lerpVectors(i, e, u), this.camera.position.lerpVectors(s, r, u), A < 1 ? this.focusAnimation = requestAnimationFrame(h) : (this.focusAnimation = null, this.controls.removeEventListener("start", l), this.emit("focus-complete", { target: e, position: r }));
+      const d = performance.now() - a, u = Math.min(d / o, 1), A = 1 - Math.pow(1 - u, 3);
+      this.controls.target.lerpVectors(i, e, A), this.camera.position.lerpVectors(s, r, A), u < 1 ? this.focusAnimation = requestAnimationFrame(h) : (this.focusAnimation = null, this.controls.removeEventListener("start", l), this.emit("focus-complete", { target: e, position: r }));
     };
     this.focusAnimation = requestAnimationFrame(h), this.emit("focus-start", { target: e, startPosition: s, newPosition: r });
   }
@@ -819,7 +819,7 @@ class Va extends Le {
     this.focusAnimation && (cancelAnimationFrame(this.focusAnimation), this.focusAnimation = null), this.controls && this.controls.dispose(), this.removeAllListeners();
   }
 }
-function Na(c) {
+function Ka(c) {
   let e = 0;
   for (const i in c.attributes) {
     const s = c.getAttribute(i);
@@ -828,10 +828,10 @@ function Na(c) {
   const t = c.getIndex();
   return e += t ? t.count * t.itemSize * t.array.BYTES_PER_ELEMENT : 0, e;
 }
-function nn(c, e) {
-  if (e === To)
+function hn(c, e) {
+  if (e === Vo)
     return console.warn("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Geometry already defined as triangles."), c;
-  if (e === ds || e === Cr) {
+  if (e === ys || e === Br) {
     let t = c.getIndex();
     if (t === null) {
       const r = [], o = c.getAttribute("position");
@@ -843,7 +843,7 @@ function nn(c, e) {
         return console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Undefined position attribute. Processing not possible."), c;
     }
     const i = t.count - 2, s = [];
-    if (e === ds)
+    if (e === ys)
       for (let r = 1; r <= i; r++)
         s.push(t.getX(0)), s.push(t.getX(r)), s.push(t.getX(r + 1));
     else
@@ -855,7 +855,7 @@ function nn(c, e) {
   } else
     return console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unknown draw mode:", e), c;
 }
-class qe extends _s {
+class Ye extends Fs {
   /**
    * Constructs a new glTF loader.
    *
@@ -863,39 +863,39 @@ class qe extends _s {
    */
   constructor(e) {
     super(e), this.dracoLoader = null, this.ktx2Loader = null, this.meshoptDecoder = null, this.pluginCallbacks = [], this.register(function(t) {
-      return new qa(t);
-    }), this.register(function(t) {
-      return new ja(t);
+      return new el(t);
     }), this.register(function(t) {
       return new tl(t);
     }), this.register(function(t) {
-      return new il(t);
+      return new hl(t);
+    }), this.register(function(t) {
+      return new dl(t);
+    }), this.register(function(t) {
+      return new ul(t);
     }), this.register(function(t) {
       return new sl(t);
-    }), this.register(function(t) {
-      return new Ya(t);
-    }), this.register(function(t) {
-      return new Ka(t);
-    }), this.register(function(t) {
-      return new Ja(t);
-    }), this.register(function(t) {
-      return new Xa(t);
-    }), this.register(function(t) {
-      return new za(t);
-    }), this.register(function(t) {
-      return new $a(t);
-    }), this.register(function(t) {
-      return new Wa(t);
-    }), this.register(function(t) {
-      return new el(t);
-    }), this.register(function(t) {
-      return new Za(t);
-    }), this.register(function(t) {
-      return new Ga(t);
     }), this.register(function(t) {
       return new nl(t);
     }), this.register(function(t) {
       return new rl(t);
+    }), this.register(function(t) {
+      return new ol(t);
+    }), this.register(function(t) {
+      return new Za(t);
+    }), this.register(function(t) {
+      return new al(t);
+    }), this.register(function(t) {
+      return new il(t);
+    }), this.register(function(t) {
+      return new cl(t);
+    }), this.register(function(t) {
+      return new ll(t);
+    }), this.register(function(t) {
+      return new Ja(t);
+    }), this.register(function(t) {
+      return new Al(t);
+    }), this.register(function(t) {
+      return new pl(t);
     });
   }
   /**
@@ -913,14 +913,14 @@ class qe extends _s {
     if (this.resourcePath !== "")
       r = this.resourcePath;
     else if (this.path !== "") {
-      const l = Mt.extractUrlBase(e);
-      r = Mt.resolveURL(l, this.path);
+      const l = _t.extractUrlBase(e);
+      r = _t.resolveURL(l, this.path);
     } else
-      r = Mt.extractUrlBase(e);
+      r = _t.extractUrlBase(e);
     this.manager.itemStart(e);
     const o = function(l) {
       s ? s(l) : console.error(l), n.manager.itemError(e), n.manager.itemEnd(e);
-    }, a = new Pe(this.manager);
+    }, a = new Le(this.manager);
     a.setPath(this.path), a.setResponseType("arraybuffer"), a.setRequestHeader(this.requestHeader), a.setWithCredentials(this.withCredentials), a.load(e, function(l) {
       try {
         n.parse(l, r, function(h) {
@@ -995,14 +995,14 @@ class qe extends _s {
     if (typeof e == "string")
       n = JSON.parse(e);
     else if (e instanceof ArrayBuffer)
-      if (a.decode(new Uint8Array(e, 0, 4)) === Lr) {
+      if (a.decode(new Uint8Array(e, 0, 4)) === Gr) {
         try {
-          r[k.KHR_BINARY_GLTF] = new ol(e);
+          r[V.KHR_BINARY_GLTF] = new fl(e);
         } catch (d) {
           s && s(d);
           return;
         }
-        n = JSON.parse(r[k.KHR_BINARY_GLTF].content);
+        n = JSON.parse(r[V.KHR_BINARY_GLTF].content);
       } else
         n = JSON.parse(a.decode(e));
     else
@@ -1011,7 +1011,7 @@ class qe extends _s {
       s && s(new Error("THREE.GLTFLoader: Unsupported asset. glTF versions >=2.0 are supported."));
       return;
     }
-    const l = new yl(n, {
+    const l = new xl(n, {
       path: t || this.resourcePath || "",
       crossOrigin: this.crossOrigin,
       requestHeader: this.requestHeader,
@@ -1026,22 +1026,22 @@ class qe extends _s {
     }
     if (n.extensionsUsed)
       for (let h = 0; h < n.extensionsUsed.length; ++h) {
-        const d = n.extensionsUsed[h], A = n.extensionsRequired || [];
+        const d = n.extensionsUsed[h], u = n.extensionsRequired || [];
         switch (d) {
-          case k.KHR_MATERIALS_UNLIT:
-            r[d] = new Ha();
+          case V.KHR_MATERIALS_UNLIT:
+            r[d] = new $a();
             break;
-          case k.KHR_DRACO_MESH_COMPRESSION:
-            r[d] = new al(n, this.dracoLoader);
+          case V.KHR_DRACO_MESH_COMPRESSION:
+            r[d] = new ml(n, this.dracoLoader);
             break;
-          case k.KHR_TEXTURE_TRANSFORM:
-            r[d] = new ll();
+          case V.KHR_TEXTURE_TRANSFORM:
+            r[d] = new gl();
             break;
-          case k.KHR_MESH_QUANTIZATION:
-            r[d] = new cl();
+          case V.KHR_MESH_QUANTIZATION:
+            r[d] = new bl();
             break;
           default:
-            A.indexOf(d) >= 0 && o[d] === void 0 && console.warn('THREE.GLTFLoader: Unknown extension "' + d + '".');
+            u.indexOf(d) >= 0 && o[d] === void 0 && console.warn('THREE.GLTFLoader: Unknown extension "' + d + '".');
         }
       }
     l.setExtensions(r), l.setPlugins(o), l.parse(i, s);
@@ -1061,7 +1061,7 @@ class qe extends _s {
     });
   }
 }
-function Oa() {
+function Xa() {
   let c = {};
   return {
     get: function(e) {
@@ -1078,7 +1078,7 @@ function Oa() {
     }
   };
 }
-const k = {
+const V = {
   KHR_BINARY_GLTF: "KHR_binary_glTF",
   KHR_DRACO_MESH_COMPRESSION: "KHR_draco_mesh_compression",
   KHR_LIGHTS_PUNCTUAL: "KHR_lights_punctual",
@@ -1102,9 +1102,9 @@ const k = {
   EXT_MESHOPT_COMPRESSION: "EXT_meshopt_compression",
   EXT_MESH_GPU_INSTANCING: "EXT_mesh_gpu_instancing"
 };
-class Ga {
+class Ja {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_LIGHTS_PUNCTUAL, this.cache = { refs: {}, uses: {} };
+    this.parser = e, this.name = V.KHR_LIGHTS_PUNCTUAL, this.cache = { refs: {}, uses: {} };
   }
   _markDefs() {
     const e = this.parser, t = this.parser.json.nodes || [];
@@ -1119,23 +1119,23 @@ class Ga {
     if (s) return s;
     const n = t.json, a = ((n.extensions && n.extensions[this.name] || {}).lights || [])[e];
     let l;
-    const h = new Me(16777215);
+    const h = new Ie(16777215);
     a.color !== void 0 && h.setRGB(a.color[0], a.color[1], a.color[2], ue);
     const d = a.range !== void 0 ? a.range : 0;
     switch (a.type) {
       case "directional":
-        l = new Qo(h), l.target.position.set(0, 0, -1), l.add(l.target);
+        l = new Oo(h), l.target.position.set(0, 0, -1), l.add(l.target);
         break;
       case "point":
-        l = new Ro(h), l.distance = d;
+        l = new No(h), l.distance = d;
         break;
       case "spot":
-        l = new _o(h), l.distance = d, a.spot = a.spot || {}, a.spot.innerConeAngle = a.spot.innerConeAngle !== void 0 ? a.spot.innerConeAngle : 0, a.spot.outerConeAngle = a.spot.outerConeAngle !== void 0 ? a.spot.outerConeAngle : Math.PI / 4, l.angle = a.spot.outerConeAngle, l.penumbra = 1 - a.spot.innerConeAngle / a.spot.outerConeAngle, l.target.position.set(0, 0, -1), l.add(l.target);
+        l = new Uo(h), l.distance = d, a.spot = a.spot || {}, a.spot.innerConeAngle = a.spot.innerConeAngle !== void 0 ? a.spot.innerConeAngle : 0, a.spot.outerConeAngle = a.spot.outerConeAngle !== void 0 ? a.spot.outerConeAngle : Math.PI / 4, l.angle = a.spot.outerConeAngle, l.penumbra = 1 - a.spot.innerConeAngle / a.spot.outerConeAngle, l.target.position.set(0, 0, -1), l.add(l.target);
         break;
       default:
         throw new Error("THREE.GLTFLoader: Unexpected light type: " + a.type);
     }
-    return l.position.set(0, 0, 0), Ee(l, a), a.intensity !== void 0 && (l.intensity = a.intensity), l.name = t.createUniqueName(a.name || "light_" + e), s = Promise.resolve(l), t.cache.add(i, s), s;
+    return l.position.set(0, 0, 0), ve(l, a), a.intensity !== void 0 && (l.intensity = a.intensity), l.name = t.createUniqueName(a.name || "light_" + e), s = Promise.resolve(l), t.cache.add(i, s), s;
   }
   getDependency(e, t) {
     if (e === "light")
@@ -1148,30 +1148,30 @@ class Ga {
     });
   }
 }
-class Ha {
+class $a {
   constructor() {
-    this.name = k.KHR_MATERIALS_UNLIT;
+    this.name = V.KHR_MATERIALS_UNLIT;
   }
   getMaterialType() {
-    return Ve;
+    return Ge;
   }
   extendParams(e, t, i) {
     const s = [];
-    e.color = new Me(1, 1, 1), e.opacity = 1;
+    e.color = new Ie(1, 1, 1), e.opacity = 1;
     const n = t.pbrMetallicRoughness;
     if (n) {
       if (Array.isArray(n.baseColorFactor)) {
         const r = n.baseColorFactor;
         e.color.setRGB(r[0], r[1], r[2], ue), e.opacity = r[3];
       }
-      n.baseColorTexture !== void 0 && s.push(i.assignTexture(e, "map", n.baseColorTexture, Se));
+      n.baseColorTexture !== void 0 && s.push(i.assignTexture(e, "map", n.baseColorTexture, Me));
     }
     return Promise.all(s);
   }
 }
-class za {
+class Za {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_EMISSIVE_STRENGTH;
+    this.parser = e, this.name = V.KHR_MATERIALS_EMISSIVE_STRENGTH;
   }
   extendMaterialParams(e, t) {
     const s = this.parser.json.materials[e];
@@ -1181,9 +1181,9 @@ class za {
     return n !== void 0 && (t.emissiveIntensity = n), Promise.resolve();
   }
 }
-class qa {
+class el {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_CLEARCOAT;
+    this.parser = e, this.name = V.KHR_MATERIALS_CLEARCOAT;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1196,14 +1196,14 @@ class qa {
     const n = [], r = s.extensions[this.name];
     if (r.clearcoatFactor !== void 0 && (t.clearcoat = r.clearcoatFactor), r.clearcoatTexture !== void 0 && n.push(i.assignTexture(t, "clearcoatMap", r.clearcoatTexture)), r.clearcoatRoughnessFactor !== void 0 && (t.clearcoatRoughness = r.clearcoatRoughnessFactor), r.clearcoatRoughnessTexture !== void 0 && n.push(i.assignTexture(t, "clearcoatRoughnessMap", r.clearcoatRoughnessTexture)), r.clearcoatNormalTexture !== void 0 && (n.push(i.assignTexture(t, "clearcoatNormalMap", r.clearcoatNormalTexture)), r.clearcoatNormalTexture.scale !== void 0)) {
       const o = r.clearcoatNormalTexture.scale;
-      t.clearcoatNormalScale = new V(o, o);
+      t.clearcoatNormalScale = new O(o, o);
     }
     return Promise.all(n);
   }
 }
-class ja {
+class tl {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_DISPERSION;
+    this.parser = e, this.name = V.KHR_MATERIALS_DISPERSION;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1217,9 +1217,9 @@ class ja {
     return t.dispersion = n.dispersion !== void 0 ? n.dispersion : 0, Promise.resolve();
   }
 }
-class Wa {
+class il {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_IRIDESCENCE;
+    this.parser = e, this.name = V.KHR_MATERIALS_IRIDESCENCE;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1233,9 +1233,9 @@ class Wa {
     return r.iridescenceFactor !== void 0 && (t.iridescence = r.iridescenceFactor), r.iridescenceTexture !== void 0 && n.push(i.assignTexture(t, "iridescenceMap", r.iridescenceTexture)), r.iridescenceIor !== void 0 && (t.iridescenceIOR = r.iridescenceIor), t.iridescenceThicknessRange === void 0 && (t.iridescenceThicknessRange = [100, 400]), r.iridescenceThicknessMinimum !== void 0 && (t.iridescenceThicknessRange[0] = r.iridescenceThicknessMinimum), r.iridescenceThicknessMaximum !== void 0 && (t.iridescenceThicknessRange[1] = r.iridescenceThicknessMaximum), r.iridescenceThicknessTexture !== void 0 && n.push(i.assignTexture(t, "iridescenceThicknessMap", r.iridescenceThicknessTexture)), Promise.all(n);
   }
 }
-class Ya {
+class sl {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_SHEEN;
+    this.parser = e, this.name = V.KHR_MATERIALS_SHEEN;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1246,18 +1246,18 @@ class Ya {
     if (!s.extensions || !s.extensions[this.name])
       return Promise.resolve();
     const n = [];
-    t.sheenColor = new Me(0, 0, 0), t.sheenRoughness = 0, t.sheen = 1;
+    t.sheenColor = new Ie(0, 0, 0), t.sheenRoughness = 0, t.sheen = 1;
     const r = s.extensions[this.name];
     if (r.sheenColorFactor !== void 0) {
       const o = r.sheenColorFactor;
       t.sheenColor.setRGB(o[0], o[1], o[2], ue);
     }
-    return r.sheenRoughnessFactor !== void 0 && (t.sheenRoughness = r.sheenRoughnessFactor), r.sheenColorTexture !== void 0 && n.push(i.assignTexture(t, "sheenColorMap", r.sheenColorTexture, Se)), r.sheenRoughnessTexture !== void 0 && n.push(i.assignTexture(t, "sheenRoughnessMap", r.sheenRoughnessTexture)), Promise.all(n);
+    return r.sheenRoughnessFactor !== void 0 && (t.sheenRoughness = r.sheenRoughnessFactor), r.sheenColorTexture !== void 0 && n.push(i.assignTexture(t, "sheenColorMap", r.sheenColorTexture, Me)), r.sheenRoughnessTexture !== void 0 && n.push(i.assignTexture(t, "sheenRoughnessMap", r.sheenRoughnessTexture)), Promise.all(n);
   }
 }
-class Ka {
+class nl {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_TRANSMISSION;
+    this.parser = e, this.name = V.KHR_MATERIALS_TRANSMISSION;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1271,9 +1271,9 @@ class Ka {
     return r.transmissionFactor !== void 0 && (t.transmission = r.transmissionFactor), r.transmissionTexture !== void 0 && n.push(i.assignTexture(t, "transmissionMap", r.transmissionTexture)), Promise.all(n);
   }
 }
-class Ja {
+class rl {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_VOLUME;
+    this.parser = e, this.name = V.KHR_MATERIALS_VOLUME;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1286,12 +1286,12 @@ class Ja {
     const n = [], r = s.extensions[this.name];
     t.thickness = r.thicknessFactor !== void 0 ? r.thicknessFactor : 0, r.thicknessTexture !== void 0 && n.push(i.assignTexture(t, "thicknessMap", r.thicknessTexture)), t.attenuationDistance = r.attenuationDistance || 1 / 0;
     const o = r.attenuationColor || [1, 1, 1];
-    return t.attenuationColor = new Me().setRGB(o[0], o[1], o[2], ue), Promise.all(n);
+    return t.attenuationColor = new Ie().setRGB(o[0], o[1], o[2], ue), Promise.all(n);
   }
 }
-class Xa {
+class ol {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_IOR;
+    this.parser = e, this.name = V.KHR_MATERIALS_IOR;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1305,9 +1305,9 @@ class Xa {
     return t.ior = n.ior !== void 0 ? n.ior : 1.5, Promise.resolve();
   }
 }
-class $a {
+class al {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_SPECULAR;
+    this.parser = e, this.name = V.KHR_MATERIALS_SPECULAR;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1320,12 +1320,12 @@ class $a {
     const n = [], r = s.extensions[this.name];
     t.specularIntensity = r.specularFactor !== void 0 ? r.specularFactor : 1, r.specularTexture !== void 0 && n.push(i.assignTexture(t, "specularIntensityMap", r.specularTexture));
     const o = r.specularColorFactor || [1, 1, 1];
-    return t.specularColor = new Me().setRGB(o[0], o[1], o[2], ue), r.specularColorTexture !== void 0 && n.push(i.assignTexture(t, "specularColorMap", r.specularColorTexture, Se)), Promise.all(n);
+    return t.specularColor = new Ie().setRGB(o[0], o[1], o[2], ue), r.specularColorTexture !== void 0 && n.push(i.assignTexture(t, "specularColorMap", r.specularColorTexture, Me)), Promise.all(n);
   }
 }
-class Za {
+class ll {
   constructor(e) {
-    this.parser = e, this.name = k.EXT_MATERIALS_BUMP;
+    this.parser = e, this.name = V.EXT_MATERIALS_BUMP;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1339,9 +1339,9 @@ class Za {
     return t.bumpScale = r.bumpFactor !== void 0 ? r.bumpFactor : 1, r.bumpTexture !== void 0 && n.push(i.assignTexture(t, "bumpMap", r.bumpTexture)), Promise.all(n);
   }
 }
-class el {
+class cl {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_MATERIALS_ANISOTROPY;
+    this.parser = e, this.name = V.KHR_MATERIALS_ANISOTROPY;
   }
   getMaterialType(e) {
     const i = this.parser.json.materials[e];
@@ -1355,9 +1355,9 @@ class el {
     return r.anisotropyStrength !== void 0 && (t.anisotropy = r.anisotropyStrength), r.anisotropyRotation !== void 0 && (t.anisotropyRotation = r.anisotropyRotation), r.anisotropyTexture !== void 0 && n.push(i.assignTexture(t, "anisotropyMap", r.anisotropyTexture)), Promise.all(n);
   }
 }
-class tl {
+class hl {
   constructor(e) {
-    this.parser = e, this.name = k.KHR_TEXTURE_BASISU;
+    this.parser = e, this.name = V.KHR_TEXTURE_BASISU;
   }
   loadTexture(e) {
     const t = this.parser, i = t.json, s = i.textures[e];
@@ -1372,9 +1372,9 @@ class tl {
     return t.loadTextureImage(e, n.source, r);
   }
 }
-class il {
+class dl {
   constructor(e) {
-    this.parser = e, this.name = k.EXT_TEXTURE_WEBP;
+    this.parser = e, this.name = V.EXT_TEXTURE_WEBP;
   }
   loadTexture(e) {
     const t = this.name, i = this.parser, s = i.json, n = s.textures[e];
@@ -1389,9 +1389,9 @@ class il {
     return i.loadTextureImage(e, r.source, a);
   }
 }
-class sl {
+class ul {
   constructor(e) {
-    this.parser = e, this.name = k.EXT_TEXTURE_AVIF;
+    this.parser = e, this.name = V.EXT_TEXTURE_AVIF;
   }
   loadTexture(e) {
     const t = this.name, i = this.parser, s = i.json, n = s.textures[e];
@@ -1406,9 +1406,9 @@ class sl {
     return i.loadTextureImage(e, r.source, a);
   }
 }
-class nl {
+class Al {
   constructor(e) {
-    this.name = k.EXT_MESHOPT_COMPRESSION, this.parser = e;
+    this.name = V.EXT_MESHOPT_COMPRESSION, this.parser = e;
   }
   loadBufferView(e) {
     const t = this.parser.json, i = t.bufferViews[e];
@@ -1420,21 +1420,21 @@ class nl {
         return null;
       }
       return n.then(function(o) {
-        const a = s.byteOffset || 0, l = s.byteLength || 0, h = s.count, d = s.byteStride, A = new Uint8Array(o, a, l);
-        return r.decodeGltfBufferAsync ? r.decodeGltfBufferAsync(h, d, A, s.mode, s.filter).then(function(u) {
-          return u.buffer;
+        const a = s.byteOffset || 0, l = s.byteLength || 0, h = s.count, d = s.byteStride, u = new Uint8Array(o, a, l);
+        return r.decodeGltfBufferAsync ? r.decodeGltfBufferAsync(h, d, u, s.mode, s.filter).then(function(A) {
+          return A.buffer;
         }) : r.ready.then(function() {
-          const u = new ArrayBuffer(h * d);
-          return r.decodeGltfBuffer(new Uint8Array(u), h, d, A, s.mode, s.filter), u;
+          const A = new ArrayBuffer(h * d);
+          return r.decodeGltfBuffer(new Uint8Array(A), h, d, u, s.mode, s.filter), A;
         });
       });
     } else
       return null;
   }
 }
-class rl {
+class pl {
   constructor(e) {
-    this.name = k.EXT_MESH_GPU_INSTANCING, this.parser = e;
+    this.name = V.EXT_MESH_GPU_INSTANCING, this.parser = e;
   }
   createNodeMesh(e) {
     const t = this.parser.json, i = t.nodes[e];
@@ -1448,46 +1448,46 @@ class rl {
     for (const l in r)
       o.push(this.parser.getDependency("accessor", r[l]).then((h) => (a[l] = h, a[l])));
     return o.length < 1 ? null : (o.push(this.parser.createNodeMesh(e)), Promise.all(o).then((l) => {
-      const h = l.pop(), d = h.isGroup ? h.children : [h], A = l[0].count, u = [];
+      const h = l.pop(), d = h.isGroup ? h.children : [h], u = l[0].count, A = [];
       for (const p of d) {
-        const f = new O(), g = new _(), b = new rt(), y = new _(1, 1, 1), w = new Rs(p.geometry, p.material, A);
-        for (let C = 0; C < A; C++)
-          a.TRANSLATION && g.fromBufferAttribute(a.TRANSLATION, C), a.ROTATION && b.fromBufferAttribute(a.ROTATION, C), a.SCALE && y.fromBufferAttribute(a.SCALE, C), w.setMatrixAt(C, f.compose(g, b, y));
+        const m = new z(), g = new R(), b = new ht(), y = new R(1, 1, 1), w = new Vs(p.geometry, p.material, u);
+        for (let C = 0; C < u; C++)
+          a.TRANSLATION && g.fromBufferAttribute(a.TRANSLATION, C), a.ROTATION && b.fromBufferAttribute(a.ROTATION, C), a.SCALE && y.fromBufferAttribute(a.SCALE, C), w.setMatrixAt(C, m.compose(g, b, y));
         for (const C in a)
           if (C === "_COLOR_0") {
-            const E = a[C];
-            w.instanceColor = new Do(E.array, E.itemSize, E.normalized);
+            const v = a[C];
+            w.instanceColor = new Go(v.array, v.itemSize, v.normalized);
           } else C !== "TRANSLATION" && C !== "ROTATION" && C !== "SCALE" && p.geometry.setAttribute(C, a[C]);
-        mi.prototype.copy.call(w, p), this.parser.assignFinalMaterial(w), u.push(w);
+        wi.prototype.copy.call(w, p), this.parser.assignFinalMaterial(w), A.push(w);
       }
-      return h.isGroup ? (h.clear(), h.add(...u), h) : u[0];
+      return h.isGroup ? (h.clear(), h.add(...A), h) : A[0];
     }));
   }
 }
-const Lr = "glTF", ht = 12, rn = { JSON: 1313821514, BIN: 5130562 };
-class ol {
+const Gr = "glTF", ft = 12, dn = { JSON: 1313821514, BIN: 5130562 };
+class fl {
   constructor(e) {
-    this.name = k.KHR_BINARY_GLTF, this.content = null, this.body = null;
-    const t = new DataView(e, 0, ht), i = new TextDecoder();
+    this.name = V.KHR_BINARY_GLTF, this.content = null, this.body = null;
+    const t = new DataView(e, 0, ft), i = new TextDecoder();
     if (this.header = {
       magic: i.decode(new Uint8Array(e.slice(0, 4))),
       version: t.getUint32(4, !0),
       length: t.getUint32(8, !0)
-    }, this.header.magic !== Lr)
+    }, this.header.magic !== Gr)
       throw new Error("THREE.GLTFLoader: Unsupported glTF-Binary header.");
     if (this.header.version < 2)
       throw new Error("THREE.GLTFLoader: Legacy binary file detected.");
-    const s = this.header.length - ht, n = new DataView(e, ht);
+    const s = this.header.length - ft, n = new DataView(e, ft);
     let r = 0;
     for (; r < s; ) {
       const o = n.getUint32(r, !0);
       r += 4;
       const a = n.getUint32(r, !0);
-      if (r += 4, a === rn.JSON) {
-        const l = new Uint8Array(e, ht + r, o);
+      if (r += 4, a === dn.JSON) {
+        const l = new Uint8Array(e, ft + r, o);
         this.content = i.decode(l);
-      } else if (a === rn.BIN) {
-        const l = ht + r;
+      } else if (a === dn.BIN) {
+        const l = ft + r;
         this.body = e.slice(l, l + o);
       }
       r += o;
@@ -1496,52 +1496,52 @@ class ol {
       throw new Error("THREE.GLTFLoader: JSON content not found.");
   }
 }
-class al {
+class ml {
   constructor(e, t) {
     if (!t)
       throw new Error("THREE.GLTFLoader: No DRACOLoader instance provided.");
-    this.name = k.KHR_DRACO_MESH_COMPRESSION, this.json = e, this.dracoLoader = t, this.dracoLoader.preload();
+    this.name = V.KHR_DRACO_MESH_COMPRESSION, this.json = e, this.dracoLoader = t, this.dracoLoader.preload();
   }
   decodePrimitive(e, t) {
     const i = this.json, s = this.dracoLoader, n = e.extensions[this.name].bufferView, r = e.extensions[this.name].attributes, o = {}, a = {}, l = {};
     for (const h in r) {
-      const d = bs[h] || h.toLowerCase();
+      const d = Is[h] || h.toLowerCase();
       o[d] = r[h];
     }
     for (const h in e.attributes) {
-      const d = bs[h] || h.toLowerCase();
+      const d = Is[h] || h.toLowerCase();
       if (r[h] !== void 0) {
-        const A = i.accessors[e.attributes[h]], u = nt[A.componentType];
-        l[d] = u.name, a[d] = A.normalized === !0;
+        const u = i.accessors[e.attributes[h]], A = ct[u.componentType];
+        l[d] = A.name, a[d] = u.normalized === !0;
       }
     }
     return t.getDependency("bufferView", n).then(function(h) {
-      return new Promise(function(d, A) {
-        s.decodeDracoFile(h, function(u) {
-          for (const p in u.attributes) {
-            const f = u.attributes[p], g = a[p];
-            g !== void 0 && (f.normalized = g);
+      return new Promise(function(d, u) {
+        s.decodeDracoFile(h, function(A) {
+          for (const p in A.attributes) {
+            const m = A.attributes[p], g = a[p];
+            g !== void 0 && (m.normalized = g);
           }
-          d(u);
-        }, o, l, ue, A);
+          d(A);
+        }, o, l, ue, u);
       });
     });
   }
 }
-class ll {
+class gl {
   constructor() {
-    this.name = k.KHR_TEXTURE_TRANSFORM;
+    this.name = V.KHR_TEXTURE_TRANSFORM;
   }
   extendTexture(e, t) {
     return (t.texCoord === void 0 || t.texCoord === e.channel) && t.offset === void 0 && t.rotation === void 0 && t.scale === void 0 || (e = e.clone(), t.texCoord !== void 0 && (e.channel = t.texCoord), t.offset !== void 0 && e.offset.fromArray(t.offset), t.rotation !== void 0 && (e.rotation = t.rotation), t.scale !== void 0 && e.repeat.fromArray(t.scale), e.needsUpdate = !0), e;
   }
 }
-class cl {
+class bl {
   constructor() {
-    this.name = k.KHR_MESH_QUANTIZATION;
+    this.name = V.KHR_MESH_QUANTIZATION;
   }
 }
-class kr extends ta {
+class Hr extends ha {
   constructor(e, t, i, s) {
     super(e, t, i, s);
   }
@@ -1552,19 +1552,19 @@ class kr extends ta {
     return t;
   }
   interpolate_(e, t, i, s) {
-    const n = this.resultBuffer, r = this.sampleValues, o = this.valueSize, a = o * 2, l = o * 3, h = s - t, d = (i - t) / h, A = d * d, u = A * d, p = e * l, f = p - l, g = -2 * u + 3 * A, b = u - A, y = 1 - g, w = b - A + d;
+    const n = this.resultBuffer, r = this.sampleValues, o = this.valueSize, a = o * 2, l = o * 3, h = s - t, d = (i - t) / h, u = d * d, A = u * d, p = e * l, m = p - l, g = -2 * A + 3 * u, b = A - u, y = 1 - g, w = b - u + d;
     for (let C = 0; C !== o; C++) {
-      const E = r[f + C + o], S = r[f + C + a] * h, v = r[p + C + o], I = r[p + C] * h;
-      n[C] = y * E + w * S + g * v + b * I;
+      const v = r[m + C + o], S = r[m + C + a] * h, E = r[p + C + o], M = r[p + C] * h;
+      n[C] = y * v + w * S + g * E + b * M;
     }
     return n;
   }
 }
-const hl = new rt();
-class dl extends kr {
+const yl = new ht();
+class Cl extends Hr {
   interpolate_(e, t, i, s) {
     const n = super.interpolate_(e, t, i, s);
-    return hl.fromArray(n).normalize().toArray(n), n;
+    return yl.fromArray(n).normalize().toArray(n), n;
   }
 }
 const le = {
@@ -1575,25 +1575,25 @@ const le = {
   TRIANGLES: 4,
   TRIANGLE_STRIP: 5,
   TRIANGLE_FAN: 6
-}, nt = {
+}, ct = {
   5120: Int8Array,
   5121: Uint8Array,
   5122: Int16Array,
   5123: Uint16Array,
   5125: Uint32Array,
   5126: Float32Array
-}, on = {
-  9728: wr,
-  9729: Oe,
-  9984: Vo,
-  9985: Uo,
-  9986: Fo,
-  9987: gi
-}, an = {
-  33071: Oo,
-  33648: No,
-  10497: us
-}, Qi = {
+}, un = {
+  9728: xr,
+  9729: ze,
+  9984: Yo,
+  9985: Wo,
+  9986: jo,
+  9987: vi
+}, An = {
+  33071: Xo,
+  33648: Ko,
+  10497: Cs
+}, Fi = {
   SCALAR: 1,
   VEC2: 2,
   VEC3: 3,
@@ -1601,7 +1601,7 @@ const le = {
   MAT2: 4,
   MAT3: 9,
   MAT4: 16
-}, bs = {
+}, Is = {
   POSITION: "position",
   NORMAL: "normal",
   TANGENT: "tangent",
@@ -1612,41 +1612,41 @@ const le = {
   COLOR_0: "color",
   WEIGHTS_0: "skinWeight",
   JOINTS_0: "skinIndex"
-}, Ie = {
+}, xe = {
   scale: "scale",
   translation: "position",
   rotation: "quaternion",
   weights: "morphTargetInfluences"
-}, ul = {
+}, wl = {
   CUBICSPLINE: void 0,
   // We use a custom interpolant (GLTFCubicSplineInterpolation) for CUBICSPLINE tracks. Each
   // keyframe track will be initialized with a default interpolation type, then modified.
-  LINEAR: Mr,
-  STEP: Zo
-}, Di = {
+  LINEAR: Pr,
+  STEP: la
+}, Vi = {
   OPAQUE: "OPAQUE",
   MASK: "MASK",
   BLEND: "BLEND"
 };
-function Al(c) {
-  return c.DefaultMaterial === void 0 && (c.DefaultMaterial = new Qs({
+function vl(c) {
+  return c.DefaultMaterial === void 0 && (c.DefaultMaterial = new Us({
     color: 16777215,
     emissive: 0,
     metalness: 1,
     roughness: 1,
     transparent: !1,
     depthTest: !0,
-    side: ea
+    side: ca
   })), c.DefaultMaterial;
 }
-function ke(c, e, t) {
+function Fe(c, e, t) {
   for (const i in t.extensions)
     c[i] === void 0 && (e.userData.gltfExtensions = e.userData.gltfExtensions || {}, e.userData.gltfExtensions[i] = t.extensions[i]);
 }
-function Ee(c, e) {
+function ve(c, e) {
   e.extras !== void 0 && (typeof e.extras == "object" ? Object.assign(c.userData, e.extras) : console.warn("THREE.GLTFLoader: Ignoring primitive type .extras, " + e.extras));
 }
-function pl(c, e, t) {
+function El(c, e, t) {
   let i = !1, s = !1, n = !1;
   for (let l = 0, h = e.length; l < h; l++) {
     const d = e[l];
@@ -1657,16 +1657,16 @@ function pl(c, e, t) {
   for (let l = 0, h = e.length; l < h; l++) {
     const d = e[l];
     if (i) {
-      const A = d.POSITION !== void 0 ? t.getDependency("accessor", d.POSITION) : c.attributes.position;
-      r.push(A);
+      const u = d.POSITION !== void 0 ? t.getDependency("accessor", d.POSITION) : c.attributes.position;
+      r.push(u);
     }
     if (s) {
-      const A = d.NORMAL !== void 0 ? t.getDependency("accessor", d.NORMAL) : c.attributes.normal;
-      o.push(A);
+      const u = d.NORMAL !== void 0 ? t.getDependency("accessor", d.NORMAL) : c.attributes.normal;
+      o.push(u);
     }
     if (n) {
-      const A = d.COLOR_0 !== void 0 ? t.getDependency("accessor", d.COLOR_0) : c.attributes.color;
-      a.push(A);
+      const u = d.COLOR_0 !== void 0 ? t.getDependency("accessor", d.COLOR_0) : c.attributes.color;
+      a.push(u);
     }
   }
   return Promise.all([
@@ -1674,11 +1674,11 @@ function pl(c, e, t) {
     Promise.all(o),
     Promise.all(a)
   ]).then(function(l) {
-    const h = l[0], d = l[1], A = l[2];
-    return i && (c.morphAttributes.position = h), s && (c.morphAttributes.normal = d), n && (c.morphAttributes.color = A), c.morphTargetsRelative = !0, c;
+    const h = l[0], d = l[1], u = l[2];
+    return i && (c.morphAttributes.position = h), s && (c.morphAttributes.normal = d), n && (c.morphAttributes.color = u), c.morphTargetsRelative = !0, c;
   });
 }
-function fl(c, e) {
+function Sl(c, e) {
   if (c.updateMorphTargets(), e.weights !== void 0)
     for (let t = 0, i = e.weights.length; t < i; t++)
       c.morphTargetInfluences[t] = e.weights[t];
@@ -1692,22 +1692,22 @@ function fl(c, e) {
       console.warn("THREE.GLTFLoader: Invalid extras.targetNames length. Ignoring names.");
   }
 }
-function ml(c) {
+function Ml(c) {
   let e;
-  const t = c.extensions && c.extensions[k.KHR_DRACO_MESH_COMPRESSION];
-  if (t ? e = "draco:" + t.bufferView + ":" + t.indices + ":" + Pi(t.attributes) : e = c.indices + ":" + Pi(c.attributes) + ":" + c.mode, c.targets !== void 0)
+  const t = c.extensions && c.extensions[V.KHR_DRACO_MESH_COMPRESSION];
+  if (t ? e = "draco:" + t.bufferView + ":" + t.indices + ":" + Ui(t.attributes) : e = c.indices + ":" + Ui(c.attributes) + ":" + c.mode, c.targets !== void 0)
     for (let i = 0, s = c.targets.length; i < s; i++)
-      e += ":" + Pi(c.targets[i]);
+      e += ":" + Ui(c.targets[i]);
   return e;
 }
-function Pi(c) {
+function Ui(c) {
   let e = "";
   const t = Object.keys(c).sort();
   for (let i = 0, s = t.length; i < s; i++)
     e += t[i] + ":" + c[t[i]] + ";";
   return e;
 }
-function ys(c) {
+function Bs(c) {
   switch (c) {
     case Int8Array:
       return 1 / 127;
@@ -1721,13 +1721,13 @@ function ys(c) {
       throw new Error("THREE.GLTFLoader: Unsupported normalized accessor component type.");
   }
 }
-function gl(c) {
+function Il(c) {
   return c.search(/\.jpe?g($|\?)/i) > 0 || c.search(/^data\:image\/jpeg/) === 0 ? "image/jpeg" : c.search(/\.webp($|\?)/i) > 0 || c.search(/^data\:image\/webp/) === 0 ? "image/webp" : c.search(/\.ktx2($|\?)/i) > 0 || c.search(/^data\:image\/ktx2/) === 0 ? "image/ktx2" : "image/png";
 }
-const bl = new O();
-class yl {
+const Bl = new z();
+class xl {
   constructor(e = {}, t = {}) {
-    this.json = e, this.extensions = {}, this.plugins = {}, this.options = t, this.cache = new Oa(), this.associations = /* @__PURE__ */ new Map(), this.primitiveCache = {}, this.nodeCache = {}, this.meshCache = { refs: {}, uses: {} }, this.cameraCache = { refs: {}, uses: {} }, this.lightCache = { refs: {}, uses: {} }, this.sourceCache = {}, this.textureCache = {}, this.nodeNamesUsed = {};
+    this.json = e, this.extensions = {}, this.plugins = {}, this.options = t, this.cache = new Xa(), this.associations = /* @__PURE__ */ new Map(), this.primitiveCache = {}, this.nodeCache = {}, this.meshCache = { refs: {}, uses: {} }, this.cameraCache = { refs: {}, uses: {} }, this.lightCache = { refs: {}, uses: {} }, this.sourceCache = {}, this.textureCache = {}, this.nodeNamesUsed = {};
     let i = !1, s = -1, n = !1, r = -1;
     if (typeof navigator < "u") {
       const o = navigator.userAgent;
@@ -1735,7 +1735,7 @@ class yl {
       const a = o.match(/Version\/(\d+)/);
       s = i && a ? parseInt(a[1], 10) : -1, n = o.indexOf("Firefox") > -1, r = n ? o.match(/Firefox\/([0-9]+)\./)[1] : -1;
     }
-    typeof createImageBitmap > "u" || i && s < 17 || n && r < 98 ? this.textureLoader = new Po(this.options.manager) : this.textureLoader = new Lo(this.options.manager), this.textureLoader.setCrossOrigin(this.options.crossOrigin), this.textureLoader.setRequestHeader(this.options.requestHeader), this.fileLoader = new Pe(this.options.manager), this.fileLoader.setResponseType("arraybuffer"), this.options.crossOrigin === "use-credentials" && this.fileLoader.setWithCredentials(!0);
+    typeof createImageBitmap > "u" || i && s < 17 || n && r < 98 ? this.textureLoader = new Ho(this.options.manager) : this.textureLoader = new zo(this.options.manager), this.textureLoader.setCrossOrigin(this.options.crossOrigin), this.textureLoader.setRequestHeader(this.options.requestHeader), this.fileLoader = new Le(this.options.manager), this.fileLoader.setResponseType("arraybuffer"), this.options.crossOrigin === "use-credentials" && this.fileLoader.setWithCredentials(!0);
   }
   setExtensions(e) {
     this.extensions = e;
@@ -1765,7 +1765,7 @@ class yl {
         parser: i,
         userData: {}
       };
-      return ke(n, o, s), Ee(o, s), Promise.all(i._invokeAll(function(a) {
+      return Fe(n, o, s), ve(o, s), Promise.all(i._invokeAll(function(a) {
         return a.afterRoot && a.afterRoot(o);
       })).then(function() {
         for (const a of o.scenes)
@@ -1943,10 +1943,10 @@ class yl {
     if (t.type && t.type !== "arraybuffer")
       throw new Error("THREE.GLTFLoader: " + t.type + " buffer type is not supported.");
     if (t.uri === void 0 && e === 0)
-      return Promise.resolve(this.extensions[k.KHR_BINARY_GLTF].body);
+      return Promise.resolve(this.extensions[V.KHR_BINARY_GLTF].body);
     const s = this.options;
     return new Promise(function(n, r) {
-      i.load(Mt.resolveURL(t.uri, s.path), n, void 0, function() {
+      i.load(_t.resolveURL(t.uri, s.path), n, void 0, function() {
         r(new Error('THREE.GLTFLoader: Failed to load buffer "' + t.uri + '".'));
       });
     });
@@ -1975,25 +1975,25 @@ class yl {
   loadAccessor(e) {
     const t = this, i = this.json, s = this.json.accessors[e];
     if (s.bufferView === void 0 && s.sparse === void 0) {
-      const r = Qi[s.type], o = nt[s.componentType], a = s.normalized === !0, l = new o(s.count * r);
+      const r = Fi[s.type], o = ct[s.componentType], a = s.normalized === !0, l = new o(s.count * r);
       return Promise.resolve(new ce(l, r, a));
     }
     const n = [];
     return s.bufferView !== void 0 ? n.push(this.getDependency("bufferView", s.bufferView)) : n.push(null), s.sparse !== void 0 && (n.push(this.getDependency("bufferView", s.sparse.indices.bufferView)), n.push(this.getDependency("bufferView", s.sparse.values.bufferView))), Promise.all(n).then(function(r) {
-      const o = r[0], a = Qi[s.type], l = nt[s.componentType], h = l.BYTES_PER_ELEMENT, d = h * a, A = s.byteOffset || 0, u = s.bufferView !== void 0 ? i.bufferViews[s.bufferView].byteStride : void 0, p = s.normalized === !0;
-      let f, g;
-      if (u && u !== d) {
-        const b = Math.floor(A / u), y = "InterleavedBuffer:" + s.bufferView + ":" + s.componentType + ":" + b + ":" + s.count;
+      const o = r[0], a = Fi[s.type], l = ct[s.componentType], h = l.BYTES_PER_ELEMENT, d = h * a, u = s.byteOffset || 0, A = s.bufferView !== void 0 ? i.bufferViews[s.bufferView].byteStride : void 0, p = s.normalized === !0;
+      let m, g;
+      if (A && A !== d) {
+        const b = Math.floor(u / A), y = "InterleavedBuffer:" + s.bufferView + ":" + s.componentType + ":" + b + ":" + s.count;
         let w = t.cache.get(y);
-        w || (f = new l(o, b * u, s.count * u / h), w = new ko(f, u / h), t.cache.add(y, w)), g = new Ue(w, a, A % u / h, p);
+        w || (m = new l(o, b * A, s.count * A / h), w = new qo(m, A / h), t.cache.add(y, w)), g = new Oe(w, a, u % A / h, p);
       } else
-        o === null ? f = new l(s.count * a) : f = new l(o, A, s.count * a), g = new ce(f, a, p);
+        o === null ? m = new l(s.count * a) : m = new l(o, u, s.count * a), g = new ce(m, a, p);
       if (s.sparse !== void 0) {
-        const b = Qi.SCALAR, y = nt[s.sparse.indices.componentType], w = s.sparse.indices.byteOffset || 0, C = s.sparse.values.byteOffset || 0, E = new y(r[1], w, s.sparse.count * b), S = new l(r[2], C, s.sparse.count * a);
+        const b = Fi.SCALAR, y = ct[s.sparse.indices.componentType], w = s.sparse.indices.byteOffset || 0, C = s.sparse.values.byteOffset || 0, v = new y(r[1], w, s.sparse.count * b), S = new l(r[2], C, s.sparse.count * a);
         o !== null && (g = new ce(g.array.slice(), g.itemSize, g.normalized)), g.normalized = !1;
-        for (let v = 0, I = E.length; v < I; v++) {
-          const B = E[v];
-          if (g.setX(B, S[v * a]), a >= 2 && g.setY(B, S[v * a + 1]), a >= 3 && g.setZ(B, S[v * a + 2]), a >= 4 && g.setW(B, S[v * a + 3]), a >= 5) throw new Error("THREE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.");
+        for (let E = 0, M = v.length; E < M; E++) {
+          const B = v[E];
+          if (g.setX(B, S[E * a]), a >= 2 && g.setY(B, S[E * a + 1]), a >= 3 && g.setZ(B, S[E * a + 2]), a >= 4 && g.setW(B, S[E * a + 3]), a >= 5) throw new Error("THREE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.");
         }
         g.normalized = p;
       }
@@ -2022,8 +2022,8 @@ class yl {
       return this.textureCache[a];
     const l = this.loadImageSource(t, i).then(function(h) {
       h.flipY = !1, h.name = r.name || o.name || "", h.name === "" && typeof o.uri == "string" && o.uri.startsWith("data:image/") === !1 && (h.name = o.uri);
-      const A = (n.samplers || {})[r.sampler] || {};
-      return h.magFilter = on[A.magFilter] || Oe, h.minFilter = on[A.minFilter] || gi, h.wrapS = an[A.wrapS] || us, h.wrapT = an[A.wrapT] || us, h.generateMipmaps = !h.isCompressedTexture && h.minFilter !== wr && h.minFilter !== Oe, s.associations.set(h, { textures: e }), h;
+      const u = (n.samplers || {})[r.sampler] || {};
+      return h.magFilter = un[u.magFilter] || ze, h.minFilter = un[u.minFilter] || vi, h.wrapS = An[u.wrapS] || Cs, h.wrapT = An[u.wrapT] || Cs, h.generateMipmaps = !h.isCompressedTexture && h.minFilter !== xr && h.minFilter !== ze, s.associations.set(h, { textures: e }), h;
     }).catch(function() {
       return null;
     });
@@ -2038,21 +2038,21 @@ class yl {
     if (r.bufferView !== void 0)
       a = i.getDependency("bufferView", r.bufferView).then(function(d) {
         l = !0;
-        const A = new Blob([d], { type: r.mimeType });
-        return a = o.createObjectURL(A), a;
+        const u = new Blob([d], { type: r.mimeType });
+        return a = o.createObjectURL(u), a;
       });
     else if (r.uri === void 0)
       throw new Error("THREE.GLTFLoader: Image " + e + " is missing URI and bufferView");
     const h = Promise.resolve(a).then(function(d) {
-      return new Promise(function(A, u) {
-        let p = A;
-        t.isImageBitmapLoader === !0 && (p = function(f) {
-          const g = new js(f);
-          g.needsUpdate = !0, A(g);
-        }), t.load(Mt.resolveURL(d, n.path), p, void 0, u);
+      return new Promise(function(u, A) {
+        let p = u;
+        t.isImageBitmapLoader === !0 && (p = function(m) {
+          const g = new $s(m);
+          g.needsUpdate = !0, u(g);
+        }), t.load(_t.resolveURL(d, n.path), p, void 0, A);
       });
     }).then(function(d) {
-      return l === !0 && o.revokeObjectURL(a), Ee(d, r), d.userData.mimeType = r.mimeType || gl(r.uri), d;
+      return l === !0 && o.revokeObjectURL(a), ve(d, r), d.userData.mimeType = r.mimeType || Il(r.uri), d;
     }).catch(function(d) {
       throw console.error("THREE.GLTFLoader: Couldn't load texture", a), d;
     });
@@ -2072,11 +2072,11 @@ class yl {
     const n = this;
     return this.getDependency("texture", i.index).then(function(r) {
       if (!r) return null;
-      if (i.texCoord !== void 0 && i.texCoord > 0 && (r = r.clone(), r.channel = i.texCoord), n.extensions[k.KHR_TEXTURE_TRANSFORM]) {
-        const o = i.extensions !== void 0 ? i.extensions[k.KHR_TEXTURE_TRANSFORM] : void 0;
+      if (i.texCoord !== void 0 && i.texCoord > 0 && (r = r.clone(), r.channel = i.texCoord), n.extensions[V.KHR_TEXTURE_TRANSFORM]) {
+        const o = i.extensions !== void 0 ? i.extensions[V.KHR_TEXTURE_TRANSFORM] : void 0;
         if (o) {
           const a = n.associations.get(r);
-          r = n.extensions[k.KHR_TEXTURE_TRANSFORM].extendTexture(r, o), n.associations.set(r, a);
+          r = n.extensions[V.KHR_TEXTURE_TRANSFORM].extendTexture(r, o), n.associations.set(r, a);
         }
       }
       return s !== void 0 && (r.colorSpace = s), e[t] = r, r;
@@ -2099,11 +2099,11 @@ class yl {
     if (e.isPoints) {
       const o = "PointsMaterial:" + i.uuid;
       let a = this.cache.get(o);
-      a || (a = new Er(), _i.prototype.copy.call(a, i), a.color.copy(i.color), a.map = i.map, a.sizeAttenuation = !1, this.cache.add(o, a)), i = a;
+      a || (a = new Tr(), Li.prototype.copy.call(a, i), a.color.copy(i.color), a.map = i.map, a.sizeAttenuation = !1, this.cache.add(o, a)), i = a;
     } else if (e.isLine) {
       const o = "LineBasicMaterial:" + i.uuid;
       let a = this.cache.get(o);
-      a || (a = new Go(), _i.prototype.copy.call(a, i), a.color.copy(i.color), a.map = i.map, this.cache.add(o, a)), i = a;
+      a || (a = new Jo(), Li.prototype.copy.call(a, i), a.color.copy(i.color), a.map = i.map, this.cache.add(o, a)), i = a;
     }
     if (s || n || r) {
       let o = "ClonedMaterial:" + i.uuid + ":";
@@ -2114,7 +2114,7 @@ class yl {
     e.material = i;
   }
   getMaterialType() {
-    return Qs;
+    return Us;
   }
   /**
    * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#materials
@@ -2127,34 +2127,34 @@ class yl {
     const t = this, i = this.json, s = this.extensions, n = i.materials[e];
     let r;
     const o = {}, a = n.extensions || {}, l = [];
-    if (a[k.KHR_MATERIALS_UNLIT]) {
-      const d = s[k.KHR_MATERIALS_UNLIT];
+    if (a[V.KHR_MATERIALS_UNLIT]) {
+      const d = s[V.KHR_MATERIALS_UNLIT];
       r = d.getMaterialType(), l.push(d.extendParams(o, n, t));
     } else {
       const d = n.pbrMetallicRoughness || {};
-      if (o.color = new Me(1, 1, 1), o.opacity = 1, Array.isArray(d.baseColorFactor)) {
-        const A = d.baseColorFactor;
-        o.color.setRGB(A[0], A[1], A[2], ue), o.opacity = A[3];
+      if (o.color = new Ie(1, 1, 1), o.opacity = 1, Array.isArray(d.baseColorFactor)) {
+        const u = d.baseColorFactor;
+        o.color.setRGB(u[0], u[1], u[2], ue), o.opacity = u[3];
       }
-      d.baseColorTexture !== void 0 && l.push(t.assignTexture(o, "map", d.baseColorTexture, Se)), o.metalness = d.metallicFactor !== void 0 ? d.metallicFactor : 1, o.roughness = d.roughnessFactor !== void 0 ? d.roughnessFactor : 1, d.metallicRoughnessTexture !== void 0 && (l.push(t.assignTexture(o, "metalnessMap", d.metallicRoughnessTexture)), l.push(t.assignTexture(o, "roughnessMap", d.metallicRoughnessTexture))), r = this._invokeOne(function(A) {
-        return A.getMaterialType && A.getMaterialType(e);
-      }), l.push(Promise.all(this._invokeAll(function(A) {
-        return A.extendMaterialParams && A.extendMaterialParams(e, o);
+      d.baseColorTexture !== void 0 && l.push(t.assignTexture(o, "map", d.baseColorTexture, Me)), o.metalness = d.metallicFactor !== void 0 ? d.metallicFactor : 1, o.roughness = d.roughnessFactor !== void 0 ? d.roughnessFactor : 1, d.metallicRoughnessTexture !== void 0 && (l.push(t.assignTexture(o, "metalnessMap", d.metallicRoughnessTexture)), l.push(t.assignTexture(o, "roughnessMap", d.metallicRoughnessTexture))), r = this._invokeOne(function(u) {
+        return u.getMaterialType && u.getMaterialType(e);
+      }), l.push(Promise.all(this._invokeAll(function(u) {
+        return u.extendMaterialParams && u.extendMaterialParams(e, o);
       })));
     }
-    n.doubleSided === !0 && (o.side = Ho);
-    const h = n.alphaMode || Di.OPAQUE;
-    if (h === Di.BLEND ? (o.transparent = !0, o.depthWrite = !1) : (o.transparent = !1, h === Di.MASK && (o.alphaTest = n.alphaCutoff !== void 0 ? n.alphaCutoff : 0.5)), n.normalTexture !== void 0 && r !== Ve && (l.push(t.assignTexture(o, "normalMap", n.normalTexture)), o.normalScale = new V(1, 1), n.normalTexture.scale !== void 0)) {
+    n.doubleSided === !0 && (o.side = $o);
+    const h = n.alphaMode || Vi.OPAQUE;
+    if (h === Vi.BLEND ? (o.transparent = !0, o.depthWrite = !1) : (o.transparent = !1, h === Vi.MASK && (o.alphaTest = n.alphaCutoff !== void 0 ? n.alphaCutoff : 0.5)), n.normalTexture !== void 0 && r !== Ge && (l.push(t.assignTexture(o, "normalMap", n.normalTexture)), o.normalScale = new O(1, 1), n.normalTexture.scale !== void 0)) {
       const d = n.normalTexture.scale;
       o.normalScale.set(d, d);
     }
-    if (n.occlusionTexture !== void 0 && r !== Ve && (l.push(t.assignTexture(o, "aoMap", n.occlusionTexture)), n.occlusionTexture.strength !== void 0 && (o.aoMapIntensity = n.occlusionTexture.strength)), n.emissiveFactor !== void 0 && r !== Ve) {
+    if (n.occlusionTexture !== void 0 && r !== Ge && (l.push(t.assignTexture(o, "aoMap", n.occlusionTexture)), n.occlusionTexture.strength !== void 0 && (o.aoMapIntensity = n.occlusionTexture.strength)), n.emissiveFactor !== void 0 && r !== Ge) {
       const d = n.emissiveFactor;
-      o.emissive = new Me().setRGB(d[0], d[1], d[2], ue);
+      o.emissive = new Ie().setRGB(d[0], d[1], d[2], ue);
     }
-    return n.emissiveTexture !== void 0 && r !== Ve && l.push(t.assignTexture(o, "emissiveMap", n.emissiveTexture, Se)), Promise.all(l).then(function() {
+    return n.emissiveTexture !== void 0 && r !== Ge && l.push(t.assignTexture(o, "emissiveMap", n.emissiveTexture, Me)), Promise.all(l).then(function() {
       const d = new r(o);
-      return n.name && (d.name = n.name), Ee(d, n), t.associations.set(d, { materials: e }), n.extensions && ke(s, d, n), d;
+      return n.name && (d.name = n.name), ve(d, n), t.associations.set(d, { materials: e }), n.extensions && Fe(s, d, n), d;
     });
   }
   /**
@@ -2165,7 +2165,7 @@ class yl {
    * @return {string}
    */
   createUniqueName(e) {
-    const t = zo.sanitizeNodeName(e || "");
+    const t = Zo.sanitizeNodeName(e || "");
     return t in this.nodeNamesUsed ? t + "_" + ++this.nodeNamesUsed[t] : (this.nodeNamesUsed[t] = 0, t);
   }
   /**
@@ -2180,18 +2180,18 @@ class yl {
   loadGeometries(e) {
     const t = this, i = this.extensions, s = this.primitiveCache;
     function n(o) {
-      return i[k.KHR_DRACO_MESH_COMPRESSION].decodePrimitive(o, t).then(function(a) {
-        return ln(a, o, t);
+      return i[V.KHR_DRACO_MESH_COMPRESSION].decodePrimitive(o, t).then(function(a) {
+        return pn(a, o, t);
       });
     }
     const r = [];
     for (let o = 0, a = e.length; o < a; o++) {
-      const l = e[o], h = ml(l), d = s[h];
+      const l = e[o], h = Ml(l), d = s[h];
       if (d)
         r.push(d.promise);
       else {
-        let A;
-        l.extensions && l.extensions[k.KHR_DRACO_MESH_COMPRESSION] ? A = n(l) : A = ln(new bi(), l, t), s[h] = { primitive: l, promise: A }, r.push(A);
+        let u;
+        l.extensions && l.extensions[V.KHR_DRACO_MESH_COMPRESSION] ? u = n(l) : u = pn(new Ei(), l, t), s[h] = { primitive: l, promise: u }, r.push(u);
       }
     }
     return Promise.all(r);
@@ -2206,41 +2206,41 @@ class yl {
   loadMesh(e) {
     const t = this, i = this.json, s = this.extensions, n = i.meshes[e], r = n.primitives, o = [];
     for (let a = 0, l = r.length; a < l; a++) {
-      const h = r[a].material === void 0 ? Al(this.cache) : this.getDependency("material", r[a].material);
+      const h = r[a].material === void 0 ? vl(this.cache) : this.getDependency("material", r[a].material);
       o.push(h);
     }
     return o.push(t.loadGeometries(r)), Promise.all(o).then(function(a) {
       const l = a.slice(0, a.length - 1), h = a[a.length - 1], d = [];
-      for (let u = 0, p = h.length; u < p; u++) {
-        const f = h[u], g = r[u];
+      for (let A = 0, p = h.length; A < p; A++) {
+        const m = h[A], g = r[A];
         let b;
-        const y = l[u];
+        const y = l[A];
         if (g.mode === le.TRIANGLES || g.mode === le.TRIANGLE_STRIP || g.mode === le.TRIANGLE_FAN || g.mode === void 0)
-          b = n.isSkinnedMesh === !0 ? new qo(f, y) : new yi(f, y), b.isSkinnedMesh === !0 && b.normalizeSkinWeights(), g.mode === le.TRIANGLE_STRIP ? b.geometry = nn(b.geometry, Cr) : g.mode === le.TRIANGLE_FAN && (b.geometry = nn(b.geometry, ds));
+          b = n.isSkinnedMesh === !0 ? new ea(m, y) : new Si(m, y), b.isSkinnedMesh === !0 && b.normalizeSkinWeights(), g.mode === le.TRIANGLE_STRIP ? b.geometry = hn(b.geometry, Br) : g.mode === le.TRIANGLE_FAN && (b.geometry = hn(b.geometry, ys));
         else if (g.mode === le.LINES)
-          b = new jo(f, y);
+          b = new ta(m, y);
         else if (g.mode === le.LINE_STRIP)
-          b = new Wo(f, y);
+          b = new ia(m, y);
         else if (g.mode === le.LINE_LOOP)
-          b = new Yo(f, y);
+          b = new sa(m, y);
         else if (g.mode === le.POINTS)
-          b = new vr(f, y);
+          b = new _r(m, y);
         else
           throw new Error("THREE.GLTFLoader: Primitive mode unsupported: " + g.mode);
-        Object.keys(b.geometry.morphAttributes).length > 0 && fl(b, n), b.name = t.createUniqueName(n.name || "mesh_" + e), Ee(b, n), g.extensions && ke(s, b, g), t.assignFinalMaterial(b), d.push(b);
+        Object.keys(b.geometry.morphAttributes).length > 0 && Sl(b, n), b.name = t.createUniqueName(n.name || "mesh_" + e), ve(b, n), g.extensions && Fe(s, b, g), t.assignFinalMaterial(b), d.push(b);
       }
-      for (let u = 0, p = d.length; u < p; u++)
-        t.associations.set(d[u], {
+      for (let A = 0, p = d.length; A < p; A++)
+        t.associations.set(d[A], {
           meshes: e,
-          primitives: u
+          primitives: A
         });
       if (d.length === 1)
-        return n.extensions && ke(s, d[0], n), d[0];
-      const A = new st();
-      n.extensions && ke(s, A, n), t.associations.set(A, { meshes: e });
-      for (let u = 0, p = d.length; u < p; u++)
-        A.add(d[u]);
-      return A;
+        return n.extensions && Fe(s, d[0], n), d[0];
+      const u = new lt();
+      n.extensions && Fe(s, u, n), t.associations.set(u, { meshes: e });
+      for (let A = 0, p = d.length; A < p; A++)
+        u.add(d[A]);
+      return u;
     });
   }
   /**
@@ -2257,7 +2257,7 @@ class yl {
       console.warn("THREE.GLTFLoader: Missing camera parameters.");
       return;
     }
-    return i.type === "perspective" ? t = new Ko(at.radToDeg(s.yfov), s.aspectRatio || 1, s.znear || 1, s.zfar || 2e6) : i.type === "orthographic" && (t = new Sr(-s.xmag, s.xmag, s.ymag, -s.ymag, s.znear, s.zfar)), i.name && (t.name = this.createUniqueName(i.name)), Ee(t, i), Promise.resolve(t);
+    return i.type === "perspective" ? t = new na(ut.radToDeg(s.yfov), s.aspectRatio || 1, s.znear || 1, s.zfar || 2e6) : i.type === "orthographic" && (t = new Rr(-s.xmag, s.xmag, s.ymag, -s.ymag, s.znear, s.zfar)), i.name && (t.name = this.createUniqueName(i.name)), ve(t, i), Promise.resolve(t);
   }
   /**
    * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#skins
@@ -2276,12 +2276,12 @@ class yl {
         const d = r[l];
         if (d) {
           o.push(d);
-          const A = new O();
-          n !== null && A.fromArray(n.array, l * 16), a.push(A);
+          const u = new z();
+          n !== null && u.fromArray(n.array, l * 16), a.push(u);
         } else
           console.warn('THREE.GLTFLoader: Joint "%s" could not be found.', t.joints[l]);
       }
-      return new Jo(o, a);
+      return new ra(o, a);
     });
   }
   /**
@@ -2293,9 +2293,9 @@ class yl {
    */
   loadAnimation(e) {
     const t = this.json, i = this, s = t.animations[e], n = s.name ? s.name : "animation_" + e, r = [], o = [], a = [], l = [], h = [];
-    for (let d = 0, A = s.channels.length; d < A; d++) {
-      const u = s.channels[d], p = s.samplers[u.sampler], f = u.target, g = f.node, b = s.parameters !== void 0 ? s.parameters[p.input] : p.input, y = s.parameters !== void 0 ? s.parameters[p.output] : p.output;
-      f.node !== void 0 && (r.push(this.getDependency("node", g)), o.push(this.getDependency("accessor", b)), a.push(this.getDependency("accessor", y)), l.push(p), h.push(f));
+    for (let d = 0, u = s.channels.length; d < u; d++) {
+      const A = s.channels[d], p = s.samplers[A.sampler], m = A.target, g = m.node, b = s.parameters !== void 0 ? s.parameters[p.input] : p.input, y = s.parameters !== void 0 ? s.parameters[p.output] : p.output;
+      m.node !== void 0 && (r.push(this.getDependency("node", g)), o.push(this.getDependency("accessor", b)), a.push(this.getDependency("accessor", y)), l.push(p), h.push(m));
     }
     return Promise.all([
       Promise.all(r),
@@ -2304,17 +2304,17 @@ class yl {
       Promise.all(l),
       Promise.all(h)
     ]).then(function(d) {
-      const A = d[0], u = d[1], p = d[2], f = d[3], g = d[4], b = [];
-      for (let y = 0, w = A.length; y < w; y++) {
-        const C = A[y], E = u[y], S = p[y], v = f[y], I = g[y];
+      const u = d[0], A = d[1], p = d[2], m = d[3], g = d[4], b = [];
+      for (let y = 0, w = u.length; y < w; y++) {
+        const C = u[y], v = A[y], S = p[y], E = m[y], M = g[y];
         if (C === void 0) continue;
         C.updateMatrix && C.updateMatrix();
-        const B = i._createAnimationTracks(C, E, S, v, I);
+        const B = i._createAnimationTracks(C, v, S, E, M);
         if (B)
-          for (let M = 0; M < B.length; M++)
-            b.push(B[M]);
+          for (let I = 0; I < B.length; I++)
+            b.push(B[I]);
       }
-      return new Xo(n, void 0, b);
+      return new oa(n, void 0, b);
     });
   }
   createNodeMesh(e) {
@@ -2345,12 +2345,12 @@ class yl {
       Promise.all(r),
       a
     ]).then(function(l) {
-      const h = l[0], d = l[1], A = l[2];
-      A !== null && h.traverse(function(u) {
-        u.isSkinnedMesh && u.bind(A, bl);
+      const h = l[0], d = l[1], u = l[2];
+      u !== null && h.traverse(function(A) {
+        A.isSkinnedMesh && A.bind(u, Bl);
       });
-      for (let u = 0, p = d.length; u < p; u++)
-        h.add(d[u]);
+      for (let A = 0, p = d.length; A < p; A++)
+        h.add(d[A]);
       return h;
     });
   }
@@ -2371,11 +2371,11 @@ class yl {
       o.push(l);
     }), this.nodeCache[e] = Promise.all(o).then(function(l) {
       let h;
-      if (n.isBone === !0 ? h = new $o() : l.length > 1 ? h = new st() : l.length === 1 ? h = l[0] : h = new mi(), h !== l[0])
-        for (let d = 0, A = l.length; d < A; d++)
+      if (n.isBone === !0 ? h = new aa() : l.length > 1 ? h = new lt() : l.length === 1 ? h = l[0] : h = new wi(), h !== l[0])
+        for (let d = 0, u = l.length; d < u; d++)
           h.add(l[d]);
-      if (n.name && (h.userData.name = n.name, h.name = r), Ee(h, n), n.extensions && ke(i, h, n), n.matrix !== void 0) {
-        const d = new O();
+      if (n.name && (h.userData.name = n.name, h.name = r), ve(h, n), n.extensions && Fe(i, h, n), n.matrix !== void 0) {
+        const d = new z();
         d.fromArray(n.matrix), h.applyMatrix4(d);
       } else
         n.translation !== void 0 && h.position.fromArray(n.translation), n.rotation !== void 0 && h.quaternion.fromArray(n.rotation), n.scale !== void 0 && h.scale.fromArray(n.scale);
@@ -2396,8 +2396,8 @@ class yl {
    * @return {Promise<Group>}
    */
   loadScene(e) {
-    const t = this.extensions, i = this.json.scenes[e], s = this, n = new st();
-    i.name && (n.name = s.createUniqueName(i.name)), Ee(n, i), i.extensions && ke(t, n, i);
+    const t = this.extensions, i = this.json.scenes[e], s = this, n = new lt();
+    i.name && (n.name = s.createUniqueName(i.name)), ve(n, i), i.extensions && Fe(t, n, i);
     const r = i.nodes || [], o = [];
     for (let a = 0, l = r.length; a < l; a++)
       o.push(s.getDependency("node", r[a]));
@@ -2406,11 +2406,11 @@ class yl {
         n.add(a[h]);
       const l = (h) => {
         const d = /* @__PURE__ */ new Map();
-        for (const [A, u] of s.associations)
-          (A instanceof _i || A instanceof js) && d.set(A, u);
-        return h.traverse((A) => {
-          const u = s.associations.get(A);
-          u != null && d.set(A, u);
+        for (const [u, A] of s.associations)
+          (u instanceof Li || u instanceof $s) && d.set(u, A);
+        return h.traverse((u) => {
+          const A = s.associations.get(u);
+          A != null && d.set(u, A);
         }), d;
       };
       return s.associations = l(n), n;
@@ -2418,38 +2418,38 @@ class yl {
   }
   _createAnimationTracks(e, t, i, s, n) {
     const r = [], o = e.name ? e.name : e.uuid, a = [];
-    Ie[n.path] === Ie.weights ? e.traverse(function(A) {
-      A.morphTargetInfluences && a.push(A.name ? A.name : A.uuid);
+    xe[n.path] === xe.weights ? e.traverse(function(u) {
+      u.morphTargetInfluences && a.push(u.name ? u.name : u.uuid);
     }) : a.push(o);
     let l;
-    switch (Ie[n.path]) {
-      case Ie.weights:
-        l = Ys;
+    switch (xe[n.path]) {
+      case xe.weights:
+        l = en;
         break;
-      case Ie.rotation:
-        l = Ks;
+      case xe.rotation:
+        l = tn;
         break;
-      case Ie.translation:
-      case Ie.scale:
-        l = Ws;
+      case xe.translation:
+      case xe.scale:
+        l = Zs;
         break;
       default:
         switch (i.itemSize) {
           case 1:
-            l = Ys;
+            l = en;
             break;
           case 2:
           case 3:
           default:
-            l = Ws;
+            l = Zs;
             break;
         }
         break;
     }
-    const h = s.interpolation !== void 0 ? ul[s.interpolation] : Mr, d = this._getArrayFromAccessor(i);
-    for (let A = 0, u = a.length; A < u; A++) {
+    const h = s.interpolation !== void 0 ? wl[s.interpolation] : Pr, d = this._getArrayFromAccessor(i);
+    for (let u = 0, A = a.length; u < A; u++) {
       const p = new l(
-        a[A] + "." + Ie[n.path],
+        a[u] + "." + xe[n.path],
         t.array,
         d,
         h
@@ -2461,7 +2461,7 @@ class yl {
   _getArrayFromAccessor(e) {
     let t = e.array;
     if (e.normalized) {
-      const i = ys(t.constructor), s = new Float32Array(t.length);
+      const i = Bs(t.constructor), s = new Float32Array(t.length);
       for (let n = 0, r = t.length; n < r; n++)
         s[n] = t[n] * i;
       t = s;
@@ -2470,21 +2470,21 @@ class yl {
   }
   _createCubicSplineTrackInterpolant(e) {
     e.createInterpolant = function(i) {
-      const s = this instanceof Ks ? dl : kr;
+      const s = this instanceof tn ? Cl : Hr;
       return new s(this.times, this.values, this.getValueSize() / 3, i);
     }, e.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline = !0;
   }
 }
-function Cl(c, e, t) {
-  const i = e.attributes, s = new lt();
+function Tl(c, e, t) {
+  const i = e.attributes, s = new At();
   if (i.POSITION !== void 0) {
     const o = t.json.accessors[i.POSITION], a = o.min, l = o.max;
     if (a !== void 0 && l !== void 0) {
       if (s.set(
-        new _(a[0], a[1], a[2]),
-        new _(l[0], l[1], l[2])
+        new R(a[0], a[1], a[2]),
+        new R(l[0], l[1], l[2])
       ), o.normalized) {
-        const h = ys(nt[o.componentType]);
+        const h = Bs(ct[o.componentType]);
         s.min.multiplyScalar(h), s.max.multiplyScalar(h);
       }
     } else {
@@ -2495,15 +2495,15 @@ function Cl(c, e, t) {
     return;
   const n = e.targets;
   if (n !== void 0) {
-    const o = new _(), a = new _();
+    const o = new R(), a = new R();
     for (let l = 0, h = n.length; l < h; l++) {
       const d = n[l];
       if (d.POSITION !== void 0) {
-        const A = t.json.accessors[d.POSITION], u = A.min, p = A.max;
-        if (u !== void 0 && p !== void 0) {
-          if (a.setX(Math.max(Math.abs(u[0]), Math.abs(p[0]))), a.setY(Math.max(Math.abs(u[1]), Math.abs(p[1]))), a.setZ(Math.max(Math.abs(u[2]), Math.abs(p[2]))), A.normalized) {
-            const f = ys(nt[A.componentType]);
-            a.multiplyScalar(f);
+        const u = t.json.accessors[d.POSITION], A = u.min, p = u.max;
+        if (A !== void 0 && p !== void 0) {
+          if (a.setX(Math.max(Math.abs(A[0]), Math.abs(p[0]))), a.setY(Math.max(Math.abs(A[1]), Math.abs(p[1]))), a.setZ(Math.max(Math.abs(A[2]), Math.abs(p[2]))), u.normalized) {
+            const m = Bs(ct[u.componentType]);
+            a.multiplyScalar(m);
           }
           o.max(a);
         } else
@@ -2513,10 +2513,10 @@ function Cl(c, e, t) {
     s.expandByVector(o);
   }
   c.boundingBox = s;
-  const r = new _t();
+  const r = new Lt();
   s.getCenter(r.center), r.radius = s.min.distanceTo(s.max) / 2, c.boundingSphere = r;
 }
-function ln(c, e, t) {
+function pn(c, e, t) {
   const i = e.attributes, s = [];
   function n(r, o) {
     return t.getDependency("accessor", r).then(function(a) {
@@ -2524,7 +2524,7 @@ function ln(c, e, t) {
     });
   }
   for (const r in i) {
-    const o = bs[r] || r.toLowerCase();
+    const o = Is[r] || r.toLowerCase();
     o in c.attributes || s.push(n(i[r], o));
   }
   if (e.indices !== void 0 && !c.index) {
@@ -2533,12 +2533,12 @@ function ln(c, e, t) {
     });
     s.push(r);
   }
-  return As.workingColorSpace !== ue && "COLOR_0" in i && console.warn(`THREE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${As.workingColorSpace}" not supported.`), Ee(c, e), Cl(c, e, t), Promise.all(s).then(function() {
-    return e.targets !== void 0 ? pl(c, e.targets, t) : c;
+  return ws.workingColorSpace !== ue && "COLOR_0" in i && console.warn(`THREE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${ws.workingColorSpace}" not supported.`), ve(c, e), Tl(c, e, t), Promise.all(s).then(function() {
+    return e.targets !== void 0 ? El(c, e.targets, t) : c;
   });
 }
-const Li = /* @__PURE__ */ new WeakMap();
-class Fr extends _s {
+const Ni = /* @__PURE__ */ new WeakMap();
+class zr extends Fs {
   /**
    * Constructs a new Draco loader.
    *
@@ -2595,7 +2595,7 @@ class Fr extends _s {
    * @param {onErrorCallback} onError - Executed when errors occur.
    */
   load(e, t, i, s) {
-    const n = new Pe(this.manager);
+    const n = new Le(this.manager);
     n.setPath(this.path), n.setResponseType("arraybuffer"), n.setRequestHeader(this.requestHeader), n.setWithCredentials(this.withCredentials), n.load(e, (r) => {
       this.parse(r, t, s);
     }, i, s);
@@ -2609,7 +2609,7 @@ class Fr extends _s {
    */
   parse(e, t, i = () => {
   }) {
-    this.decodeDracoFile(e, t, null, null, Se, i).catch(i);
+    this.decodeDracoFile(e, t, null, null, Me, i).catch(i);
   }
   //
   decodeDracoFile(e, t, i, s, n = ue, r = () => {
@@ -2624,8 +2624,8 @@ class Fr extends _s {
   }
   decodeGeometry(e, t) {
     const i = JSON.stringify(t);
-    if (Li.has(e)) {
-      const a = Li.get(e);
+    if (Ni.has(e)) {
+      const a = Ni.get(e);
       if (a.key === i)
         return a.promise;
       if (e.byteLength === 0)
@@ -2639,13 +2639,13 @@ class Fr extends _s {
     }))).then((a) => this._createGeometry(a.geometry));
     return o.catch(() => !0).then(() => {
       s && n && this._releaseTask(s, n);
-    }), Li.set(e, {
+    }), Ni.set(e, {
       key: i,
       promise: o
     }), o;
   }
   _createGeometry(e) {
-    const t = new bi();
+    const t = new Ei();
     e.index && t.setIndex(new ce(e.index.array, 1));
     for (let i = 0; i < e.attributes.length; i++) {
       const s = e.attributes[i], n = s.name, r = s.array, o = s.itemSize, a = new ce(r, o);
@@ -2654,13 +2654,13 @@ class Fr extends _s {
     return t;
   }
   _assignVertexColorSpace(e, t) {
-    if (t !== Se) return;
-    const i = new Me();
+    if (t !== Me) return;
+    const i = new Ie();
     for (let s = 0, n = e.count; s < n; s++)
-      i.fromBufferAttribute(e, s), As.colorSpaceToWorking(i, Se), e.setXYZ(s, i.r, i.g, i.b);
+      i.fromBufferAttribute(e, s), ws.colorSpaceToWorking(i, Me), e.setXYZ(s, i.r, i.g, i.b);
   }
   _loadLibrary(e, t) {
-    const i = new Pe(this.manager);
+    const i = new Le(this.manager);
     return i.setPath(this.decoderPath), i.setResponseType(t), i.setWithCredentials(this.withCredentials), new Promise((s, n) => {
       i.load(e, s, void 0, n);
     });
@@ -2674,7 +2674,7 @@ class Fr extends _s {
     return e ? t.push(this._loadLibrary("draco_decoder.js", "text")) : (t.push(this._loadLibrary("draco_wasm_wrapper.js", "text")), t.push(this._loadLibrary("draco_decoder.wasm", "arraybuffer"))), this.decoderPending = Promise.all(t).then((i) => {
       const s = i[0];
       e || (this.decoderConfig.wasmBinary = i[1]);
-      const n = wl.toString(), r = [
+      const n = _l.toString(), r = [
         "/* draco decoder */",
         s,
         "",
@@ -2722,7 +2722,7 @@ class Fr extends _s {
     return this.workerPool.length = 0, this.workerSourceURL !== "" && URL.revokeObjectURL(this.workerSourceURL), this;
   }
 }
-function wl() {
+function _l() {
   let c, e;
   onmessage = function(r) {
     const o = r.data;
@@ -2737,14 +2737,14 @@ function wl() {
       case "decode":
         const a = o.buffer, l = o.taskConfig;
         e.then((h) => {
-          const d = h.draco, A = new d.Decoder();
+          const d = h.draco, u = new d.Decoder();
           try {
-            const u = t(d, A, new Int8Array(a), l), p = u.attributes.map((f) => f.array.buffer);
-            u.index && p.push(u.index.array.buffer), self.postMessage({ type: "decode", id: o.id, geometry: u }, p);
-          } catch (u) {
-            console.error(u), self.postMessage({ type: "error", id: o.id, error: u.message });
+            const A = t(d, u, new Int8Array(a), l), p = A.attributes.map((m) => m.array.buffer);
+            A.index && p.push(A.index.array.buffer), self.postMessage({ type: "decode", id: o.id, geometry: A }, p);
+          } catch (A) {
+            console.error(A), self.postMessage({ type: "error", id: o.id, error: A.message });
           } finally {
-            d.destroy(A);
+            d.destroy(u);
           }
         });
         break;
@@ -2752,45 +2752,45 @@ function wl() {
   };
   function t(r, o, a, l) {
     const h = l.attributeIDs, d = l.attributeTypes;
-    let A, u;
+    let u, A;
     const p = o.GetEncodedGeometryType(a);
     if (p === r.TRIANGULAR_MESH)
-      A = new r.Mesh(), u = o.DecodeArrayToMesh(a, a.byteLength, A);
+      u = new r.Mesh(), A = o.DecodeArrayToMesh(a, a.byteLength, u);
     else if (p === r.POINT_CLOUD)
-      A = new r.PointCloud(), u = o.DecodeArrayToPointCloud(a, a.byteLength, A);
+      u = new r.PointCloud(), A = o.DecodeArrayToPointCloud(a, a.byteLength, u);
     else
       throw new Error("THREE.DRACOLoader: Unexpected geometry type.");
-    if (!u.ok() || A.ptr === 0)
-      throw new Error("THREE.DRACOLoader: Decoding failed: " + u.error_msg());
-    const f = { index: null, attributes: [] };
+    if (!A.ok() || u.ptr === 0)
+      throw new Error("THREE.DRACOLoader: Decoding failed: " + A.error_msg());
+    const m = { index: null, attributes: [] };
     for (const g in h) {
       const b = self[d[g]];
       let y, w;
       if (l.useUniqueIDs)
-        w = h[g], y = o.GetAttributeByUniqueId(A, w);
+        w = h[g], y = o.GetAttributeByUniqueId(u, w);
       else {
-        if (w = o.GetAttributeId(A, r[h[g]]), w === -1) continue;
-        y = o.GetAttribute(A, w);
+        if (w = o.GetAttributeId(u, r[h[g]]), w === -1) continue;
+        y = o.GetAttribute(u, w);
       }
-      const C = s(r, o, A, g, b, y);
-      g === "color" && (C.vertexColorSpace = l.vertexColorSpace), f.attributes.push(C);
+      const C = s(r, o, u, g, b, y);
+      g === "color" && (C.vertexColorSpace = l.vertexColorSpace), m.attributes.push(C);
     }
-    return p === r.TRIANGULAR_MESH && (f.index = i(r, o, A)), r.destroy(A), f;
+    return p === r.TRIANGULAR_MESH && (m.index = i(r, o, u)), r.destroy(u), m;
   }
   function i(r, o, a) {
-    const h = a.num_faces() * 3, d = h * 4, A = r._malloc(d);
-    o.GetTrianglesUInt32Array(a, d, A);
-    const u = new Uint32Array(r.HEAPF32.buffer, A, h).slice();
-    return r._free(A), { array: u, itemSize: 1 };
+    const h = a.num_faces() * 3, d = h * 4, u = r._malloc(d);
+    o.GetTrianglesUInt32Array(a, d, u);
+    const A = new Uint32Array(r.HEAPF32.buffer, u, h).slice();
+    return r._free(u), { array: A, itemSize: 1 };
   }
   function s(r, o, a, l, h, d) {
-    const A = d.num_components(), p = a.num_points() * A, f = p * h.BYTES_PER_ELEMENT, g = n(r, h), b = r._malloc(f);
-    o.GetAttributeDataArrayForAllPoints(a, d, g, f, b);
+    const u = d.num_components(), p = a.num_points() * u, m = p * h.BYTES_PER_ELEMENT, g = n(r, h), b = r._malloc(m);
+    o.GetAttributeDataArrayForAllPoints(a, d, g, m, b);
     const y = new h(r.HEAPF32.buffer, b, p).slice();
     return r._free(b), {
       name: l,
       array: y,
-      itemSize: A
+      itemSize: u
     };
   }
   function n(r, o) {
@@ -2812,7 +2812,7 @@ function wl() {
     }
   }
 }
-class El {
+class Rl {
   /**
    * Constructs a new Worker pool.
    *
@@ -2878,13 +2878,13 @@ class El {
     this.workers.forEach((e) => e.terminate()), this.workersResolve.length = 0, this.workers.length = 0, this.queue.length = 0, this.workerStatus = 0;
   }
 }
-const vl = 0, cn = 2, Sl = 1, hn = 2, Ml = 0, Il = 1, Bl = 10, xl = 0, Ur = 9, Vr = 15, Nr = 16, Or = 22, Gr = 37, Hr = 43, zr = 76, qr = 83, jr = 97, Wr = 100, Yr = 103, Kr = 109, Tl = 131, _l = 132, Rl = 133, Ql = 134, Dl = 137, Pl = 138, Ll = 141, kl = 142, Fl = 145, Ul = 146, Jr = 148, Xr = 152, Vl = 157, Nl = 158, $r = 165, Zr = 166, Ps = 1000066e3;
-class Ol {
+const Pl = 0, fn = 2, Dl = 1, mn = 2, Ql = 0, Ll = 1, kl = 10, Fl = 0, qr = 9, jr = 15, Wr = 16, Yr = 22, Kr = 37, Xr = 43, Jr = 76, $r = 83, Zr = 97, eo = 100, to = 103, io = 109, Vl = 131, Ul = 132, Nl = 133, Ol = 134, Gl = 137, Hl = 138, zl = 141, ql = 142, jl = 145, Wl = 146, so = 148, no = 152, Yl = 157, Kl = 158, ro = 165, oo = 166, Os = 1000066e3;
+class Xl {
   constructor() {
     this.vkFormat = 0, this.typeSize = 1, this.pixelWidth = 0, this.pixelHeight = 0, this.pixelDepth = 0, this.layerCount = 0, this.faceCount = 1, this.supercompressionScheme = 0, this.levels = [], this.dataFormatDescriptor = [{ vendorId: 0, descriptorType: 0, descriptorBlockSize: 0, versionNumber: 2, colorModel: 0, colorPrimaries: 1, transferFunction: 2, flags: 0, texelBlockDimension: [0, 0, 0, 0], bytesPlane: [0, 0, 0, 0, 0, 0, 0, 0], samples: [] }], this.keyValue = {}, this.globalData = null;
   }
 }
-let dt = class {
+let mt = class {
   constructor(e, t, i, s) {
     this._dataView = void 0, this._littleEndian = void 0, this._offset = void 0, this._dataView = new DataView(e.buffer, e.byteOffset + t, i), this._littleEndian = s, this._offset = 0;
   }
@@ -2923,69 +2923,69 @@ let dt = class {
     return s < e && this._offset++, new Uint8Array(this._dataView.buffer, this._dataView.byteOffset + i, s);
   }
 };
-const $ = [171, 75, 84, 88, 32, 50, 48, 187, 13, 10, 26, 10];
-function dn(c) {
+const Z = [171, 75, 84, 88, 32, 50, 48, 187, 13, 10, 26, 10];
+function gn(c) {
   return new TextDecoder().decode(c);
 }
-function Gl(c) {
-  const e = new Uint8Array(c.buffer, c.byteOffset, $.length);
-  if (e[0] !== $[0] || e[1] !== $[1] || e[2] !== $[2] || e[3] !== $[3] || e[4] !== $[4] || e[5] !== $[5] || e[6] !== $[6] || e[7] !== $[7] || e[8] !== $[8] || e[9] !== $[9] || e[10] !== $[10] || e[11] !== $[11]) throw new Error("Missing KTX 2.0 identifier.");
-  const t = new Ol(), i = 17 * Uint32Array.BYTES_PER_ELEMENT, s = new dt(c, $.length, i, !0);
+function Jl(c) {
+  const e = new Uint8Array(c.buffer, c.byteOffset, Z.length);
+  if (e[0] !== Z[0] || e[1] !== Z[1] || e[2] !== Z[2] || e[3] !== Z[3] || e[4] !== Z[4] || e[5] !== Z[5] || e[6] !== Z[6] || e[7] !== Z[7] || e[8] !== Z[8] || e[9] !== Z[9] || e[10] !== Z[10] || e[11] !== Z[11]) throw new Error("Missing KTX 2.0 identifier.");
+  const t = new Xl(), i = 17 * Uint32Array.BYTES_PER_ELEMENT, s = new mt(c, Z.length, i, !0);
   t.vkFormat = s._nextUint32(), t.typeSize = s._nextUint32(), t.pixelWidth = s._nextUint32(), t.pixelHeight = s._nextUint32(), t.pixelDepth = s._nextUint32(), t.layerCount = s._nextUint32(), t.faceCount = s._nextUint32();
   const n = s._nextUint32();
   t.supercompressionScheme = s._nextUint32();
-  const r = s._nextUint32(), o = s._nextUint32(), a = s._nextUint32(), l = s._nextUint32(), h = s._nextUint64(), d = s._nextUint64(), A = new dt(c, $.length + i, 3 * n * 8, !0);
-  for (let Q = 0; Q < n; Q++) t.levels.push({ levelData: new Uint8Array(c.buffer, c.byteOffset + A._nextUint64(), A._nextUint64()), uncompressedByteLength: A._nextUint64() });
-  const u = new dt(c, r, o, !0), p = { vendorId: u._skip(4)._nextUint16(), descriptorType: u._nextUint16(), versionNumber: u._nextUint16(), descriptorBlockSize: u._nextUint16(), colorModel: u._nextUint8(), colorPrimaries: u._nextUint8(), transferFunction: u._nextUint8(), flags: u._nextUint8(), texelBlockDimension: [u._nextUint8(), u._nextUint8(), u._nextUint8(), u._nextUint8()], bytesPlane: [u._nextUint8(), u._nextUint8(), u._nextUint8(), u._nextUint8(), u._nextUint8(), u._nextUint8(), u._nextUint8(), u._nextUint8()], samples: [] }, f = (p.descriptorBlockSize / 4 - 6) / 4;
-  for (let Q = 0; Q < f; Q++) {
-    const F = { bitOffset: u._nextUint16(), bitLength: u._nextUint8(), channelType: u._nextUint8(), samplePosition: [u._nextUint8(), u._nextUint8(), u._nextUint8(), u._nextUint8()], sampleLower: -1 / 0, sampleUpper: 1 / 0 };
-    64 & F.channelType ? (F.sampleLower = u._nextInt32(), F.sampleUpper = u._nextInt32()) : (F.sampleLower = u._nextUint32(), F.sampleUpper = u._nextUint32()), p.samples[Q] = F;
+  const r = s._nextUint32(), o = s._nextUint32(), a = s._nextUint32(), l = s._nextUint32(), h = s._nextUint64(), d = s._nextUint64(), u = new mt(c, Z.length + i, 3 * n * 8, !0);
+  for (let _ = 0; _ < n; _++) t.levels.push({ levelData: new Uint8Array(c.buffer, c.byteOffset + u._nextUint64(), u._nextUint64()), uncompressedByteLength: u._nextUint64() });
+  const A = new mt(c, r, o, !0), p = { vendorId: A._skip(4)._nextUint16(), descriptorType: A._nextUint16(), versionNumber: A._nextUint16(), descriptorBlockSize: A._nextUint16(), colorModel: A._nextUint8(), colorPrimaries: A._nextUint8(), transferFunction: A._nextUint8(), flags: A._nextUint8(), texelBlockDimension: [A._nextUint8(), A._nextUint8(), A._nextUint8(), A._nextUint8()], bytesPlane: [A._nextUint8(), A._nextUint8(), A._nextUint8(), A._nextUint8(), A._nextUint8(), A._nextUint8(), A._nextUint8(), A._nextUint8()], samples: [] }, m = (p.descriptorBlockSize / 4 - 6) / 4;
+  for (let _ = 0; _ < m; _++) {
+    const L = { bitOffset: A._nextUint16(), bitLength: A._nextUint8(), channelType: A._nextUint8(), samplePosition: [A._nextUint8(), A._nextUint8(), A._nextUint8(), A._nextUint8()], sampleLower: -1 / 0, sampleUpper: 1 / 0 };
+    64 & L.channelType ? (L.sampleLower = A._nextInt32(), L.sampleUpper = A._nextInt32()) : (L.sampleLower = A._nextUint32(), L.sampleUpper = A._nextUint32()), p.samples[_] = L;
   }
   t.dataFormatDescriptor.length = 0, t.dataFormatDescriptor.push(p);
-  const g = new dt(c, a, l, !0);
+  const g = new mt(c, a, l, !0);
   for (; g._offset < l; ) {
-    const Q = g._nextUint32(), F = g._scan(Q), G = dn(F);
-    if (t.keyValue[G] = g._nextUint8Array(Q - F.byteLength - 1), G.match(/^ktx/i)) {
-      const z = dn(t.keyValue[G]);
-      t.keyValue[G] = z.substring(0, z.lastIndexOf("\0"));
+    const _ = g._nextUint32(), L = g._scan(_), k = gn(L);
+    if (t.keyValue[k] = g._nextUint8Array(_ - L.byteLength - 1), k.match(/^ktx/i)) {
+      const N = gn(t.keyValue[k]);
+      t.keyValue[k] = N.substring(0, N.lastIndexOf("\0"));
     }
-    g._skip(Q % 4 ? 4 - Q % 4 : 0);
+    g._skip(_ % 4 ? 4 - _ % 4 : 0);
   }
   if (d <= 0) return t;
-  const b = new dt(c, h, d, !0), y = b._nextUint16(), w = b._nextUint16(), C = b._nextUint32(), E = b._nextUint32(), S = b._nextUint32(), v = b._nextUint32(), I = [];
-  for (let Q = 0; Q < n; Q++) I.push({ imageFlags: b._nextUint32(), rgbSliceByteOffset: b._nextUint32(), rgbSliceByteLength: b._nextUint32(), alphaSliceByteOffset: b._nextUint32(), alphaSliceByteLength: b._nextUint32() });
-  const B = h + b._offset, M = B + C, x = M + E, R = x + S, L = new Uint8Array(c.buffer, c.byteOffset + B, C), T = new Uint8Array(c.buffer, c.byteOffset + M, E), U = new Uint8Array(c.buffer, c.byteOffset + x, S), P = new Uint8Array(c.buffer, c.byteOffset + R, v);
-  return t.globalData = { endpointCount: y, selectorCount: w, imageDescs: I, endpointsData: L, selectorsData: T, tablesData: U, extendedData: P }, t;
+  const b = new mt(c, h, d, !0), y = b._nextUint16(), w = b._nextUint16(), C = b._nextUint32(), v = b._nextUint32(), S = b._nextUint32(), E = b._nextUint32(), M = [];
+  for (let _ = 0; _ < n; _++) M.push({ imageFlags: b._nextUint32(), rgbSliceByteOffset: b._nextUint32(), rgbSliceByteLength: b._nextUint32(), alphaSliceByteOffset: b._nextUint32(), alphaSliceByteLength: b._nextUint32() });
+  const B = h + b._offset, I = B + C, x = I + v, P = x + S, F = new Uint8Array(c.buffer, c.byteOffset + B, C), T = new Uint8Array(c.buffer, c.byteOffset + I, v), U = new Uint8Array(c.buffer, c.byteOffset + x, S), Q = new Uint8Array(c.buffer, c.byteOffset + P, E);
+  return t.globalData = { endpointCount: y, selectorCount: w, imageDescs: M, endpointsData: F, selectorsData: T, tablesData: U, extendedData: Q }, t;
 }
-let ki, we, Cs;
-const Fi = { env: { emscripten_notify_memory_growth: function(c) {
-  Cs = new Uint8Array(we.exports.memory.buffer);
+let Oi, we, xs;
+const Gi = { env: { emscripten_notify_memory_growth: function(c) {
+  xs = new Uint8Array(we.exports.memory.buffer);
 } } };
-let Hl = class {
+let $l = class {
   init() {
-    return ki || (ki = typeof fetch < "u" ? fetch("data:application/wasm;base64," + un).then((e) => e.arrayBuffer()).then((e) => WebAssembly.instantiate(e, Fi)).then(this._init) : WebAssembly.instantiate(Buffer.from(un, "base64"), Fi).then(this._init), ki);
+    return Oi || (Oi = typeof fetch < "u" ? fetch("data:application/wasm;base64," + bn).then((e) => e.arrayBuffer()).then((e) => WebAssembly.instantiate(e, Gi)).then(this._init) : WebAssembly.instantiate(Buffer.from(bn, "base64"), Gi).then(this._init), Oi);
   }
   _init(e) {
-    we = e.instance, Fi.env.emscripten_notify_memory_growth(0);
+    we = e.instance, Gi.env.emscripten_notify_memory_growth(0);
   }
   decode(e, t = 0) {
     if (!we) throw new Error("ZSTDDecoder: Await .init() before decoding.");
     const i = e.byteLength, s = we.exports.malloc(i);
-    Cs.set(e, s), t = t || Number(we.exports.ZSTD_findDecompressedSize(s, i));
-    const n = we.exports.malloc(t), r = we.exports.ZSTD_decompress(n, t, s, i), o = Cs.slice(n, n + r);
+    xs.set(e, s), t = t || Number(we.exports.ZSTD_findDecompressedSize(s, i));
+    const n = we.exports.malloc(t), r = we.exports.ZSTD_decompress(n, t, s, i), o = xs.slice(n, n + r);
     return we.exports.free(s), we.exports.free(n), o;
   }
 };
-const un = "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IAMNACAEQQNxBEADQCACRQ0FIAAgAkF/aiICaiIDIAEgAmotAAA6AAAgA0EDcQ0ACwsgAkEDTQ0AA0AgACACQXxqIgJqIAEgAmooAgA2AgAgAkEDSw0ACwsgAkUNAgNAIAAgAkF/aiICaiABIAJqLQAAOgAAIAINAAsMAgsgAkEDTQ0AIAIhBANAIAMgASgCADYCACABQQRqIQEgA0EEaiEDIARBfGoiBEEDSw0ACyACQQNxIQILIAJFDQADQCADIAEtAAA6AAAgA0EBaiEDIAFBAWohASACQX9qIgINAAsLIAAL8wICAn8BfgJAIAJFDQAgACACaiIDQX9qIAE6AAAgACABOgAAIAJBA0kNACADQX5qIAE6AAAgACABOgABIANBfWogAToAACAAIAE6AAIgAkEHSQ0AIANBfGogAToAACAAIAE6AAMgAkEJSQ0AIABBACAAa0EDcSIEaiIDIAFB/wFxQYGChAhsIgE2AgAgAyACIARrQXxxIgRqIgJBfGogATYCACAEQQlJDQAgAyABNgIIIAMgATYCBCACQXhqIAE2AgAgAkF0aiABNgIAIARBGUkNACADIAE2AhggAyABNgIUIAMgATYCECADIAE2AgwgAkFwaiABNgIAIAJBbGogATYCACACQWhqIAE2AgAgAkFkaiABNgIAIAQgA0EEcUEYciIEayICQSBJDQAgAa0iBUIghiAFhCEFIAMgBGohAQNAIAEgBTcDGCABIAU3AxAgASAFNwMIIAEgBTcDACABQSBqIQEgAkFgaiICQR9LDQALCyAACy8BAn8gACgCBCAAKAIAQQJ0aiICLQACIQMgACACLwEAIAEgAi0AAxAIajYCACADCy8BAn8gACgCBCAAKAIAQQJ0aiICLQACIQMgACACLwEAIAEgAi0AAxAFajYCACADCx8AIAAgASACKAIEEAg2AgAgARAEGiAAIAJBCGo2AgQLCAAgAGdBH3MLugUBDX8jAEEQayIKJAACfyAEQQNNBEAgCkEANgIMIApBDGogAyAEEAsaIAAgASACIApBDGpBBBAVIgBBbCAAEAMbIAAgACAESxsMAQsgAEEAIAEoAgBBAXRBAmoQECENQVQgAygAACIGQQ9xIgBBCksNABogAiAAQQVqNgIAIAMgBGoiAkF8aiEMIAJBeWohDiACQXtqIRAgAEEGaiELQQQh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ASIDNgLE4AEgACgCvOABIQQgACABNgK84AEgACABIAJqNgK44AEgACABIAQgA2tqNgLA4AELpgEBAX8gACAAKALs4QEQFjYCyOABIABCADcD+OABIABCADcDuOABIABBwOABakIANwMAIABBqNAAaiIBQYyAgOAANgIAIABBADYCmOIBIABCADcDiOEBIABCAzcDgOEBIABBrNABakHgEikCADcCACAAQbTQAWpB6BIoAgA2AgAgACABNgIMIAAgAEGYIGo2AgggACAAQaAwajYCBCAAIABBEGo2AgALYQEBf0G4fyEDAkAgAUEDSQ0AIAIgABAhIgFBA3YiADYCCCACIAFBAXE2AgQgAiABQQF2QQNxIgM2AgACQCADQX9qIgFBAksNAAJAIAFBAWsOAgEAAgtBbA8LIAAhAwsgAwsMACAAIAEgAkEAEC4LiAQCA38CfiADEBYhBCAAQQBBKBAQIQAgBCACSwRAIAQPCyABRQRAQX8PCwJAAkAgA0EBRg0AIAEoAAAiBkGo6r5pRg0AQXYhAyAGQXBxQdDUtMIBRw0BQQghAyACQQhJDQEgAEEAQSgQECEAIAEoAAQhASAAQQE2AhQgACABrTcDAEEADwsgASACIAMQLyIDIAJLDQAgACADNgIYQXIhAyABIARqIgVBf2otAAAiAkEIcQ0AIAJBIHEiBkUEQEFwIQMgBS0AACIFQacBSw0BIAVBB3GtQgEgBUEDdkEKaq2GIgdCA4h+IAd8IQggBEEBaiEECyACQQZ2IQMgAkECdiEFAkAgAkEDcUF/aiICQQJLBEBBACECDAELAkACQAJAIAJBAWsOAgECAAsgASAEai0AACECIARBAWohBAwCCyABIARqLwAAIQIgBEECaiEEDAELIAEgBGooAAAhAiAEQQRqIQQLIAVBAXEhBQJ+AkACQAJAIANBf2oiA0ECTQRAIANBAWsOAgIDAQtCfyAGRQ0DGiABIARqMQAADAMLIAEgBGovAACtQoACfAwCCyABIARqKAAArQwBCyABIARqKQAACyEHIAAgBTYCICAAIAI2AhwgACAHNwMAQQAhAyAAQQA2AhQgACAHIAggBhsiBzcDCCAAIAdCgIAIIAdCgIAIVBs+AhALIAMLWwEBf0G4fyEDIAIQFiICIAFNBH8gACACakF/ai0AACIAQQNxQQJ0QaAeaigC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C0Egak8NAQsgByAHKQNoNwMQIAcgBykDYDcDCCAEIA0gB0EIaiAHQdwAaiAPIA4gESAQEB4hCwwBCyACIARqIQggBCAKEAcgAkERTwRAIARBEGohAgNAIAIgCkEQaiIKEAcgAkEQaiICIAhJDQALCyAIIAlrIQIgByATNgJcIAkgCCAOa0sEQCAJIAggEWtLBEBBbCELDAILIBAgAiAOayICaiIKIANqIBBNBEAgCCAKIAMQDxoMAgsgCCAKQQAgAmsQDyEIIAcgAiADaiIDNgJkIAggAmshCCAOIQILIAlBEE8EQCADIAhqIQMDQCAIIAIQByACQRBqIQIgCEEQaiIIIANJDQALDAELAkAgCUEHTQRAIAggAi0AADoAACAIIAItAAE6AAEgCCACLQACOgACIAggAi0AAzoAAyAIQQRqIAIgCUECdCIDQcAeaigCAGoiAhAXIAIgA0HgHmooAgBrIQIgBygCZCEDDAELIAggAhAMCyADQQlJDQAgAyAIaiEDIAhBCGoiCCACQQhqIgJrQQ9MBEADQCAIIAIQDCACQQhqIQIgCEEIaiIIIANJDQAMAgALAAsDQCAIIAIQByACQRBqIQIgCEEQaiIIIANJDQALCyAHQRhqEAQaIAsgDCALEAMiAhshDCAEIAQgC2ogAhshBCAFQX9qIgUNAAsgDBADDQFBbCEMIAdBGGoQBEECSQ0BQQAhCANAIAhBA0cEQCAAIAhBAnQiAmpBrNABaiACIAdqKAJENgIAIAhBAWohCAwBCwsgBygCXCEIC0G6fyEMIA8gCGsiACANIARrSw0AIAQEfyAEIAggABALIABqBUEACyABayEMCyAHQfAAaiQAIAwLkRcCFn8FfiMAQdABayIHJAAgByAAKALw4QEiCDYCvAEgASACaiESIAggACgCgOIBaiETAkACQCAFRQRAIAEhAwwBCyAAKALE4AEhESAAKALA4AEhFSAAKAK84AEhDyAAQQE2AozhAUEAIQgDQCAIQQNHBEAgByAIQQJ0IgJqIAAgAmpBrNABaigCADYCVCAIQQFqIQgMAQsLIAcgETYCZCAHIA82AmAgByABIA9rNgJoQWwhECAHQShqIAMgBBAGEAMNASAFQQQgBUEESBshFyAHQTxqIAdBKGogACgCABATIAdBxABqIAdBKGogACgCCBATIAdBzABqIAdBKGogACgCBBATQQAhBCAHQeAAaiEMIAdB5ABqIQoDQCAHQShqEARBAksgBCAXTnJFBEAgBygCQCAHKAI8QQN0aikCACIdQhCIp0H/AXEhCyAHKAJQIAcoAkxBA3RqKQIAIh5CEIinQf8BcSEJIAcoAkggBygCREEDdGopAgAiH0IgiKchCCAeQiCIISAgHUIgiKchAgJAIB9CEIinQf8BcSIDQQJPBEACQCAGRSADQRlJckUEQCAIIAdBKGogA0EgIAcoAixrIg0gDSADSxsiDRAFIAMgDWsiA3RqIQggB0EoahAEGiADRQ0BIAdBKGogAxAFIAhqIQgMAQsgB0EoaiADEAUgCGohCCAHQShqEAQaCyAHKQJUISEgByAINgJUIAcgITcDWAwBCwJAIANFBEAgAgRAIAcoAlQhCAwDCyAHKAJYIQgMAQsCQAJAIAdBKGpBARAFIAggAkVqaiIDQQNGBEAgBygCVEF/aiIDIANFaiEIDAELIANBAnQgB2ooAlQiCCAIRWohCCADQQFGDQELIAcgBygCWDYCXAsLIAcgBygCVDYCWCAHIAg2AlQLICCnIQMgCQRAIAdBKGogCRAFIANqIQMLIAkgC2pBFE8EQCAHQShqEAQaCyALBEAgB0EoaiALEAUgAmohAgsgB0EoahAEGiAHIAcoAmggAmoiCSADajYCaCAKIAwgCCAJSxsoAgAhDSAHIAdBKGogHUIYiKdB/wFxEAggHadB//8DcWo2AjwgByAHQShqIB5CGIinQf8BcRAIIB6nQf//A3FqNgJMIAdBKGoQBBogB0EoaiAfQhiIp0H/AXEQCCEOIAdB8ABqIARBBHRqIgsgCSANaiAIazYCDCALIAg2AgggCyADNgIEIAsgAjYCACAHIA4gH6dB//8DcWo2AkQgBEEBaiEEDAELCyAEIBdIDQEgEkFgaiEYIAdB4ABqIRogB0HkAGohGyABIQMDQCAHQShqEARBAksgBCAFTnJFBEAgBygCQCAHKAI8QQN0aikCACIdQhCIp0H/AXEhCyAHKAJQIAcoAkxBA3RqKQIAIh5CEIinQf8BcSEIIAcoAkggBygCREEDdGopAgAiH0IgiKchCSAeQiCIISAgHUIgiKchDAJAIB9CEIinQf8BcSICQQJPBEACQCAGRSACQRlJckUEQCAJIAdBKGogAkEgIAcoAixrIgogCiACSxsiChAFIAIgCmsiAnRqIQkgB0EoahAEGiACRQ0BIAdBKGogAhAFIAlqIQkMAQsgB0EoaiACEAUgCWohCSAHQShqEAQaCyAHKQJUISEgByAJNgJUIAcgITcDWAwBCwJAIAJFBEAgDARAIAcoAlQhCQwDCyAHKAJYIQkMAQsCQAJAIAdBKGpBARAFIAkgDEVqaiICQQNGBEAgBygCVEF/aiICIAJFaiEJDAELIAJBAnQgB2ooAlQiCSAJRWohCSACQQFGDQELIAcgBygCWDYCXAsLIAcgBygCVDYCWCAHIAk2AlQLICCnIRQgCARAIAdBKGogCBAFIBRqIRQLIAggC2pBFE8EQCAHQShqEAQaCyALBEAgB0EoaiALEAUgDGohDAsgB0EoahAEGiAHIAcoAmggDGoiGSAUajYCaCAbIBogCSAZSxsoAgAhHCAHIAdBKGogHUIYiKdB/wFxEAggHadB//8DcWo2AjwgByAHQShqIB5CGIinQf8BcRAIIB6nQf//A3FqNgJMIAdBKGoQBBogByAHQShqIB9CGIinQf8BcRAIIB+nQf//A3FqNgJEIAcgB0HwAGogBEEDcUEEdGoiDSkDCCIdNwPIASAHIA0pAwAiHjcDwAECQAJAAkAgBygCvAEiDiAepyICaiIWIBNLDQAgAyAHKALEASIKIAJqIgtqIBhLDQAgEiADayALQSBqTw0BCyAHIAcpA8gBNwMQIAcgBykDwAE3AwggAyASIAdBCGogB0G8AWogEyAPIBUgERAeIQsMAQsgAiADaiEIIAMgDhAHIAJBEU8EQCADQRBqIQIDQCACIA5BEGoiDhAHIAJBEGoiAiAISQ0ACwsgCCAdpyIOayECIAcgFjYCvAEgDiAIIA9rSwRAIA4gCCAVa0sEQEFsIQsMAgsgESACIA9rIgJqIhYgCmogEU0EQCAIIBYgChAPGgwCCyAIIBZBACACaxAPIQggByACIApqIgo2AsQBIAggAmshCCAPIQILIA5BEE8EQCAIIApqIQoDQCAIIAIQByACQRBqIQIgCEEQaiIIIApJDQALDAELAkAgDkEHTQRAIAggAi0AADoAACAIIAItAAE6AAEgCCACLQACOgACIAggAi0AAzoAAyAIQQRqIAIgDkECdCIKQcAeaigCAGoiAhAXIAIgCkHgHmooAgBrIQIgBygCxAEhCgwBCyAIIAIQDAsgCkEJSQ0AIAggCmohCiAIQQhqIgggAkEIaiICa0EPTARAA0AgCCACEAwgAkEIaiECIAhBCGoiCCAKSQ0ADAIACwALA0AgCCACEAcgAkEQaiECIAhBEGoiCCAKSQ0ACwsgCxADBEAgCyEQDAQFIA0gDDYCACANIBkgHGogCWs2AgwgDSAJNgIIIA0gFDYCBCAEQQFqIQQgAyALaiEDDAILAAsLIAQgBUgNASAEIBdrIQtBACEEA0AgCyAFSARAIAcgB0HwAGogC0EDcUEEdGoiAikDCCIdNwPIASAHIAIpAwAiHjcDwAECQAJAAkAgBygCvAEiDCAepyICaiIKIBNLDQAgAyAHKALEASIJIAJqIhBqIBhLDQAgEiADayAQQSBqTw0BCyAHIAcpA8gBNwMgIAcgBykDwAE3AxggAyASIAdBGGogB0G8AWogEyAPIBUgERAeIRAMAQsgAiADaiEIIAMgDBAHIAJBEU8EQCADQRBqIQIDQCACIAxBEGoiDBAHIAJBEGoiAiAISQ0ACwsgCCAdpyIGayECIAcgCjYCvAEgBiAIIA9rSwRAIAYgCCAVa0sEQEFsIRAMAgsgESACIA9rIgJqIgwgCWogEU0EQCAIIAwgCRAPGgwCCyAIIAxBACACaxAPIQggByACIAlqIgk2AsQBIAggAmshCCAPIQILIAZBEE8EQCAIIAlqIQYDQCAIIAIQByACQRBqIQIgCEEQaiIIIAZJDQALDAELAkAgBkEHTQRAIAggAi0AADoAACAIIAItAAE6AAEgCCACLQACOgACIAggAi0AAzoAAyAIQQRqIAIgBkECdCIGQcAeaigCAGoiAhAXIAIgBkHgHmooAgBrIQIgBygCxAEhCQwBCyAIIAIQDAsgCUEJSQ0AIAggCWohBiAIQQhqIgggAkEIaiICa0EPTARAA0AgCCACEAwgAkEIaiECIAhBCGoiCCAGSQ0ADAIACwALA0AgCCACEAcgAkEQaiECIAhBEGoiCCAGSQ0ACwsgEBADDQMgC0EBaiELIAMgEGohAwwBCwsDQCAEQQNHBEAgACAEQQJ0IgJqQazQAWogAiAHaigCVDYCACAEQQFqIQQMAQsLIAcoArwBIQgLQbp/IRAgEyAIayIAIBIgA2tLDQAgAwR/IAMgCCAAEAsgAGoFQQALIAFrIRALIAdB0AFqJAAgEAslACAAQgA3AgAgAEEAOwEIIABBADoACyAAIAE2AgwgACACOgAKC7QFAQN/IwBBMGsiBCQAIABB/wFqIgVBfWohBgJAIAMvAQIEQCAEQRhqIAEgAhAGIgIQAw0BIARBEGogBEEYaiADEBwgBEEIaiAEQRhqIAMQHCAAIQMDQAJAIARBGGoQBCADIAZPckUEQCADIARBEGogBEEYahASOgAAIAMgBEEIaiAEQRhqEBI6AAEgBEEYahAERQ0BIANBAmohAwsgBUF+aiEFAn8DQEG6fyECIAMiASAFSw0FIAEgBEEQaiAEQRhqEBI6AAAgAUEBaiEDIARBGGoQBEEDRgRAQQIhAiAEQQhqDAILIAMgBUsNBSABIARBCGogBEEYahASOgABIAFBAmohA0EDIQIgBEEYahAEQQNHDQALIARBEGoLIQUgAyAFIARBGGoQEjoAACABIAJqIABrIQIMAwsgAyAEQRBqIARBGGoQEjoAAiADIARBCGogBEEYahASOgADIANBBGohAwwAAAsACyAEQRhqIAEgAhAGIgIQAw0AIARBEGogBEEYaiADEBwgBEEIaiAEQRhqIAMQHCAAIQMDQAJAIARBGGoQBCADIAZPckUEQCADIARBEGogBEEYahAROgAAIAMgBEEIaiAEQRhqEBE6AAEgBEEYahAERQ0BIANBAmohAwsgBUF+aiEFAn8DQEG6fyECIAMiASAFSw0EIAEgBEEQaiAEQRhqEBE6AAAgAUEBaiEDIARBGGoQBEEDRgRAQQIhAiAEQQhqDAILIAMgBUsNBCABIARBCGogBEEYahAROgABIAFBAmohA0EDIQIgBEEYahAEQQNHDQALIARBEGoLIQUgAyAFIARBGGoQEToAACABIAJqIABrIQIMAgsgAyAEQRBqIARBGGoQEToAAiADIARBCGogBEEYahAROgADIANBBGohAwwAAAsACyAEQTBqJAAgAgtpAQF/An8CQAJAIAJBB00NACABKAAAQbfIwuF+Rw0AIAAgASgABDYCmOIBQWIgAEEQaiABIAIQPiIDEAMNAhogAEKBgICAEDcDiOEBIAAgASADaiACIANrECoMAQsgACABIAIQKgtBAAsLrQMBBn8jAEGAAWsiAyQAQWIhCAJAIAJBCUkNACAAQZjQAGogAUEIaiIEIAJBeGogAEGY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wOABCwutAgIEfwF+IwBBQGoiBCQAAkACQCACQQhJDQAgASgAAEFwcUHQ1LTCAUcNACABIAIQIiEBIABCADcDCCAAQQA2AgQgACABNgIADAELIARBGGogASACEC0iAxADBEAgACADEBoMAQsgAwRAIABBuH8QGgwBCyACIAQoAjAiA2shAiABIANqIQMDQAJAIAAgAyACIARBCGoQLCIFEAMEfyAFBSACIAVBA2oiBU8NAUG4fwsQGgwCCyAGQQFqIQYgAiAFayECIAMgBWohAyAEKAIMRQ0ACyAEKAI4BEAgAkEDTQRAIABBuH8QGgwCCyADQQRqIQMLIAQoAighAiAEKQMYIQcgAEEANgIEIAAgAyABazYCACAAIAIgBmytIAcgB0J/URs3AwgLIARBQGskAAslAQF/IwBBEGsiAiQAIAIgACABEFEgAigCACEAIAJBEGokACAAC30BBH8jAEGQBGsiBCQAIARB/wE2AggCQCAEQRBqIARBCGogBEEMaiABIAIQFSIGEAMEQCAGIQUMAQtBVCEFIAQoAgwiB0EGSw0AIAMgBEEQaiAEKAIIIAcQQSIFEAMNACAAIAEgBmogAiAGayADEDwhBQsgBEGQBGokACAFC4cBAgJ/An5BABAWIQMCQANAIAEgA08EQAJAIAAoAABBcHFB0NS0wgFGBEAgACABECIiAhADRQ0BQn4PCyAAIAEQVSIEQn1WDQMgBCAFfCIFIARUIQJCfiEEIAINAyAAIAEQUiICEAMNAwsgASACayEBIAAgAmohAAwBCwtCfiAFIAEbIQQLIAQLPwIBfwF+IwBBMGsiAiQAAn5CfiACQQhqIAAgARAtDQAaQgAgAigCHEEBRg0AGiACKQMICyEDIAJBMGokACADC40BAQJ/IwBBMGsiASQAAkAgAEUNACAAKAKI4gENACABIABB/OEBaigCADYCKCABIAApAvThATcDICAAEDAgACgCqOIBIQIgASABKAIoNgIYIAEgASkDIDcDECACIAFBEGoQGyAAQQA2AqjiASABIAEoAig2AgggASABKQMgNwMAIAAgARAbCyABQTBqJAALKgECfyMAQRBrIgAkACAAQQA2AgggAEIANwMAIAAQWCEBIABBEGokACABC4cBAQN/IwBBEGsiAiQAAkAgACgCAEUgACgCBEVzDQAgAiAAKAIINgIIIAIgACkCADcDAAJ/IAIoAgAiAQRAIAIoAghBqOMJIAERBQAMAQtBqOMJECgLIgFFDQAgASAAKQIANwL04QEgAUH84QFqIAAoAgg2AgAgARBZIAEhAwsgAkEQaiQAIAMLywEBAn8jAEEgayIBJAAgAEGBgIDAADYCtOIBIABBADYCiOIBIABBADYC7OEBIABCADcDkOIBIABBADYCpOMJIABBADYC3OIBIABCADcCzOIBIABBADYCvOIBIABBADYCxOABIABCADcCnOIBIABBpOIBakIANwIAIABBrOIBakEANgIAIAFCADcCECABQgA3AhggASABKQMYNwMIIAEgASkDEDcDACABKAIIQQh2QQFxIQIgAEEANgLg4gEgACACNgKM4gEgAUEgaiQAC3YBA38jAEEwayIBJAAgAARAIAEgAEHE0AFqIgIoAgA2AiggASAAKQK80AE3AyAgACgCACEDIAEgAigCADYCGCABIAApArzQATcDECADIAFBEGoQGyABIAEoAig2AgggASABKQMgNwMAIAAgARAbCyABQTBqJAALzAEBAX8gACABKAK00AE2ApjiASAAIAEoAgQiAjYCwOABIAAgAjYCvOABIAAgAiABKAIIaiICNgK44AEgACACNgLE4AEgASgCuNABBEAgAEKBgICAEDcDiOEBIAAgAUGk0ABqNgIMIAAgAUGUIGo2AgggACABQZwwajYCBCAAIAFBDGo2AgAgAEGs0AFqIAFBqNABaigCADYCACAAQbDQAWogAUGs0AFqKAIANgIAIABBtNABaiABQbDQAWooAgA2AgAPCyAAQgA3A4jhAQs7ACACRQRAQbp/DwsgBEUEQEFsDwsgAiAEEGAEQCAAIAEgAiADIAQgBRBhDwsgACABIAIgAyAEIAUQZQtGAQF/IwBBEGsiBSQAIAVBCGogBBAOAn8gBS0ACQRAIAAgASACIAMgBBAyDAELIAAgASACIAMgBBA0CyEAIAVBEGokACAACzQAIAAgAyAEIAUQNiIFEAMEQCAFDwsgBSAESQR/IAEgAiADIAVqIAQgBWsgABA1BUG4fwsLRgEBfyMAQRBrIgUkACAFQQhqIAQQDgJ/IAUtAAkEQCAAIAEgAiADIAQQYgwBCyAAIAEgAiADIAQQNQshACAFQRBqJAAgAAtZAQF/QQ8hAiABIABJBEAgAUEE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", zl = "display-p3", ql = "display-p3-linear", Ui = /* @__PURE__ */ new WeakMap();
-let Vi = 0, Ni;
-class oe extends _s {
+const bn = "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IAMNACAEQQNxBEADQCACRQ0FIAAgAkF/aiICaiIDIAEgAmotAAA6AAAgA0EDcQ0ACwsgAkEDTQ0AA0AgACACQXxqIgJqIAEgAmooAgA2AgAgAkEDSw0ACwsgAkUNAgNAIAAgAkF/aiICaiABIAJqLQAAOgAAIAINAAsMAgsgAkEDTQ0AIAIhBANAIAMgASgCADYCACABQQRqIQEgA0EEaiEDIARBfGoiBEEDSw0ACyACQQNxIQILIAJFDQADQCADIAEtAAA6AAAgA0EBaiEDIAFBAWohASACQX9qIgINAAsLIAAL8wICAn8BfgJAIAJFDQAgACACaiIDQX9qIAE6AAAgACABOgAAIAJBA0kNACADQX5qIAE6AAAgACABOgABIANBfWogAToAACAAIAE6AAIgAkEHSQ0AIANBfGogAToAACAAIAE6AAMgAkEJSQ0AIABBACAAa0EDcSIEaiIDIAFB/wFxQYGChAhsIgE2AgAgAyACIARrQXxxIgRqIgJBfGogATYCACAEQQlJDQAgAyABNgIIIAMgATYCBCACQXhqIAE2AgAgAkF0aiABNgIAIARBGUkNACADIAE2AhggAyABNgIUIAMgATYCECADIAE2AgwgAkFwaiABNgIAIAJBbGogATYCACACQWhqIAE2AgAgAkFkaiABNgIAIAQgA0EEcUEYciIEayICQSBJDQAgAa0iBUIghiAFhCEFIAMgBGohAQNAIAEgBTcDGCABIAU3AxAgASAFNwMIIAEgBTcDACABQSBqIQEgAkFgaiICQR9LDQALCyAACy8BAn8gACgCBCAAKAIAQQJ0aiICLQACIQMgACACLwEAIAEgAi0AAxAIajYCACADCy8BAn8gACgCBCAAKAIAQQJ0aiICLQACIQMgACACLwEAIAEgAi0AAxAFajYCACADCx8AIAAgASACKAIEEAg2AgAgARAEGiAAIAJBCGo2AgQLCAAgAGdBH3MLugUBDX8jAEEQayIKJAACfyAEQQNNBEAgCkEANgIMIApBDGogAyAEEAsaIAAgASACIApBDGpBBBAVIgBBbCAAEAMbIAAgACAESxsMAQsgAEEAIAEoAgBBAXRBAmoQECENQVQgAygAACIGQQ9xIgBBCksNABogAiAAQQVqNgIAIAMgBGoiAkF8aiEMIAJBeWohDiACQXtqIRAgAEEGaiELQQQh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ASIDNgLE4AEgACgCvOABIQQgACABNgK84AEgACABIAJqNgK44AEgACABIAQgA2tqNgLA4AELpgEBAX8gACAAKALs4QEQFjYCyOABIABCADcD+OABIABCADcDuOABIABBwOABakIANwMAIABBqNAAaiIBQYyAgOAANgIAIABBADYCmOIBIABCADcDiOEBIABCAzcDgOEBIABBrNABakHgEikCADcCACAAQbTQAWpB6BIoAgA2AgAgACABNgIMIAAgAEGYIGo2AgggACAAQaAwajYCBCAAIABBEGo2AgALYQEBf0G4fyEDAkAgAUEDSQ0AIAIgABAhIgFBA3YiADYCCCACIAFBAXE2AgQgAiABQQF2QQNxIgM2AgACQCADQX9qIgFBAksNAAJAIAFBAWsOAgEAAgtBbA8LIAAhAwsgAwsMACAAIAEgAkEAEC4LiAQCA38CfiADEBYhBCAAQQBBKBAQIQAgBCACSwRAIAQPCyABRQRAQX8PCwJAAkAgA0EBRg0AIAEoAAAiBkGo6r5pRg0AQXYhAyAGQXBxQdDUtMIBRw0BQQghAyACQQhJDQEgAEEAQSgQECEAIAEoAAQhASAAQQE2AhQgACABrTcDAEEADwsgASACIAMQLyIDIAJLDQAgACADNgIYQXIhAyABIARqIgVBf2otAAAiAkEIcQ0AIAJBIHEiBkUEQEFwIQMgBS0AACIFQacBSw0BIAVBB3GtQgEgBUEDdkEKaq2GIgdCA4h+IAd8IQggBEEBaiEECyACQQZ2IQMgAkECdiEFAkAgAkEDcUF/aiICQQJLBEBBACECDAELAkACQAJAIAJBAWsOAgECAAsgASAEai0AACECIARBAWohBAwCCyABIARqLwAAIQIgBEECaiEEDAELIAEgBGooAAAhAiAEQQRqIQQLIAVBAXEhBQJ+AkACQAJAIANBf2oiA0ECTQRAIANBAWsOAgIDAQtCfyAGRQ0DGiABIARqMQAADAMLIAEgBGovAACtQoACfAwCCyABIARqKAAArQwBCyABIARqKQAACyEHIAAgBTYCICAAIAI2AhwgACAHNwMAQQAhAyAAQQA2AhQgACAHIAggBhsiBzcDCCAAIAdCgIAIIAdCgIAIVBs+AhALIAMLWwEBf0G4fyEDIAIQFiICIAFNBH8gACACakF/ai0AACIAQQNxQQJ0QaAeaigCACACaiAAQQZ2IgFBAnRBsB5qKAIAaiAAQSBxIgBFaiABRSAAQQV2cWoFQbh/CwsdACAAKAKQ4gEQWiAAQQA2AqDiASAAQgA3A5DiAQu1AwEFfyMAQZACayIKJABBuH8hBgJAIAVFDQAgBCwAACIIQf8BcSEHAkAgCEF/TARAIAdBgn9qQQF2IgggBU8NAkFsIQYgB0GBf2oiBUGAAk8NAiAEQQFqIQdBACEGA0AgBiAFTwRAIAUhBiAIIQcMAwUgACAGaiAHIAZBAXZqIgQtAABBBHY6AAAgACAGQQFyaiAELQAAQQ9xOgAAIAZBAmohBgwBCwAACwALIAcgBU8NASAAIARBAWogByAKEFMiBhADDQELIAYhBEEAIQYgAUEAQTQQECEJQQAhBQNAIAQgBkcEQCAAIAZqIggtAAAiAUELSwRAQWwhBgwDBSAJIAFBAnRqIgEgASgCAEEBajYCACAGQQFqIQZBASAILQAAdEEBdSAFaiEFDAILAAsLQWwhBiAFRQ0AIAUQFEEBaiIBQQxLDQAgAyABNgIAQQFBASABdCAFayIDEBQiAXQgA0cNACAAIARqIAFBAWoiADoAACAJIABBAnRqIgAgACgCAEEBajYCACAJKAIEIgBBAkkgAEEBcXINACACIARBAWo2AgAgB0EBaiEGCyAKQZACaiQAIAYLxhEBDH8jAEHwAGsiBSQAQWwhCwJAIANBCkkNACACLwAAIQogAi8AAiEJIAIvAAQhByAFQQhqIAQQDgJAIAMgByAJIApqakEGaiIMSQ0AIAUtAAohCCAFQdgAaiACQQZqIgIgChAGIgsQAw0BIAVBQGsgAiAKaiICIAkQBiILEAMNASAFQShqIAIgCWoiAiAHEAYiCxADDQEgBUEQaiACIAdqIAMgDGsQBiILEAMNASAAIAFqIg9BfWohECAEQQRqIQZBASELIAAgAUEDakECdiIDaiIMIANqIgIgA2oiDiEDIAIhBCAMIQcDQCALIAMgEElxBEAgACAGIAVB2ABqIAgQAkECdGoiCS8BADsAACAFQdgAaiAJLQACEAEgCS0AAyELIAcgBiAFQUBrIAgQAkECdGoiCS8BADsAACAFQUBrIAktAAIQASAJLQADIQogBCAGIAVBKGogCBACQQJ0aiIJLwEAOwAAIAVBKGogCS0AAhABIAktAAMhCSADIAYgBUEQaiAIEAJBAnRqIg0vAQA7AAAgBUEQaiANLQACEAEgDS0AAyENIAAgC2oiCyAGIAVB2ABqIAgQAkECdGoiAC8BADsAACAFQdgAaiAALQACEAEgAC0AAyEAIAcgCmoiCiAGIAVBQGsgCBACQQJ0aiIHLwEAOwAAIAVBQGsgBy0AAhABIActAAMhByAEIAlqIgkgBiAFQShqIAgQAkECdGoiBC8BADsAACAFQShqIAQtAAIQASAELQADIQQgAyANaiIDIAYgBUEQaiAIEAJBAnRqIg0vAQA7AAAgBUEQaiANLQACEAEgACALaiEAIAcgCmohByAEIAlqIQQgAyANLQADaiEDIAVB2ABqEA0gBUFAaxANciAFQShqEA1yIAVBEGoQDXJFIQsMAQsLIAQgDksgByACS3INAEFsIQsgACAMSw0BIAxBfWohCQNAQQAgACAJSSAFQdgAahAEGwRAIAAgBiAFQdgAaiAIEAJBAnRqIgovAQA7AAAgBUHYAGogCi0AAhABIAAgCi0AA2oiACAGIAVB2ABqIAgQAkECdGoiCi8BADsAACAFQdgAaiAKLQACEAEgACAKLQADaiEADAEFIAxBfmohCgNAIAVB2ABqEAQgACAKS3JFBEAgACAGIAVB2ABqIAgQAkECdGoiCS8BADsAACAFQdgAaiAJLQACEAEgACAJLQADaiEADAELCwNAIAAgCk0EQCAAIAYgBUHYAGogCBACQQJ0aiIJLwEAOwAAIAVB2ABqIAktAAIQASAAIAktAANqIQAMAQsLAkAgACAMTw0AIAAgBiAFQdgAaiAIEAIiAEECdGoiDC0AADoAACAMLQADQQFGBEAgBUHYAGogDC0AAhABDAELIAUoAlxBH0sNACAFQdgAaiAGIABBAnRqLQACEAEgBSgCXEEhSQ0AIAVBIDYCXAsgAkF9aiEMA0BBACAHIAxJIAVBQGsQBBsEQCAHIAYgBUFAayAIEAJBAnRqIgAvAQA7AAAgBUFAayAALQACEAEgByAALQADaiIAIAYgBUFAayAIEAJBAnRqIgcvAQA7AAAgBUFAayAHLQACEAEgACAHLQADaiEHDAEFIAJBfmohDANAIAVBQGsQBCAHIAxLckUEQCAHIAYgBUFAayAIEAJBAnRqIgAvAQA7AAAgBUFAayAALQACEAEgByAALQADaiEHDAELCwNAIAcgDE0EQCAHIAYgBUFAayAIEAJBAnRqIgAvAQA7AAAgBUFAayAALQACEAEgByAALQADaiEHDAELCwJAIAcgAk8NACAHIAYgBUFAayAIEAIiAEECdGoiAi0AADoAACACLQADQQFGBEAgBUFAayACLQACEAEMAQsgBSgCREEfSw0AIAVBQGsgBiAAQQJ0ai0AAhABIAUoAkRBIUkNACAFQSA2AkQLIA5BfWohAgNAQQAgBCACSSAFQShqEAQbBEAgBCAGIAVBKGogCBACQQJ0aiIALwEAOwAAIAVBKGogAC0AAhABIAQgAC0AA2oiACAGIAVBKGogCBACQQJ0aiIELwEAOwAAIAVBKGogBC0AAhABIAAgBC0AA2ohBAwBBSAOQX5qIQIDQCAFQShqEAQgBCACS3JFBEAgBCAGIAVBKGogCBACQQJ0aiIALwEAOwAAIAVBKGogAC0AAhABIAQgAC0AA2ohBAwBCwsDQCAEIAJNBEAgBCAGIAVBKGogCBACQQJ0aiIALwEAOwAAIAVBKGogAC0AAhABIAQgAC0AA2ohBAwBCwsCQCAEIA5PDQAgBCAGIAVBKGogCBACIgBBAnRqIgItAAA6AAAgAi0AA0EBRgRAIAVBKGogAi0AAhABDAELIAUoAixBH0sNACAFQShqIAYgAEECdGotAAIQASAFKAIsQSFJDQAgBUEgNgIsCwNAQQAgAyAQSSAFQRBqEAQbBEAgAyAGIAVBEGogCBACQQJ0aiIALwEAOwAAIAVBEGogAC0AAhABIAMgAC0AA2oiACAGIAVBEGogCBACQQJ0aiICLwEAOwAAIAVBEGogAi0AAhABIAAgAi0AA2ohAwwBBSAPQX5qIQIDQCAFQRBqEAQgAyACS3JFBEAgAyAGIAVBEGogCBACQQJ0aiIALwEAOwAAIAVBEGogAC0AAhABIAMgAC0AA2ohAwwBCwsDQCADIAJNBEAgAyAGIAVBEGogCBACQQJ0aiIALwEAOwAAIAVBEGogAC0AAhABIAMgAC0AA2ohAwwBCwsCQCADIA9PDQAgAyAGIAVBEGogCBACIgBBAnRqIgItAAA6AAAgAi0AA0EBRgRAIAVBEGogAi0AAhABDAELIAUoAhRBH0sNACAFQRBqIAYgAEECdGotAAIQASAFKAIUQSFJDQAgBUEgNgIUCyABQWwgBUHYAGoQCiAFQUBrEApxIAVBKGoQCnEgBUEQahAKcRshCwwJCwAACwALAAALAAsAAAsACwAACwALQWwhCwsgBUHwAGokACALC7UEAQ5/IwBBEGsiBiQAIAZBBGogABAOQVQhBQJAIARB3AtJDQAgBi0ABCEHIANB8ARqQQBB7AAQECEIIAdBDEsNACADQdwJaiIJIAggBkEIaiAGQQxqIAEgAhAxIhAQA0UEQCAGKAIMIgQgB0sNASADQdwFaiEPIANBpAVqIREgAEEEaiESIANBqAVqIQEgBCEFA0AgBSICQX9qIQUgCCACQQJ0aigCAEUNAAsgAkEBaiEOQQEhBQNAIAUgDk9FBEAgCCAFQQJ0IgtqKAIAIQwgASALaiAKNgIAIAVBAWohBSAKIAxqIQoMAQsLIAEgCjYCAEEAIQUgBigCCCELA0AgBSALRkUEQCABIAUgCWotAAAiDEECdGoiDSANKAIAIg1BAWo2AgAgDyANQQF0aiINIAw6AAEgDSAFOgAAIAVBAWohBQwBCwtBACEBIANBADYCqAUgBEF/cyAHaiEJQQEhBQNAIAUgDk9FBEAgCCAFQQJ0IgtqKAIAIQwgAyALaiABNgIAIAwgBSAJanQgAWohASAFQQFqIQUMAQsLIAcgBEEBaiIBIAJrIgRrQQFqIQgDQEEBIQUgBCAIT0UEQANAIAUgDk9FBEAgBUECdCIJIAMgBEE0bGpqIAMgCWooAgAgBHY2AgAgBUEBaiEFDAELCyAEQQFqIQQMAQsLIBIgByAPIAogESADIAIgARBkIAZBAToABSAGIAc6AAYgACAGKAIENgIACyAQIQULIAZBEGokACAFC8ENAQt/IwBB8ABrIgUkAEFsIQkCQCADQQpJDQAgAi8AACEKIAIvAAIhDCACLwAEIQYgBUEIaiAEEA4CQCADIAYgCiAMampBBmoiDUkNACAFLQAKIQcgBUHYAGogAkEGaiICIAoQBiIJEAMNASAFQUBrIAIgCmoiAiAMEAYiCRADDQEgBUEoaiACIAxqIgIgBhAGIgkQAw0BIAVBEGogAiAGaiADIA1rEAYiCRADDQEgACABaiIOQX1qIQ8gBEEEaiEGQQEhCSAAIAFBA2pBAnYiAmoiCiACaiIMIAJqIg0hAyAMIQQgCiECA0AgCSADIA9JcQRAIAYgBUHYAGogBxACQQF0aiIILQAAIQsgBUHYAGogCC0AARABIAAgCzoAACAGIAVBQGsgBxACQQF0aiIILQAAIQsgBUFAayAILQABEAEgAiALOgAAIAYgBUEoaiAHEAJBAXRqIggtAAAhCyAFQShqIAgtAAEQASAEIAs6AAAgBiAFQRBqIAcQAkEBdGoiCC0AACELIAVBEGogCC0AARABIAMgCzoAACAGIAVB2ABqIAcQAkEBdGoiCC0AACELIAVB2ABqIAgtAAEQASAAIAs6AAEgBiAFQUBrIAcQAkEBdGoiCC0AACELIAVBQGsgCC0AARABIAIgCzoAASAGIAVBKGogBxACQQF0aiIILQAAIQsgBUEoaiAILQABEAEgBCALOgABIAYgBUEQaiAHEAJBAXRqIggtAAAhCyAFQRBqIAgtAAEQASADIAs6AAEgA0ECaiEDIARBAmohBCACQQJqIQIgAEECaiEAIAkgBUHYAGoQDUVxIAVBQGsQDUVxIAVBKGoQDUVxIAVBEGoQDUVxIQkMAQsLIAQgDUsgAiAMS3INAEFsIQkgACAKSw0BIApBfWohCQNAIAVB2ABqEAQgACAJT3JFBEAgBiAFQdgAaiAHEAJBAXRqIggtAAAhCyAFQdgAaiAILQABEAEgACALOgAAIAYgBUHYAGogBxACQQF0aiIILQAAIQsgBUHYAGogCC0AARABIAAgCzoAASAAQQJqIQAMAQsLA0AgBUHYAGoQBCAAIApPckUEQCAGIAVB2ABqIAcQAkEBdGoiCS0AACEIIAVB2ABqIAktAAEQASAAIAg6AAAgAEEBaiEADAELCwNAIAAgCkkEQCAGIAVB2ABqIAcQAkEBdGoiCS0AACEIIAVB2ABqIAktAAEQASAAIAg6AAAgAEEBaiEADAELCyAMQX1qIQADQCAFQUBrEAQgAiAAT3JFBEAgBiAFQUBrIAcQAkEBdGoiCi0AACEJIAVBQGsgCi0AARABIAIgCToAACAGIAVBQGsgBxACQQF0aiIKLQAAIQkgBUFAayAKLQABEAEgAiAJOgABIAJBAmohAgwBCwsDQCAFQUBrEAQgAiAMT3JFBEAgBiAFQUBrIAcQAkEBdGoiAC0AACEKIAVBQGsgAC0AARABIAIgCjoAACACQQFqIQIMAQsLA0AgAiAMSQRAIAYgBUFAayAHEAJBAXRqIgAtAAAhCiAFQUBrIAAtAAEQASACIAo6AAAgAkEBaiECDAELCyANQX1qIQADQCAFQShqEAQgBCAAT3JFBEAgBiAFQShqIAcQAkEBdGoiAi0AACEKIAVBKGogAi0AARABIAQgCjoAACAGIAVBKGogBxACQQF0aiICLQAAIQogBUEoaiACLQABEAEgBCAKOgABIARBAmohBAwBCwsDQCAFQShqEAQgBCANT3JFBEAgBiAFQShqIAcQAkEBdGoiAC0AACECIAVBKGogAC0AARABIAQgAjoAACAEQQFqIQQMAQsLA0AgBCANSQRAIAYgBUEoaiAHEAJBAXRqIgAtAAAhAiAFQShqIAAtAAEQASAEIAI6AAAgBEEBaiEEDAELCwNAIAVBEGoQBCADIA9PckUEQCAGIAVBEGogBxACQQF0aiIALQAAIQIgBUEQaiAALQABEAEgAyACOgAAIAYgBUEQaiAHEAJBAXRqIgAtAAAhAiAFQRBqIAAtAAEQASADIAI6AAEgA0ECaiEDDAELCwNAIAVBEGoQBCADIA5PckUEQCAGIAVBEGogBxACQQF0aiIALQAAIQIgBUEQaiAALQABEAEgAyACOgAAIANBAWohAwwBCwsDQCADIA5JBEAgBiAFQRBqIAcQAkEBdGoiAC0AACECIAVBEGogAC0AARABIAMgAjoAACADQQFqIQMMAQsLIAFBbCAFQdgAahAKIAVBQGsQCnEgBUEoahAKcSAFQRBqEApxGyEJDAELQWwhCQsgBUHwAGokACAJC8oCAQR/IwBBIGsiBSQAIAUgBBAOIAUtAAIhByAFQQhqIAIgAxAGIgIQA0UEQCAEQQRqIQIgACABaiIDQX1qIQQDQCAFQQhqEAQgACAET3JFBEAgAiAFQQhqIAcQAkEBdGoiBi0AACEIIAVBCGogBi0AARABIAAgCDoAACACIAVBCGogBxACQQF0aiIGLQAAIQggBUEIaiAGLQABEAEgACAIOgABIABBAmohAAwBCwsDQCAFQQhqEAQgACADT3JFBEAgAiAFQQhqIAcQAkEBdGoiBC0AACEGIAVBCGogBC0AARABIAAgBjoAACAAQQFqIQAMAQsLA0AgACADT0UEQCACIAVBCGogBxACQQF0aiIELQAAIQYgBUEIaiAELQABEAEgACAGOgAAIABBAWohAAwBCwsgAUFsIAVBCGoQChshAgsgBUEgaiQAIAILtgMBCX8jAEEQayIGJAAgBkEANgIMIAZBADYCCEFUIQQCQAJAIANBQGsiDCADIAZBCGogBkEMaiABIAIQMSICEAMNACAGQQRqIAAQDiAGKAIMIgcgBi0ABEEBaksNASAAQQRqIQogBkEAOgAFIAYgBzoABiAAIAYoAgQ2AgAgB0EBaiEJQQEhBANAIAQgCUkEQCADIARBAnRqIgEoAgAhACABIAU2AgAgACAEQX9qdCAFaiEFIARBAWohBAwBCwsgB0EBaiEHQQAhBSAGKAIIIQkDQCAFIAlGDQEgAyAFIAxqLQAAIgRBAnRqIgBBASAEdEEBdSILIAAoAgAiAWoiADYCACAHIARrIQhBACEEAkAgC0EDTQRAA0AgBCALRg0CIAogASAEakEBdGoiACAIOgABIAAgBToAACAEQQFqIQQMAAALAAsDQCABIABPDQEgCiABQQF0aiIEIAg6AAEgBCAFOgAAIAQgCDoAAyAEIAU6AAIgBCAIOgAFIAQgBToABCAEIAg6AAcgBCAFOgAGIAFBBGohAQwAAAsACyAFQQFqIQUMAAALAAsgAiEECyAGQRBqJAAgBAutAQECfwJAQYQgKAIAIABHIAAoAgBBAXYiAyABa0F4aiICQXhxQQhHcgR/IAIFIAMQJ0UNASACQQhqC0EQSQ0AIAAgACgCACICQQFxIAAgAWpBD2pBeHEiASAAa0EBdHI2AgAgASAANgIEIAEgASgCAEEBcSAAIAJBAXZqIAFrIgJBAXRyNgIAQYQgIAEgAkH/////B3FqQQRqQYQgKAIAIABGGyABNgIAIAEQJQsLygIBBX8CQAJAAkAgAEEIIABBCEsbZ0EfcyAAaUEBR2oiAUEESSAAIAF2cg0AIAFBAnRB/B5qKAIAIgJFDQADQCACQXhqIgMoAgBBAXZBeGoiBSAATwRAIAIgBUEIIAVBCEsbZ0Efc0ECdEGAH2oiASgCAEYEQCABIAIoAgQ2AgALDAMLIARBHksNASAEQQFqIQQgAigCBCICDQALC0EAIQMgAUEgTw0BA0AgAUECdEGAH2ooAgAiAkUEQCABQR5LIQIgAUEBaiEBIAJFDQEMAwsLIAIgAkF4aiIDKAIAQQF2QXhqIgFBCCABQQhLG2dBH3NBAnRBgB9qIgEoAgBGBEAgASACKAIENgIACwsgAigCACIBBEAgASACKAIENgIECyACKAIEIgEEQCABIAIoAgA2AgALIAMgAygCAEEBcjYCACADIAAQNwsgAwvhCwINfwV+IwBB8ABrIgckACAHIAAoAvDhASIINgJcIAEgAmohDSAIIAAoAoDiAWohDwJAAkAgBUUEQCABIQQMAQsgACgCxOABIRAgACgCwOABIREgACgCvOABIQ4gAEEBNgKM4QFBACEIA0AgCEEDRwRAIAcgCEECdCICaiAAIAJqQazQAWooAgA2AkQgCEEBaiEIDAELC0FsIQwgB0EYaiADIAQQBhADDQEgB0EsaiAHQRhqIAAoAgAQEyAHQTRqIAdBGGogACgCCBATIAdBPGogB0EYaiAAKAIEEBMgDUFgaiESIAEhBEEAIQwDQCAHKAIwIAcoAixBA3RqKQIAIhRCEIinQf8BcSEIIAcoAkAgBygCPEEDdGopAgAiFUIQiKdB/wFxIQsgBygCOCAHKAI0QQN0aikCACIWQiCIpyEJIBVCIIghFyAUQiCIpyECAkAgFkIQiKdB/wFxIgNBAk8EQAJAIAZFIANBGUlyRQRAIAkgB0EYaiADQSAgBygCHGsiCiAKIANLGyIKEAUgAyAKayIDdGohCSAHQRhqEAQaIANFDQEgB0EYaiADEAUgCWohCQwBCyAHQRhqIAMQBSAJaiEJIAdBGGoQBBoLIAcpAkQhGCAHIAk2AkQgByAYNwNIDAELAkAgA0UEQCACBEAgBygCRCEJDAMLIAcoAkghCQwBCwJAAkAgB0EYakEBEAUgCSACRWpqIgNBA0YEQCAHKAJEQX9qIgMgA0VqIQkMAQsgA0ECdCAHaigCRCIJIAlFaiEJIANBAUYNAQsgByAHKAJINgJMCwsgByAHKAJENgJIIAcgCTYCRAsgF6chAyALBEAgB0EYaiALEAUgA2ohAwsgCCALakEUTwRAIAdBGGoQBBoLIAgEQCAHQRhqIAgQBSACaiECCyAHQRhqEAQaIAcgB0EYaiAUQhiIp0H/AXEQCCAUp0H//wNxajYCLCAHIAdBGGogFUIYiKdB/wFxEAggFadB//8DcWo2AjwgB0EYahAEGiAHIAdBGGogFkIYiKdB/wFxEAggFqdB//8DcWo2AjQgByACNgJgIAcoAlwhCiAHIAk2AmggByADNgJkAkACQAJAIAQgAiADaiILaiASSw0AIAIgCmoiEyAPSw0AIA0gBGsgC0Egak8NAQsgByAHKQNoNwMQIAcgBykDYDcDCCAEIA0gB0EIaiAHQdwAaiAPIA4gESAQEB4hCwwBCyACIARqIQggBCAKEAcgAkERTwRAIARBEGohAgNAIAIgCkEQaiIKEAcgAkEQaiICIAhJDQALCyAIIAlrIQIgByATNgJcIAkgCCAOa0sEQCAJIAggEWtLBEBBbCELDAILIBAgAiAOayICaiIKIANqIBBNBEAgCCAKIAMQDxoMAgsgCCAKQQAgAmsQDyEIIAcgAiADaiIDNgJkIAggAmshCCAOIQILIAlBEE8EQCADIAhqIQMDQCAIIAIQByACQRBqIQIgCEEQaiIIIANJDQALDAELAkAgCUEHTQRAIAggAi0AADoAACAIIAItAAE6AAEgCCACLQACOgACIAggAi0AAzoAAyAIQQRqIAIgCUECdCIDQcAeaigCAGoiAhAXIAIgA0HgHmooAgBrIQIgBygCZCEDDAELIAggAhAMCyADQQlJDQAgAyAIaiEDIAhBCGoiCCACQQhqIgJrQQ9MBEADQCAIIAIQDCACQQhqIQIgCEEIaiIIIANJDQAMAgALAAsDQCAIIAIQByACQRBqIQIgCEEQaiIIIANJDQALCyAHQRhqEAQaIAsgDCALEAMiAhshDCAEIAQgC2ogAhshBCAFQX9qIgUNAAsgDBADDQFBbCEMIAdBGGoQBEECSQ0BQQAhCANAIAhBA0cEQCAAIAhBAnQiAmpBrNABaiACIAdqKAJENgIAIAhBAWohCAwBCwsgBygCXCEIC0G6fyEMIA8gCGsiACANIARrSw0AIAQEfyAEIAggABALIABqBUEACyABayEMCyAHQfAAaiQAIAwLkRcCFn8FfiMAQdABayIHJAAgByAAKALw4QEiCDYCvAEgASACaiESIAggACgCgOIBaiETAkACQCAFRQRAIAEhAwwBCyAAKALE4AEhESAAKALA4AEhFSAAKAK84AEhDyAAQQE2AozhAUEAIQgDQCAIQQNHBEAgByAIQQJ0IgJqIAAgAmpBrNABaigCADYCVCAIQQFqIQgMAQsLIAcgETYCZCAHIA82AmAgByABIA9rNgJoQWwhECAHQShqIAMgBBAGEAMNASAFQQQgBUEESBshFyAHQTxqIAdBKGogACgCABATIAdBxABqIAdBKGogACgCCBATIAdBzABqIAdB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IAdB0AFqJAAgEAslACAAQgA3AgAgAEEAOwEIIABBADoACyAAIAE2AgwgACACOgAKC7QFAQN/IwBBMGsiBCQAIABB/wFqIgVBfWohBgJAIAMvAQIEQCAEQRhqIAEgAhAGIgIQAw0BIARBEGogBEEYaiADEBwgBEEIaiAEQRhqIAMQHCAAIQMDQAJAIARBGGoQBCADIAZPckUEQCADIARBEGogBEEYahASOgAAIAMgBEEIaiAEQRhqEBI6AAEgBEEYahAERQ0BIANBAmohAwsgBUF+aiEFAn8DQEG6fyECIAMiASAFSw0FIAEgBEEQaiAEQRhqEBI6AAAgAUEBaiEDIARBGGoQBEEDRgRAQQIhAiAEQQhqDAILIAMgBUsNBSABIARBCGogBEEYahASOgABIAFBAmohA0EDIQIgBEEYahAEQQNHDQALIARBEGoLIQUgAyAFIARBGGoQEjoAACABIAJqIABrIQIMAwsgAyAEQRBqIARBGGoQEjoAAiADIARBCGogBEEYahASOgADIANBBGohAwwAAAsACyAEQRhqIAEgAhAGIgIQAw0AIARBEGogBEEYaiADEBwgBEEIaiAEQRhqIAMQHCAAIQMDQAJAIARBGGoQBCADIAZPckUEQCADIARBEGogBEEYahAROgAAIAMgBEEIaiAEQRhqEBE6AAEgBEEYahAERQ0BIANBAmohAwsgBUF+aiEFAn8DQEG6fyECIAMiASAFSw0EIAEgBEEQaiAEQRhqEBE6AAAgAUEBaiEDIARBGGoQBEEDRgRAQQIhAiAEQQhqDAILIAMgBUsNBCABIARBCGogBEEYahAROgABIAFBAmohA0EDIQIgBEEYahAEQQNHDQALIARBEGoLIQUgAyAFIARBGGoQEToAACABIAJqIABrIQIMAgsgAyAEQRBqIARBGGoQEToAAiADIARBCGogBEEYahAROgADIANBBGohAwwAAAsACyAEQTBqJAAgAgtpAQF/An8CQAJAIAJBB00NACABKAAAQbfIwuF+Rw0AIAAgASgABDYCmOIBQWIgAEEQaiABIAIQPiIDEAMNAhogAEKBgICAEDcDiOEBIAAgASADaiACIANrECoMAQsgACABIAIQKgtBAAsLrQMBBn8jAEGAAWsiAyQAQWIhCAJAIAJBCUkNACAAQZjQAGogAUEIaiIEIAJBeGogAEGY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wOABCwutAgIEfwF+IwBBQGoiBCQAAkACQCACQQhJDQAgASgAAEFwcUHQ1LTCAUcNACABIAIQIiEBIABCADcDCCAAQQA2AgQgACABNgIADAELIARBGGogASACEC0iAxADBEAgACADEBoMAQsgAwRAIABBuH8QGgwBCyACIAQoAjAiA2shAiABIANqIQMDQAJAIAAgAyACIARBCGoQLCIFEAMEfyAFBSACIAVBA2oiBU8NAUG4fwsQGgwCCyAGQQFqIQYgAiAFayECIAMgBWohAyAEKAIMRQ0ACyAEKAI4BEAgAkEDTQRAIABBuH8QGgwCCyADQQRqIQMLIAQoAighAiAEKQMYIQcgAEEANgIEIAAgAyABazYCACAAIAIgBmytIAcgB0J/URs3AwgLIARBQGskAAslAQF/IwBBEGsiAiQAIAIgACABEFEgAigCACEAIAJBEGokACAAC30BBH8jAEGQBGsiBCQAIARB/wE2AggCQCAEQRBqIARBCGogBEEMaiABIAIQFSIGEAMEQCAGIQUMAQtBVCEFIAQoAgwiB0EGSw0AIAMgBEEQaiAEKAIIIAcQQSIFEAMNACAAIAEgBmogAiAGayADEDwhBQsgBEGQBGokACAFC4cBAgJ/An5BABAWIQMCQANAIAEgA08EQAJAIAAoAABBcHFB0NS0wgFGBEAgACABECIiAhADRQ0BQn4PCyAAIAEQVSIEQn1WDQMgBCAFfCIFIARUIQJCfiEEIAINAyAAIAEQUiICEAMNAwsgASACayEBIAAgAmohAAwBCwtCfiAFIAEbIQQLIAQLPwIBfwF+IwBBMGsiAiQAAn5CfiACQQhqIAAgARAtDQAaQgAgAigCHEEBRg0AGiACKQMICyEDIAJBMGokACADC40BAQJ/IwBBMGsiASQAAkAgAEUNACAAKAKI4gENACABIABB/OEBaigCADYCKCABIAApAvThATcDICAAEDAgACgCqOIBIQIgASABKAIoNgIYIAEgASkDIDcDECACIAFBEGoQGyAAQQA2AqjiASABIAEoAig2AgggASABKQMgNwMAIAAgARAbCyABQTBqJAALKgECfyMAQRBrIgAkACAAQQA2AgggAEIANwMAIAAQWCEBIABBEGokACABC4cBAQN/IwBBEGsiAiQAAkAgACgCAEUgACgCBEVzDQAgAiAAKAIINgIIIAIgACkCADcDAAJ/IAIoAgAiAQRAIAIoAghBqOMJIAERBQAMAQtBqOMJECgLIgFFDQAgASAAKQIANwL04QEgAUH84QFqIAAoAgg2AgAgARBZIAEhAwsgAkEQaiQAIAMLywEBAn8jAEEgayIBJAAgAEGBgIDAADYCtOIBIABBADYCiOIBIABBADYC7OEBIABCADcDkOIBIABBADYCpOMJIABBADYC3OIBIABCADcCzOIBIABBADYCvOIBIABBADYCxOABIABCADcCnOIBIABBpOIBakIANwIAIABBrOIBakEANgIAIAFCADcCECABQgA3AhggASABKQMYNwMIIAEgASkDEDcDACABKAIIQQh2QQFxIQIgAEEANgLg4gEgACACNgKM4gEgAUEgaiQAC3YBA38jAEEwayIBJAAgAARAIAEgAEHE0AFqIgIoAgA2AiggASAAKQK80AE3AyAgACgCACEDIAEgAigCADYCGCABIAApArzQATcDECADIAFBEGoQGyABIAEoAig2AgggASABKQMgNwMAIAAgARAbCyABQTBqJAALzAEBAX8gACABKAK00AE2ApjiASAAIAEoAgQiAjYCwOABIAAgAjYCvOABIAAgAiABKAIIaiICNgK44AEgACACNgLE4AEgASgCuNABBEAgAEKBgICAEDcDiOEBIAAgAUGk0ABqNgIMIAAgAUGUIGo2AgggACABQZwwajYCBCAAIAFBDGo2AgAgAEGs0AFqIAFBqNABaigCADYCACAAQbDQAWogAUGs0AFqKAIANgIAIABBtNABaiABQbDQAWooAgA2AgAPCyAAQgA3A4jhAQs7ACACRQRAQbp/DwsgBEUEQEFsDwsgAiAEEGAEQCAAIAEgAiADIAQgBRBhDwsgACABIAIgAyAEIAUQZQtGAQF/IwBBEGsiBSQAIAVBCGogBBAOAn8gBS0ACQRAIAAgASACIAMgBBAyDAELIAAgASACIAMgBBA0CyEAIAVBEGokACAACzQAIAAgAyAEIAUQNiIFEAMEQCAFDwsgBSAESQR/IAEgAiADIAVqIAQgBWsgABA1BUG4fwsLRgEBfyMAQRBrIgUkACAFQQhqIAQQDgJ/IAUtAAkEQCAAIAEgAiADIAQQYgwBCyAAIAEgAiADIAQQNQshACAFQRBqJAAgAAtZAQF/QQ8hAiABIABJBEAgAUEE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", Zl = "display-p3", ec = "display-p3-linear", Hi = /* @__PURE__ */ new WeakMap();
+let zi = 0, qi;
+class oe extends Fs {
   /**
    * Constructs a new KTX2 loader.
    *
    * @param {LoadingManager} [manager] - The loading manager.
    */
   constructor(e) {
-    super(e), this.transcoderPath = "", this.transcoderBinary = null, this.transcoderPending = null, this.workerPool = new El(), this.workerSourceURL = "", this.workerConfig = null, typeof MSC_TRANSCODER < "u" && console.warn(
+    super(e), this.transcoderPath = "", this.transcoderBinary = null, this.transcoderPending = null, this.workerPool = new Rl(), this.workerSourceURL = "", this.workerConfig = null, typeof MSC_TRANSCODER < "u" && console.warn(
       'THREE.KTX2Loader: Please update to latest "basis_transcoder". "msc_basis_transcoder" is no longer supported in three.js r125+.'
     );
   }
@@ -3058,9 +3058,9 @@ class oe extends _s {
   // TODO: Make this method private
   init() {
     if (!this.transcoderPending) {
-      const e = new Pe(this.manager);
+      const e = new Le(this.manager);
       e.setPath(this.transcoderPath), e.setWithCredentials(this.withCredentials);
-      const t = e.loadAsync("basis_transcoder.js"), i = new Pe(this.manager);
+      const t = e.loadAsync("basis_transcoder.js"), i = new Le(this.manager);
       i.setPath(this.transcoderPath), i.setResponseType("arraybuffer"), i.setWithCredentials(this.withCredentials);
       const s = i.loadAsync("basis_transcoder.wasm");
       this.transcoderPending = Promise.all([t, s]).then(([n, r]) => {
@@ -3080,9 +3080,9 @@ class oe extends _s {
           const l = new Worker(this.workerSourceURL), h = this.transcoderBinary.slice(0);
           return l.postMessage({ type: "init", config: this.workerConfig, transcoderBinary: h }, [h]), l;
         });
-      }), Vi > 0 && console.warn(
+      }), zi > 0 && console.warn(
         "THREE.KTX2Loader: Multiple active KTX2 loaders may cause performance issues. Use a single KTX2Loader instance, or call .dispose() on old instances."
-      ), Vi++;
+      ), zi++;
     }
     return this.transcoderPending;
   }
@@ -3098,7 +3098,7 @@ class oe extends _s {
   load(e, t, i, s) {
     if (this.workerConfig === null)
       throw new Error("THREE.KTX2Loader: Missing initialization with `.detectSupport( renderer )`.");
-    const n = new Pe(this.manager);
+    const n = new Le(this.manager);
     n.setPath(this.path), n.setCrossOrigin(this.crossOrigin), n.setWithCredentials(this.withCredentials), n.setResponseType("arraybuffer"), n.load(e, (r) => {
       this.parse(r, t, s);
     }, i, s);
@@ -3114,8 +3114,8 @@ class oe extends _s {
   parse(e, t, i) {
     if (this.workerConfig === null)
       throw new Error("THREE.KTX2Loader: Missing initialization with `.detectSupport( renderer )`.");
-    if (Ui.has(e))
-      return Ui.get(e).promise.then(t).catch(i);
+    if (Hi.has(e))
+      return Hi.get(e).promise.then(t).catch(i);
     this._createTexture(e).then((s) => t ? t(s) : null).catch(i);
   }
   _createTextureFrom(e, t) {
@@ -3123,12 +3123,12 @@ class oe extends _s {
     if (i === "error") return Promise.reject(s);
     let d;
     if (t.faceCount === 6)
-      d = new ia(n, a, l);
+      d = new da(n, a, l);
     else {
-      const A = n[0].mipmaps;
-      d = t.layerCount > 1 ? new sa(A, r, o, t.layerCount, a, l) : new Ir(A, r, o, a, l);
+      const u = n[0].mipmaps;
+      d = t.layerCount > 1 ? new ua(u, r, o, t.layerCount, a, l) : new Dr(u, r, o, a, l);
     }
-    return d.minFilter = n[0].mipmaps.length === 1 ? Oe : gi, d.magFilter = Oe, d.generateMipmaps = !1, d.needsUpdate = !0, d.colorSpace = eo(t), d.premultiplyAlpha = !!(h & Sl), d;
+    return d.minFilter = n[0].mipmaps.length === 1 ? ze : vi, d.magFilter = ze, d.generateMipmaps = !1, d.needsUpdate = !0, d.colorSpace = ao(t), d.premultiplyAlpha = !!(h & Dl), d;
   }
   /**
    * @private
@@ -3137,18 +3137,18 @@ class oe extends _s {
    * @return {Promise<CompressedTexture|CompressedArrayTexture|DataTexture|Data3DTexture>}
    */
   async _createTexture(e, t = {}) {
-    const i = Gl(new Uint8Array(e)), s = i.vkFormat === Ps && i.dataFormatDescriptor[0].colorModel === 167;
-    if (!(i.vkFormat === xl || s && !this.workerConfig.astcHDRSupported))
-      return Wl(i);
+    const i = Jl(new Uint8Array(e)), s = i.vkFormat === Os && i.dataFormatDescriptor[0].colorModel === 167;
+    if (!(i.vkFormat === Fl || s && !this.workerConfig.astcHDRSupported))
+      return ic(i);
     const r = t, o = this.init().then(() => this.workerPool.postMessage({ type: "transcode", buffer: e, taskConfig: r }, [e])).then((a) => this._createTextureFrom(a.data, i));
-    return Ui.set(e, { promise: o }), o;
+    return Hi.set(e, { promise: o }), o;
   }
   /**
    * Frees internal resources. This method should be called
    * when the loader is no longer required.
    */
   dispose() {
-    this.workerPool.dispose(), this.workerSourceURL && URL.revokeObjectURL(this.workerSourceURL), Vi--;
+    this.workerPool.dispose(), this.workerSourceURL && URL.revokeObjectURL(this.workerSourceURL), zi--;
   }
 }
 oe.BasisFormat = {
@@ -3179,93 +3179,93 @@ oe.TranscoderFormat = {
   RGBA_HALF: 25
 };
 oe.EngineFormat = {
-  RGBAFormat: et,
-  RGBA_ASTC_4x4_Format: si,
-  RGB_BPTC_UNSIGNED_Format: la,
-  RGBA_BPTC_Format: ps,
-  RGBA_ETC2_EAC_Format: Br,
-  RGBA_PVRTC_4BPPV1_Format: aa,
-  RGBA_S3TC_DXT5_Format: fs,
-  RGB_ETC1_Format: oa,
-  RGB_ETC2_Format: xr,
-  RGB_PVRTC_4BPPV1_Format: ra,
-  RGBA_S3TC_DXT1_Format: ms
+  RGBAFormat: rt,
+  RGBA_ASTC_4x4_Format: li,
+  RGB_BPTC_UNSIGNED_Format: ga,
+  RGBA_BPTC_Format: vs,
+  RGBA_ETC2_EAC_Format: Qr,
+  RGBA_PVRTC_4BPPV1_Format: ma,
+  RGBA_S3TC_DXT5_Format: Es,
+  RGB_ETC1_Format: fa,
+  RGB_ETC2_Format: Lr,
+  RGB_PVRTC_4BPPV1_Format: pa,
+  RGBA_S3TC_DXT1_Format: Ss
 };
 oe.EngineType = {
   UnsignedByteType: de,
-  HalfFloatType: tt,
-  FloatType: It
+  HalfFloatType: ot,
+  FloatType: Rt
 };
 oe.BasisWorker = function() {
   let c, e, t;
   const i = _EngineFormat, s = _EngineType, n = _TranscoderFormat, r = _BasisFormat;
   self.addEventListener("message", function(p) {
-    const f = p.data;
-    switch (f.type) {
+    const m = p.data;
+    switch (m.type) {
       case "init":
-        c = f.config, o(f.transcoderBinary);
+        c = m.config, o(m.transcoderBinary);
         break;
       case "transcode":
         e.then(() => {
           try {
-            const { faces: g, buffers: b, width: y, height: w, hasAlpha: C, format: E, type: S, dfdFlags: v } = a(f.buffer);
-            self.postMessage({ type: "transcode", id: f.id, data: { faces: g, width: y, height: w, hasAlpha: C, format: E, type: S, dfdFlags: v } }, b);
+            const { faces: g, buffers: b, width: y, height: w, hasAlpha: C, format: v, type: S, dfdFlags: E } = a(m.buffer);
+            self.postMessage({ type: "transcode", id: m.id, data: { faces: g, width: y, height: w, hasAlpha: C, format: v, type: S, dfdFlags: E } }, b);
           } catch (g) {
-            console.error(g), self.postMessage({ type: "error", id: f.id, error: g.message });
+            console.error(g), self.postMessage({ type: "error", id: m.id, error: g.message });
           }
         });
         break;
     }
   });
   function o(p) {
-    e = new Promise((f) => {
-      t = { wasmBinary: p, onRuntimeInitialized: f }, BASIS(t);
+    e = new Promise((m) => {
+      t = { wasmBinary: p, onRuntimeInitialized: m }, BASIS(t);
     }).then(() => {
       t.initializeBasis(), t.KTX2File === void 0 && console.warn("THREE.KTX2Loader: Please update Basis Universal transcoder.");
     });
   }
   function a(p) {
-    const f = new t.KTX2File(new Uint8Array(p));
+    const m = new t.KTX2File(new Uint8Array(p));
     function g() {
-      f.close(), f.delete();
+      m.close(), m.delete();
     }
-    if (!f.isValid())
+    if (!m.isValid())
       throw g(), new Error("THREE.KTX2Loader:	Invalid or unsupported .ktx2 file");
     let b;
-    if (f.isUASTC())
+    if (m.isUASTC())
       b = r.UASTC;
-    else if (f.isETC1S())
+    else if (m.isETC1S())
       b = r.ETC1S;
-    else if (f.isHDR())
+    else if (m.isHDR())
       b = r.UASTC_HDR;
     else
       throw new Error("THREE.KTX2Loader: Unknown Basis encoding");
-    const y = f.getWidth(), w = f.getHeight(), C = f.getLayers() || 1, E = f.getLevels(), S = f.getFaces(), v = f.getHasAlpha(), I = f.getDFDFlags(), { transcoderFormat: B, engineFormat: M, engineType: x } = d(b, y, w, v);
-    if (!y || !w || !E)
+    const y = m.getWidth(), w = m.getHeight(), C = m.getLayers() || 1, v = m.getLevels(), S = m.getFaces(), E = m.getHasAlpha(), M = m.getDFDFlags(), { transcoderFormat: B, engineFormat: I, engineType: x } = d(b, y, w, E);
+    if (!y || !w || !v)
       throw g(), new Error("THREE.KTX2Loader:	Invalid texture");
-    if (!f.startTranscoding())
+    if (!m.startTranscoding())
       throw g(), new Error("THREE.KTX2Loader: .startTranscoding failed");
-    const R = [], L = [];
+    const P = [], F = [];
     for (let T = 0; T < S; T++) {
       const U = [];
-      for (let P = 0; P < E; P++) {
-        const Q = [];
-        let F, G;
-        for (let j = 0; j < C; j++) {
-          const q = f.getImageLevelInfo(P, j, T);
-          T === 0 && P === 0 && j === 0 && (q.origWidth % 4 !== 0 || q.origHeight % 4 !== 0) && console.warn("THREE.KTX2Loader: ETC1S and UASTC textures should use multiple-of-four dimensions."), E > 1 ? (F = q.origWidth, G = q.origHeight) : (F = q.width, G = q.height);
-          let re = new Uint8Array(f.getImageTranscodedSizeInBytes(P, j, 0, B));
-          const Lt = f.transcodeImage(re, P, j, T, B, 0, -1, -1);
-          if (x === s.HalfFloatType && (re = new Uint16Array(re.buffer, re.byteOffset, re.byteLength / Uint16Array.BYTES_PER_ELEMENT)), !Lt)
+      for (let Q = 0; Q < v; Q++) {
+        const _ = [];
+        let L, k;
+        for (let q = 0; q < C; q++) {
+          const H = m.getImageLevelInfo(Q, q, T);
+          T === 0 && Q === 0 && q === 0 && (H.origWidth % 4 !== 0 || H.origHeight % 4 !== 0) && console.warn("THREE.KTX2Loader: ETC1S and UASTC textures should use multiple-of-four dimensions."), v > 1 ? (L = H.origWidth, k = H.origHeight) : (L = H.width, k = H.height);
+          let W = new Uint8Array(m.getImageTranscodedSizeInBytes(Q, q, 0, B));
+          const Be = m.transcodeImage(W, Q, q, T, B, 0, -1, -1);
+          if (x === s.HalfFloatType && (W = new Uint16Array(W.buffer, W.byteOffset, W.byteLength / Uint16Array.BYTES_PER_ELEMENT)), !Be)
             throw g(), new Error("THREE.KTX2Loader: .transcodeImage failed.");
-          Q.push(re);
+          _.push(W);
         }
-        const z = u(Q);
-        U.push({ data: z, width: F, height: G }), L.push(z.buffer);
+        const N = A(_);
+        U.push({ data: N, width: L, height: k }), F.push(N.buffer);
       }
-      R.push({ mipmaps: U, width: y, height: w, format: M, type: x });
+      P.push({ mipmaps: U, width: y, height: w, format: I, type: x });
     }
-    return g(), { faces: R, buffers: L, width: y, height: w, hasAlpha: v, dfdFlags: I, format: M, type: x };
+    return g(), { faces: P, buffers: F, width: y, height: w, hasAlpha: E, dfdFlags: M, format: I, type: x };
   }
   const l = [
     {
@@ -3360,31 +3360,31 @@ oe.BasisWorker = function() {
     // a historical accident shown to avoid performance pitfalls for Linux with
     // Firefox & AMD GPU (RadeonSI). Further work needed.
     // See https://github.com/mrdoob/three.js/pull/29730.
-    [r.ETC1S]: l.filter((p) => p.basisFormat.includes(r.ETC1S)).sort((p, f) => p.priorityUASTC - f.priorityUASTC),
-    [r.UASTC]: l.filter((p) => p.basisFormat.includes(r.UASTC)).sort((p, f) => p.priorityUASTC - f.priorityUASTC),
-    [r.UASTC_HDR]: l.filter((p) => p.basisFormat.includes(r.UASTC_HDR)).sort((p, f) => p.priorityHDR - f.priorityHDR)
+    [r.ETC1S]: l.filter((p) => p.basisFormat.includes(r.ETC1S)).sort((p, m) => p.priorityUASTC - m.priorityUASTC),
+    [r.UASTC]: l.filter((p) => p.basisFormat.includes(r.UASTC)).sort((p, m) => p.priorityUASTC - m.priorityUASTC),
+    [r.UASTC_HDR]: l.filter((p) => p.basisFormat.includes(r.UASTC_HDR)).sort((p, m) => p.priorityHDR - m.priorityHDR)
   };
-  function d(p, f, g, b) {
+  function d(p, m, g, b) {
     const y = h[p];
     for (let w = 0; w < y.length; w++) {
       const C = y[w];
-      if (C.if && !c[C.if] || !C.basisFormat.includes(p) || b && C.transcoderFormat.length < 2 || C.needsPowerOfTwo && !(A(f) && A(g))) continue;
-      const E = C.transcoderFormat[b ? 1 : 0], S = C.engineFormat[b ? 1 : 0], v = C.engineType[0];
-      return { transcoderFormat: E, engineFormat: S, engineType: v };
+      if (C.if && !c[C.if] || !C.basisFormat.includes(p) || b && C.transcoderFormat.length < 2 || C.needsPowerOfTwo && !(u(m) && u(g))) continue;
+      const v = C.transcoderFormat[b ? 1 : 0], S = C.engineFormat[b ? 1 : 0], E = C.engineType[0];
+      return { transcoderFormat: v, engineFormat: S, engineType: E };
     }
     throw new Error("THREE.KTX2Loader: Failed to identify transcoding target.");
   }
-  function A(p) {
+  function u(p) {
     return p <= 2 ? !0 : (p & p - 1) === 0 && p !== 0;
   }
-  function u(p) {
+  function A(p) {
     if (p.length === 1) return p[0];
-    let f = 0;
+    let m = 0;
     for (let y = 0; y < p.length; y++) {
       const w = p[y];
-      f += w.byteLength;
+      m += w.byteLength;
     }
-    const g = new Uint8Array(f);
+    const g = new Uint8Array(m);
     let b = 0;
     for (let y = 0; y < p.length; y++) {
       const w = p[y];
@@ -3393,80 +3393,80 @@ oe.BasisWorker = function() {
     return g;
   }
 };
-const jl = /* @__PURE__ */ new Set([et, Et, wt]), Oi = {
-  [Kr]: et,
-  [jr]: et,
-  [Gr]: et,
-  [Hr]: et,
-  [Yr]: Et,
-  [qr]: Et,
-  [Nr]: Et,
-  [Or]: Et,
-  [Wr]: wt,
-  [zr]: wt,
-  [Vr]: wt,
-  [Ur]: wt,
-  [Jr]: xr,
-  [Xr]: Br,
-  [Ps]: si,
-  [Nl]: si,
-  [Vl]: si,
-  [Zr]: Zs,
-  [$r]: Zs,
-  [Rl]: ms,
-  [Ql]: ms,
-  [Tl]: $s,
-  [_l]: $s,
-  [Pl]: Xs,
-  [Dl]: Xs,
-  [kl]: fs,
-  [Ll]: fs,
-  [Ul]: ps,
-  [Fl]: ps
-}, Gi = {
-  [Kr]: It,
-  [jr]: tt,
-  [Gr]: de,
-  [Hr]: de,
-  [Yr]: It,
-  [qr]: tt,
-  [Nr]: de,
-  [Or]: de,
+const tc = /* @__PURE__ */ new Set([rt, It, Mt]), ji = {
+  [io]: rt,
+  [Zr]: rt,
+  [Kr]: rt,
+  [Xr]: rt,
+  [to]: It,
+  [$r]: It,
   [Wr]: It,
-  [zr]: tt,
-  [Vr]: de,
-  [Ur]: de,
-  [Jr]: de,
+  [Yr]: It,
+  [eo]: Mt,
+  [Jr]: Mt,
+  [jr]: Mt,
+  [qr]: Mt,
+  [so]: Lr,
+  [no]: Qr,
+  [Os]: li,
+  [Kl]: li,
+  [Yl]: li,
+  [oo]: on,
+  [ro]: on,
+  [Nl]: Ss,
+  [Ol]: Ss,
+  [Vl]: rn,
+  [Ul]: rn,
+  [Hl]: nn,
+  [Gl]: nn,
+  [ql]: Es,
+  [zl]: Es,
+  [Wl]: vs,
+  [jl]: vs
+}, Wi = {
+  [io]: Rt,
+  [Zr]: ot,
+  [Kr]: de,
   [Xr]: de,
-  [Ps]: tt,
-  [Zr]: de,
-  [$r]: de
+  [to]: Rt,
+  [$r]: ot,
+  [Wr]: de,
+  [Yr]: de,
+  [eo]: Rt,
+  [Jr]: ot,
+  [jr]: de,
+  [qr]: de,
+  [so]: de,
+  [no]: de,
+  [Os]: ot,
+  [oo]: de,
+  [ro]: de
 };
-async function Wl(c) {
+async function ic(c) {
   const { vkFormat: e } = c;
-  if (Oi[e] === void 0)
+  if (ji[e] === void 0)
     throw new Error("THREE.KTX2Loader: Unsupported vkFormat.");
   let t;
-  c.supercompressionScheme === cn && (Ni || (Ni = new Promise(async (n) => {
-    const r = new Hl();
+  c.supercompressionScheme === fn && (qi || (qi = new Promise(async (n) => {
+    const r = new $l();
     await r.init(), n(r);
-  })), t = await Ni);
+  })), t = await qi);
   const i = [];
   for (let n = 0; n < c.levels.length; n++) {
     const r = Math.max(1, c.pixelWidth >> n), o = Math.max(1, c.pixelHeight >> n), a = c.pixelDepth ? Math.max(1, c.pixelDepth >> n) : 0, l = c.levels[n];
     let h;
-    if (c.supercompressionScheme === vl)
+    if (c.supercompressionScheme === Pl)
       h = l.levelData;
-    else if (c.supercompressionScheme === cn)
+    else if (c.supercompressionScheme === fn)
       h = t.decode(l.levelData, l.uncompressedByteLength);
     else
       throw new Error("THREE.KTX2Loader: Unsupported supercompressionScheme.");
     let d;
-    Gi[e] === It ? d = new Float32Array(
+    Wi[e] === Rt ? d = new Float32Array(
       h.buffer,
       h.byteOffset,
       h.byteLength / Float32Array.BYTES_PER_ELEMENT
-    ) : Gi[e] === tt ? d = new Uint16Array(
+    ) : Wi[e] === ot ? d = new Uint16Array(
       h.buffer,
       h.byteOffset,
       h.byteLength / Uint16Array.BYTES_PER_ELEMENT
@@ -3478,19 +3478,19 @@ async function Wl(c) {
     });
   }
   let s;
-  if (jl.has(Oi[e]))
-    s = c.pixelDepth === 0 ? new Tr(i[0].data, c.pixelWidth, c.pixelHeight) : new na(i[0].data, c.pixelWidth, c.pixelHeight, c.pixelDepth);
+  if (tc.has(ji[e]))
+    s = c.pixelDepth === 0 ? new kr(i[0].data, c.pixelWidth, c.pixelHeight) : new Aa(i[0].data, c.pixelWidth, c.pixelHeight, c.pixelDepth);
   else {
     if (c.pixelDepth > 0) throw new Error("THREE.KTX2Loader: Unsupported pixelDepth.");
-    s = new Ir(i, c.pixelWidth, c.pixelHeight), s.minFilter = i.length === 1 ? Oe : gi, s.magFilter = Oe;
+    s = new Dr(i, c.pixelWidth, c.pixelHeight), s.minFilter = i.length === 1 ? ze : vi, s.magFilter = ze;
   }
-  return s.mipmaps = i, s.type = Gi[e], s.format = Oi[e], s.colorSpace = eo(c), s.needsUpdate = !0, Promise.resolve(s);
+  return s.mipmaps = i, s.type = Wi[e], s.format = ji[e], s.colorSpace = ao(c), s.needsUpdate = !0, Promise.resolve(s);
 }
-function eo(c) {
+function ao(c) {
   const e = c.dataFormatDescriptor[0];
-  return e.colorPrimaries === Il ? e.transferFunction === hn ? Se : ue : e.colorPrimaries === Bl ? e.transferFunction === hn ? zl : ql : e.colorPrimaries === Ml ? Js : (console.warn(`THREE.KTX2Loader: Unsupported color primaries, "${e.colorPrimaries}"`), Js);
+  return e.colorPrimaries === Ll ? e.transferFunction === mn ? Me : ue : e.colorPrimaries === kl ? e.transferFunction === mn ? Zl : ec : e.colorPrimaries === Ql ? sn : (console.warn(`THREE.KTX2Loader: Unsupported color primaries, "${e.colorPrimaries}"`), sn);
 }
-var Yl = function() {
+var sc = function() {
   var c = "b9H79Tebbbe8Fv9Gbb9Gvuuuuueu9Giuuub9Geueu9Giuuueuikqbeeedddillviebeoweuec:q:Odkr;leDo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbeY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVbdE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbiL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtblK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949Wbol79IV9Rbrq;w8Wqdbk;esezu8Jjjjjbcj;eb9Rgv8Kjjjjbc9:hodnadcefal0mbcuhoaiRbbc:Ge9hmbavaialfgrad9Radz1jjjbhwcj;abad9Uc;WFbGgocjdaocjd6EhDaicefhocbhqdnindndndnaeaq9nmbaDaeaq9RaqaDfae6Egkcsfglcl4cifcd4hxalc9WGgmTmecbhPawcjdfhsaohzinaraz9Rax6mvarazaxfgo9RcK6mvczhlcbhHinalgic9WfgOawcj;cbffhldndndndndnazaOco4fRbbaHcoG4ciGPlbedibkal9cb83ibalcwf9cb83ibxikalaoRblaoRbbgOco4gAaAciSgAE86bbawcj;cbfaifglcGfaoclfaAfgARbbaOcl4ciGgCaCciSgCE86bbalcVfaAaCfgARbbaOcd4ciGgCaCciSgCE86bbalc7faAaCfgARbbaOciGgOaOciSgOE86bbalctfaAaOfgARbbaoRbegOco4gCaCciSgCE86bbalc91faAaCfgARbbaOcl4ciGgCaCciSgCE86bbalc4faAaCfgARbbaOcd4ciGgCaCciSgCE86bbalc93faAaCfgARbbaOciGgOaOciSgOE86bbalc94faAaOfgARbbaoRbdgOco4gCaCciSgCE86bbalc95faAaCfgARbbaOcl4ciGgCaCciSgCE86bbalc96faAaCfgARbbaOcd4ciGgCaCciSgCE86bbalc97faAaCfgARbbaOciGgOaOciSgOE86bbalc98faAaOfgORbbaoRbigoco4gAaAciSgAE86bbalc99faOaAfgORbbaocl4ciGgAaAciSgAE86bbalc9:faOaAfgORbbaocd4ciGgAaAciSgAE86bbalcufaOaAfglRbbaociGgoaociSgoE86bbalaofhoxdkalaoRbwaoRbbgOcl4gAaAcsSgAE86bbawcj;cbfaifglcGfaocwfaAfgARbbaOcsGgOaOcsSgOE86bbalcVfaAaOfgORbbaoRbegAcl4gCaCcsSgCE86bbalc7faOaCfgORbbaAcsGgAaAcsSgAE86bbalctfaOaAfgORbbaoRbdgAcl4gCaCcsSgCE86bbalc91faOaCfgORbbaAcsGgAaAcsSgAE86bbalc4faOaAfgORbbaoRbigAcl4gCaCcsSgCE86bbalc93faOaCfgORbbaAcsGgAaAcsSgAE86bbalc94faOaAfgORbbaoRblgAcl4gCaCcsSgCE86bbalc95faOaCfgORbbaAcsGgAaAcsSgAE86bbalc96faOaAfgORbbaoRbvgAcl4gCaCcsSgCE86bbalc97faOaCfgORbbaAcsGgAaAcsSgAE86bbalc98faOaAfgORbbaoRbogAcl4gCaCcsSgCE86bbalc99faOaCfgORbbaAcsGgAaAcsSgAE86bbalc9:faOaAfgORbbaoRbrgocl4gAaAcsSgAE86bbalcufaOaAfglRbbaocsGgoaocsSgoE86bbalaofhoxekalao8Pbb83bbalcwfaocwf8Pbb83bbaoczfhokdnaiam9pmbaHcdfhHaiczfhlarao9RcL0mekkaiam6mvaoTmvdnakTmbawaPfRbbhHawcj;cbfhlashiakhOinaialRbbgzce4cbazceG9R7aHfgH86bbaiadfhialcefhlaOcufgOmbkkascefhsaohzaPcefgPad9hmbxikkcbc99arao9Radcaadca0ESEhoxlkaoaxad2fhCdnakmbadhlinaoTmlarao9Rax6mlaoaxfhoalcufglmbkaChoxekcbhmawcjdfhAinarao9Rax6miawamfRbbhHawcj;cbfhlaAhiakhOinaialRbbgzce4cbazceG9R7aHfgH86bbaiadfhialcefhlaOcufgOmbkaAcefhAaoaxfhoamcefgmad9hmbkaChokabaqad2fawcjdfakad2z1jjjb8Aawawcjdfakcufad2fadz1jjjb8Aakaqfhqaombkc9:hoxekc9:hokavcj;ebf8Kjjjjbaok;cseHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgwce0mbavc;abfcFecjez:jjjjb8AavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhDaicefgqarfhidnaeTmbcmcsawceSEhkcbhxcbhmcbhPcbhwcbhlindnaiaD9nmbc9:hoxikdndnaqRbbgoc;Ve0mbavc;abfalaocu7gscl4fcsGcitfgzydlhrazydbhzdnaocsGgHak9pmbavawasfcsGcdtfydbaxaHEhoaHThsdndnadcd9hmbabaPcetfgHaz87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHazBdbaHcwfaoBdbaHclfarBdbkaxasfhxcdhHavawcdtfaoBdbawasfhwcehsalhOxdkdndnaHcsSmbaHc987aHamffcefhoxekaicefhoai8SbbgHcFeGhsdndnaHcu9mmbaohixekaicvfhiascFbGhscrhHdninao8SbbgOcFbGaHtasVhsaOcu9kmeaocefhoaHcrfgHc8J9hmbxdkkaocefhikasce4cbasceG9R7amfhokdndnadcd9hmbabaPcetfgHaz87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHazBdbaHcwfaoBdbaHclfarBdbkcdhHavawcdtfaoBdbcehsawcefhwalhOaohmxekdnaocpe0mbaxcefgHavawaDaocsGfRbbgocl49RcsGcdtfydbaocz6gzEhravawao9RcsGcdtfydbaHazfgAaocsGgHEhoaHThCdndnadcd9hmbabaPcetfgHax87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHaxBdbaHcwfaoBdbaHclfarBdbkcdhsavawcdtfaxBdbavawcefgwcsGcdtfarBdbcihHavc;abfalcitfgOaxBdlaOarBdbavawazfgwcsGcdtfaoBdbalcefcsGhOawaCfhwaxhzaAaCfhxxekaxcbaiRbbgOEgzaoc;:eSgHfhraOcsGhCaOcl4hAdndnaOcs0mbarcefhoxekarhoavawaA9RcsGcdtfydbhrkdndnaCmbaocefhxxekaohxavawaO9RcsGcdtfydbhokdndnaHTmbaicefhHxekaicdfhHai8SbegscFeGhzdnascu9kmbaicofhXazcFbGhzcrhidninaH8SbbgscFbGaitazVhzascu9kmeaHcefhHaicrfgic8J9hmbkaXhHxekaHcefhHkazce4cbazceG9R7amfgmhzkdndnaAcsSmbaHhsxekaHcefhsaH8SbbgicFeGhrdnaicu9kmbaHcvfhXarcFbGhrcrhidninas8SbbgHcFbGaitarVhraHcu9kmeascefhsaicrfgic8J9hmbkaXhsxekascefhskarce4cbarceG9R7amfgmhrkdndnaCcsSmbashixekascefhias8SbbgocFeGhHdnaocu9kmbascvfhXaHcFbGhHcrhodninai8SbbgscFbGaotaHVhHascu9kmeaicefhiaocrfgoc8J9hmbkaXhixekaicefhikaHce4cbaHceG9R7amfgmhokdndnadcd9hmbabaPcetfgHaz87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHazBdbaHcwfaoBdbaHclfarBdbkcdhsavawcdtfazBdbavawcefgwcsGcdtfarBdbcihHavc;abfalcitfgXazBdlaXarBdbavawaOcz6aAcsSVfgwcsGcdtfaoBdbawaCTaCcsSVfhwalcefcsGhOkaqcefhqavc;abfaOcitfgOarBdlaOaoBdbavc;abfalasfcsGcitfgraoBdlarazBdbawcsGhwalaHfcsGhlaPcifgPae6mbkkcbc99aiaDSEhokavc;aef8Kjjjjbaok:flevu8Jjjjjbcz9Rhvc9:hodnaecvfal0mbcuhoaiRbbc;:eGc;qe9hmbav9cb83iwaicefhraialfc98fhwdnaeTmbdnadcdSmbcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcdtfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfglBdbaoalBdbaDcefgDae9hmbxdkkcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcetfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfgl87ebaoalBdbaDcefgDae9hmbkkcbc99arawSEhokaok:Lvoeue99dud99eud99dndnadcl9hmbaeTmeindndnabcdfgd8Sbb:Yab8Sbbgi:Ygl:l:tabcefgv8Sbbgo:Ygr:l:tgwJbb;:9cawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai86bbdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad86bbdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad86bbabclfhbaecufgembxdkkaeTmbindndnabclfgd8Ueb:Yab8Uebgi:Ygl:l:tabcdfgv8Uebgo:Ygr:l:tgwJb;:FSawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai87ebdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad87ebdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad87ebabcwfhbaecufgembkkk;oiliui99iue99dnaeTmbcbhiabhlindndnJ;Zl81Zalcof8UebgvciV:Y:vgoal8Ueb:YNgrJb;:FSNJbbbZJbbb:;arJbbbb9GEMgw:lJbbb9p9DTmbaw:OhDxekcjjjj94hDkalclf8Uebhqalcdf8UebhkabaiavcefciGfcetfaD87ebdndnaoak:YNgwJb;:FSNJbbbZJbbb:;awJbbbb9GEMgx:lJbbb9p9DTmbax:OhDxekcjjjj94hDkabaiavciGfgkcd7cetfaD87ebdndnaoaq:YNgoJb;:FSNJbbbZJbbb:;aoJbbbb9GEMgx:lJbbb9p9DTmbax:OhDxekcjjjj94hDkabaiavcufciGfcetfaD87ebdndnJbbjZararN:tawawN:taoaoN:tgrJbbbbarJbbbb9GE:rJb;:FSNJbbbZMgr:lJbbb9p9DTmbar:Ohvxekcjjjj94hvkabakcetfav87ebalcwfhlaiclfhiaecufgembkkk9mbdnadcd4ae2gdTmbinababydbgecwtcw91:Yaece91cjjj98Gcjjj;8if::NUdbabclfhbadcufgdmbkkk9teiucbcbydj1jjbgeabcifc98GfgbBdj1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaik;LeeeudndnaeabVciGTmbabhixekdndnadcz9pmbabhixekabhiinaiaeydbBdbaiclfaeclfydbBdbaicwfaecwfydbBdbaicxfaecxfydbBdbaeczfheaiczfhiadc9Wfgdcs0mbkkadcl6mbinaiaeydbBdbaeclfheaiclfhiadc98fgdci0mbkkdnadTmbinaiaeRbb86bbaicefhiaecefheadcufgdmbkkabk;aeedudndnabciGTmbabhixekaecFeGc:b:c:ew2hldndnadcz9pmbabhixekabhiinaialBdbaicxfalBdbaicwfalBdbaiclfalBdbaiczfhiadc9Wfgdcs0mbkkadcl6mbinaialBdbaiclfhiadc98fgdci0mbkkdnadTmbinaiae86bbaicefhiadcufgdmbkkabkkkebcjwklzNbb", e = "b9H79TebbbeKl9Gbb9Gvuuuuueu9Giuuub9Geueuikqbbebeedddilve9Weeeviebeoweuec:q:6dkr;leDo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbdY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVblE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtboK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbrL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949Wbwl79IV9RbDq:p9sqlbzik9:evu8Jjjjjbcz9Rhbcbheincbhdcbhiinabcwfadfaicjuaead4ceGglE86bbaialfhiadcefgdcw9hmbkaec:q:yjjbfai86bbaecitc:q1jjbfab8Piw83ibaecefgecjd9hmbkk:N8JlHud97euo978Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnadcefal0mbcuhoaiRbbc:Ge9hmbavaialfgrad9Rad;8qbbcj;abad9UhlaicefhodnaeTmbadTmbalc;WFbGglcjdalcjd6EhwcbhDinawaeaD9RaDawfae6Egqcsfglc9WGgkci2hxakcethmalcl4cifcd4hPabaDad2fhsakc;ab6hzcbhHincbhOaohAdndninaraA9RaP6meavcj;cbfaOak2fhCaAaPfhocbhidnazmbarao9Rc;Gb6mbcbhlinaCalfhidndndndndnaAalco4fRbbgXciGPlbedibkaipxbbbbbbbbbbbbbbbbpklbxikaiaopbblaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklbaoclfaYpQbfaKc:q:yjjbfRbbfhoxdkaiaopbbwaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklbaocwfaYpQbfaKc:q:yjjbfRbbfhoxekaiaopbbbpklbaoczfhokdndndndndnaXcd4ciGPlbedibkaipxbbbbbbbbbbbbbbbbpklzxikaiaopbblaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklzaoclfaYpQbfaKc:q:yjjbfRbbfhoxdkaiaopbbwaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklzaocwfaYpQbfaKc:q:yjjbfRbbfhoxekaiaopbbbpklzaoczfhokdndndndndnaXcl4ciGPlbedibkaipxbbbbbbbbbbbbbbbbpklaxikaiaopbblaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklaaoclfaYpQbfaKc:q:yjjbfRbbfhoxdkaiaopbbwaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklaaocwfaYpQbfaKc:q:yjjbfRbbfhoxekaiaopbbbpklaaoczfhokdndndndndnaXco4Plbedibkaipxbbbbbbbbbbbbbbbbpkl8WxikaiaopbblaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibaXc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spkl8WaoclfaYpQbfaXc:q:yjjbfRbbfhoxdkaiaopbbwaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibaXc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spkl8WaocwfaYpQbfaXc:q:yjjbfRbbfhoxekaiaopbbbpkl8Waoczfhokalc;abfhialcjefak0meaihlarao9Rc;Fb0mbkkdnaiak9pmbaici4hlinarao9RcK6miaCaifhXdndndndndnaAaico4fRbbalcoG4ciGPlbedibkaXpxbbbbbbbbbbbbbbbbpkbbxikaXaopbblaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spkbbaoclfaYpQbfaKc:q:yjjbfRbbfhoxdkaXaopbbwaopbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spkbbaocwfaYpQbfaKc:q:yjjbfRbbfhoxekaXaopbbbpkbbaoczfhokalcdfhlaiczfgiak6mbkkaoTmeaohAaOcefgOclSmdxbkkc9:hoxlkdnakTmbavcjdfaHfhiavaHfpbdbhYcbhXinaiavcj;cbfaXfglpblbgLcep9TaLpxeeeeeeeeeeeeeeeegQp9op9Hp9rgLalakfpblbg8Acep9Ta8AaQp9op9Hp9rg8ApmbzeHdOiAlCvXoQrLgEalamfpblbg3cep9Ta3aQp9op9Hp9rg3alaxfpblbg5cep9Ta5aQp9op9Hp9rg5pmbzeHdOiAlCvXoQrLg8EpmbezHdiOAlvCXorQLgQaQpmbedibedibedibediaYp9UgYp9AdbbaiadfglaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaladfglaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaladfglaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaladfglaYaEa8EpmwDKYqk8AExm35Ps8E8FgQaQpmbedibedibedibedip9UgYp9AdbbaladfglaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaladfglaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaladfglaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaladfglaYaLa8ApmwKDYq8AkEx3m5P8Es8FgLa3a5pmwKDYq8AkEx3m5P8Es8Fg8ApmbezHdiOAlvCXorQLgQaQpmbedibedibedibedip9UgYp9AdbbaladfglaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaladfglaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaladfglaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaladfglaYaLa8ApmwDKYqk8AExm35Ps8E8FgQaQpmbedibedibedibedip9UgYp9AdbbaladfglaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaladfglaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaladfglaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaladfhiaXczfgXak6mbkkaHclfgHad6mbkasavcjdfaqad2;8qbbavavcjdfaqcufad2fad;8qbbaqaDfgDae6mbkkcbc99arao9Radcaadca0ESEhokavcj;kbf8Kjjjjbaokwbz:bjjjbk::seHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgwce0mbavc;abfcFecje;8kbavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhDaicefgqarfhidnaeTmbcmcsawceSEhkcbhxcbhmcbhPcbhwcbhlindnaiaD9nmbc9:hoxikdndnaqRbbgoc;Ve0mbavc;abfalaocu7gscl4fcsGcitfgzydlhrazydbhzdnaocsGgHak9pmbavawasfcsGcdtfydbaxaHEhoaHThsdndnadcd9hmbabaPcetfgHaz87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHazBdbaHcwfaoBdbaHclfarBdbkaxasfhxcdhHavawcdtfaoBdbawasfhwcehsalhOxdkdndnaHcsSmbaHc987aHamffcefhoxekaicefhoai8SbbgHcFeGhsdndnaHcu9mmbaohixekaicvfhiascFbGhscrhHdninao8SbbgOcFbGaHtasVhsaOcu9kmeaocefhoaHcrfgHc8J9hmbxdkkaocefhikasce4cbasceG9R7amfhokdndnadcd9hmbabaPcetfgHaz87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHazBdbaHcwfaoBdbaHclfarBdbkcdhHavawcdtfaoBdbcehsawcefhwalhOaohmxekdnaocpe0mbaxcefgHavawaDaocsGfRbbgocl49RcsGcdtfydbaocz6gzEhravawao9RcsGcdtfydbaHazfgAaocsGgHEhoaHThCdndnadcd9hmbabaPcetfgHax87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHaxBdbaHcwfaoBdbaHclfarBdbkcdhsavawcdtfaxBdbavawcefgwcsGcdtfarBdbcihHavc;abfalcitfgOaxBdlaOarBdbavawazfgwcsGcdtfaoBdbalcefcsGhOawaCfhwaxhzaAaCfhxxekaxcbaiRbbgOEgzaoc;:eSgHfhraOcsGhCaOcl4hAdndnaOcs0mbarcefhoxekarhoavawaA9RcsGcdtfydbhrkdndnaCmbaocefhxxekaohxavawaO9RcsGcdtfydbhokdndnaHTmbaicefhHxekaicdfhHai8SbegscFeGhzdnascu9kmbaicofhXazcFbGhzcrhidninaH8SbbgscFbGaitazVhzascu9kmeaHcefhHaicrfgic8J9hmbkaXhHxekaHcefhHkazce4cbazceG9R7amfgmhzkdndnaAcsSmbaHhsxekaHcefhsaH8SbbgicFeGhrdnaicu9kmbaHcvfhXarcFbGhrcrhidninas8SbbgHcFbGaitarVhraHcu9kmeascefhsaicrfgic8J9hmbkaXhsxekascefhskarce4cbarceG9R7amfgmhrkdndnaCcsSmbashixekascefhias8SbbgocFeGhHdnaocu9kmbascvfhXaHcFbGhHcrhodninai8SbbgscFbGaotaHVhHascu9kmeaicefhiaocrfgoc8J9hmbkaXhixekaicefhikaHce4cbaHceG9R7amfgmhokdndnadcd9hmbabaPcetfgHaz87ebaHclfao87ebaHcdfar87ebxekabaPcdtfgHazBdbaHcwfaoBdbaHclfarBdbkcdhsavawcdtfazBdbavawcefgwcsGcdtfarBdbcihHavc;abfalcitfgXazBdlaXarBdbavawaOcz6aAcsSVfgwcsGcdtfaoBdbawaCTaCcsSVfhwalcefcsGhOkaqcefhqavc;abfaOcitfgOarBdlaOaoBdbavc;abfalasfcsGcitfgraoBdlarazBdbawcsGhwalaHfcsGhlaPcifgPae6mbkkcbc99aiaDSEhokavc;aef8Kjjjjbaok:flevu8Jjjjjbcz9Rhvc9:hodnaecvfal0mbcuhoaiRbbc;:eGc;qe9hmbav9cb83iwaicefhraialfc98fhwdnaeTmbdnadcdSmbcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcdtfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfglBdbaoalBdbaDcefgDae9hmbxdkkcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcetfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfgl87ebaoalBdbaDcefgDae9hmbkkcbc99arawSEhokaok:wPliuo97eue978Jjjjjbca9Rhiaec98Ghldndnadcl9hmbdnalTmbcbhvabhdinadadpbbbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDpxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpkbbadczfhdavclfgval6mbkkalaeSmeaipxbbbbbbbbbbbbbbbbgqpklbaiabalcdtfgdaeciGglcdtgv;8qbbdnalTmbaiaipblbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDaqp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpklbkadaiav;8qbbskdnalTmbcbhvabhdinadczfgxaxpbbbgopxbbbbbbFFbbbbbbFFgkp9oadpbbbgDaopmbediwDqkzHOAKY8AEgwczp:Reczp:Sep;6egraDaopmlvorxmPsCXQL358E8FpxFubbFubbFubbFubbp9op;6eawczp:Sep;6egwp;Gearp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgmp9op9rp;Kegrpxb;:FSb;:FSb;:FSb;:FSararp;Meaoaop;Meawaqawamp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFFbbFFbbFFbbFFbbp9oaoawp;Meaqp;Keczp:Rep9qgoarawp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogrpmwDKYqk8AExm35Ps8E8Fp9qpkbbadaDakp9oaoarpmbezHdiOAlvCXorQLp9qpkbbadcafhdavclfgval6mbkkalaeSmbaiaeciGgvcitgdfcbcaad9R;8kbaiabalcitfglad;8qbbdnavTmbaiaipblzgopxbbbbbbFFbbbbbbFFgkp9oaipblbgDaopmbediwDqkzHOAKY8AEgwczp:Reczp:Sep;6egraDaopmlvorxmPsCXQL358E8FpxFubbFubbFubbFubbp9op;6eawczp:Sep;6egwp;Gearp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgmp9op9rp;Kegrpxb;:FSb;:FSb;:FSb;:FSararp;Meaoaop;Meawaqawamp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFFbbFFbbFFbbFFbbp9oaoawp;Meaqp;Keczp:Rep9qgoarawp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogrpmwDKYqk8AExm35Ps8E8Fp9qpklzaiaDakp9oaoarpmbezHdiOAlvCXorQLp9qpklbkalaiad;8qbbkk;4wllue97euv978Jjjjjbc8W9Rhidnaec98GglTmbcbhvabhoinaiaopbbbgraoczfgwpbbbgDpmlvorxmPsCXQL358E8Fgqczp:Segkclp:RepklbaopxbbjZbbjZbbjZbbjZpx;Zl81Z;Zl81Z;Zl81Z;Zl81Zakpxibbbibbbibbbibbbp9qp;6ep;NegkaraDpmbediwDqkzHOAKY8AEgrczp:Reczp:Sep;6ep;MegDaDp;Meakarczp:Sep;6ep;Megxaxp;Meakaqczp:Reczp:Sep;6ep;Megqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jepxb;:FSb;:FSb;:FSb;:FSgkp;Mepxbbn0bbn0bbn0bbn0grp;KepxFFbbFFbbFFbbFFbbgmp9oaxakp;Mearp;Keczp:Rep9qgxaDakp;Mearp;Keamp9oaqakp;Mearp;Keczp:Rep9qgkpmbezHdiOAlvCXorQLgrp5baipblbpEb:T:j83ibaocwfarp5eaipblbpEe:T:j83ibawaxakpmwDKYqk8AExm35Ps8E8Fgkp5baipblbpEd:T:j83ibaocKfakp5eaipblbpEi:T:j83ibaocafhoavclfgval6mbkkdnalaeSmbaiaeciGgvcitgofcbcaao9R;8kbaiabalcitfgwao;8qbbdnavTmbaiaipblbgraipblzgDpmlvorxmPsCXQL358E8Fgqczp:Segkclp:RepklaaipxbbjZbbjZbbjZbbjZpx;Zl81Z;Zl81Z;Zl81Z;Zl81Zakpxibbbibbbibbbibbbp9qp;6ep;NegkaraDpmbediwDqkzHOAKY8AEgrczp:Reczp:Sep;6ep;MegDaDp;Meakarczp:Sep;6ep;Megxaxp;Meakaqczp:Reczp:Sep;6ep;Megqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jepxb;:FSb;:FSb;:FSb;:FSgkp;Mepxbbn0bbn0bbn0bbn0grp;KepxFFbbFFbbFFbbFFbbgmp9oaxakp;Mearp;Keczp:Rep9qgxaDakp;Mearp;Keamp9oaqakp;Mearp;Keczp:Rep9qgkpmbezHdiOAlvCXorQLgrp5baipblapEb:T:j83ibaiarp5eaipblapEe:T:j83iwaiaxakpmwDKYqk8AExm35Ps8E8Fgkp5baipblapEd:T:j83izaiakp5eaipblapEi:T:j83iKkawaiao;8qbbkk:Pddiue978Jjjjjbc;ab9Rhidnadcd4ae2glc98GgvTmbcbheabhdinadadpbbbgocwp:Recwp:Sep;6eaocep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepkbbadczfhdaeclfgeav6mbkkdnavalSmbaialciGgecdtgdVcbc;abad9R;8kbaiabavcdtfgvad;8qbbdnaeTmbaiaipblbgocwp:Recwp:Sep;6eaocep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepklbkavaiad;8qbbkk9teiucbcbydj1jjbgeabcifc98GfgbBdj1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaikkkebcjwklz:Dbb", t = new Uint8Array([
     0,
     97,
@@ -3617,16 +3617,16 @@ var Yl = function() {
       var C = b.charCodeAt(w);
       y[w] = C > 96 ? C - 97 : C > 64 ? C - 39 : C + 4;
     }
-    for (var E = 0, w = 0; w < b.length; ++w)
-      y[E++] = y[w] < 60 ? i[y[w]] : (y[w] - 60) * 64 + y[++w];
-    return y.buffer.slice(0, E);
+    for (var v = 0, w = 0; w < b.length; ++w)
+      y[v++] = y[w] < 60 ? i[y[w]] : (y[w] - 60) * 64 + y[++w];
+    return y.buffer.slice(0, v);
   }
-  function a(b, y, w, C, E, S, v) {
-    var I = b.exports.sbrk, B = C + 3 & -4, M = I(B * E), x = I(S.length), R = new Uint8Array(b.exports.memory.buffer);
-    R.set(S, x);
-    var L = y(M, C, E, x, S.length);
-    if (L == 0 && v && v(M, B, E), w.set(R.subarray(M, M + C * E)), I(M - I(0)), L != 0)
-      throw new Error("Malformed buffer data: " + L);
+  function a(b, y, w, C, v, S, E) {
+    var M = b.exports.sbrk, B = C + 3 & -4, I = M(B * v), x = M(S.length), P = new Uint8Array(b.exports.memory.buffer);
+    P.set(S, x);
+    var F = y(I, C, v, x, S.length);
+    if (F == 0 && E && E(I, B, v), w.set(P.subarray(I, I + C * v)), M(I - M(0)), F != 0)
+      throw new Error("Malformed buffer data: " + F);
   }
   var l = {
     NONE: "",
@@ -3637,8 +3637,8 @@ var Yl = function() {
     ATTRIBUTES: "meshopt_decodeVertexBuffer",
     TRIANGLES: "meshopt_decodeIndexBuffer",
     INDICES: "meshopt_decodeIndexSequence"
-  }, d = [], A = 0;
-  function u(b) {
+  }, d = [], u = 0;
+  function A(b) {
     var y = {
       object: new Worker(b),
       pending: 0,
@@ -3650,18 +3650,18 @@ var Yl = function() {
     }, y;
   }
   function p(b) {
-    for (var y = "self.ready = WebAssembly.instantiate(new Uint8Array([" + new Uint8Array(s) + "]), {}).then(function(result) { result.instance.exports.__wasm_call_ctors(); return result.instance; });self.onmessage = " + g.name + ";" + a.toString() + g.toString(), w = new Blob([y], { type: "text/javascript" }), C = URL.createObjectURL(w), E = d.length; E < b; ++E)
-      d[E] = u(C);
-    for (var E = b; E < d.length; ++E)
-      d[E].object.postMessage({});
+    for (var y = "self.ready = WebAssembly.instantiate(new Uint8Array([" + new Uint8Array(s) + "]), {}).then(function(result) { result.instance.exports.__wasm_call_ctors(); return result.instance; });self.onmessage = " + g.name + ";" + a.toString() + g.toString(), w = new Blob([y], { type: "text/javascript" }), C = URL.createObjectURL(w), v = d.length; v < b; ++v)
+      d[v] = A(C);
+    for (var v = b; v < d.length; ++v)
+      d[v].object.postMessage({});
     d.length = b, URL.revokeObjectURL(C);
   }
-  function f(b, y, w, C, E) {
-    for (var S = d[0], v = 1; v < d.length; ++v)
-      d[v].pending < S.pending && (S = d[v]);
-    return new Promise(function(I, B) {
-      var M = new Uint8Array(w), x = ++A;
-      S.pending += b, S.requests[x] = { resolve: I, reject: B }, S.object.postMessage({ id: x, count: b, size: y, source: M, mode: C, filter: E }, [M.buffer]);
+  function m(b, y, w, C, v) {
+    for (var S = d[0], E = 1; E < d.length; ++E)
+      d[E].pending < S.pending && (S = d[E]);
+    return new Promise(function(M, B) {
+      var I = new Uint8Array(w), x = ++u;
+      S.pending += b, S.requests[x] = { resolve: M, reject: B }, S.object.postMessage({ id: x, count: b, size: y, source: I, mode: C, filter: v }, [I.buffer]);
     });
   }
   function g(b) {
@@ -3672,8 +3672,8 @@ var Yl = function() {
       try {
         var C = new Uint8Array(y.count * y.size);
         a(w, w.exports[y.mode], C, y.count, y.size, y.source, w.exports[y.filter]), self.postMessage({ id: y.id, count: y.count, action: "resolve", value: C }, [C.buffer]);
-      } catch (E) {
-        self.postMessage({ id: y.id, count: y.count, action: "reject", value: E });
+      } catch (v) {
+        self.postMessage({ id: y.id, count: y.count, action: "reject", value: v });
       }
     });
   }
@@ -3683,8 +3683,8 @@ var Yl = function() {
     useWorkers: function(b) {
       p(b);
     },
-    decodeVertexBuffer: function(b, y, w, C, E) {
-      a(n, n.exports.meshopt_decodeVertexBuffer, b, y, w, C, n.exports[l[E]]);
+    decodeVertexBuffer: function(b, y, w, C, v) {
+      a(n, n.exports.meshopt_decodeVertexBuffer, b, y, w, C, n.exports[l[v]]);
     },
     decodeIndexBuffer: function(b, y, w, C) {
       a(n, n.exports.meshopt_decodeIndexBuffer, b, y, w, C);
@@ -3692,18 +3692,18 @@ var Yl = function() {
     decodeIndexSequence: function(b, y, w, C) {
       a(n, n.exports.meshopt_decodeIndexSequence, b, y, w, C);
     },
-    decodeGltfBuffer: function(b, y, w, C, E, S) {
-      a(n, n.exports[h[E]], b, y, w, C, n.exports[l[S]]);
+    decodeGltfBuffer: function(b, y, w, C, v, S) {
+      a(n, n.exports[h[v]], b, y, w, C, n.exports[l[S]]);
     },
-    decodeGltfBufferAsync: function(b, y, w, C, E) {
-      return d.length > 0 ? f(b, y, w, h[C], l[E]) : r.then(function() {
+    decodeGltfBufferAsync: function(b, y, w, C, v) {
+      return d.length > 0 ? m(b, y, w, h[C], l[v]) : r.then(function() {
         var S = new Uint8Array(b * y);
-        return a(n, n.exports[h[C]], S, b, y, w, n.exports[l[E]]), S;
+        return a(n, n.exports[h[C]], S, b, y, w, n.exports[l[v]]), S;
       });
     }
   };
 }();
-function Kl(c) {
+function nc(c) {
   if (!c) return;
   (Array.isArray(c) ? c : [c]).forEach((t) => {
     t && (Object.keys(t).forEach((i) => {
@@ -3712,57 +3712,57 @@ function Kl(c) {
     }), typeof t.dispose == "function" && t.dispose());
   });
 }
-function Hi(c) {
+function Yi(c) {
   !c || !c.traverse || c.traverse((e) => {
-    e.geometry && e.geometry.dispose(), e.material && Kl(e.material);
+    e.geometry && e.geometry.dispose(), e.material && nc(e.material);
   });
 }
-function Jl() {
-  m.Cache && typeof m.Cache.clear == "function" && m.Cache.clear();
+function rc() {
+  f.Cache && typeof f.Cache.clear == "function" && f.Cache.clear();
 }
-const Xl = "https://www.gstatic.com/draco/versioned/decoders/1.5.6/", $l = "https://cdn.jsdelivr.net/npm/three@0.177.0/examples/jsm/libs/basis/", Zl = "https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/dist/profiles";
-function ws(c) {
+const oc = "https://www.gstatic.com/draco/versioned/decoders/1.5.6/", ac = "https://cdn.jsdelivr.net/npm/three@0.177.0/examples/jsm/libs/basis/", lc = "https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/dist/profiles";
+function Ts(c) {
   return typeof c != "string" || c.length === 0 || c.endsWith("/") ? c : `${c}/`;
 }
-function ec(c) {
+function cc(c) {
   return typeof c != "string" || c.length === 0 ? c : c.replace(/\/+$/, "");
 }
-function oi(c, e) {
-  return typeof c != "string" || c.length === 0 ? e : `${ws(c)}${e.replace(/^\/+/, "")}`;
+function di(c, e) {
+  return typeof c != "string" || c.length === 0 ? e : `${Ts(c)}${e.replace(/^\/+/, "")}`;
 }
-function Ei(c = {}, e = {}) {
+function Bi(c = {}, e = {}) {
   const t = c.assetBasePath, i = typeof t == "string" && t.length > 0, s = {
-    dracoDecoderPath: e.dracoDecoderPath || Xl,
-    ktx2TranscoderPath: e.ktx2TranscoderPath || $l,
-    webxrInputProfilesPath: e.webxrInputProfilesPath || Zl
+    dracoDecoderPath: e.dracoDecoderPath || oc,
+    ktx2TranscoderPath: e.ktx2TranscoderPath || ac,
+    webxrInputProfilesPath: e.webxrInputProfilesPath || lc
   };
-  return i && (s.dracoDecoderPath = oi(t, "draco/1.5.6/"), s.ktx2TranscoderPath = oi(t, "three/basis/"), s.webxrInputProfilesPath = oi(t, "webxr-input-profiles/assets/1.0/profiles")), typeof c.dracoDecoderPath == "string" && c.dracoDecoderPath.length > 0 && (s.dracoDecoderPath = c.dracoDecoderPath), typeof c.ktx2TranscoderPath == "string" && c.ktx2TranscoderPath.length > 0 && (s.ktx2TranscoderPath = c.ktx2TranscoderPath), typeof c.webxrInputProfilesPath == "string" && c.webxrInputProfilesPath.length > 0 && (s.webxrInputProfilesPath = c.webxrInputProfilesPath), {
-    dracoDecoderPath: ws(s.dracoDecoderPath),
-    ktx2TranscoderPath: ws(s.ktx2TranscoderPath),
-    webxrInputProfilesPath: ec(s.webxrInputProfilesPath)
+  return i && (s.dracoDecoderPath = di(t, "draco/1.5.6/"), s.ktx2TranscoderPath = di(t, "three/basis/"), s.webxrInputProfilesPath = di(t, "webxr-input-profiles/assets/1.0/profiles")), typeof c.dracoDecoderPath == "string" && c.dracoDecoderPath.length > 0 && (s.dracoDecoderPath = c.dracoDecoderPath), typeof c.ktx2TranscoderPath == "string" && c.ktx2TranscoderPath.length > 0 && (s.ktx2TranscoderPath = c.ktx2TranscoderPath), typeof c.webxrInputProfilesPath == "string" && c.webxrInputProfilesPath.length > 0 && (s.webxrInputProfilesPath = c.webxrInputProfilesPath), {
+    dracoDecoderPath: Ts(s.dracoDecoderPath),
+    ktx2TranscoderPath: Ts(s.ktx2TranscoderPath),
+    webxrInputProfilesPath: cc(s.webxrInputProfilesPath)
   };
 }
-class ne {
+class re {
   constructor(e = null, t = {}) {
-    this.renderer = e, this.isIOSWebKit = ne.isIOSWebKit(), this.platformKey = ne.getPlatformKey(), this.assetPaths = Ei(t), this.loader = new qe(), this.dracoLoader = new Fr(), this.ktx2Loader = null, this.loadQueue = Promise.resolve(), this.activeIOSLoad = !1, this.dracoLoader.setDecoderPath(this.assetPaths.dracoDecoderPath), this.isIOSWebKit && typeof this.dracoLoader.setWorkerLimit == "function" && this.dracoLoader.setWorkerLimit(1), this.loader.setDRACOLoader(this.dracoLoader), this.loader.setMeshoptDecoder(Yl), this.loader.register((i) => ({
+    this.renderer = e, this.isIOSWebKit = re.isIOSWebKit(), this.platformKey = re.getPlatformKey(), this.assetPaths = Bi(t), this.loader = new Ye(), this.dracoLoader = new zr(), this.ktx2Loader = null, this.loadQueue = Promise.resolve(), this.activeIOSLoad = !1, this.dracoLoader.setDecoderPath(this.assetPaths.dracoDecoderPath), this.isIOSWebKit && typeof this.dracoLoader.setWorkerLimit == "function" && this.dracoLoader.setWorkerLimit(1), this.loader.setDRACOLoader(this.dracoLoader), this.loader.setMeshoptDecoder(sc), this.loader.register((i) => ({
       name: "KHR_materials_pbrSpecularGlossiness",
       extendMaterialParams: async (s, n) => {
         const r = i.json.materials[s];
         if (!r.extensions || !r.extensions.KHR_materials_pbrSpecularGlossiness)
           return Promise.resolve();
         const o = r.extensions.KHR_materials_pbrSpecularGlossiness;
-        return o.diffuseTexture !== void 0 && (n.map = await i.getDependency("texture", o.diffuseTexture.index)), o.diffuseFactor !== void 0 && (n.color = new m.Color().fromArray(o.diffuseFactor)), o.glossinessFactor !== void 0 && (n.roughness = 1 - o.glossinessFactor), n.metalness = 0, Promise.resolve();
+        return o.diffuseTexture !== void 0 && (n.map = await i.getDependency("texture", o.diffuseTexture.index)), o.diffuseFactor !== void 0 && (n.color = new f.Color().fromArray(o.diffuseFactor)), o.glossinessFactor !== void 0 && (n.roughness = 1 - o.glossinessFactor), n.metalness = 0, Promise.resolve();
       }
     })), this.cache = /* @__PURE__ */ new Map(), this.ktx2SetupComplete = !1, this.setupKTX2Loader();
   }
   setupKTX2Loader() {
     const e = this.getKTX2LoaderKey();
     try {
-      if (!ne.sharedKTX2Loaders.has(e)) {
+      if (!re.sharedKTX2Loaders.has(e)) {
         const t = new oe();
-        t.setTranscoderPath(this.assetPaths.ktx2TranscoderPath), this.isIOSWebKit && typeof t.setWorkerLimit == "function" && t.setWorkerLimit(1), ne.sharedKTX2Loaders.set(e, t), ne.sharedKTX2SetupComplete.set(e, !1);
+        t.setTranscoderPath(this.assetPaths.ktx2TranscoderPath), this.isIOSWebKit && typeof t.setWorkerLimit == "function" && t.setWorkerLimit(1), re.sharedKTX2Loaders.set(e, t), re.sharedKTX2SetupComplete.set(e, !1);
       }
-      this.ktx2Loader = ne.sharedKTX2Loaders.get(e), this.loader.setKTX2Loader(this.ktx2Loader), this.ktx2SetupComplete = ne.sharedKTX2SetupComplete.get(e) || !1, this.renderer && !this.ktx2SetupComplete && this.ensureKTX2Support();
+      this.ktx2Loader = re.sharedKTX2Loaders.get(e), this.loader.setKTX2Loader(this.ktx2Loader), this.ktx2SetupComplete = re.sharedKTX2SetupComplete.get(e) || !1, this.renderer && !this.ktx2SetupComplete && this.ensureKTX2Support();
     } catch (t) {
       console.warn("KTX2 loader setup failed, falling back to standard textures:", t), this.ktx2Loader = null;
     }
@@ -3771,12 +3771,12 @@ class ne {
     if (!this.ktx2Loader || !this.renderer)
       return;
     const e = this.getKTX2LoaderKey();
-    if (ne.sharedKTX2SetupComplete.get(e)) {
+    if (re.sharedKTX2SetupComplete.get(e)) {
       this.ktx2SetupComplete = !0;
       return;
     }
     try {
-      this.ktx2Loader.detectSupport(this.renderer), ne.sharedKTX2SetupComplete.set(e, !0), this.ktx2SetupComplete = !0;
+      this.ktx2Loader.detectSupport(this.renderer), re.sharedKTX2SetupComplete.set(e, !0), this.ktx2SetupComplete = !0;
     } catch (t) {
       console.warn("Failed to set up KTX2 loader with renderer:", t);
     }
@@ -3843,7 +3843,7 @@ class ne {
         o.material = Array.isArray(o.material) ? l : l[0], o.geometry && (n ? o.geometry.computeVertexNormals() : o.geometry.attributes?.normal || o.geometry.computeVertexNormals(), o.geometry.normalizeNormals(), l.some((d) => d?.normalMap) && this.canComputeTangents(o.geometry) && o.geometry.computeTangents());
       }
     });
-    const r = new m.Box3().setFromObject(t);
+    const r = new f.Box3().setFromObject(t);
     return t.userData.boundingBox = r, t;
   }
   getMaxAnisotropy() {
@@ -3866,9 +3866,9 @@ class ne {
     e.emissive && e.emissive.setHex(0), e.emissiveIntensity !== void 0 && (e.emissiveIntensity = 0), e.emissiveMap && (e.emissiveMap = null), e.lightMap && (e.lightMap = null), e.lightMapIntensity !== void 0 && (e.lightMapIntensity = 0);
   }
   createStandardMaterial(e, t, i) {
-    const s = t?.pbrMetallicRoughness || {}, n = e.color?.clone?.() || new m.Color(16777215), r = new m.MeshStandardMaterial({
+    const s = t?.pbrMetallicRoughness || {}, n = e.color?.clone?.() || new f.Color(16777215), r = new f.MeshStandardMaterial({
       color: n,
-      side: i ? m.FrontSide : e.side ?? m.FrontSide,
+      side: i ? f.FrontSide : e.side ?? f.FrontSide,
       wireframe: e.wireframe || !1,
       vertexColors: e.vertexColors || !1,
       fog: e.fog ?? !0,
@@ -3876,7 +3876,7 @@ class ne {
       roughness: i ? 1 : s.roughnessFactor ?? e.roughness ?? 0.8,
       metalness: i ? 0 : s.metallicFactor ?? e.metalness ?? 0.3
     });
-    return e.map && (r.map = e.map), e.alphaMap && (r.alphaMap = e.alphaMap), e.transparent !== void 0 && (r.transparent = e.transparent), typeof e.opacity == "number" && (r.opacity = e.opacity), i || (e.aoMap && (r.aoMap = e.aoMap), typeof e.aoMapIntensity == "number" && (r.aoMapIntensity = e.aoMapIntensity), e.envMap && (r.envMap = e.envMap), e.roughnessMap && (r.roughnessMap = e.roughnessMap), e.metalnessMap && (r.metalnessMap = e.metalnessMap), e.normalMap && (r.normalMap = e.normalMap, r.normalScale = e.normalScale || new m.Vector2(1, 1))), r;
+    return e.map && (r.map = e.map), e.alphaMap && (r.alphaMap = e.alphaMap), e.transparent !== void 0 && (r.transparent = e.transparent), typeof e.opacity == "number" && (r.opacity = e.opacity), i || (e.aoMap && (r.aoMap = e.aoMap), typeof e.aoMapIntensity == "number" && (r.aoMapIntensity = e.aoMapIntensity), e.envMap && (r.envMap = e.envMap), e.roughnessMap && (r.roughnessMap = e.roughnessMap), e.metalnessMap && (r.metalnessMap = e.metalnessMap), e.normalMap && (r.normalMap = e.normalMap, r.normalScale = e.normalScale || new f.Vector2(1, 1))), r;
   }
   processMaterialTextures(e, t, i) {
     [
@@ -3916,13 +3916,13 @@ class ne {
       for (const h of l.primitives || []) {
         if (h?.attributes?.POSITION === void 0 || h.attributes.TEXCOORD_0 === void 0)
           return !1;
-        const d = n[h.attributes.POSITION]?.count || 0, A = h.indices !== void 0 ? n[h.indices]?.count || 0 : d;
-        a += Math.floor(A / 3);
+        const d = n[h.attributes.POSITION]?.count || 0, u = h.indices !== void 0 ? n[h.indices]?.count || 0 : d;
+        a += Math.floor(u / 3);
       }
     return a >= 5e4;
   }
   processTexture(e, t = null, { fixPhotogrammetryAtlas: i = !1 } = {}) {
-    e && (t !== null && (e.anisotropy = t), i && (e.isCompressedTexture || (e.generateMipmaps = !1), e.minFilter = m.LinearFilter, e.wrapS = m.ClampToEdgeWrapping, e.wrapT = m.ClampToEdgeWrapping), e.needsUpdate = !0);
+    e && (t !== null && (e.anisotropy = t), i && (e.isCompressedTexture || (e.generateMipmaps = !1), e.minFilter = f.LinearFilter, e.wrapS = f.ClampToEdgeWrapping, e.wrapT = f.ClampToEdgeWrapping), e.needsUpdate = !0);
   }
   canComputeTangents(e) {
     return !!(e?.index && e.attributes?.position && e.attributes?.normal && e.attributes?.uv);
@@ -3979,7 +3979,7 @@ class ne {
   }
   releaseParserCaches(e) {
     const t = e?.parser;
-    t && (t.cache && typeof t.cache.removeAll == "function" && t.cache.removeAll(), t.associations && typeof t.associations.clear == "function" && t.associations.clear(), t.primitiveCache = {}, t.nodeCache = {}, t.meshCache = { refs: {}, uses: {} }, t.cameraCache = { refs: {}, uses: {} }, t.lightCache = { refs: {}, uses: {} }, t.sourceCache = {}, t.textureCache = {}, t.nodeNamesUsed = {}, t.json = null, t.extensions = null, t.plugins = null, t.options = null, t.textureLoader = null, e.parser = null, Jl());
+    t && (t.cache && typeof t.cache.removeAll == "function" && t.cache.removeAll(), t.associations && typeof t.associations.clear == "function" && t.associations.clear(), t.primitiveCache = {}, t.nodeCache = {}, t.meshCache = { refs: {}, uses: {} }, t.cameraCache = { refs: {}, uses: {} }, t.lightCache = { refs: {}, uses: {} }, t.sourceCache = {}, t.textureCache = {}, t.nodeNamesUsed = {}, t.json = null, t.extensions = null, t.plugins = null, t.options = null, t.textureLoader = null, e.parser = null, rc());
   }
   dispose() {
     this.dracoLoader && this.dracoLoader.dispose(), this.cache.forEach((e) => {
@@ -3993,12 +3993,12 @@ class ne {
     return !!(/iPhone|iPad|iPod/.test(t) || t === "MacIntel" && navigator.maxTouchPoints > 1 || /AppleWebKit/.test(e) && /Mobile/.test(e) && !/Chrome|CriOS|FxiOS/.test(e));
   }
   static getPlatformKey() {
-    return ne.isIOSWebKit() ? "ios" : "default";
+    return re.isIOSWebKit() ? "ios" : "default";
   }
 }
-ne.sharedKTX2Loaders = /* @__PURE__ */ new Map();
-ne.sharedKTX2SetupComplete = /* @__PURE__ */ new Map();
-function tc(c, e = null, t = null) {
+re.sharedKTX2Loaders = /* @__PURE__ */ new Map();
+re.sharedKTX2SetupComplete = /* @__PURE__ */ new Map();
+function hc(c, e = null, t = null) {
   const i = [];
   for (i.push(c), i.push(null), i.push(0); i.length > 0; ) {
     const s = i.pop(), n = i.pop(), r = i.pop();
@@ -4013,7 +4013,7 @@ function tc(c, e = null, t = null) {
     t && t(r, n, s);
   }
 }
-function Ge(c) {
+function qe(c) {
   if (c === null || c.byteLength < 4)
     return "";
   let e;
@@ -4024,14 +4024,14 @@ function Ge(c) {
     t += String.fromCharCode(e.getUint8(i));
   return t;
 }
-const ic = new TextDecoder();
-function Ls(c) {
-  return ic.decode(c);
+const dc = new TextDecoder();
+function Gs(c) {
+  return dc.decode(c);
 }
-function ks(c) {
+function Hs(c) {
   return c.replace(/[\\/][^\\/]+$/, "") + "/";
 }
-let Rt = class {
+let kt = class {
   constructor() {
     this.fetchOptions = {}, this.workingPath = "";
   }
@@ -4045,7 +4045,7 @@ let Rt = class {
       if (!t.ok)
         throw new Error(`Failed to load file "${e}" with status ${t.status} : ${t.statusText}`);
       return t.arrayBuffer();
-    }).then((t) => (this.workingPath === "" && (this.workingPath = ks(e)), this.parse(t)));
+    }).then((t) => (this.workingPath === "" && (this.workingPath = Hs(e)), this.parse(t)));
   }
   /**
    * Resolves a relative URL against `workingPath`.
@@ -4064,8 +4064,8 @@ let Rt = class {
     throw new Error("LoaderBase: Parse not implemented.");
   }
 };
-var sc = Object.defineProperty, nc = (c, e, t) => e in c ? sc(c, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : c[e] = t, An = (c, e, t) => nc(c, typeof e != "symbol" ? e + "" : e, t);
-function pn(c) {
+var uc = Object.defineProperty, Ac = (c, e, t) => e in c ? uc(c, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : c[e] = t, yn = (c, e, t) => Ac(c, typeof e != "symbol" ? e + "" : e, t);
+function Cn(c) {
   if (!c)
     return null;
   let e = c.length;
@@ -4074,7 +4074,7 @@ function pn(c) {
   const s = c.lastIndexOf(".", e), n = c.lastIndexOf("/", e), r = c.indexOf("://");
   return r !== -1 && r + 2 === n || s === -1 || s < n ? null : c.substring(s + 1, e) || null;
 }
-class He {
+class je {
   /**
    * Sets the active "XRSession" value to use to scheduling rAF callbacks.
    * @param {XRSession} session
@@ -4112,9 +4112,9 @@ class He {
     });
   }
 }
-An(He, "pending", /* @__PURE__ */ new Map()), An(He, "session", null);
-const fn = 2 ** 30;
-class rc {
+yn(je, "pending", /* @__PURE__ */ new Map()), yn(je, "session", null);
+const wn = 2 ** 30;
+class pc {
   /**
    * Comparator used to determine eviction order. Items that sort last are evicted first.
    * When `null`, eviction order is by last-used time.
@@ -4131,7 +4131,7 @@ class rc {
     }) : this._unloadPriorityCallback = e;
   }
   constructor() {
-    this.minSize = 6e3, this.maxSize = 8e3, this.minBytesSize = 0.3 * fn, this.maxBytesSize = 0.4 * fn, this.unloadPercent = 0.05, this.autoMarkUnused = !0, this.itemSet = /* @__PURE__ */ new Map(), this.itemList = [], this.usedSet = /* @__PURE__ */ new Set(), this.callbacks = /* @__PURE__ */ new Map(), this.unloadingHandle = -1, this.cachedBytes = 0, this.bytesMap = /* @__PURE__ */ new Map(), this.loadedSet = /* @__PURE__ */ new Set(), this._unloadPriorityCallback = null;
+    this.minSize = 6e3, this.maxSize = 8e3, this.minBytesSize = 0.3 * wn, this.maxBytesSize = 0.4 * wn, this.unloadPercent = 0.05, this.autoMarkUnused = !0, this.itemSet = /* @__PURE__ */ new Map(), this.itemList = [], this.usedSet = /* @__PURE__ */ new Set(), this.callbacks = /* @__PURE__ */ new Map(), this.unloadingHandle = -1, this.cachedBytes = 0, this.bytesMap = /* @__PURE__ */ new Map(), this.loadedSet = /* @__PURE__ */ new Set(), this._unloadPriorityCallback = null;
     const e = this.itemSet;
     this.defaultPriorityCallback = (t) => e.get(t);
   }
@@ -4253,53 +4253,53 @@ class rc {
       bytesMap: l,
       minBytesSize: h,
       maxBytesSize: d
-    } = this, A = s.length - r.size, u = s.length - o.size, p = Math.max(Math.min(s.length - t, A), 0), f = this.cachedBytes - h, g = this.unloadPriorityCallback || this.defaultPriorityCallback;
+    } = this, u = s.length - r.size, A = s.length - o.size, p = Math.max(Math.min(s.length - t, u), 0), m = this.cachedBytes - h, g = this.unloadPriorityCallback || this.defaultPriorityCallback;
     let b = !1;
-    const y = p > 0 && A > 0 || u && s.length > i;
-    if (A && this.cachedBytes > h || u && this.cachedBytes > d || y) {
-      s.sort((B, M) => {
-        const x = r.has(B), R = r.has(M);
-        if (x === R) {
-          const L = o.has(B), T = o.has(M);
-          return L === T ? -g(B, M) : L ? 1 : -1;
+    const y = p > 0 && u > 0 || A && s.length > i;
+    if (u && this.cachedBytes > h || A && this.cachedBytes > d || y) {
+      s.sort((B, I) => {
+        const x = r.has(B), P = r.has(I);
+        if (x === P) {
+          const F = o.has(B), T = o.has(I);
+          return F === T ? -g(B, I) : F ? 1 : -1;
         } else
           return x ? 1 : -1;
       });
-      const w = Math.max(t * e, p * e), C = Math.ceil(Math.min(w, A, p)), E = Math.max(e * f, e * h), S = Math.min(E, f);
-      let v = 0, I = 0;
-      for (; this.cachedBytes - I > d || s.length - v > i; ) {
-        const B = s[v], M = l.get(B) || 0;
-        if (r.has(B) && o.has(B) || this.cachedBytes - I - M < d && s.length - v <= i)
+      const w = Math.max(t * e, p * e), C = Math.ceil(Math.min(w, u, p)), v = Math.max(e * m, e * h), S = Math.min(v, m);
+      let E = 0, M = 0;
+      for (; this.cachedBytes - M > d || s.length - E > i; ) {
+        const B = s[E], I = l.get(B) || 0;
+        if (r.has(B) && o.has(B) || this.cachedBytes - M - I < d && s.length - E <= i)
           break;
-        I += M, v++;
+        M += I, E++;
       }
-      for (; I < S || v < C; ) {
-        const B = s[v], M = l.get(B) || 0;
-        if (r.has(B) || this.cachedBytes - I - M < h && v >= C)
+      for (; M < S || E < C; ) {
+        const B = s[E], I = l.get(B) || 0;
+        if (r.has(B) || this.cachedBytes - M - I < h && E >= C)
           break;
-        I += M, v++;
+        M += I, E++;
       }
-      s.splice(0, v).forEach((B) => {
+      s.splice(0, E).forEach((B) => {
         this.cachedBytes -= l.get(B) || 0, a.get(B)(B), l.delete(B), n.delete(B), a.delete(B), o.delete(B), r.delete(B);
-      }), b = v < p || I < f && v < A, b = b && v > 0;
+      }), b = E < p || M < m && E < u, b = b && E > 0;
     }
-    b && (this.unloadingHandle = He.requestAnimationFrame(() => this.scheduleUnload()));
+    b && (this.unloadingHandle = je.requestAnimationFrame(() => this.scheduleUnload()));
   }
   /**
    * Schedules `unloadUnusedContent` to run asynchronously via microtask.
    */
   scheduleUnload() {
-    He.cancelAnimationFrame(this.unloadingHandle), this.scheduled || (this.scheduled = !0, queueMicrotask(() => {
+    je.cancelAnimationFrame(this.unloadingHandle), this.scheduled || (this.scheduled = !0, queueMicrotask(() => {
       this.scheduled = !1, this.unloadUnusedContent();
     }));
   }
 }
-class oc extends DOMException {
+class fc extends DOMException {
   constructor() {
     super("PriorityQueue: Item removed", "AbortError");
   }
 }
-let vi = class {
+let xi = class {
   /**
    * returns whether tasks are queued or actively running
    * @readonly
@@ -4310,7 +4310,7 @@ let vi = class {
   }
   constructor() {
     this.maxJobs = 6, this.items = [], this.callbacks = /* @__PURE__ */ new Map(), this.currJobs = 0, this.scheduled = !1, this.autoUpdate = !0, this.priorityCallback = null, this._schedulingCallback = (e) => {
-      He.requestAnimationFrame(e);
+      je.requestAnimationFrame(e);
     }, this._runjobs = () => {
       this.scheduled = !1, this.tryRunJobs();
     };
@@ -4360,7 +4360,7 @@ let vi = class {
       n.promise.catch((r) => {
         if (r.name !== "AbortError")
           throw r;
-      }), n.reject(new oc()), t.splice(s, 1), i.delete(e);
+      }), n.reject(new fc()), t.splice(s, 1), i.delete(e);
     }
   }
   /**
@@ -4425,108 +4425,108 @@ let vi = class {
     this.scheduled || (this._schedulingCallback(this._runjobs), this.scheduled = !0);
   }
 };
-const vt = -1, Be = 0, Ut = 1, Vt = 2, zi = 3, Re = 4, mn = 6378137, ac = 6356752314245179e-9, Nt = {
+const Bt = -1, Te = 0, zt = 1, qt = 2, Ki = 3, De = 4, vn = 6378137, mc = 6356752314245179e-9, jt = {
   inView: !1,
   error: 1 / 0,
   distanceFromCamera: 1 / 0
 };
-function Si(c) {
-  return c === Re || c === vt;
+function Ti(c) {
+  return c === De || c === Bt;
 }
-function ve(c, e) {
-  return Mi(c) && c.traversal.lastFrameVisited === e && c.traversal.used;
+function Se(c, e) {
+  return _i(c) && c.traversal.lastFrameVisited === e && c.traversal.used;
 }
-function Mi(c) {
+function _i(c) {
   return !!c.traversal;
 }
-function Qt(c) {
-  const { children: e } = c, t = e.length === 0 || Mi(e[e.length - 1]), i = !c.internal.hasUnrenderableContent || Si(c.internal.loadingState);
+function Ft(c) {
+  const { children: e } = c, t = e.length === 0 || _i(e[e.length - 1]), i = !c.internal.hasUnrenderableContent || Ti(c.internal.loadingState);
   return t && i;
 }
-function ze(c) {
+function We(c) {
   return c.traversal.unconditionallyRefine;
 }
-function Bt(c, e) {
-  if (Mi(c) && (e.ensureChildrenArePreprocessed(c), c.traversal.lastFrameVisited !== e.frameCount && (c.traversal.wasInFrustum = c.traversal.inFrustum, c.traversal.wasSetActive = c.traversal.active, c.traversal.wasSetVisible = c.traversal.visible, c.traversal.usedLastFrame = c.traversal.used, c.traversal.lastFrameVisited = e.frameCount, c.traversal.used = !1, c.traversal.inFrustum = !1, c.traversal.isLeaf = !1, c.traversal.visible = !1, c.traversal.active = !1, c.traversal.error = 1 / 0, c.traversal.distanceFromCamera = 1 / 0, c.traversal.allChildrenReady = !1, c.traversal.allChildrenLoaded = !1, c.traversal.kicked = !1, c.traversal.allUsedChildrenProcessed = !1, e.calculateTileViewErrorWithPlugin(c, Nt), c.traversal.inFrustum = Nt.inView, c.traversal.error = Nt.error, c.traversal.distanceFromCamera = Nt.distanceFromCamera, c.traversal.unconditionallyRefine = c.internal.hasUnrenderableContent, !c.traversal.unconditionallyRefine))) {
+function Pt(c, e) {
+  if (_i(c) && (e.ensureChildrenArePreprocessed(c), c.traversal.lastFrameVisited !== e.frameCount && (c.traversal.wasInFrustum = c.traversal.inFrustum, c.traversal.wasSetActive = c.traversal.active, c.traversal.wasSetVisible = c.traversal.visible, c.traversal.usedLastFrame = c.traversal.used, c.traversal.lastFrameVisited = e.frameCount, c.traversal.used = !1, c.traversal.inFrustum = !1, c.traversal.isLeaf = !1, c.traversal.visible = !1, c.traversal.active = !1, c.traversal.error = 1 / 0, c.traversal.distanceFromCamera = 1 / 0, c.traversal.allChildrenReady = !1, c.traversal.allChildrenLoaded = !1, c.traversal.kicked = !1, c.traversal.allUsedChildrenProcessed = !1, e.calculateTileViewErrorWithPlugin(c, jt), c.traversal.inFrustum = jt.inView, c.traversal.error = jt.error, c.traversal.distanceFromCamera = jt.distanceFromCamera, c.traversal.unconditionallyRefine = c.internal.hasUnrenderableContent, !c.traversal.unconditionallyRefine))) {
     let t = c.parent;
     for (; t && t.traversal.unconditionallyRefine; )
       t = t.parent;
     t && t.geometricError <= c.geometricError && (c.traversal.unconditionallyRefine = !0);
   }
 }
-function Es(c, e, t = !1) {
-  if (Bt(c, e), t ? e.markTileUsed(c) : ci(c), ze(c) && Qt(c)) {
+function _s(c, e, t = !1) {
+  if (Pt(c, e), t ? e.markTileUsed(c) : pi(c), We(c) && Ft(c)) {
     const i = c.children;
     for (let s = 0, n = i.length; s < n; s++)
-      Es(i[s], e, t);
+      _s(i[s], e, t);
   }
 }
-function to(c, e) {
-  if (Bt(c, e), c.traversal.usedLastFrame && (ci(c), c.traversal.wasSetActive && (c.traversal.active = !0), (!c.traversal.active || ze(c)) && Qt(c))) {
+function lo(c, e) {
+  if (Pt(c, e), c.traversal.usedLastFrame && (pi(c), c.traversal.wasSetActive && (c.traversal.active = !0), (!c.traversal.active || We(c)) && Ft(c))) {
     const t = c.children;
     for (let i = 0, s = t.length; i < s; i++)
-      to(t[i], e);
+      lo(t[i], e);
   }
 }
-function ci(c) {
+function pi(c) {
   c.traversal.used = !0;
 }
-function lc(c, e) {
-  return !(c.traversal.error <= e.errorTarget && !ze(c) || e.maxDepth > 0 && c.internal.depth + 1 >= e.maxDepth || !Qt(c));
+function gc(c, e) {
+  return !(c.traversal.error <= e.errorTarget && !We(c) || e.maxDepth > 0 && c.internal.depth + 1 >= e.maxDepth || !Ft(c));
 }
-function io(c, e) {
+function co(c, e) {
   const { frameCount: t } = e, { children: i } = c;
   for (let s = 0, n = i.length; s < n; s++) {
     const r = i[s];
-    ve(r, t) && (r.traversal.active && (r.traversal.kicked = !0, r.traversal.active = !1), io(r, e));
+    Se(r, t) && (r.traversal.active && (r.traversal.kicked = !0, r.traversal.active = !1), co(r, e));
   }
 }
-function gn(c) {
-  return !ze(c) && (!c.internal.hasContent || Si(c.internal.loadingState));
+function En(c) {
+  return !We(c) && (!c.internal.hasContent || Ti(c.internal.loadingState));
 }
-function so(c, e) {
-  if (Bt(c, e), !c.traversal.inFrustum)
+function ho(c, e) {
+  if (Pt(c, e), !c.traversal.inFrustum)
     return;
-  if (!lc(c, e)) {
-    ci(c);
+  if (!gc(c, e)) {
+    pi(c);
     return;
   }
   let t = !1, i = !1;
   const s = c.children;
   for (let n = 0, r = s.length; n < r; n++) {
     const o = s[n];
-    so(o, e), t = t || ve(o, e.frameCount), i = i || o.traversal.inFrustum;
+    ho(o, e), t = t || Se(o, e.frameCount), i = i || o.traversal.inFrustum;
   }
   if (c.refine === "REPLACE" && !i && s.length !== 0) {
     c.traversal.inFrustum = !1, e.markTileUsed(c);
     for (let n = 0, r = s.length; n < r; n++)
-      Es(s[n], e, !0);
+      _s(s[n], e, !0);
     return;
   }
-  if (ci(c), c.refine === "REPLACE" && t && (e.loadSiblings || e.loadAncestors))
+  if (pi(c), c.refine === "REPLACE" && t && (e.loadSiblings || e.loadAncestors))
     for (let n = 0, r = s.length; n < r; n++)
-      Es(s[n], e);
+      _s(s[n], e);
 }
-function no(c, e) {
+function uo(c, e) {
   const t = e.frameCount;
-  if (!ve(c, t))
+  if (!Se(c, t))
     return;
   const i = c.children;
   let s = !1;
   for (let r = 0, o = i.length; r < o; r++) {
     const a = i[r];
-    s = s || ve(a, t);
+    s = s || Se(a, t);
   }
   if (!s)
     c.traversal.isLeaf = !0;
   else {
     for (let o = 0, a = i.length; o < a; o++)
-      no(i[o], e);
+      uo(i[o], e);
     let r = !0;
     for (let o = 0, a = i.length; o < a; o++) {
       const l = i[o];
-      if (ve(l, t)) {
-        const h = !ze(l), d = !l.internal.hasContent || Si(l.internal.loadingState);
+      if (Se(l, t)) {
+        const h = !We(l), d = !l.internal.hasContent || Ti(l.internal.loadingState);
         h && d || l.traversal.allChildrenLoaded || (r = !1);
       }
     }
@@ -4535,81 +4535,81 @@ function no(c, e) {
   let n = !0;
   for (let r = 0, o = i.length; r < o; r++) {
     const a = i[r];
-    ve(a, e.frameCount) && !a.traversal.allUsedChildrenProcessed && (n = !1);
+    Se(a, e.frameCount) && !a.traversal.allUsedChildrenProcessed && (n = !1);
   }
-  c.traversal.allUsedChildrenProcessed = n && Qt(c);
+  c.traversal.allUsedChildrenProcessed = n && Ft(c);
 }
-function ro(c, e) {
-  if (!ve(c, e.frameCount))
+function Ao(c, e) {
+  if (!Se(c, e.frameCount))
     return;
   const t = c.children;
-  if (e.loadAncestors && !c.traversal.allChildrenLoaded && !ze(c) && (c.traversal.isLeaf = !0), c.traversal.isLeaf) {
-    if (!ze(c) && (c.traversal.active = !0, Qt(c) && c.internal.hasContent && !Si(c.internal.loadingState)))
+  if (e.loadAncestors && !c.traversal.allChildrenLoaded && !We(c) && (c.traversal.isLeaf = !0), c.traversal.isLeaf) {
+    if (!We(c) && (c.traversal.active = !0, Ft(c) && c.internal.hasContent && !Ti(c.internal.loadingState)))
       for (let s = 0, n = t.length; s < n; s++)
-        to(t[s], e);
+        lo(t[s], e);
     return;
   }
   let i = t.length > 0;
   for (let s = 0, n = t.length; s < n; s++) {
     const r = t[s];
-    ro(r, e), ve(r, e.frameCount) && !(r.traversal.active && gn(r)) && !r.traversal.allChildrenReady && (i = !1);
+    Ao(r, e), Se(r, e.frameCount) && !(r.traversal.active && En(r)) && !r.traversal.allChildrenReady && (i = !1);
   }
-  c.traversal.allChildrenReady = i, !i && c.traversal.wasSetActive && gn(c) && (c.traversal.active = !0, io(c, e));
+  c.traversal.allChildrenReady = i, !i && c.traversal.wasSetActive && En(c) && (c.traversal.active = !0, co(c, e));
 }
-function oo(c, e) {
-  Bt(c, e);
-  const t = ve(c, e.frameCount);
-  if (t && (c.internal.hasUnrenderableContent && (e.markTileUsed(c), e.queueTileForDownload(c)), c.internal.hasRenderableContent && c.refine === "ADD" && (c.traversal.active = !0), (c.traversal.active || c.traversal.kicked) && c.internal.hasContent && (e.markTileUsed(c), c.traversal.allUsedChildrenProcessed && e.queueTileForDownload(c), c.internal.loadingState !== Re && (c.traversal.active = !1)), e.loadAncestors && c.internal.hasContent && (e.markTileUsed(c), e.queueTileForDownload(c)), c.internal.virtualChildCount > 0 && c.internal.hasContent && e.markTileUsed(c), c.traversal.visible = c.internal.hasRenderableContent && c.traversal.active && c.traversal.inFrustum && c.internal.loadingState === Re, e.stats.used++, c.traversal.inFrustum && e.stats.inFrustum++), t || Mi(c) && c.traversal.usedLastFrame) {
+function po(c, e) {
+  Pt(c, e);
+  const t = Se(c, e.frameCount);
+  if (t && (c.internal.hasUnrenderableContent && (e.markTileUsed(c), e.queueTileForDownload(c)), c.internal.hasRenderableContent && c.refine === "ADD" && (c.traversal.active = !0), (c.traversal.active || c.traversal.kicked) && c.internal.hasContent && (e.markTileUsed(c), c.traversal.allUsedChildrenProcessed && e.queueTileForDownload(c), c.internal.loadingState !== De && (c.traversal.active = !1)), e.loadAncestors && c.internal.hasContent && (e.markTileUsed(c), e.queueTileForDownload(c)), c.internal.virtualChildCount > 0 && c.internal.hasContent && e.markTileUsed(c), c.traversal.visible = c.internal.hasRenderableContent && c.traversal.active && c.traversal.inFrustum && c.internal.loadingState === De, e.stats.used++, c.traversal.inFrustum && e.stats.inFrustum++), t || _i(c) && c.traversal.usedLastFrame) {
     let i = !1, s = !1;
-    t ? (i = c.traversal.active, e.displayActiveTiles ? s = c.traversal.active || c.traversal.visible : s = c.traversal.visible) : Bt(c, e), c.internal.hasRenderableContent && c.internal.loadingState === Re ? (i && e.stats.active++, s && e.stats.visible++, c.traversal.wasSetActive !== i && e.invokeOnePlugin((r) => r.setTileActive && r.setTileActive(c, i)), c.traversal.wasSetVisible !== s && e.invokeOnePlugin((r) => r.setTileVisible && r.setTileVisible(c, s))) : c.internal.hasRenderableContent || (s = c.traversal.isLeaf, c.traversal.wasSetVisible !== s && e.invokeOnePlugin((r) => r.setEmptyTileVisible && r.setEmptyTileVisible(c, s))), c.traversal.visible = s, c.traversal.active = i;
+    t ? (i = c.traversal.active, e.displayActiveTiles ? s = c.traversal.active || c.traversal.visible : s = c.traversal.visible) : Pt(c, e), c.internal.hasRenderableContent && c.internal.loadingState === De ? (i && e.stats.active++, s && e.stats.visible++, c.traversal.wasSetActive !== i && e.invokeOnePlugin((r) => r.setTileActive && r.setTileActive(c, i)), c.traversal.wasSetVisible !== s && e.invokeOnePlugin((r) => r.setTileVisible && r.setTileVisible(c, s))) : c.internal.hasRenderableContent || (s = c.traversal.isLeaf, c.traversal.wasSetVisible !== s && e.invokeOnePlugin((r) => r.setEmptyTileVisible && r.setEmptyTileVisible(c, s))), c.traversal.visible = s, c.traversal.active = i;
     const n = c.children;
     for (let r = 0, o = n.length; r < o; r++) {
       const a = n[r];
-      oo(a, e);
+      po(a, e);
     }
   }
 }
-function cc(c, e) {
-  so(c, e), no(c, e), ro(c, e), oo(c, e);
+function bc(c, e) {
+  ho(c, e), uo(c, e), Ao(c, e), po(c, e);
 }
-function hc(c) {
+function yc(c) {
   let e = null;
   return () => {
-    e === null && (e = He.requestAnimationFrame(() => {
+    e === null && (e = je.requestAnimationFrame(() => {
       e = null, c();
     }));
   };
 }
-const bn = Symbol("PLUGIN_REGISTERED"), xe = {
+const Sn = Symbol("PLUGIN_REGISTERED"), _e = {
   inView: !0,
   error: 0,
   distance: 1 / 0
-}, dc = (c, e) => {
+}, Cc = (c, e) => {
   const t = c.priority || 0, i = e.priority || 0;
   return t !== i ? t > i ? 1 : -1 : !c.traversal || !e.traversal ? 0 : c.traversal.used !== e.traversal.used ? c.traversal.used ? 1 : -1 : c.traversal.error !== e.traversal.error ? c.traversal.error > e.traversal.error ? 1 : -1 : c.traversal.distanceFromCamera !== e.traversal.distanceFromCamera ? c.traversal.distanceFromCamera > e.traversal.distanceFromCamera ? -1 : 1 : c.internal.depthFromRenderedParent !== e.internal.depthFromRenderedParent ? c.internal.depthFromRenderedParent > e.internal.depthFromRenderedParent ? -1 : 1 : 0;
-}, uc = (c, e) => c.traversal.used !== e.traversal.used ? c.traversal.used ? 1 : -1 : c.traversal.inFrustum !== e.traversal.inFrustum ? c.traversal.inFrustum ? 1 : -1 : c.internal.hasUnrenderableContent !== e.internal.hasUnrenderableContent ? c.internal.hasUnrenderableContent ? 1 : -1 : c.traversal.distanceFromCamera !== e.traversal.distanceFromCamera ? c.traversal.distanceFromCamera > e.traversal.distanceFromCamera ? -1 : 1 : c.internal.depthFromRenderedParent !== e.internal.depthFromRenderedParent ? c.internal.depthFromRenderedParent > e.internal.depthFromRenderedParent ? -1 : 1 : 0, Ac = (c, e) => c.traversal.lastFrameVisited !== e.traversal.lastFrameVisited ? c.traversal.lastFrameVisited > e.traversal.lastFrameVisited ? -1 : 1 : c.internal.depthFromRenderedParent !== e.internal.depthFromRenderedParent ? c.internal.depthFromRenderedParent > e.internal.depthFromRenderedParent ? 1 : -1 : c.internal.loadingState !== e.internal.loadingState ? c.internal.loadingState > e.internal.loadingState ? -1 : 1 : c.internal.hasUnrenderableContent !== e.internal.hasUnrenderableContent ? c.internal.hasUnrenderableContent ? -1 : 1 : c.traversal.error !== e.traversal.error ? c.traversal.error > e.traversal.error ? -1 : 1 : 0, Ii = (c, e) => {
+}, wc = (c, e) => c.traversal.used !== e.traversal.used ? c.traversal.used ? 1 : -1 : c.traversal.inFrustum !== e.traversal.inFrustum ? c.traversal.inFrustum ? 1 : -1 : c.internal.hasUnrenderableContent !== e.internal.hasUnrenderableContent ? c.internal.hasUnrenderableContent ? 1 : -1 : c.traversal.distanceFromCamera !== e.traversal.distanceFromCamera ? c.traversal.distanceFromCamera > e.traversal.distanceFromCamera ? -1 : 1 : c.internal.depthFromRenderedParent !== e.internal.depthFromRenderedParent ? c.internal.depthFromRenderedParent > e.internal.depthFromRenderedParent ? -1 : 1 : 0, vc = (c, e) => c.traversal.lastFrameVisited !== e.traversal.lastFrameVisited ? c.traversal.lastFrameVisited > e.traversal.lastFrameVisited ? -1 : 1 : c.internal.depthFromRenderedParent !== e.internal.depthFromRenderedParent ? c.internal.depthFromRenderedParent > e.internal.depthFromRenderedParent ? 1 : -1 : c.internal.loadingState !== e.internal.loadingState ? c.internal.loadingState > e.internal.loadingState ? -1 : 1 : c.internal.hasUnrenderableContent !== e.internal.hasUnrenderableContent ? c.internal.hasUnrenderableContent ? -1 : 1 : c.traversal.error !== e.traversal.error ? c.traversal.error > e.traversal.error ? -1 : 1 : 0, Ri = (c, e) => {
   const t = c.priority ?? 1 / 0, i = e.priority ?? 1 / 0;
   if (t !== i)
     return t > i ? 1 : -1;
   if (!c.internal || !e.internal)
     return 0;
   const s = c.internal.renderer, n = e.internal.renderer, r = !s.loadAncestors, o = !n.loadAncestors;
-  return r && o ? uc(c, e) : dc(c, e);
-}, ao = new rc();
-ao.unloadPriorityCallback = Ac;
-const Fs = new vi();
-Fs.maxJobs = 25;
-Fs.priorityCallback = Ii;
-const Us = new vi();
-Us.maxJobs = 5;
-Us.priorityCallback = Ii;
-const Vs = new vi();
-Vs.maxJobs = 25;
-Vs.priorityCallback = (c, e) => {
+  return r && o ? wc(c, e) : Cc(c, e);
+}, fo = new pc();
+fo.unloadPriorityCallback = vc;
+const zs = new xi();
+zs.maxJobs = 25;
+zs.priorityCallback = Ri;
+const qs = new xi();
+qs.maxJobs = 5;
+qs.priorityCallback = Ri;
+const js = new xi();
+js.maxJobs = 25;
+js.priorityCallback = (c, e) => {
   const t = c.parent, i = e.parent;
-  return t === i ? 0 : t ? i ? Ii(t, i) : -1 : 1;
+  return t === i ? 0 : t ? i ? Ri(t, i) : -1 : 1;
 };
-let pc = class {
+let Ec = class {
   /**
    * Root tile of the loaded root tileset, or null if not yet loaded.
    * @type {Tile|null}
@@ -4632,7 +4632,7 @@ let pc = class {
    * @param {string} [url] - URL of the root tileset JSON to load.
    */
   constructor(e = null) {
-    this.rootLoadingState = Be, this.rootTileset = null, this.rootURL = e, this.fetchOptions = {}, this.plugins = [], this.queuedTiles = [], this.cachedSinceLoadComplete = /* @__PURE__ */ new Set(), this.isLoading = !1, this.processedTiles = /* @__PURE__ */ new WeakSet(), this.visibleTiles = /* @__PURE__ */ new Set(), this.activeTiles = /* @__PURE__ */ new Set(), this.usedSet = /* @__PURE__ */ new Set(), this.loadingTiles = /* @__PURE__ */ new Set(), this.lruCache = ao, this.downloadQueue = Fs, this.parseQueue = Us, this.processNodeQueue = Vs, this.stats = {
+    this.rootLoadingState = Te, this.rootTileset = null, this.rootURL = e, this.fetchOptions = {}, this.plugins = [], this.queuedTiles = [], this.cachedSinceLoadComplete = /* @__PURE__ */ new Set(), this.isLoading = !1, this.processedTiles = /* @__PURE__ */ new WeakSet(), this.visibleTiles = /* @__PURE__ */ new Set(), this.activeTiles = /* @__PURE__ */ new Set(), this.usedSet = /* @__PURE__ */ new Set(), this.loadingTiles = /* @__PURE__ */ new Set(), this.lruCache = fo, this.downloadQueue = zs, this.parseQueue = qs, this.processNodeQueue = js, this.stats = {
       inCacheSinceLoad: 0,
       inCache: 0,
       queued: 0,
@@ -4645,7 +4645,7 @@ let pc = class {
       active: 0,
       visible: 0,
       tilesProcessed: 0
-    }, this.frameCount = 0, this._dispatchNeedsUpdateEvent = hc(() => {
+    }, this.frameCount = 0, this._dispatchNeedsUpdateEvent = yc(() => {
       this.dispatchEvent({ type: "needs-update" });
     }), this.errorTarget = 16, this.displayActiveTiles = !1, this.maxDepth = 1 / 0, this.loadSiblings = !0, this.loadAncestors = !0, this.maxTilesProcessed = 250;
   }
@@ -4657,7 +4657,7 @@ let pc = class {
    * @param {Object} plugin
    */
   registerPlugin(e) {
-    if (e[bn] === !0)
+    if (e[Sn] === !0)
       throw new Error("TilesRendererBase: A plugin can only be registered to a single tileset");
     const t = this.plugins, i = e.priority || 0;
     let s = t.length;
@@ -4666,7 +4666,7 @@ let pc = class {
         s = n;
         break;
       }
-    t.splice(s, 0, e), e[bn] = !0, e.init && e.init(this);
+    t.splice(s, 0, e), e[Sn] = !0, e.init && e.init(this);
   }
   /**
    * Removes a registered plugin. Calls `plugin.dispose()` if defined.
@@ -4717,7 +4717,7 @@ let pc = class {
    * @param {TileAfterCallback|null} [aftercb]
    */
   traverse(e, t, i = !0) {
-    this.root && tc(this.root, (s, ...n) => (i && this.ensureChildrenArePreprocessed(s, !0), e ? e(s, ...n) : !1), t);
+    this.root && hc(this.root, (s, ...n) => (i && this.ensureChildrenArePreprocessed(s, !0), e ? e(s, ...n) : !1), t);
   }
   /**
    * Collects attribution data from all registered plugins into `target` and returns it.
@@ -4734,9 +4734,9 @@ let pc = class {
    */
   update() {
     const { lruCache: e, usedSet: t, stats: i, root: s, downloadQueue: n, parseQueue: r, processNodeQueue: o } = this;
-    if (this.rootLoadingState === Be && (this.rootLoadingState = Vt, this.invokeOnePlugin((h) => h.loadRootTileset && h.loadRootTileset()).then((h) => {
+    if (this.rootLoadingState === Te && (this.rootLoadingState = qt, this.invokeOnePlugin((h) => h.loadRootTileset && h.loadRootTileset()).then((h) => {
       let d = this.rootURL;
-      d !== null && this.invokeAllPlugins((A) => d = A.preprocessURL ? A.preprocessURL(d, null) : d), this.rootLoadingState = Re, this.rootTileset = h, this.dispatchEvent({ type: "needs-update" }), this.dispatchEvent({
+      d !== null && this.invokeAllPlugins((u) => d = u.preprocessURL ? u.preprocessURL(d, null) : d), this.rootLoadingState = De, this.rootTileset = h, this.dispatchEvent({ type: "needs-update" }), this.dispatchEvent({
         type: "load-tileset",
         tileset: h,
         url: d
@@ -4746,7 +4746,7 @@ let pc = class {
         url: d
       });
     }).catch((h) => {
-      this.rootLoadingState = vt, console.error(h), this.rootTileset = null, this.dispatchEvent({
+      this.rootLoadingState = Bt, console.error(h), this.rootTileset = null, this.dispatchEvent({
         type: "load-error",
         tile: null,
         error: h,
@@ -4764,7 +4764,7 @@ let pc = class {
       this.dispatchEvent({ type: "update-before" }), this.dispatchEvent({ type: "update-after" });
       return;
     }
-    this.dispatchEvent({ type: "update-before" }), i.inFrustum = 0, i.used = 0, i.active = 0, i.visible = 0, i.tilesProcessed = 0, this.frameCount++, t.forEach((h) => e.markUnused(h)), t.clear(), this.prepareForTraversal(), cc(s, this), this.removeUnusedPendingTiles();
+    this.dispatchEvent({ type: "update-before" }), i.inFrustum = 0, i.used = 0, i.active = 0, i.visible = 0, i.tilesProcessed = 0, this.frameCount++, t.forEach((h) => e.markUnused(h)), t.clear(), this.prepareForTraversal(), bc(s, this), this.removeUnusedPendingTiles();
     const l = this.queuedTiles;
     l.sort(e.unloadPriorityCallback);
     for (let h = 0, d = l.length; h < d && !e.isFull(); h++)
@@ -4775,17 +4775,17 @@ let pc = class {
    * Resets any tiles that previously failed to load so they will be retried on the next `update`.
    */
   resetFailedTiles() {
-    this.rootLoadingState === vt && (this.rootLoadingState = Be);
+    this.rootLoadingState === Bt && (this.rootLoadingState = Te);
     const e = this.stats;
     e.failed !== 0 && (this.traverse((t) => {
-      t.internal.loadingState === vt && (t.internal.loadingState = Be);
+      t.internal.loadingState === Bt && (t.internal.loadingState = Te);
     }, null, !1), e.failed = 0);
   }
   calculateTileViewErrorWithPlugin(e, t) {
     this.calculateTileViewError(e, t);
     let i = null, s = 0, n = 1 / 0;
     this.invokeAllPlugins((r) => {
-      r !== this && r.calculateTileViewError && (xe.inView = !0, xe.error = 0, xe.distance = 1 / 0, r.calculateTileViewError(e, xe) && (i === null && (i = !0), i = i && xe.inView, xe.inView && (n = Math.min(n, xe.distance), s = Math.max(s, xe.error))));
+      r !== this && r.calculateTileViewError && (_e.inView = !0, _e.error = 0, _e.distance = 1 / 0, r.calculateTileViewError(e, _e) && (i === null && (i = !0), i = i && _e.inView, _e.inView && (n = Math.min(n, _e.distance), s = Math.max(s, _e.error))));
     }), t.inView && i !== !1 ? (t.error = Math.max(t.error, s), t.distanceFromCamera = Math.min(t.distanceFromCamera, n)) : i ? (t.inView = !0, t.error = s, t.distanceFromCamera = n) : t.inView = !1;
   }
   /**
@@ -4856,7 +4856,7 @@ let pc = class {
       hasContent: !1,
       hasRenderableContent: !1,
       hasUnrenderableContent: !1,
-      loadingState: Be,
+      loadingState: Te,
       basePath: t,
       depth: -1,
       depthFromRenderedParent: -1,
@@ -4866,7 +4866,7 @@ let pc = class {
       // preserve any pre-seeded fields
       ...e.internal
     }, (s = e.content) != null && s.uri) {
-      const n = pn(e.content.uri), r = !!(n && /json$/.test(n));
+      const n = Cn(e.content.uri), r = !!(n && /json$/.test(n));
       e.internal.hasContent = !0, e.internal.hasUnrenderableContent = r, e.internal.hasRenderableContent = !r;
     } else
       e.internal.hasContent = !1, e.internal.hasUnrenderableContent = !1, e.internal.hasRenderableContent = !1;
@@ -4917,13 +4917,13 @@ let pc = class {
   removeUnusedPendingTiles() {
     const { lruCache: e, loadingTiles: t } = this, i = [];
     for (const s of t)
-      !e.isUsed(s) && s.internal.loadingState === Ut && i.push(s);
+      !e.isUsed(s) && s.internal.loadingState === zt && i.push(s);
     for (let s = 0; s < i.length; s++)
       e.remove(i[s]);
   }
   // Private Functions
   queueTileForDownload(e) {
-    e.internal.loadingState !== Be || this.lruCache.isFull() || this.queuedTiles.push(e);
+    e.internal.loadingState !== Te || this.lruCache.isFull() || this.queuedTiles.push(e);
   }
   markTileUsed(e) {
     this.usedSet.add(e), this.lruCache.markUsed(e);
@@ -4979,21 +4979,21 @@ let pc = class {
     }).then((t) => (this.preprocessTileset(t, e), t));
   }
   requestTileContents(e) {
-    if (e.internal.loadingState !== Be)
+    if (e.internal.loadingState !== Te)
       return;
     let t = !1, i = null, s = new URL(e.content.uri, e.internal.basePath + "/").toString();
-    this.invokeAllPlugins((u) => s = u.preprocessURL ? u.preprocessURL(s, e) : s);
-    const n = this.stats, r = this.lruCache, o = this.downloadQueue, a = this.parseQueue, l = this.loadingTiles, h = pn(s), d = new AbortController(), A = d.signal;
-    if (r.add(e, (u) => {
-      d.abort(), t ? u.children.length = 0 : this.invokeAllPlugins((p) => {
-        p.disposeTile && p.disposeTile(u);
-      }), n.inCache--, this.cachedSinceLoadComplete.has(e) && (this.cachedSinceLoadComplete.delete(e), n.inCacheSinceLoad--), u.internal.loadingState === Ut ? n.queued-- : u.internal.loadingState === Vt ? n.downloading-- : u.internal.loadingState === zi ? n.parsing-- : u.internal.loadingState === Re && n.loaded--, u.internal.loadingState = Be, a.remove(u), o.remove(u), l.delete(u);
+    this.invokeAllPlugins((A) => s = A.preprocessURL ? A.preprocessURL(s, e) : s);
+    const n = this.stats, r = this.lruCache, o = this.downloadQueue, a = this.parseQueue, l = this.loadingTiles, h = Cn(s), d = new AbortController(), u = d.signal;
+    if (r.add(e, (A) => {
+      d.abort(), t ? A.children.length = 0 : this.invokeAllPlugins((p) => {
+        p.disposeTile && p.disposeTile(A);
+      }), n.inCache--, this.cachedSinceLoadComplete.has(e) && (this.cachedSinceLoadComplete.delete(e), n.inCacheSinceLoad--), A.internal.loadingState === zt ? n.queued-- : A.internal.loadingState === qt ? n.downloading-- : A.internal.loadingState === Ki ? n.parsing-- : A.internal.loadingState === De && n.loaded--, A.internal.loadingState = Te, a.remove(A), o.remove(A), l.delete(A);
     }))
-      return this.isLoading || (this.isLoading = !0, this.dispatchEvent({ type: "tiles-load-start" })), r.setMemoryUsage(e, this.getBytesUsed(e)), this.cachedSinceLoadComplete.add(e), n.inCacheSinceLoad++, n.inCache++, n.queued++, e.internal.loadingState = Ut, l.add(e), o.add(e, (u) => {
-        if (A.aborted)
+      return this.isLoading || (this.isLoading = !0, this.dispatchEvent({ type: "tiles-load-start" })), r.setMemoryUsage(e, this.getBytesUsed(e)), this.cachedSinceLoadComplete.add(e), n.inCacheSinceLoad++, n.inCache++, n.queued++, e.internal.loadingState = zt, l.add(e), o.add(e, (A) => {
+        if (u.aborted)
           return Promise.resolve();
-        e.internal.loadingState = Vt, n.downloading++, n.queued--;
-        const p = this.invokeOnePlugin((f) => f.fetchData && f.fetchData(s, { ...this.fetchOptions, signal: A }));
+        e.internal.loadingState = qt, n.downloading++, n.queued--;
+        const p = this.invokeOnePlugin((m) => m.fetchData && m.fetchData(s, { ...this.fetchOptions, signal: u }));
         return this.dispatchEvent({
           type: "tile-download-start",
           tile: e,
@@ -5002,26 +5002,26 @@ let pc = class {
             return console.warn('tile-download-start event: "uri" has been renamed to "url".'), this.url;
           }
         }), p;
-      }).then((u) => {
-        if (!A.aborted)
-          if (u instanceof Response) {
-            if (u.ok)
-              return h === "json" ? u.json() : u.arrayBuffer();
-            throw new Error(`Failed to load model with error code ${u.status}`);
-          } else return u;
-      }).then((u) => {
-        if (!A.aborted)
-          return n.downloading--, n.parsing++, e.internal.loadingState = zi, a.add(e, (p) => A.aborted ? Promise.resolve() : h === "json" && u.root ? (this.preprocessTileset(u, s, e), e.children.push(u.root), i = u, t = !0, Promise.resolve()) : this.invokeOnePlugin((f) => f.parseTile && f.parseTile(u, p, h, s, A)));
+      }).then((A) => {
+        if (!u.aborted)
+          if (A instanceof Response) {
+            if (A.ok)
+              return h === "json" ? A.json() : A.arrayBuffer();
+            throw new Error(`Failed to load model with error code ${A.status}`);
+          } else return A;
+      }).then((A) => {
+        if (!u.aborted)
+          return n.downloading--, n.parsing++, e.internal.loadingState = Ki, a.add(e, (p) => u.aborted ? Promise.resolve() : h === "json" && A.root ? (this.preprocessTileset(A, s, e), e.children.push(A.root), i = A, t = !0, Promise.resolve()) : this.invokeOnePlugin((m) => m.parseTile && m.parseTile(A, p, h, s, u)));
       }).then(() => {
-        if (A.aborted)
+        if (u.aborted)
           return;
-        n.parsing--, n.loaded++, e.internal.loadingState = Re, l.delete(e), r.setLoaded(e, !0);
-        const u = this.getBytesUsed(e);
-        if (r.getMemoryUsage(e) === 0 && u > 0 && r.isFull()) {
+        n.parsing--, n.loaded++, e.internal.loadingState = De, l.delete(e), r.setLoaded(e, !0);
+        const A = this.getBytesUsed(e);
+        if (r.getMemoryUsage(e) === 0 && A > 0 && r.isFull()) {
           r.remove(e);
           return;
         }
-        r.setMemoryUsage(e, u), this.dispatchEvent({ type: "needs-update" }), t && this.dispatchEvent({
+        r.setMemoryUsage(e, A), this.dispatchEvent({ type: "needs-update" }), t && this.dispatchEvent({
           type: "load-tileset",
           tileset: i,
           url: s
@@ -5031,17 +5031,17 @@ let pc = class {
           tile: e,
           url: s
         });
-      }).catch((u) => {
-        A.aborted || (u.name !== "AbortError" ? (a.remove(e), o.remove(e), e.internal.loadingState === Ut ? n.queued-- : e.internal.loadingState === Vt ? n.downloading-- : e.internal.loadingState === zi ? n.parsing-- : e.internal.loadingState === Re && n.loaded--, n.failed++, console.error(`TilesRenderer : Failed to load tile at url "${e.content.uri}".`), console.error(u), e.internal.loadingState = vt, l.delete(e), r.setLoaded(e, !0), this.dispatchEvent({
+      }).catch((A) => {
+        u.aborted || (A.name !== "AbortError" ? (a.remove(e), o.remove(e), e.internal.loadingState === zt ? n.queued-- : e.internal.loadingState === qt ? n.downloading-- : e.internal.loadingState === Ki ? n.parsing-- : e.internal.loadingState === De && n.loaded--, n.failed++, console.error(`TilesRenderer : Failed to load tile at url "${e.content.uri}".`), console.error(A), e.internal.loadingState = Bt, l.delete(e), r.setLoaded(e, !0), this.dispatchEvent({
           type: "load-error",
           tile: e,
-          error: u,
+          error: A,
           url: s
         })) : r.remove(e));
       });
   }
 };
-function lo(c, e, t, i, s, n) {
+function mo(c, e, t, i, s, n) {
   let r;
   switch (i) {
     case "SCALAR":
@@ -5091,7 +5091,7 @@ function lo(c, e, t, i, s, n) {
   }
   return o;
 }
-let Bi = class {
+let Pi = class {
   /**
    * @param {ArrayBuffer} buffer
    * @param {number} start - Byte offset of the feature table within the buffer
@@ -5103,7 +5103,7 @@ let Bi = class {
     let n = null;
     if (i !== 0) {
       const r = new Uint8Array(e, t, i);
-      n = JSON.parse(Ls(r));
+      n = JSON.parse(Gs(r));
     } else
       n = {};
     this.header = n;
@@ -5133,11 +5133,11 @@ let Bi = class {
       if (Array.isArray(r))
         return r;
       {
-        const { buffer: o, binOffset: a, binLength: l } = this, h = r.byteOffset || 0, d = r.type || s, A = r.componentType || i;
+        const { buffer: o, binOffset: a, binLength: l } = this, h = r.byteOffset || 0, d = r.type || s, u = r.componentType || i;
         if ("type" in r && s && r.type !== s)
           throw new Error("FeatureTable: Specified type does not match expected type.");
-        const u = a + h, p = lo(o, u, t, d, A, e);
-        if (u + p.byteLength > a + l)
+        const A = a + h, p = mo(o, A, t, d, u, e);
+        if (A + p.byteLength > a + l)
           throw new Error("FeatureTable: Feature data read outside binary body length.");
         return p;
       }
@@ -5153,7 +5153,7 @@ let Bi = class {
     const { buffer: i, binOffset: s } = this;
     return i.slice(s + e, s + e + t);
   }
-}, fc = class {
+}, Sc = class {
   constructor(e) {
     this.batchTable = e;
     const t = e.header.extensions["3DTILES_batch_table_hierarchy"];
@@ -5178,7 +5178,7 @@ let Bi = class {
       return e;
     {
       const { buffer: s, binOffset: n } = this.batchTable, r = e.byteOffset, o = e.componentType || "UNSIGNED_SHORT", a = n + r;
-      return lo(s, a, t, "SCALAR", o, i);
+      return mo(s, a, t, "SCALAR", o, i);
     }
   }
   getDataFromId(e, t = {}) {
@@ -5198,7 +5198,7 @@ let Bi = class {
     return t;
   }
 };
-class Ns extends Bi {
+class Ws extends Pi {
   /**
    * @param {ArrayBuffer} buffer
    * @param {number} count - Number of features in the batch
@@ -5209,7 +5209,7 @@ class Ns extends Bi {
   constructor(e, t, i, s, n) {
     super(e, i, s, n), this.count = t, this.extensions = {};
     const r = this.header.extensions;
-    r && r["3DTILES_batch_table_hierarchy"] && (this.extensions["3DTILES_batch_table_hierarchy"] = new fc(this));
+    r && r["3DTILES_batch_table_hierarchy"] && (this.extensions["3DTILES_batch_table_hierarchy"] = new Sc(this));
   }
   /**
    * Returns an object with all properties of the batch table and its extensions for the
@@ -5240,14 +5240,14 @@ class Ns extends Bi {
     return super.getData(e, this.count);
   }
 }
-let mc = class extends Rt {
+let Mc = class extends kt {
   /**
    * Parses a B3DM buffer and returns the raw tile data.
    * @param {ArrayBuffer} buffer
    * @returns {{ version: string, featureTable: FeatureTable, batchTable: BatchTable, glbBytes: Uint8Array }}
    */
   parse(e) {
-    const t = new DataView(e), i = Ge(t);
+    const t = new DataView(e), i = qe(t);
     console.assert(i === "b3dm");
     const s = t.getUint32(4, !0);
     console.assert(s === 1);
@@ -5256,88 +5256,88 @@ let mc = class extends Rt {
     const r = t.getUint32(12, !0), o = t.getUint32(16, !0), a = t.getUint32(20, !0), l = t.getUint32(24, !0), h = 28, d = e.slice(
       h,
       h + r + o
-    ), A = new Bi(
+    ), u = new Pi(
       d,
       0,
       r,
       o
-    ), u = h + r + o, p = e.slice(
-      u,
-      u + a + l
-    ), f = new Ns(
+    ), A = h + r + o, p = e.slice(
+      A,
+      A + a + l
+    ), m = new Ws(
       p,
-      A.getData("BATCH_LENGTH"),
+      u.getData("BATCH_LENGTH"),
       0,
       a,
       l
-    ), g = u + a + l, b = new Uint8Array(e, g, n - g);
+    ), g = A + a + l, b = new Uint8Array(e, g, n - g);
     return {
       version: s,
-      featureTable: A,
-      batchTable: f,
+      featureTable: u,
+      batchTable: m,
       glbBytes: b
     };
   }
-}, gc = class extends Rt {
+}, Ic = class extends kt {
   /**
    * Parses an I3DM buffer and returns the raw tile data.
    * @param {ArrayBuffer} buffer
    * @returns {Promise<{ version: string, featureTable: FeatureTable, batchTable: BatchTable, glbBytes: Uint8Array, gltfWorkingPath: string }>}
    */
   parse(e) {
-    const t = new DataView(e), i = Ge(t);
+    const t = new DataView(e), i = qe(t);
     console.assert(i === "i3dm");
     const s = t.getUint32(4, !0);
     console.assert(s === 1);
     const n = t.getUint32(8, !0);
     console.assert(n === e.byteLength);
-    const r = t.getUint32(12, !0), o = t.getUint32(16, !0), a = t.getUint32(20, !0), l = t.getUint32(24, !0), h = t.getUint32(28, !0), d = 32, A = e.slice(
+    const r = t.getUint32(12, !0), o = t.getUint32(16, !0), a = t.getUint32(20, !0), l = t.getUint32(24, !0), h = t.getUint32(28, !0), d = 32, u = e.slice(
       d,
       d + r + o
-    ), u = new Bi(
-      A,
+    ), A = new Pi(
+      u,
       0,
       r,
       o
-    ), p = d + r + o, f = e.slice(
+    ), p = d + r + o, m = e.slice(
       p,
       p + a + l
-    ), g = new Ns(
-      f,
-      u.getData("INSTANCES_LENGTH"),
+    ), g = new Ws(
+      m,
+      A.getData("INSTANCES_LENGTH"),
       0,
       a,
       l
     ), b = p + a + l, y = new Uint8Array(e, b, n - b);
-    let w = null, C = null, E = null;
+    let w = null, C = null, v = null;
     if (h)
       w = y, C = Promise.resolve();
     else {
-      const S = this.resolveExternalURL(Ls(y));
-      E = ks(S), C = fetch(S, this.fetchOptions).then((v) => {
-        if (!v.ok)
-          throw new Error(`I3DMLoaderBase : Failed to load file "${S}" with status ${v.status} : ${v.statusText}`);
-        return v.arrayBuffer();
-      }).then((v) => {
-        w = new Uint8Array(v);
+      const S = this.resolveExternalURL(Gs(y));
+      v = Hs(S), C = fetch(S, this.fetchOptions).then((E) => {
+        if (!E.ok)
+          throw new Error(`I3DMLoaderBase : Failed to load file "${S}" with status ${E.status} : ${E.statusText}`);
+        return E.arrayBuffer();
+      }).then((E) => {
+        w = new Uint8Array(E);
       });
     }
     return C.then(() => ({
       version: s,
-      featureTable: u,
+      featureTable: A,
       batchTable: g,
       glbBytes: w,
-      gltfWorkingPath: E
+      gltfWorkingPath: v
     }));
   }
-}, bc = class extends Rt {
+}, Bc = class extends kt {
   /**
    * Parses a PNTS buffer and returns the raw tile data.
    * @param {ArrayBuffer} buffer
    * @returns {Promise<{ version: string, featureTable: FeatureTable, batchTable: BatchTable }>}
    */
   parse(e) {
-    const t = new DataView(e), i = Ge(t);
+    const t = new DataView(e), i = qe(t);
     console.assert(i === "pnts");
     const s = t.getUint32(4, !0);
     console.assert(s === 1);
@@ -5346,36 +5346,36 @@ let mc = class extends Rt {
     const r = t.getUint32(12, !0), o = t.getUint32(16, !0), a = t.getUint32(20, !0), l = t.getUint32(24, !0), h = 28, d = e.slice(
       h,
       h + r + o
-    ), A = new Bi(
+    ), u = new Pi(
       d,
       0,
       r,
       o
-    ), u = h + r + o, p = e.slice(
-      u,
-      u + a + l
-    ), f = new Ns(
+    ), A = h + r + o, p = e.slice(
+      A,
+      A + a + l
+    ), m = new Ws(
       p,
-      A.getData("BATCH_LENGTH") || A.getData("POINTS_LENGTH"),
+      u.getData("BATCH_LENGTH") || u.getData("POINTS_LENGTH"),
       0,
       a,
       l
     );
     return Promise.resolve({
       version: s,
-      featureTable: A,
-      batchTable: f
+      featureTable: u,
+      batchTable: m
     });
   }
 };
-class yc extends Rt {
+class xc extends kt {
   /**
    * Parses a CMPT buffer and returns an object containing each inner tile's type and raw buffer.
    * @param {ArrayBuffer} buffer
    * @returns {{ version: string, tiles: Array<{ type: string, buffer: Uint8Array, version: number }> }}
    */
   parse(e) {
-    const t = new DataView(e), i = Ge(t);
+    const t = new DataView(e), i = qe(t);
     console.assert(i === "cmpt", 'CMPTLoader: The magic bytes equal "cmpt".');
     const s = t.getUint32(4, !0);
     console.assert(s === 1, 'CMPTLoader: The version listed in the header is "1".');
@@ -5384,12 +5384,12 @@ class yc extends Rt {
     const r = t.getUint32(12, !0), o = [];
     let a = 16;
     for (let l = 0; l < r; l++) {
-      const h = new DataView(e, a, 12), d = Ge(h), A = h.getUint32(4, !0), u = h.getUint32(8, !0), p = new Uint8Array(e, a, u);
+      const h = new DataView(e, a, 12), d = qe(h), u = h.getUint32(4, !0), A = h.getUint32(8, !0), p = new Uint8Array(e, a, A);
       o.push({
         type: d,
         buffer: p,
-        version: A
-      }), a += u;
+        version: u
+      }), a += A;
     }
     return {
       version: s,
@@ -5397,17 +5397,17 @@ class yc extends Rt {
     };
   }
 }
-function Cc(c) {
+function Tc(c) {
   const { x: e, y: t, z: i } = c;
   c.x = i, c.y = e, c.z = t;
 }
-function wc(c) {
+function _c(c) {
   return -c + Math.PI / 2;
 }
-const yn = /* @__PURE__ */ new hs(), Te = /* @__PURE__ */ new _(), Z = /* @__PURE__ */ new _(), qi = /* @__PURE__ */ new _(), ae = /* @__PURE__ */ new O(), Ae = /* @__PURE__ */ new O(), ji = /* @__PURE__ */ new _t(), ie = /* @__PURE__ */ new ca(), Cn = /* @__PURE__ */ new _(), wn = /* @__PURE__ */ new _(), En = /* @__PURE__ */ new _(), ut = /* @__PURE__ */ new _(), Ot = /* @__PURE__ */ new fi(), Ec = 1e-12, vc = 0.1, Sc = 0, vn = 1, Gt = 2;
-class co {
+const Mn = /* @__PURE__ */ new bs(), Re = /* @__PURE__ */ new R(), ee = /* @__PURE__ */ new R(), Xi = /* @__PURE__ */ new R(), ae = /* @__PURE__ */ new z(), Ae = /* @__PURE__ */ new z(), Ji = /* @__PURE__ */ new Lt(), se = /* @__PURE__ */ new ba(), In = /* @__PURE__ */ new R(), Bn = /* @__PURE__ */ new R(), xn = /* @__PURE__ */ new R(), gt = /* @__PURE__ */ new R(), Wt = /* @__PURE__ */ new Ci(), Rc = 1e-12, Pc = 0.1, Dc = 0, Tn = 1, Yt = 2;
+class go {
   constructor(e = 1, t = 1, i = 1) {
-    this.name = "", this.radius = new _(e, t, i);
+    this.name = "", this.radius = new R(e, t, i);
   }
   /**
    * Returns the point where the given ray intersects the ellipsoid surface, or null if no
@@ -5417,7 +5417,7 @@ class co {
    * @returns {Vector3|null}
    */
   intersectRay(e, t) {
-    return ae.makeScale(...this.radius).invert(), ji.center.set(0, 0, 0), ji.radius = 1, Ot.copy(e).applyMatrix4(ae), Ot.intersectSphere(ji, t) ? (ae.makeScale(...this.radius), t.applyMatrix4(ae), t) : null;
+    return ae.makeScale(...this.radius).invert(), Ji.center.set(0, 0, 0), Ji.radius = 1, Wt.copy(e).applyMatrix4(ae), Wt.intersectSphere(Ji, t) ? (ae.makeScale(...this.radius), t.applyMatrix4(ae), t) : null;
   }
   /**
    * Returns a Matrix4 representing the East-North-Up (ENU) frame at the given geographic
@@ -5429,7 +5429,7 @@ class co {
    * @returns {Matrix4}
    */
   getEastNorthUpFrame(e, t, i, s) {
-    return i.isMatrix4 && (s = i, i = 0, console.warn('Ellipsoid: The signature for "getEastNorthUpFrame" has changed.')), this.getEastNorthUpAxes(e, t, Cn, wn, En), this.getCartographicToPosition(e, t, i, ut), s.makeBasis(Cn, wn, En).setPosition(ut);
+    return i.isMatrix4 && (s = i, i = 0, console.warn('Ellipsoid: The signature for "getEastNorthUpFrame" has changed.')), this.getEastNorthUpAxes(e, t, In, Bn, xn), this.getCartographicToPosition(e, t, i, gt), s.makeBasis(In, Bn, xn).setPosition(gt);
   }
   /**
    * Returns a Matrix4 representing the ENU frame at the given position, rotated by the given
@@ -5444,7 +5444,7 @@ class co {
    * @returns {Matrix4}
    */
   getOrientedEastNorthUpFrame(e, t, i, s, n, r, o) {
-    return this.getObjectFrame(e, t, i, s, n, r, o, Sc);
+    return this.getObjectFrame(e, t, i, s, n, r, o, Dc);
   }
   /**
    * Returns a Matrix4 representing a frame at the given geographic position, rotated by the
@@ -5461,8 +5461,8 @@ class co {
    * @param {Frames} [frame=OBJECT_FRAME]
    * @returns {Matrix4}
    */
-  getObjectFrame(e, t, i, s, n, r, o, a = Gt) {
-    return this.getEastNorthUpFrame(e, t, i, ae), ie.set(n, r, -s, "ZXY"), o.makeRotationFromEuler(ie).premultiply(ae), a === vn ? (ie.set(Math.PI / 2, 0, 0, "XYZ"), Ae.makeRotationFromEuler(ie), o.multiply(Ae)) : a === Gt && (ie.set(-Math.PI / 2, 0, Math.PI, "XYZ"), Ae.makeRotationFromEuler(ie), o.multiply(Ae)), o;
+  getObjectFrame(e, t, i, s, n, r, o, a = Yt) {
+    return this.getEastNorthUpFrame(e, t, i, ae), se.set(n, r, -s, "ZXY"), o.makeRotationFromEuler(se).premultiply(ae), a === Tn ? (se.set(Math.PI / 2, 0, 0, "XYZ"), Ae.makeRotationFromEuler(se), o.multiply(Ae)) : a === Yt && (se.set(-Math.PI / 2, 0, Math.PI, "XYZ"), Ae.makeRotationFromEuler(se), o.multiply(Ae)), o;
   }
   /**
    * Extracts geographic position and orientation (lat, lon, height, azimuth, elevation, roll)
@@ -5473,8 +5473,8 @@ class co {
    * @param {Frames} [frame=OBJECT_FRAME]
    * @returns {{ lat: number, lon: number, height: number, azimuth: number, elevation: number, roll: number }}
    */
-  getCartographicFromObjectFrame(e, t, i = Gt) {
-    return i === vn ? (ie.set(-Math.PI / 2, 0, 0, "XYZ"), Ae.makeRotationFromEuler(ie).premultiply(e)) : i === Gt ? (ie.set(-Math.PI / 2, 0, Math.PI, "XYZ"), Ae.makeRotationFromEuler(ie).premultiply(e)) : Ae.copy(e), ut.setFromMatrixPosition(Ae), this.getPositionToCartographic(ut, t), this.getEastNorthUpFrame(t.lat, t.lon, 0, ae).invert(), Ae.premultiply(ae), ie.setFromRotationMatrix(Ae, "ZXY"), t.azimuth = -ie.z, t.elevation = ie.x, t.roll = ie.y, t;
+  getCartographicFromObjectFrame(e, t, i = Yt) {
+    return i === Tn ? (se.set(-Math.PI / 2, 0, 0, "XYZ"), Ae.makeRotationFromEuler(se).premultiply(e)) : i === Yt ? (se.set(-Math.PI / 2, 0, Math.PI, "XYZ"), Ae.makeRotationFromEuler(se).premultiply(e)) : Ae.copy(e), gt.setFromMatrixPosition(Ae), this.getPositionToCartographic(gt, t), this.getEastNorthUpFrame(t.lat, t.lon, 0, ae).invert(), Ae.premultiply(ae), se.setFromRotationMatrix(Ae, "ZXY"), t.azimuth = -se.z, t.elevation = se.x, t.roll = se.y, t;
   }
   /**
    * Fills in the east, north, and up unit vectors for the ENU frame at the given latitude and
@@ -5486,7 +5486,7 @@ class co {
    * @param {Vector3} vecUp
    * @param {Vector3} [point]
    */
-  getEastNorthUpAxes(e, t, i, s, n, r = ut) {
+  getEastNorthUpAxes(e, t, i, s, n, r = gt) {
     this.getCartographicToPosition(e, t, 0, r), this.getCartographicToNormal(e, t, n), i.set(-r.y, r.x, 0).normalize(), s.crossVectors(n, i).normalize();
   }
   /**
@@ -5499,11 +5499,11 @@ class co {
    * @returns {Vector3}
    */
   getCartographicToPosition(e, t, i, s) {
-    this.getCartographicToNormal(e, t, Te);
+    this.getCartographicToNormal(e, t, Re);
     const n = this.radius;
-    Z.copy(Te), Z.x *= n.x ** 2, Z.y *= n.y ** 2, Z.z *= n.z ** 2;
-    const r = Math.sqrt(Te.dot(Z));
-    return Z.divideScalar(r), s.copy(Z).addScaledVector(Te, i);
+    ee.copy(Re), ee.x *= n.x ** 2, ee.y *= n.y ** 2, ee.z *= n.z ** 2;
+    const r = Math.sqrt(Re.dot(ee));
+    return ee.divideScalar(r), s.copy(ee).addScaledVector(Re, i);
   }
   /**
    * Converts a 3D Cartesian position to geographic coordinates (lat, lon, height). Writes the
@@ -5513,9 +5513,9 @@ class co {
    * @returns {{ lat: number, lon: number, height: number }}
    */
   getPositionToCartographic(e, t) {
-    this.getPositionToSurfacePoint(e, Z), this.getPositionToNormal(Z, Te);
-    const i = qi.subVectors(e, Z);
-    return t.lon = Math.atan2(Te.y, Te.x), t.lat = Math.asin(Te.z), t.height = Math.sign(i.dot(e)) * i.length(), t;
+    this.getPositionToSurfacePoint(e, ee), this.getPositionToNormal(ee, Re);
+    const i = Xi.subVectors(e, ee);
+    return t.lon = Math.atan2(Re.y, Re.x), t.lat = Math.asin(Re.z), t.height = Math.sign(i.dot(e)) * i.length(), t;
   }
   /**
    * Returns the surface normal of the ellipsoid at the given latitude and longitude. Writes the
@@ -5526,7 +5526,7 @@ class co {
    * @returns {Vector3}
    */
   getCartographicToNormal(e, t, i) {
-    return yn.set(1, wc(e), t), i.setFromSpherical(yn).normalize(), Cc(i), i;
+    return Mn.set(1, _c(e), t), i.setFromSpherical(Mn).normalize(), Tc(i), i;
   }
   /**
    * Returns the surface normal of the ellipsoid at the given 3D Cartesian position. Writes the
@@ -5547,20 +5547,20 @@ class co {
    * @returns {Vector3|null}
    */
   getPositionToSurfacePoint(e, t) {
-    const i = this.radius, s = 1 / i.x ** 2, n = 1 / i.y ** 2, r = 1 / i.z ** 2, o = e.x * e.x * s, a = e.y * e.y * n, l = e.z * e.z * r, h = o + a + l, d = Math.sqrt(1 / h), A = Z.copy(e).multiplyScalar(d);
-    if (h < vc)
-      return isFinite(d) ? t.copy(A) : null;
-    const u = qi.set(
-      A.x * s * 2,
-      A.y * n * 2,
-      A.z * r * 2
+    const i = this.radius, s = 1 / i.x ** 2, n = 1 / i.y ** 2, r = 1 / i.z ** 2, o = e.x * e.x * s, a = e.y * e.y * n, l = e.z * e.z * r, h = o + a + l, d = Math.sqrt(1 / h), u = ee.copy(e).multiplyScalar(d);
+    if (h < Pc)
+      return isFinite(d) ? t.copy(u) : null;
+    const A = Xi.set(
+      u.x * s * 2,
+      u.y * n * 2,
+      u.z * r * 2
     );
-    let p = (1 - d) * e.length() / (0.5 * u.length()), f = 0, g, b, y, w, C, E, S, v, I, B, M;
+    let p = (1 - d) * e.length() / (0.5 * A.length()), m = 0, g, b, y, w, C, v, S, E, M, B, I;
     do {
-      p -= f, y = 1 / (1 + p * s), w = 1 / (1 + p * n), C = 1 / (1 + p * r), E = y * y, S = w * w, v = C * C, I = E * y, B = S * w, M = v * C, g = o * E + a * S + l * v - 1, b = o * I * s + a * B * n + l * M * r;
+      p -= m, y = 1 / (1 + p * s), w = 1 / (1 + p * n), C = 1 / (1 + p * r), v = y * y, S = w * w, E = C * C, M = v * y, B = S * w, I = E * C, g = o * v + a * S + l * E - 1, b = o * M * s + a * B * n + l * I * r;
       const x = -2 * b;
-      f = g / x;
-    } while (Math.abs(g) > Ec);
+      m = g / x;
+    } while (Math.abs(g) > Rc);
     return t.set(
       e.x * y,
       e.y * w,
@@ -5585,7 +5585,7 @@ class co {
    * @returns {number}
    */
   calculateEffectiveRadius(e) {
-    const t = this.radius.x, i = 1 - this.radius.z ** 2 / t ** 2, s = e * at.DEG2RAD, n = Math.sin(s) ** 2;
+    const t = this.radius.x, i = 1 - this.radius.z ** 2 / t ** 2, s = e * ut.DEG2RAD, n = Math.sin(s) ** 2;
     return t / Math.sqrt(1 - i * n);
   }
   /**
@@ -5594,8 +5594,8 @@ class co {
    * @returns {number}
    */
   getPositionElevation(e) {
-    this.getPositionToSurfacePoint(e, Z);
-    const t = qi.subVectors(e, Z);
+    this.getPositionToSurfacePoint(e, ee);
+    const t = Xi.subVectors(e, ee);
     return Math.sign(t.dot(e)) * t.length();
   }
   /**
@@ -5606,7 +5606,7 @@ class co {
    * @returns {Vector3}
    */
   closestPointToRayEstimate(e, t) {
-    return this.intersectRay(e, t) ? t : (ae.makeScale(...this.radius).invert(), Ot.copy(e).applyMatrix4(ae), Z.set(0, 0, 0), Ot.closestPointToPoint(Z, t).normalize(), ae.makeScale(...this.radius), t.applyMatrix4(ae));
+    return this.intersectRay(e, t) ? t : (ae.makeScale(...this.radius).invert(), Wt.copy(e).applyMatrix4(ae), ee.set(0, 0, 0), Wt.closestPointToPoint(ee, t).normalize(), ae.makeScale(...this.radius), t.applyMatrix4(ae));
   }
   /**
    * Copies the radius from the given ellipsoid into this one.
@@ -5624,12 +5624,12 @@ class co {
     return new this.constructor().copy(this);
   }
 }
-const xi = new co(mn, mn, ac);
-xi.name = "WGS84 Earth";
-const Ht = /* @__PURE__ */ new _(), zt = /* @__PURE__ */ new _(), se = /* @__PURE__ */ new _(), qt = /* @__PURE__ */ new fi();
-let Sn = class {
-  constructor(e = new lt(), t = new O()) {
-    this.box = e.clone(), this.transform = t.clone(), this.inverseTransform = new O(), this.points = new Array(8).fill().map(() => new _()), this.planes = new Array(6).fill().map(() => new yr());
+const Di = new go(vn, vn, mc);
+Di.name = "WGS84 Earth";
+const Kt = /* @__PURE__ */ new R(), Xt = /* @__PURE__ */ new R(), ne = /* @__PURE__ */ new R(), Jt = /* @__PURE__ */ new Ci();
+let _n = class {
+  constructor(e = new At(), t = new z()) {
+    this.box = e.clone(), this.transform = t.clone(), this.inverseTransform = new z(), this.points = new Array(8).fill().map(() => new R()), this.planes = new Array(6).fill().map(() => new Ir());
   }
   copy(e) {
     return this.box.copy(e.box), this.transform.copy(e.transform), this.update(), this;
@@ -5653,19 +5653,19 @@ let Sn = class {
    * @returns {number}
    */
   distanceToPoint(e) {
-    return this.clampPoint(e, se).distanceTo(e);
+    return this.clampPoint(e, ne).distanceTo(e);
   }
   containsPoint(e) {
-    return se.copy(e).applyMatrix4(this.inverseTransform), this.box.containsPoint(se);
+    return ne.copy(e).applyMatrix4(this.inverseTransform), this.box.containsPoint(ne);
   }
   // returns boolean indicating whether the ray has intersected the obb
   intersectsRay(e) {
-    return qt.copy(e).applyMatrix4(this.inverseTransform), qt.intersectsBox(this.box);
+    return Jt.copy(e).applyMatrix4(this.inverseTransform), Jt.intersectsBox(this.box);
   }
   // Sets "target" equal to the intersection point.
   // Returns "null" if no intersection found.
   intersectRay(e, t) {
-    return qt.copy(e).applyMatrix4(this.inverseTransform), qt.intersectBox(this.box, t) ? (t.applyMatrix4(this.transform), t) : null;
+    return Jt.copy(e).applyMatrix4(this.inverseTransform), Jt.intersectBox(this.box, t) ? (t.applyMatrix4(this.transform), t) : null;
   }
   update() {
     const { points: e, inverseTransform: t, transform: i, box: s } = this;
@@ -5683,10 +5683,10 @@ let Sn = class {
     this.updatePlanes();
   }
   updatePlanes() {
-    Ht.copy(this.box.min).applyMatrix4(this.transform), zt.copy(this.box.max).applyMatrix4(this.transform), se.set(0, 0, 1).transformDirection(this.transform), this.planes[0].setFromNormalAndCoplanarPoint(se, Ht), this.planes[1].setFromNormalAndCoplanarPoint(se, zt).negate(), se.set(0, 1, 0).transformDirection(this.transform), this.planes[2].setFromNormalAndCoplanarPoint(se, Ht), this.planes[3].setFromNormalAndCoplanarPoint(se, zt).negate(), se.set(1, 0, 0).transformDirection(this.transform), this.planes[4].setFromNormalAndCoplanarPoint(se, Ht), this.planes[5].setFromNormalAndCoplanarPoint(se, zt).negate();
+    Kt.copy(this.box.min).applyMatrix4(this.transform), Xt.copy(this.box.max).applyMatrix4(this.transform), ne.set(0, 0, 1).transformDirection(this.transform), this.planes[0].setFromNormalAndCoplanarPoint(ne, Kt), this.planes[1].setFromNormalAndCoplanarPoint(ne, Xt).negate(), ne.set(0, 1, 0).transformDirection(this.transform), this.planes[2].setFromNormalAndCoplanarPoint(ne, Kt), this.planes[3].setFromNormalAndCoplanarPoint(ne, Xt).negate(), ne.set(1, 0, 0).transformDirection(this.transform), this.planes[4].setFromNormalAndCoplanarPoint(ne, Kt), this.planes[5].setFromNormalAndCoplanarPoint(ne, Xt).negate();
   }
   intersectsSphere(e) {
-    return this.clampPoint(e.center, se), se.distanceToSquared(e.center) <= e.radius * e.radius;
+    return this.clampPoint(e.center, ne), ne.distanceToSquared(e.center) <= e.radius * e.radius;
   }
   intersectsFrustum(e) {
     return this._intersectsPlaneShape(e.planes, e.points);
@@ -5721,15 +5721,15 @@ let Sn = class {
     return !0;
   }
 };
-const Wi = 1e-13, St = Math.PI, Yi = St / 2, At = /* @__PURE__ */ new _(), Fe = /* @__PURE__ */ new _(), he = /* @__PURE__ */ new _(), D = /* @__PURE__ */ new _(), ee = /* @__PURE__ */ new O(), Mc = /* @__PURE__ */ new lt(), Mn = /* @__PURE__ */ new O();
-function _e(c, e) {
+const $i = 1e-13, xt = Math.PI, Zi = xt / 2, bt = /* @__PURE__ */ new R(), Ve = /* @__PURE__ */ new R(), he = /* @__PURE__ */ new R(), D = /* @__PURE__ */ new R(), te = /* @__PURE__ */ new z(), Qc = /* @__PURE__ */ new At(), Rn = /* @__PURE__ */ new z();
+function Pe(c, e) {
   e.radius = Math.max(e.radius, c.distanceToSquared(e.center));
 }
-function In(c) {
+function Pn(c) {
   return c.x !== c.y;
 }
-class Ic extends co {
-  constructor(e = 1, t = 1, i = 1, s = -Yi, n = Yi, r = 0, o = 2 * St, a = 0, l = 0) {
+class Lc extends go {
+  constructor(e = 1, t = 1, i = 1, s = -Zi, n = Zi, r = 0, o = 2 * xt, a = 0, l = 0) {
     super(e, t, i), this.latStart = s, this.latEnd = n, this.lonStart = r, this.lonEnd = o, this.heightStart = a, this.heightEnd = l;
   }
   /**
@@ -5739,7 +5739,7 @@ class Ic extends co {
    * @param {Matrix4} matrix
    */
   getBoundingBox(e, t) {
-    In(this.radius) && console.warn("EllipsoidRegion: Triaxial ellipsoids are not supported.");
+    Pn(this.radius) && console.warn("EllipsoidRegion: Triaxial ellipsoids are not supported.");
     const {
       latStart: i,
       latEnd: s,
@@ -5747,18 +5747,18 @@ class Ic extends co {
       lonEnd: r,
       heightStart: o,
       heightEnd: a
-    } = this, l = (i + s) * 0.5, h = (n + r) * 0.5, d = i > 0, A = s < 0;
-    let u;
-    d ? u = i : A ? u = s : u = 0;
-    const { min: p, max: f } = e;
-    p.setScalar(1 / 0), f.setScalar(-1 / 0), r - n <= St ? (this.getCartographicToNormal(l, h, he), Fe.set(0, 0, 1), At.crossVectors(Fe, he).normalize(), Fe.crossVectors(he, At).normalize(), t.makeBasis(At, Fe, he), ee.copy(t).invert(), this.getCartographicToPosition(u, n, a, D).applyMatrix4(ee), f.x = Math.abs(D.x), p.x = -f.x, this.getCartographicToPosition(s, n, a, D).applyMatrix4(ee), f.y = D.y, this.getCartographicToPosition(s, h, a, D).applyMatrix4(ee), f.y = Math.max(D.y, f.y), this.getCartographicToPosition(i, n, a, D).applyMatrix4(ee), p.y = D.y, this.getCartographicToPosition(i, h, a, D).applyMatrix4(ee), p.y = Math.min(D.y, p.y), this.getCartographicToPosition(l, h, a, D).applyMatrix4(ee), f.z = D.z, this.getCartographicToPosition(i, n, o, D).applyMatrix4(ee), p.z = D.z, this.getCartographicToPosition(s, n, o, D).applyMatrix4(ee), p.z = Math.min(D.z, p.z)) : (this.getCartographicToPosition(u, h, a, he), he.z = 0, he.length() < 1e-10 ? he.set(1, 0, 0) : he.normalize(), Fe.set(0, 0, 1), At.crossVectors(he, Fe).normalize(), t.makeBasis(At, Fe, he), ee.copy(t).invert(), this.getCartographicToPosition(u, h + Yi, a, D).applyMatrix4(ee), f.x = Math.abs(D.x), p.x = -f.x, this.getCartographicToPosition(s, 0, A ? o : a, D).applyMatrix4(ee), f.y = D.y, this.getCartographicToPosition(i, 0, d ? o : a, D).applyMatrix4(ee), p.y = D.y, this.getCartographicToPosition(u, h, a, D).applyMatrix4(ee), f.z = D.z, this.getCartographicToPosition(u, r, a, D).applyMatrix4(ee), p.z = D.z), e.getCenter(D), e.min.sub(D).multiplyScalar(1 + Wi), e.max.sub(D).multiplyScalar(1 + Wi), D.applyMatrix4(t), t.setPosition(D);
+    } = this, l = (i + s) * 0.5, h = (n + r) * 0.5, d = i > 0, u = s < 0;
+    let A;
+    d ? A = i : u ? A = s : A = 0;
+    const { min: p, max: m } = e;
+    p.setScalar(1 / 0), m.setScalar(-1 / 0), r - n <= xt ? (this.getCartographicToNormal(l, h, he), Ve.set(0, 0, 1), bt.crossVectors(Ve, he).normalize(), Ve.crossVectors(he, bt).normalize(), t.makeBasis(bt, Ve, he), te.copy(t).invert(), this.getCartographicToPosition(A, n, a, D).applyMatrix4(te), m.x = Math.abs(D.x), p.x = -m.x, this.getCartographicToPosition(s, n, a, D).applyMatrix4(te), m.y = D.y, this.getCartographicToPosition(s, h, a, D).applyMatrix4(te), m.y = Math.max(D.y, m.y), this.getCartographicToPosition(i, n, a, D).applyMatrix4(te), p.y = D.y, this.getCartographicToPosition(i, h, a, D).applyMatrix4(te), p.y = Math.min(D.y, p.y), this.getCartographicToPosition(l, h, a, D).applyMatrix4(te), m.z = D.z, this.getCartographicToPosition(i, n, o, D).applyMatrix4(te), p.z = D.z, this.getCartographicToPosition(s, n, o, D).applyMatrix4(te), p.z = Math.min(D.z, p.z)) : (this.getCartographicToPosition(A, h, a, he), he.z = 0, he.length() < 1e-10 ? he.set(1, 0, 0) : he.normalize(), Ve.set(0, 0, 1), bt.crossVectors(he, Ve).normalize(), t.makeBasis(bt, Ve, he), te.copy(t).invert(), this.getCartographicToPosition(A, h + Zi, a, D).applyMatrix4(te), m.x = Math.abs(D.x), p.x = -m.x, this.getCartographicToPosition(s, 0, u ? o : a, D).applyMatrix4(te), m.y = D.y, this.getCartographicToPosition(i, 0, d ? o : a, D).applyMatrix4(te), p.y = D.y, this.getCartographicToPosition(A, h, a, D).applyMatrix4(te), m.z = D.z, this.getCartographicToPosition(A, r, a, D).applyMatrix4(te), p.z = D.z), e.getCenter(D), e.min.sub(D).multiplyScalar(1 + $i), e.max.sub(D).multiplyScalar(1 + $i), D.applyMatrix4(t), t.setPosition(D);
   }
   /**
    * Computes a bounding sphere for this region. Writes the result into `sphere`.
    * @param {Sphere} sphere
    */
   getBoundingSphere(e) {
-    In(this.radius) && console.warn("EllipsoidRegion: Triaxial ellipsoids are not supported."), this.getBoundingBox(Mc, Mn), e.center.setFromMatrixPosition(Mn), e.radius = 0;
+    Pn(this.radius) && console.warn("EllipsoidRegion: Triaxial ellipsoids are not supported."), this.getBoundingBox(Qc, Rn), e.center.setFromMatrixPosition(Rn), e.radius = 0;
     const {
       latStart: t,
       latEnd: i,
@@ -5767,52 +5767,52 @@ class Ic extends co {
       heightStart: r,
       heightEnd: o
     } = this, a = (t + i) * 0.5, l = (s + n) * 0.5, h = t > 0, d = i < 0;
-    let A;
-    h ? A = t : d ? A = i : A = 0, this.getCartographicToPosition(A, s, o, D), _e(D, e), this.getCartographicToPosition(i, s, o, D), _e(D, e), this.getCartographicToPosition(i, l, o, D), _e(D, e), this.getCartographicToPosition(t, s, o, D), _e(D, e), this.getCartographicToPosition(t, l, o, D), _e(D, e), this.getCartographicToPosition(a, l, o, D), _e(D, e), this.getCartographicToPosition(t, s, r, D), _e(D, e), n - s > St && (this.getCartographicToPosition(A, l + St, o, D), _e(D, e)), e.radius = Math.sqrt(e.radius) * (1 + Wi);
+    let u;
+    h ? u = t : d ? u = i : u = 0, this.getCartographicToPosition(u, s, o, D), Pe(D, e), this.getCartographicToPosition(i, s, o, D), Pe(D, e), this.getCartographicToPosition(i, l, o, D), Pe(D, e), this.getCartographicToPosition(t, s, o, D), Pe(D, e), this.getCartographicToPosition(t, l, o, D), Pe(D, e), this.getCartographicToPosition(a, l, o, D), Pe(D, e), this.getCartographicToPosition(t, s, r, D), Pe(D, e), n - s > xt && (this.getCartographicToPosition(u, l + xt, o, D), Pe(D, e)), e.radius = Math.sqrt(e.radius) * (1 + $i);
   }
 }
-const vs = 0;
-function Bn(c, e, t, i) {
+const Rs = 0;
+function Dn(c, e, t, i) {
   try {
-    return ha.getByteLength(c, e, t, i);
+    return ya.getByteLength(c, e, t, i);
   } catch {
-    return vs;
+    return Rs;
   }
 }
-function Bc(c) {
+function kc(c) {
   var e, t;
   if (!c)
     return 0;
   if (c.isExternalTexture)
-    return ((e = c.userData) == null ? void 0 : e.byteLength) ?? vs;
+    return ((e = c.userData) == null ? void 0 : e.byteLength) ?? Rs;
   const { format: i, type: s, image: n, mipmaps: r } = c;
   if (c.isCompressedTexture && Array.isArray(r) && r.length > 0) {
     let a = 0;
     for (const l of r)
-      (t = l?.data) != null && t.byteLength ? a += l.data.byteLength : a += Bn(l.width, l.height, i, s);
+      (t = l?.data) != null && t.byteLength ? a += l.data.byteLength : a += Dn(l.width, l.height, i, s);
     return a;
   }
   if (!n)
-    return vs;
-  let o = Bn(n.width, n.height, i, s);
+    return Rs;
+  let o = Dn(n.width, n.height, i, s);
   return o *= c.generateMipmaps ? 4 / 3 : 1, o;
 }
-function xc(c) {
+function Fc(c) {
   const e = /* @__PURE__ */ new Set();
   let t = 0;
   return c.traverse((i) => {
-    if (i.geometry && !e.has(i.geometry) && (t += Na(i.geometry), e.add(i.geometry)), i.material) {
+    if (i.geometry && !e.has(i.geometry) && (t += Ka(i.geometry), e.add(i.geometry)), i.material) {
       const s = i.material;
       for (const n in s) {
         const r = s[n];
-        r && r.isTexture && !e.has(r) && (t += Bc(r), e.add(r));
+        r && r.isTexture && !e.has(r) && (t += kc(r), e.add(r));
       }
     }
   }), t;
 }
-class ho extends mc {
-  constructor(e = Ci) {
-    super(), this.manager = e, this.adjustmentTransform = new O();
+class bo extends Mc {
+  constructor(e = Mi) {
+    super(), this.manager = e, this.adjustmentTransform = new z();
   }
   /**
    * Parses a b3dm buffer and resolves to a GLTF result object extended with legacy
@@ -5823,34 +5823,34 @@ class ho extends mc {
   parse(e) {
     const t = super.parse(e), i = t.glbBytes.slice().buffer;
     return new Promise((s, n) => {
-      const r = this.manager, o = this.fetchOptions, a = r.getHandler("path.gltf") || new qe(r);
+      const r = this.manager, o = this.fetchOptions, a = r.getHandler("path.gltf") || new Ye(r);
       o.credentials === "include" && o.mode === "cors" && a.setCrossOrigin("use-credentials"), "credentials" in o && a.setWithCredentials(o.credentials === "include"), o.headers && a.setRequestHeader(o.headers);
       let l = this.workingPath;
       !/[\\/]$/.test(l) && l.length && (l += "/");
       const h = this.adjustmentTransform;
       a.parse(i, l, (d) => {
-        const { batchTable: A, featureTable: u } = t, { scene: p } = d, f = u.getData("RTC_CENTER", 1, "FLOAT", "VEC3");
-        f && (p.position.x += f[0], p.position.y += f[1], p.position.z += f[2]), d.scene.updateMatrix(), d.scene.matrix.multiply(h), d.scene.matrix.decompose(d.scene.position, d.scene.quaternion, d.scene.scale), d.batchTable = A, d.featureTable = u, p.batchTable = A, p.featureTable = u, s(d);
+        const { batchTable: u, featureTable: A } = t, { scene: p } = d, m = A.getData("RTC_CENTER", 1, "FLOAT", "VEC3");
+        m && (p.position.x += m[0], p.position.y += m[1], p.position.z += m[2]), d.scene.updateMatrix(), d.scene.matrix.multiply(h), d.scene.matrix.decompose(d.scene.position, d.scene.quaternion, d.scene.scale), d.batchTable = u, d.featureTable = A, p.batchTable = u, p.featureTable = A, s(d);
       }, n);
     });
   }
 }
-function Tc(c) {
+function Vc(c) {
   const e = c >> 11, t = c >> 5 & 63, i = c & 31, s = Math.round(e / 31 * 255), n = Math.round(t / 63 * 255), r = Math.round(i / 31 * 255);
   return [s, n, r];
 }
-const pt = /* @__PURE__ */ new V();
-function _c(c, e, t = new _()) {
-  pt.set(c, e).divideScalar(256).multiplyScalar(2).subScalar(1), t.set(pt.x, pt.y, 1 - Math.abs(pt.x) - Math.abs(pt.y));
-  const i = at.clamp(-t.z, 0, 1);
+const yt = /* @__PURE__ */ new O();
+function Uc(c, e, t = new R()) {
+  yt.set(c, e).divideScalar(256).multiplyScalar(2).subScalar(1), t.set(yt.x, yt.y, 1 - Math.abs(yt.x) - Math.abs(yt.y));
+  const i = ut.clamp(-t.z, 0, 1);
   return t.x >= 0 ? t.setX(t.x - i) : t.setX(t.x + i), t.y >= 0 ? t.setY(t.y - i) : t.setY(t.y + i), t.normalize(), t;
 }
-const xn = {
+const Qn = {
   RGB: "color",
   POSITION: "position"
 };
-class uo extends bc {
-  constructor(e = Ci) {
+class yo extends Bc {
+  constructor(e = Mi) {
     super(), this.manager = e;
   }
   /**
@@ -5861,88 +5861,88 @@ class uo extends bc {
    */
   parse(e) {
     return super.parse(e).then(async (t) => {
-      const { featureTable: i, batchTable: s } = t, n = new Er(), r = i.header.extensions, o = new _();
+      const { featureTable: i, batchTable: s } = t, n = new Tr(), r = i.header.extensions, o = new R();
       let a;
       if (r && r["3DTILES_draco_point_compression"]) {
-        const { byteOffset: d, byteLength: A, properties: u } = r["3DTILES_draco_point_compression"], p = this.manager.getHandler("draco.drc");
+        const { byteOffset: d, byteLength: u, properties: A } = r["3DTILES_draco_point_compression"], p = this.manager.getHandler("draco.drc");
         if (p == null)
           throw new Error("PNTSLoader: dracoLoader not available.");
-        const f = {};
-        for (const y in u)
-          if (y in xn && y in u) {
-            const w = xn[y];
-            f[w] = u[y];
+        const m = {};
+        for (const y in A)
+          if (y in Qn && y in A) {
+            const w = Qn[y];
+            m[w] = A[y];
           }
         const g = {
-          attributeIDs: f,
+          attributeIDs: m,
           attributeTypes: {
             position: "Float32Array",
             color: "Uint8Array"
           },
           useUniqueIDs: !0
-        }, b = i.getBuffer(d, A);
+        }, b = i.getBuffer(d, u);
         a = await p.decodeGeometry(b, g), a.attributes.color && (n.vertexColors = !0);
       } else {
-        const d = i.getData("POINTS_LENGTH"), A = i.getData("POSITION", d, "FLOAT", "VEC3"), u = i.getData("NORMAL", d, "FLOAT", "VEC3"), p = i.getData("NORMAL", d, "UNSIGNED_BYTE", "VEC2"), f = i.getData("RGB", d, "UNSIGNED_BYTE", "VEC3"), g = i.getData("RGBA", d, "UNSIGNED_BYTE", "VEC4"), b = i.getData("RGB565", d, "UNSIGNED_SHORT", "SCALAR"), y = i.getData("CONSTANT_RGBA", d, "UNSIGNED_BYTE", "VEC4"), w = i.getData("POSITION_QUANTIZED", d, "UNSIGNED_SHORT", "VEC3"), C = i.getData("QUANTIZED_VOLUME_SCALE", d, "FLOAT", "VEC3"), E = i.getData("QUANTIZED_VOLUME_OFFSET", d, "FLOAT", "VEC3");
-        if (a = new bi(), w) {
+        const d = i.getData("POINTS_LENGTH"), u = i.getData("POSITION", d, "FLOAT", "VEC3"), A = i.getData("NORMAL", d, "FLOAT", "VEC3"), p = i.getData("NORMAL", d, "UNSIGNED_BYTE", "VEC2"), m = i.getData("RGB", d, "UNSIGNED_BYTE", "VEC3"), g = i.getData("RGBA", d, "UNSIGNED_BYTE", "VEC4"), b = i.getData("RGB565", d, "UNSIGNED_SHORT", "SCALAR"), y = i.getData("CONSTANT_RGBA", d, "UNSIGNED_BYTE", "VEC4"), w = i.getData("POSITION_QUANTIZED", d, "UNSIGNED_SHORT", "VEC3"), C = i.getData("QUANTIZED_VOLUME_SCALE", d, "FLOAT", "VEC3"), v = i.getData("QUANTIZED_VOLUME_OFFSET", d, "FLOAT", "VEC3");
+        if (a = new Ei(), w) {
           const S = new Float32Array(d * 3);
-          for (let v = 0; v < d; v++)
-            for (let I = 0; I < 3; I++) {
-              const B = 3 * v + I;
-              S[B] = w[B] / 65535 * C[I];
+          for (let E = 0; E < d; E++)
+            for (let M = 0; M < 3; M++) {
+              const B = 3 * E + M;
+              S[B] = w[B] / 65535 * C[M];
             }
-          o.x = E[0], o.y = E[1], o.z = E[2], a.setAttribute("position", new ce(S, 3, !1));
+          o.x = v[0], o.y = v[1], o.z = v[2], a.setAttribute("position", new ce(S, 3, !1));
         } else
-          a.setAttribute("position", new ce(A, 3, !1));
-        if (u !== null)
-          a.setAttribute("normal", new ce(u, 3, !1));
+          a.setAttribute("position", new ce(u, 3, !1));
+        if (A !== null)
+          a.setAttribute("normal", new ce(A, 3, !1));
         else if (p !== null) {
-          const S = new Float32Array(d * 3), v = new _();
-          for (let I = 0; I < d; I++) {
-            const B = p[I * 2], M = p[I * 2 + 1], x = _c(B, M, v);
-            S[I * 3] = x.x, S[I * 3 + 1] = x.y, S[I * 3 + 2] = x.z;
+          const S = new Float32Array(d * 3), E = new R();
+          for (let M = 0; M < d; M++) {
+            const B = p[M * 2], I = p[M * 2 + 1], x = Uc(B, I, E);
+            S[M * 3] = x.x, S[M * 3 + 1] = x.y, S[M * 3 + 2] = x.z;
           }
           a.setAttribute("normal", new ce(S, 3, !1));
         }
         if (g !== null)
           a.setAttribute("color", new ce(g, 4, !0)), n.vertexColors = !0, n.transparent = !0, n.depthWrite = !1;
-        else if (f !== null)
-          a.setAttribute("color", new ce(f, 3, !0)), n.vertexColors = !0;
+        else if (m !== null)
+          a.setAttribute("color", new ce(m, 3, !0)), n.vertexColors = !0;
         else if (b !== null) {
           const S = new Uint8Array(d * 3);
-          for (let v = 0; v < d; v++) {
-            const I = Tc(b[v]);
+          for (let E = 0; E < d; E++) {
+            const M = Vc(b[E]);
             for (let B = 0; B < 3; B++) {
-              const M = 3 * v + B;
-              S[M] = I[B];
+              const I = 3 * E + B;
+              S[I] = M[B];
             }
           }
           a.setAttribute("color", new ce(S, 3, !0)), n.vertexColors = !0;
         } else if (y !== null) {
-          const S = new Me(y[0], y[1], y[2]);
+          const S = new Ie(y[0], y[1], y[2]);
           n.color = S;
-          const v = y[3] / 255;
-          v < 1 && (n.opacity = v, n.transparent = !0, n.depthWrite = !1);
+          const E = y[3] / 255;
+          E < 1 && (n.opacity = E, n.transparent = !0, n.depthWrite = !1);
         }
       }
-      const l = new vr(a, n);
+      const l = new _r(a, n);
       l.position.copy(o), t.scene = l, t.scene.featureTable = i, t.scene.batchTable = s;
       const h = i.getData("RTC_CENTER", 1, "FLOAT", "VEC3");
       return h && (t.scene.position.x += h[0], t.scene.position.y += h[1], t.scene.position.z += h[2]), t;
     });
   }
 }
-const jt = /* @__PURE__ */ new _(), je = /* @__PURE__ */ new _(), We = /* @__PURE__ */ new _(), Ki = /* @__PURE__ */ new _(), Wt = /* @__PURE__ */ new rt(), Yt = /* @__PURE__ */ new _(), Ye = /* @__PURE__ */ new O(), Tn = /* @__PURE__ */ new O(), _n = /* @__PURE__ */ new _(), Rn = /* @__PURE__ */ new O(), Ji = /* @__PURE__ */ new rt(), Xi = {};
-function Qn(c, e, t, i) {
+const $t = /* @__PURE__ */ new R(), Xe = /* @__PURE__ */ new R(), Je = /* @__PURE__ */ new R(), es = /* @__PURE__ */ new R(), Zt = /* @__PURE__ */ new ht(), ei = /* @__PURE__ */ new R(), $e = /* @__PURE__ */ new z(), Ln = /* @__PURE__ */ new z(), kn = /* @__PURE__ */ new R(), Fn = /* @__PURE__ */ new z(), ts = /* @__PURE__ */ new ht(), is = {};
+function Vn(c, e, t, i) {
   if (c = c / t * 2 - 1, e = e / t * 2 - 1, i.x = c, i.y = e, i.z = 1 - Math.abs(c) - Math.abs(e), i.z < 0) {
     const s = i.x;
     i.x = (1 - Math.abs(i.y)) * (s >= 0 ? 1 : -1), i.y = (1 - Math.abs(s)) * (i.y >= 0 ? 1 : -1);
   }
   return i.normalize(), i;
 }
-class Ao extends gc {
-  constructor(e = Ci) {
-    super(), this.manager = e, this.adjustmentTransform = new O(), this.ellipsoid = xi.clone();
+class Co extends Ic {
+  constructor(e = Mi) {
+    super(), this.manager = e, this.adjustmentTransform = new z(), this.ellipsoid = Di.clone();
   }
   resolveExternalURL(e) {
     return this.manager.resolveURL(super.resolveExternalURL(e));
@@ -5958,83 +5958,83 @@ class Ao extends gc {
     return super.parse(e).then((t) => {
       const { featureTable: i, batchTable: s } = t, n = t.glbBytes.slice().buffer;
       return new Promise((r, o) => {
-        const a = this.fetchOptions, l = this.manager, h = l.getHandler("path.gltf") || new qe(l);
+        const a = this.fetchOptions, l = this.manager, h = l.getHandler("path.gltf") || new Ye(l);
         a.credentials === "include" && a.mode === "cors" && h.setCrossOrigin("use-credentials"), "credentials" in a && h.setWithCredentials(a.credentials === "include"), a.headers && h.setRequestHeader(a.headers);
         let d = t.gltfWorkingPath ?? this.workingPath;
         /[\\/]$/.test(d) || (d += "/");
-        const A = this.adjustmentTransform;
-        h.parse(n, d, (u) => {
+        const u = this.adjustmentTransform;
+        h.parse(n, d, (A) => {
           const p = i.getData("INSTANCES_LENGTH");
-          let f = i.getData("POSITION", p, "FLOAT", "VEC3");
-          const g = i.getData("POSITION_QUANTIZED", p, "UNSIGNED_SHORT", "VEC3"), b = i.getData("QUANTIZED_VOLUME_OFFSET", 1, "FLOAT", "VEC3"), y = i.getData("QUANTIZED_VOLUME_SCALE", 1, "FLOAT", "VEC3"), w = i.getData("NORMAL_UP", p, "FLOAT", "VEC3"), C = i.getData("NORMAL_RIGHT", p, "FLOAT", "VEC3"), E = i.getData("NORMAL_UP_OCT32P", p, "UNSIGNED_SHORT", "VEC2"), S = i.getData("NORMAL_RIGHT_OCT32P", p, "UNSIGNED_SHORT", "VEC2"), v = i.getData("SCALE_NON_UNIFORM", p, "FLOAT", "VEC3"), I = i.getData("SCALE", p, "FLOAT", "SCALAR"), B = i.getData("RTC_CENTER", 1, "FLOAT", "VEC3"), M = i.getData("EAST_NORTH_UP");
-          if (!f && g) {
-            f = new Float32Array(p * 3);
+          let m = i.getData("POSITION", p, "FLOAT", "VEC3");
+          const g = i.getData("POSITION_QUANTIZED", p, "UNSIGNED_SHORT", "VEC3"), b = i.getData("QUANTIZED_VOLUME_OFFSET", 1, "FLOAT", "VEC3"), y = i.getData("QUANTIZED_VOLUME_SCALE", 1, "FLOAT", "VEC3"), w = i.getData("NORMAL_UP", p, "FLOAT", "VEC3"), C = i.getData("NORMAL_RIGHT", p, "FLOAT", "VEC3"), v = i.getData("NORMAL_UP_OCT32P", p, "UNSIGNED_SHORT", "VEC2"), S = i.getData("NORMAL_RIGHT_OCT32P", p, "UNSIGNED_SHORT", "VEC2"), E = i.getData("SCALE_NON_UNIFORM", p, "FLOAT", "VEC3"), M = i.getData("SCALE", p, "FLOAT", "SCALAR"), B = i.getData("RTC_CENTER", 1, "FLOAT", "VEC3"), I = i.getData("EAST_NORTH_UP");
+          if (!m && g) {
+            m = new Float32Array(p * 3);
             for (let T = 0; T < p; T++)
-              f[T * 3 + 0] = b[0] + g[T * 3 + 0] / 65535 * y[0], f[T * 3 + 1] = b[1] + g[T * 3 + 1] / 65535 * y[1], f[T * 3 + 2] = b[2] + g[T * 3 + 2] / 65535 * y[2];
+              m[T * 3 + 0] = b[0] + g[T * 3 + 0] / 65535 * y[0], m[T * 3 + 1] = b[1] + g[T * 3 + 1] / 65535 * y[1], m[T * 3 + 2] = b[2] + g[T * 3 + 2] / 65535 * y[2];
           }
-          const x = new _();
+          const x = new R();
           for (let T = 0; T < p; T++)
-            x.x += f[T * 3 + 0] / p, x.y += f[T * 3 + 1] / p, x.z += f[T * 3 + 2] / p;
-          const R = [], L = [];
-          u.scene.updateMatrixWorld(), u.scene.traverse((T) => {
+            x.x += m[T * 3 + 0] / p, x.y += m[T * 3 + 1] / p, x.z += m[T * 3 + 2] / p;
+          const P = [], F = [];
+          A.scene.updateMatrixWorld(), A.scene.traverse((T) => {
             if (T.isMesh) {
-              L.push(T);
-              const { geometry: U, material: P } = T, Q = new Rs(U, P, p);
-              Q.position.copy(x), B && (Q.position.x += B[0], Q.position.y += B[1], Q.position.z += B[2]), R.push(Q);
+              F.push(T);
+              const { geometry: U, material: Q } = T, _ = new Vs(U, Q, p);
+              _.position.copy(x), B && (_.position.x += B[0], _.position.y += B[1], _.position.z += B[2]), P.push(_);
             }
           });
           for (let T = 0; T < p; T++) {
-            Ki.set(
-              f[T * 3 + 0] - x.x,
-              f[T * 3 + 1] - x.y,
-              f[T * 3 + 2] - x.z
-            ), Wt.identity(), w && C ? (je.set(
+            es.set(
+              m[T * 3 + 0] - x.x,
+              m[T * 3 + 1] - x.y,
+              m[T * 3 + 2] - x.z
+            ), Zt.identity(), w && C ? (Xe.set(
               w[T * 3 + 0],
               w[T * 3 + 1],
               w[T * 3 + 2]
-            ), We.set(
+            ), Je.set(
               C[T * 3 + 0],
               C[T * 3 + 1],
               C[T * 3 + 2]
-            ), jt.crossVectors(We, je).normalize(), Ye.makeBasis(
-              We,
-              je,
-              jt
-            ), Wt.setFromRotationMatrix(Ye)) : E && S && (Qn(
-              E[T * 2 + 0],
-              E[T * 2 + 1],
+            ), $t.crossVectors(Je, Xe).normalize(), $e.makeBasis(
+              Je,
+              Xe,
+              $t
+            ), Zt.setFromRotationMatrix($e)) : v && S && (Vn(
+              v[T * 2 + 0],
+              v[T * 2 + 1],
               65535,
-              je
-            ), Qn(
+              Xe
+            ), Vn(
               S[T * 2 + 0],
               S[T * 2 + 1],
               65535,
-              We
-            ), jt.crossVectors(We, je).normalize(), Ye.makeBasis(
-              We,
-              je,
-              jt
-            ), Wt.setFromRotationMatrix(Ye)), Yt.set(1, 1, 1), v && Yt.set(
-              v[T * 3 + 0],
-              v[T * 3 + 1],
-              v[T * 3 + 2]
-            ), I && Yt.multiplyScalar(I[T]);
-            for (let U = 0, P = R.length; U < P; U++) {
-              const Q = R[U];
-              Ji.copy(Wt), M && (Q.updateMatrixWorld(), _n.copy(Ki).applyMatrix4(Q.matrixWorld), this.ellipsoid.getPositionToCartographic(_n, Xi), this.ellipsoid.getEastNorthUpFrame(Xi.lat, Xi.lon, Rn), Ji.setFromRotationMatrix(Rn)), Ye.compose(Ki, Ji, Yt).multiply(A);
-              const F = L[U];
-              Tn.multiplyMatrices(Ye, F.matrixWorld), Q.setMatrixAt(T, Tn);
+              Je
+            ), $t.crossVectors(Je, Xe).normalize(), $e.makeBasis(
+              Je,
+              Xe,
+              $t
+            ), Zt.setFromRotationMatrix($e)), ei.set(1, 1, 1), E && ei.set(
+              E[T * 3 + 0],
+              E[T * 3 + 1],
+              E[T * 3 + 2]
+            ), M && ei.multiplyScalar(M[T]);
+            for (let U = 0, Q = P.length; U < Q; U++) {
+              const _ = P[U];
+              ts.copy(Zt), I && (_.updateMatrixWorld(), kn.copy(es).applyMatrix4(_.matrixWorld), this.ellipsoid.getPositionToCartographic(kn, is), this.ellipsoid.getEastNorthUpFrame(is.lat, is.lon, Fn), ts.setFromRotationMatrix(Fn)), $e.compose(es, ts, ei).multiply(u);
+              const L = F[U];
+              Ln.multiplyMatrices($e, L.matrixWorld), _.setMatrixAt(T, Ln);
             }
           }
-          u.scene.clear(), u.scene.add(...R), u.batchTable = s, u.featureTable = i, u.scene.batchTable = s, u.scene.featureTable = i, r(u);
+          A.scene.clear(), A.scene.add(...P), A.batchTable = s, A.featureTable = i, A.scene.batchTable = s, A.scene.featureTable = i, r(A);
         }, o);
       });
     });
   }
 }
-class Rc extends yc {
-  constructor(e = Ci) {
-    super(), this.manager = e, this.adjustmentTransform = new O(), this.ellipsoid = xi.clone();
+class Nc extends xc {
+  constructor(e = Mi) {
+    super(), this.manager = e, this.adjustmentTransform = new z(), this.ellipsoid = Di.clone();
   }
   /**
    * Parses a cmpt buffer and resolves to an object containing a `Group` with all
@@ -6048,30 +6048,30 @@ class Rc extends yc {
       const { type: a, buffer: l } = t.tiles[o];
       switch (a) {
         case "b3dm": {
-          const h = l.slice(), d = new ho(i);
+          const h = l.slice(), d = new bo(i);
           d.workingPath = this.workingPath, d.fetchOptions = this.fetchOptions, d.adjustmentTransform.copy(n);
-          const A = d.parse(h.buffer);
-          r.push(A);
+          const u = d.parse(h.buffer);
+          r.push(u);
           break;
         }
         case "pnts": {
-          const h = l.slice(), d = new uo(i);
+          const h = l.slice(), d = new yo(i);
           d.workingPath = this.workingPath, d.fetchOptions = this.fetchOptions;
-          const A = d.parse(h.buffer);
-          r.push(A);
+          const u = d.parse(h.buffer);
+          r.push(u);
           break;
         }
         case "i3dm": {
-          const h = l.slice(), d = new Ao(i);
+          const h = l.slice(), d = new Co(i);
           d.workingPath = this.workingPath, d.fetchOptions = this.fetchOptions, d.ellipsoid.copy(s), d.adjustmentTransform.copy(n);
-          const A = d.parse(h.buffer);
-          r.push(A);
+          const u = d.parse(h.buffer);
+          r.push(u);
           break;
         }
       }
     }
     return Promise.all(r).then((o) => {
-      const a = new st();
+      const a = new lt();
       return o.forEach((l) => {
         a.add(l.scene);
       }), {
@@ -6081,18 +6081,18 @@ class Rc extends yc {
     });
   }
 }
-const ft = /* @__PURE__ */ new O();
-class Qc extends st {
+const Ct = /* @__PURE__ */ new z();
+class Oc extends lt {
   constructor(e) {
-    super(), this.isTilesGroup = !0, this.name = "TilesRenderer.TilesGroup", this.tilesRenderer = e, this.matrixWorldInverse = new O();
+    super(), this.isTilesGroup = !0, this.name = "TilesRenderer.TilesGroup", this.tilesRenderer = e, this.matrixWorldInverse = new z();
   }
   raycast(e, t) {
     return this.tilesRenderer.raycast(e, t), !1;
   }
   updateMatrixWorld(e) {
     if (this.matrixAutoUpdate && this.updateMatrix(), this.matrixWorldNeedsUpdate || e) {
-      this.parent === null ? ft.copy(this.matrix) : ft.multiplyMatrices(this.parent.matrixWorld, this.matrix), this.matrixWorldNeedsUpdate = !1;
-      const t = ft.elements, i = this.matrixWorld.elements;
+      this.parent === null ? Ct.copy(this.matrix) : Ct.multiplyMatrices(this.parent.matrixWorld, this.matrix), this.matrixWorldNeedsUpdate = !1;
+      const t = Ct.elements, i = this.matrixWorld.elements;
       let s = !1;
       for (let n = 0; n < 16; n++) {
         const r = t[n], o = i[n];
@@ -6102,7 +6102,7 @@ class Qc extends st {
         }
       }
       if (s) {
-        this.matrixWorld.copy(ft), this.matrixWorldInverse.copy(ft).invert();
+        this.matrixWorld.copy(Ct), this.matrixWorldInverse.copy(Ct).invert();
         const n = this.children;
         for (let l = 0, h = n.length; l < h; l++)
           n[l].updateMatrixWorld();
@@ -6122,27 +6122,27 @@ class Qc extends st {
     this.parent && e && this.parent.updateWorldMatrix(e, !1), this.updateMatrixWorld(!0);
   }
 }
-const Dc = /* @__PURE__ */ new fi();
-function Pc(c, e, t, i) {
+const Gc = /* @__PURE__ */ new Ci();
+function Hc(c, e, t, i) {
   const { scene: s } = c.engineData;
   t.invokeOnePlugin((n) => n.raycastTile && n.raycastTile(c, s, e, i)) || e.intersectObject(s, !0, i);
 }
-function Lc(c) {
+function zc(c) {
   return "traversal" in c;
 }
-function po(c, e, t, i, s = null) {
-  if (!Lc(e))
+function wo(c, e, t, i, s = null) {
+  if (!zc(e))
     return;
   const { group: n, activeTiles: r } = c, { boundingVolume: o } = e.engineData;
-  if (s === null && (s = Dc, s.copy(t.ray).applyMatrix4(n.matrixWorldInverse)), !e.traversal.used || !o.intersectsRay(s))
+  if (s === null && (s = Gc, s.copy(t.ray).applyMatrix4(n.matrixWorldInverse)), !e.traversal.used || !o.intersectsRay(s))
     return;
-  r.has(e) && Pc(e, t, c, i);
+  r.has(e) && Hc(e, t, c, i);
   const a = e.children;
   for (let l = 0, h = a.length; l < h; l++)
-    po(c, a[l], t, i, s);
+    wo(c, a[l], t, i, s);
 }
-const be = /* @__PURE__ */ new _(), ye = /* @__PURE__ */ new _(), Ce = /* @__PURE__ */ new _(), Dn = /* @__PURE__ */ new _(), Pn = /* @__PURE__ */ new _();
-class kc {
+const be = /* @__PURE__ */ new R(), ye = /* @__PURE__ */ new R(), Ce = /* @__PURE__ */ new R(), Un = /* @__PURE__ */ new R(), Nn = /* @__PURE__ */ new R();
+class qc {
   constructor() {
     this.sphere = null, this.obb = null, this.region = null, this.regionObb = null;
   }
@@ -6153,7 +6153,7 @@ class kc {
   intersectRay(e, t = null) {
     const i = this.sphere, s = this.obb || this.regionObb;
     let n = -1 / 0, r = -1 / 0;
-    i && e.intersectSphere(i, Dn) && (n = i.containsPoint(e.origin) ? 0 : e.origin.distanceToSquared(Dn)), s && s.intersectRay(e, Pn) && (r = s.containsPoint(e.origin) ? 0 : e.origin.distanceToSquared(Pn));
+    i && e.intersectSphere(i, Un) && (n = i.containsPoint(e.origin) ? 0 : e.origin.distanceToSquared(Un)), s && s.intersectRay(e, Nn) && (r = s.containsPoint(e.origin) ? 0 : e.origin.distanceToSquared(Nn));
     const o = Math.max(n, r);
     return o === -1 / 0 ? null : (e.at(Math.sqrt(o), t), t);
   }
@@ -6197,7 +6197,7 @@ class kc {
     }
   }
   setObbData(e, t) {
-    const i = new Sn();
+    const i = new _n();
     be.set(e[3], e[4], e[5]), ye.set(e[6], e[7], e[8]), Ce.set(e[9], e[10], e[11]);
     const s = be.length(), n = ye.length(), r = Ce.length();
     be.normalize(), ye.normalize(), Ce.normalize(), s === 0 && be.crossVectors(ye, Ce), n === 0 && ye.crossVectors(be, Ce), r === 0 && Ce.crossVectors(be, ye), i.transform.set(
@@ -6220,11 +6220,11 @@ class kc {
     ).premultiply(t), i.box.min.set(-s, -n, -r), i.box.max.set(s, n, r), i.update(), this.obb = i;
   }
   setSphereData(e, t, i, s, n) {
-    const r = new _t();
+    const r = new Lt();
     r.center.set(e, t, i), r.radius = s, r.applyMatrix4(n), this.sphere = r;
   }
   setRegionData(e, t, i, s, n, r, o) {
-    const a = new Ic(
+    const a = new Lc(
       ...e.radius,
       i,
       n,
@@ -6232,13 +6232,13 @@ class kc {
       s,
       r,
       o
-    ), l = new Sn();
+    ), l = new _n();
     a.getBoundingBox(l.box, l.transform), l.update(), this.region = a, this.regionObb = l;
   }
 }
-const Fc = /* @__PURE__ */ new _r();
-function Uc(c, e, t, i) {
-  const s = Fc.set(
+const jc = /* @__PURE__ */ new Fr();
+function Wc(c, e, t, i) {
+  const s = jc.set(
     c.normal.x,
     c.normal.y,
     c.normal.z,
@@ -6251,9 +6251,9 @@ function Uc(c, e, t, i) {
   );
   return i.set(-c.constant, -e.constant, -t.constant), i.applyMatrix3(s.invert()), i;
 }
-class Vc extends ua {
+class Yc extends wa {
   constructor() {
-    super(), this.points = Array(8).fill().map(() => new _());
+    super(), this.points = Array(8).fill().map(() => new R());
   }
   setFromProjectionMatrix(...e) {
     return super.setFromProjectionMatrix(...e), this.calculateFrustumPoints(), this;
@@ -6278,17 +6278,17 @@ class Vc extends ua {
       [e[1], e[2], e[5]]
       // Far bottom right
     ].forEach((i, s) => {
-      Uc(i[0], i[1], i[2], t[s]);
+      Wc(i[0], i[1], i[2], t[s]);
     });
   }
 }
-const fo = Symbol("INITIAL_FRUSTUM_CULLED"), Kt = /* @__PURE__ */ new O(), mt = /* @__PURE__ */ new _(), $i = /* @__PURE__ */ new V(), Nc = /* @__PURE__ */ new _(1, 0, 0), Oc = /* @__PURE__ */ new _(0, 1, 0);
-function Ln(c, e) {
+const vo = Symbol("INITIAL_FRUSTUM_CULLED"), ti = /* @__PURE__ */ new z(), wt = /* @__PURE__ */ new R(), ss = /* @__PURE__ */ new O(), Kc = /* @__PURE__ */ new R(1, 0, 0), Xc = /* @__PURE__ */ new R(0, 1, 0);
+function On(c, e) {
   c.traverse((t) => {
-    t.frustumCulled = t[fo] && e;
+    t.frustumCulled = t[vo] && e;
   });
 }
-class Gc extends pc {
+class Jc extends Ec {
   /**
    * If `true`, all tile meshes automatically have `frustumCulled` set to `false` since the
    * tiles renderer performs its own frustum culling. If `displayActiveTiles` is `true` or
@@ -6301,23 +6301,23 @@ class Gc extends pc {
   }
   set autoDisableRendererCulling(e) {
     this._autoDisableRendererCulling !== e && (super._autoDisableRendererCulling = e, this.forEachLoadedModel((t) => {
-      Ln(t, !e);
+      On(t, !e);
     }));
   }
   constructor(...e) {
-    super(...e), this.accelerateRaycast = !0, this.group = new Qc(this), this.ellipsoid = xi.clone(), this.cameras = [], this.cameraMap = /* @__PURE__ */ new Map(), this.cameraInfo = [], this._upRotationMatrix = new O(), this._bytesUsed = /* @__PURE__ */ new WeakMap(), this._autoDisableRendererCulling = !0, this.manager = new da(), this._listeners = {};
+    super(...e), this.accelerateRaycast = !0, this.group = new Oc(this), this.ellipsoid = Di.clone(), this.cameras = [], this.cameraMap = /* @__PURE__ */ new Map(), this.cameraInfo = [], this._upRotationMatrix = new z(), this._bytesUsed = /* @__PURE__ */ new WeakMap(), this._autoDisableRendererCulling = !0, this.manager = new Ca(), this._listeners = {};
   }
   addEventListener(e, t) {
-    kt.prototype.addEventListener.call(this, e, t);
+    Gt.prototype.addEventListener.call(this, e, t);
   }
   hasEventListener(e, t) {
-    return kt.prototype.hasEventListener.call(this, e, t);
+    return Gt.prototype.hasEventListener.call(this, e, t);
   }
   removeEventListener(e, t) {
-    kt.prototype.removeEventListener.call(this, e, t);
+    Gt.prototype.removeEventListener.call(this, e, t);
   }
   dispatchEvent(e) {
-    kt.prototype.dispatchEvent.call(this, e);
+    Gt.prototype.dispatchEvent.call(this, e);
   }
   /* Public API */
   /**
@@ -6373,7 +6373,7 @@ class Gc extends pc {
   raycast(e, t) {
     if (this.root)
       if (this.accelerateRaycast)
-        po(this, this.root, e, t);
+        wo(this, this.root, e, t);
       else {
         const i = e.firstHitOnly ? [] : t;
         for (const s of this.activeTiles) {
@@ -6399,7 +6399,7 @@ class Gc extends pc {
    */
   setCamera(e) {
     const t = this.cameras, i = this.cameraMap;
-    return i.has(e) ? !1 : (i.set(e, new V()), t.push(e), this.dispatchEvent({ type: "add-camera", camera: e }), !0);
+    return i.has(e) ? !1 : (i.set(e, new O()), t.push(e), this.dispatchEvent({ type: "add-camera", camera: e }), !0);
   }
   /**
    * Sets the render resolution for a registered camera, used for screen-space error calculation.
@@ -6432,7 +6432,7 @@ class Gc extends pc {
    * @returns {boolean} Whether the camera is registered and the resolution was updated.
    */
   setResolutionFromRenderer(e, t) {
-    return t.getSize($i), this.setResolution(e, $i.x, $i.y);
+    return t.getSize(ss), this.setResolution(e, ss.x, ss.y);
   }
   /**
    * Unregisters a camera from the renderer.
@@ -6453,10 +6453,10 @@ class Gc extends pc {
       const { asset: i, extensions: s = {} } = t;
       switch ((i && i.gltfUpAxis || "y").toLowerCase()) {
         case "x":
-          this._upRotationMatrix.makeRotationAxis(Oc, -Math.PI / 2);
+          this._upRotationMatrix.makeRotationAxis(Xc, -Math.PI / 2);
           break;
         case "y":
-          this._upRotationMatrix.makeRotationAxis(Nc, Math.PI / 2);
+          this._upRotationMatrix.makeRotationAxis(Kc, Math.PI / 2);
           break;
       }
       if ("3DTILES_ellipsoid" in s) {
@@ -6472,26 +6472,26 @@ class Gc extends pc {
       s.pop();
     for (; s.length < t.length; )
       s.push({
-        frustum: new Vc(),
+        frustum: new Yc(),
         isOrthographic: !1,
         sseDenominator: -1,
         // used if isOrthographic:false
-        position: new _(),
+        position: new R(),
         invScale: -1,
         pixelSize: 0
         // used if isOrthographic:true
       });
-    mt.setFromMatrixScale(e.matrixWorldInverse), Math.abs(Math.max(mt.x - mt.y, mt.x - mt.z)) > 1e-6 && console.warn("ThreeTilesRenderer : Non uniform scale used for tile which may cause issues when calculating screen space error.");
+    wt.setFromMatrixScale(e.matrixWorldInverse), Math.abs(Math.max(wt.x - wt.y, wt.x - wt.z)) > 1e-6 && console.warn("ThreeTilesRenderer : Non uniform scale used for tile which may cause issues when calculating screen space error.");
     for (let n = 0, r = s.length; n < r; n++) {
       const o = t[n], a = s[n], l = a.frustum, h = a.position, d = i.get(o);
       (d.width === 0 || d.height === 0) && console.warn("TilesRenderer: resolution for camera error calculation is not set.");
-      const A = o.projectionMatrix.elements;
-      if (a.isOrthographic = A[15] === 1, a.isOrthographic) {
-        const u = 2 / A[0], p = 2 / A[5];
-        a.pixelSize = Math.max(p / d.height, u / d.width);
+      const u = o.projectionMatrix.elements;
+      if (a.isOrthographic = u[15] === 1, a.isOrthographic) {
+        const A = 2 / u[0], p = 2 / u[5];
+        a.pixelSize = Math.max(p / d.height, A / d.width);
       } else
-        a.sseDenominator = 2 / A[5] / d.height;
-      Kt.copy(e.matrixWorld), Kt.premultiply(o.matrixWorldInverse), Kt.premultiply(o.projectionMatrix), l.setFromProjectionMatrix(Kt, o.coordinateSystem, o.reversedDepth), h.set(0, 0, 0), h.applyMatrix4(o.matrixWorld), h.applyMatrix4(e.matrixWorldInverse);
+        a.sseDenominator = 2 / u[5] / d.height;
+      ti.copy(e.matrixWorld), ti.premultiply(o.matrixWorldInverse), ti.premultiply(o.projectionMatrix), l.setFromProjectionMatrix(ti, o.coordinateSystem, o.reversedDepth), h.set(0, 0, 0), h.applyMatrix4(o.matrixWorld), h.applyMatrix4(e.matrixWorldInverse);
     }
   }
   update() {
@@ -6502,51 +6502,51 @@ class Gc extends pc {
   }
   preprocessNode(e, t, i = null) {
     super.preprocessNode(e, t, i);
-    const s = new O();
+    const s = new z();
     if (e.transform) {
       const o = e.transform;
       for (let a = 0; a < 16; a++)
         s.elements[a] = o[a];
     }
     i && s.premultiply(i.engineData.transform);
-    const n = new O().copy(s).invert(), r = new kc();
+    const n = new z().copy(s).invert(), r = new qc();
     "sphere" in e.boundingVolume && r.setSphereData(...e.boundingVolume.sphere, s), "box" in e.boundingVolume && r.setObbData(e.boundingVolume.box, s), "region" in e.boundingVolume && r.setRegionData(this.ellipsoid, ...e.boundingVolume.region), e.engineData.transform = s, e.engineData.transformInverse = n, e.engineData.boundingVolume = r, e.engineData.geometry = null, e.engineData.materials = null, e.engineData.textures = null;
   }
   async parseTile(e, t, i, s, n) {
-    const r = t.engineData, o = ks(s), a = this.fetchOptions, l = this.manager;
+    const r = t.engineData, o = Hs(s), a = this.fetchOptions, l = this.manager;
     let h = null;
-    const d = r.transform, A = this._upRotationMatrix, u = (Ge(e) || i).toLowerCase();
-    switch (u) {
+    const d = r.transform, u = this._upRotationMatrix, A = (qe(e) || i).toLowerCase();
+    switch (A) {
       case "b3dm": {
-        const C = new ho(l);
-        C.workingPath = o, C.fetchOptions = a, C.adjustmentTransform.copy(A), h = C.parse(e);
+        const C = new bo(l);
+        C.workingPath = o, C.fetchOptions = a, C.adjustmentTransform.copy(u), h = C.parse(e);
         break;
       }
       case "pnts": {
-        const C = new uo(l);
+        const C = new yo(l);
         C.workingPath = o, C.fetchOptions = a, h = C.parse(e);
         break;
       }
       case "i3dm": {
-        const C = new Ao(l);
-        C.workingPath = o, C.fetchOptions = a, C.adjustmentTransform.copy(A), C.ellipsoid.copy(this.ellipsoid), h = C.parse(e);
+        const C = new Co(l);
+        C.workingPath = o, C.fetchOptions = a, C.adjustmentTransform.copy(u), C.ellipsoid.copy(this.ellipsoid), h = C.parse(e);
         break;
       }
       case "cmpt": {
-        const C = new Rc(l);
-        C.workingPath = o, C.fetchOptions = a, C.adjustmentTransform.copy(A), C.ellipsoid.copy(this.ellipsoid), h = C.parse(e).then((E) => E.scene);
+        const C = new Nc(l);
+        C.workingPath = o, C.fetchOptions = a, C.adjustmentTransform.copy(u), C.ellipsoid.copy(this.ellipsoid), h = C.parse(e).then((v) => v.scene);
         break;
       }
       // 3DTILES_content_gltf
       case "gltf":
       case "glb": {
-        const C = l.getHandler("path.gltf") || l.getHandler("path.glb") || new qe(l);
+        const C = l.getHandler("path.gltf") || l.getHandler("path.glb") || new Ye(l);
         C.setWithCredentials(a.credentials === "include"), C.setRequestHeader(a.headers || {}), a.credentials === "include" && a.mode === "cors" && C.setCrossOrigin("use-credentials");
-        let E = C.resourcePath || C.path || o;
-        !/[\\/]$/.test(E) && E.length && (E += "/"), h = C.parseAsync(e, E).then((S) => {
-          S.scene = S.scene || new st();
-          const { scene: v } = S;
-          return v.updateMatrix(), v.matrix.multiply(A).decompose(v.position, v.quaternion, v.scale), S;
+        let v = C.resourcePath || C.path || o;
+        !/[\\/]$/.test(v) && v.length && (v += "/"), h = C.parseAsync(e, v).then((S) => {
+          S.scene = S.scene || new lt();
+          const { scene: E } = S;
+          return E.updateMatrix(), E.matrix.multiply(u).decompose(E.position, E.quaternion, E.scale), S;
         });
         break;
       }
@@ -6557,29 +6557,29 @@ class Gc extends pc {
     }
     const p = await h;
     if (p === null)
-      throw new Error(`TilesRenderer: Content type "${u}" not supported.`);
-    let f, g;
-    p.isObject3D ? (f = p, g = null) : (f = p.scene, g = p), f.updateMatrix(), f.matrix.premultiply(d), f.matrix.decompose(f.position, f.quaternion, f.scale), await this.invokeAllPlugins((C) => C.processTileModel && C.processTileModel(f, t)), f.traverse((C) => {
-      C[fo] = C.frustumCulled;
-    }), Ln(f, !this.autoDisableRendererCulling);
+      throw new Error(`TilesRenderer: Content type "${A}" not supported.`);
+    let m, g;
+    p.isObject3D ? (m = p, g = null) : (m = p.scene, g = p), m.updateMatrix(), m.matrix.premultiply(d), m.matrix.decompose(m.position, m.quaternion, m.scale), await this.invokeAllPlugins((C) => C.processTileModel && C.processTileModel(m, t)), m.traverse((C) => {
+      C[vo] = C.frustumCulled;
+    }), On(m, !this.autoDisableRendererCulling);
     const b = [], y = [], w = [];
-    if (f.traverse((C) => {
+    if (m.traverse((C) => {
       if (C.geometry && y.push(C.geometry), C.material) {
-        const E = C.material;
+        const v = C.material;
         b.push(C.material);
-        for (const S in E) {
-          const v = E[S];
-          v && v.isTexture && w.push(v);
+        for (const S in v) {
+          const E = v[S];
+          E && E.isTexture && w.push(E);
         }
       }
     }), n.aborted) {
-      for (let C = 0, E = w.length; C < E; C++) {
+      for (let C = 0, v = w.length; C < v; C++) {
         const S = w[C];
         S.image instanceof ImageBitmap && S.image.close(), S.dispose();
       }
       return;
     }
-    r.materials = b, r.geometry = y, r.textures = w, r.scene = f, r.metadata = g;
+    r.materials = b, r.geometry = y, r.textures = w, r.scene = m, r.metadata = g;
   }
   disposeTile(e) {
     super.disposeTile(e);
@@ -6612,23 +6612,23 @@ class Gc extends pc {
   }
   calculateBytesUsed(e, t) {
     const i = this._bytesUsed;
-    return !i.has(e) && t && i.set(e, xc(t)), i.get(e) ?? null;
+    return !i.has(e) && t && i.set(e, Fc(t)), i.get(e) ?? null;
   }
   calculateTileViewError(e, t) {
     const i = e.engineData, s = this.cameras, n = this.cameraInfo, r = i.boundingVolume;
     let o = !1, a = 0, l = 1 / 0, h = 0, d = 1 / 0;
-    for (let A = 0, u = s.length; A < u; A++) {
-      const p = n[A];
-      let f, g;
+    for (let u = 0, A = s.length; u < A; u++) {
+      const p = n[u];
+      let m, g;
       if (p.isOrthographic) {
         const y = p.pixelSize;
-        f = e.geometricError / y, g = 1 / 0;
+        m = e.geometricError / y, g = 1 / 0;
       } else {
         const y = p.sseDenominator;
-        g = r.distanceToPoint(p.position), f = g === 0 ? 1 / 0 : e.geometricError / (g * y);
+        g = r.distanceToPoint(p.position), m = g === 0 ? 1 / 0 : e.geometricError / (g * y);
       }
-      const b = n[A].frustum;
-      r.intersectsFrustum(b) && (o = !0, a = Math.max(a, f), l = Math.min(l, g)), h = Math.max(h, f), d = Math.min(d, g);
+      const b = n[u].frustum;
+      r.intersectsFrustum(b) && (o = !0, a = Math.max(a, m), l = Math.min(l, g)), h = Math.max(h, m), d = Math.min(d, g);
     }
     o ? (t.inView = !0, t.error = a, t.distanceFromCamera = l) : (t.inView = !1, t.error = h, t.distanceFromCamera = d);
   }
@@ -6636,22 +6636,22 @@ class Gc extends pc {
     super.dispose(), this.group.removeFromParent();
   }
 }
-function hi(c) {
+function fi(c) {
   return c.implicitTilingData.root.implicitTiling.subdivisionScheme === "OCTREE";
 }
-function Zi(c) {
-  return hi(c) ? 8 : 4;
+function ns(c) {
+  return fi(c) ? 8 : 4;
 }
-function Hc(c, e) {
+function $c(c, e) {
   if (!c)
     return [0, 0, 0];
-  const t = c.implicitTilingData.x, i = c.implicitTilingData.y, s = c.implicitTilingData.z, n = 2 * t + e % 2, r = 2 * i + Math.floor(e / 2) % 2, o = hi(c) ? 2 * s + Math.floor(e / 4) % 2 : 0;
+  const t = c.implicitTilingData.x, i = c.implicitTilingData.y, s = c.implicitTilingData.z, n = 2 * t + e % 2, r = 2 * i + Math.floor(e / 2) % 2, o = fi(c) ? 2 * s + Math.floor(e / 4) % 2 : 0;
   return [n, r, o];
 }
-class kn {
+class Gn {
   constructor(e, t) {
     this.parent = e, this.children = [], this.geometricError = 0, this.boundingVolume = null;
-    const [i, s, n] = Hc(e, t);
+    const [i, s, n] = $c(e, t);
     this.implicitTilingData = {
       level: e.implicitTilingData.level + 1,
       root: e.implicitTilingData.root,
@@ -6673,7 +6673,7 @@ class kn {
     };
   }
 }
-class zc extends Rt {
+class Zc extends kt {
   constructor(e) {
     super(), this.tile = e, this.rootTile = e.implicitTilingData.root, this.workingPath = null;
   }
@@ -6694,7 +6694,7 @@ class zc extends Rt {
   parseBuffer(e) {
     const t = new DataView(e);
     let i = 0;
-    const s = Ge(t);
+    const s = qe(t);
     console.assert(s === "subt", 'SUBTREELoader: The magic bytes equal "subt".'), i += 4;
     const n = t.getUint32(i, !0);
     console.assert(n === 1, 'SUBTREELoader: The version listed in the header is "1".'), i += 4;
@@ -6702,7 +6702,7 @@ class zc extends Rt {
     i += 8;
     const o = t.getUint32(i, !0);
     i += 8;
-    const a = JSON.parse(Ls(new Uint8Array(e, i, r)));
+    const a = JSON.parse(Gs(new Uint8Array(e, i, r)));
     i += r;
     const l = e.slice(i, i + o);
     return {
@@ -6881,7 +6881,7 @@ class zc extends Rt {
    * @private
    */
   parseAvailability(e, t, i) {
-    const s = Zi(this.rootTile), n = this.rootTile.implicitTiling.subtreeLevels, r = (Math.pow(s, n) - 1) / (s - 1), o = Math.pow(s, n);
+    const s = ns(this.rootTile), n = this.rootTile.implicitTiling.subtreeLevels, r = (Math.pow(s, n) - 1) / (s - 1), o = Math.pow(s, n);
     e._tileAvailability = this.parseAvailabilityBitstream(
       t.tileAvailability,
       i,
@@ -6935,7 +6935,7 @@ class zc extends Rt {
    * @private
    */
   expandSubtree(e, t) {
-    const i = kn.clone(e);
+    const i = Gn.clone(e);
     for (let r = 0; t && r < t._contentAvailabilityBitstreams.length; r++)
       if (t && this.getBit(t._contentAvailabilityBitstreams[r], 0)) {
         i.content = { uri: this.parseImplicitURI(e, this.rootTile.content.uri) };
@@ -6969,20 +6969,20 @@ class zc extends Rt {
   transcodeSubtreeTiles(e, t) {
     let i = [e], s = [];
     for (let n = 1; n < this.rootTile.implicitTiling.subtreeLevels; n++) {
-      const r = Zi(this.rootTile), o = (Math.pow(r, n) - 1) / (r - 1), a = r * i.length;
+      const r = ns(this.rootTile), o = (Math.pow(r, n) - 1) / (r - 1), a = r * i.length;
       for (let l = 0; l < a; l++) {
-        const h = o + l, d = l >> Math.log2(r), A = i[d];
+        const h = o + l, d = l >> Math.log2(r), u = i[d];
         if (!this.getBit(t._tileAvailability, h)) {
           s.push(void 0);
           continue;
         }
-        const u = this.deriveChildTile(
+        const A = this.deriveChildTile(
           t,
-          A,
+          u,
           h,
           l
         );
-        A.children.push(u), s.push(u);
+        u.children.push(A), s.push(A);
       }
       i = s, s = [];
     }
@@ -7003,7 +7003,7 @@ class zc extends Rt {
    * @private
    */
   deriveChildTile(e, t, i, s) {
-    const n = new kn(t, s);
+    const n = new Gn(t, s);
     n.boundingVolume = this.getTileBoundingVolume(n), n.geometricError = this.getGeometricError(n);
     for (let r = 0; e && r < e._contentAvailabilityBitstreams.length; r++)
       if (e && this.getBit(e._contentAvailabilityBitstreams[r], i)) {
@@ -7046,14 +7046,14 @@ class zc extends Rt {
         const d = i[h];
         d < -Math.PI ? i[h] += 2 * Math.PI : d > Math.PI && (i[h] -= 2 * Math.PI);
       }
-      if (hi(e)) {
+      if (fi(e)) {
         const h = i[4], d = (i[5] - h) / Math.pow(2, e.implicitTilingData.level);
         i[4] = h + d * e.implicitTilingData.z, i[5] = h + d * (e.implicitTilingData.z + 1);
       }
       t.region = i;
     }
     if (this.rootTile.boundingVolume.box) {
-      const i = [...this.rootTile.boundingVolume.box], s = 2 ** e.implicitTilingData.level - 1, n = Math.pow(2, -e.implicitTilingData.level), r = hi(e) ? 3 : 2;
+      const i = [...this.rootTile.boundingVolume.box], s = 2 ** e.implicitTilingData.level - 1, n = Math.pow(2, -e.implicitTilingData.level), r = fi(e) ? 3 : 2;
       for (let o = 0; o < r; o++) {
         i[3 + o * 3 + 0] *= n, i[3 + o * 3 + 1] *= n, i[3 + o * 3 + 2] *= n;
         const a = i[3 + o * 3 + 0], l = i[3 + o * 3 + 1], h = i[3 + o * 3 + 2], d = o === 0 ? e.implicitTilingData.x : o === 1 ? e.implicitTilingData.y : e.implicitTilingData.z;
@@ -7080,7 +7080,7 @@ class zc extends Rt {
    * @private
    */
   listChildSubtrees(e, t) {
-    const i = [], s = Zi(this.rootTile);
+    const i = [], s = ns(this.rootTile);
     for (let n = 0; n < t.length; n++) {
       const r = t[n];
       if (r !== void 0)
@@ -7128,7 +7128,7 @@ class zc extends Rt {
     return n.pathname = n.pathname.substring(0, n.pathname.lastIndexOf("/")), new URL(n.pathname + "/" + i, this.workingPath + "/").toString();
   }
 }
-class qc {
+class eh {
   constructor() {
     this.name = "IMPLICIT_TILING_PLUGIN";
   }
@@ -7151,7 +7151,7 @@ class qc {
   }
   parseTile(e, t, i) {
     if (/^subtree$/i.test(i)) {
-      const s = new zc(t);
+      const s = new Zc(t);
       return s.workingPath = t.internal.basePath, s.fetchOptions = this.tiles.fetchOptions, s.parse(e);
     }
   }
@@ -7169,21 +7169,21 @@ class qc {
     }), e.children.length = 0);
   }
 }
-const jc = new Sr(-1, 1, 1, -1, 0, 1);
-class Wc extends bi {
+const th = new Rr(-1, 1, 1, -1, 0, 1);
+class ih extends Ei {
   constructor() {
-    super(), this.setAttribute("position", new li([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3)), this.setAttribute("uv", new li([0, 2, 0, 0, 2, 0], 2));
+    super(), this.setAttribute("position", new Ai([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3)), this.setAttribute("uv", new Ai([0, 2, 0, 0, 2, 0], 2));
   }
 }
-const Yc = new Wc();
-class mo {
+const sh = new ih();
+class Eo {
   /**
    * Constructs a new full screen quad.
    *
    * @param {?Material} material - The material to render te full screen quad with.
    */
   constructor(e) {
-    this._mesh = new yi(Yc, e);
+    this._mesh = new Si(sh, e);
   }
   /**
    * Frees the GPU-related resources allocated by this instance. Call this
@@ -7198,7 +7198,7 @@ class mo {
    * @param {WebGLRenderer} renderer - The renderer.
    */
   render(e) {
-    e.render(this._mesh, jc);
+    e.render(this._mesh, th);
   }
   /**
    * The quad's material.
@@ -7212,47 +7212,47 @@ class mo {
     this._mesh.material = e;
   }
 }
-const go = /* @__PURE__ */ new vi();
-go.maxJobs = 10;
-go.priorityCallback = (c, e) => {
+const So = /* @__PURE__ */ new xi();
+So.maxJobs = 10;
+So.priorityCallback = (c, e) => {
   const t = c.tile, i = e.tile, s = t.internal.renderer, n = i.internal.renderer, r = s.visibleTiles.has(t), o = n.visibleTiles.has(i);
-  return r !== o ? r ? 1 : -1 : Ii(t, i);
+  return r !== o ? r ? 1 : -1 : Ri(t, i);
 };
-function Y(c, e, t) {
+function K(c, e, t) {
   return c && e in c ? c[e] : t;
 }
-function bo(c) {
+function Mo(c) {
   return c !== "BOOLEAN" && c !== "STRING" && c !== "ENUM";
 }
-function Kc(c) {
+function nh(c) {
   return /^FLOAT/.test(c);
 }
-function Dt(c) {
+function Vt(c) {
   return /^VEC/.test(c);
 }
-function Pt(c) {
+function Ut(c) {
   return /^MAT/.test(c);
 }
-function yo(c, e, t, i = null) {
-  return Pt(t) || Dt(t) ? i.fromArray(c, e) : c[e];
+function Io(c, e, t, i = null) {
+  return Ut(t) || Vt(t) ? i.fromArray(c, e) : c[e];
 }
-function Ss(c) {
+function Ps(c) {
   const { type: e, componentType: t } = c;
   switch (e) {
     case "SCALAR":
       return t === "INT64" ? 0n : 0;
     case "VEC2":
-      return new V();
-    case "VEC3":
-      return new _();
-    case "VEC4":
-      return new ct();
-    case "MAT2":
-      return new ba();
-    case "MAT3":
-      return new _r();
-    case "MAT4":
       return new O();
+    case "VEC3":
+      return new R();
+    case "VEC4":
+      return new pt();
+    case "MAT2":
+      return new Ba();
+    case "MAT3":
+      return new Fr();
+    case "MAT4":
+      return new z();
     case "BOOLEAN":
       return !1;
     case "STRING":
@@ -7263,7 +7263,7 @@ function Ss(c) {
       return 0;
   }
 }
-function Fn(c, e) {
+function Hn(c, e) {
   if (e == null)
     return !1;
   switch (c) {
@@ -7290,7 +7290,7 @@ function Fn(c, e) {
   }
   throw new Error("ClassProperty: invalid type.");
 }
-function xt(c, e = null) {
+function Dt(c, e = null) {
   switch (c) {
     case "INT8":
       return Int8Array;
@@ -7321,18 +7321,18 @@ function xt(c, e = null) {
   }
   throw new Error("ClassProperty: invalid type.");
 }
-function Jc(c, e = null) {
+function rh(c, e = null) {
   if (c.array) {
     e = e && Array.isArray(e) ? e : [], e.length = c.count;
     for (let t = 0, i = e.length; t < i; t++)
-      e[t] = di(c, e[t]);
+      e[t] = mi(c, e[t]);
   } else
-    e = di(c, e);
+    e = mi(c, e);
   return e;
 }
-function di(c, e = null) {
+function mi(c, e = null) {
   const t = c.default, i = c.type;
-  if (e = e || Ss(c), t === null) {
+  if (e = e || Ps(c), t === null) {
     switch (i) {
       case "SCALAR":
         return 0;
@@ -7356,14 +7356,14 @@ function di(c, e = null) {
         return "";
     }
     throw new Error("ClassProperty: invalid type.");
-  } else if (Pt(i))
+  } else if (Ut(i))
     e.fromArray(t);
-  else if (Dt(i))
+  else if (Vt(i))
     e.fromArray(t);
   else
     return t;
 }
-function Xc(c, e) {
+function oh(c, e) {
   if (c.noData === null)
     return e;
   const t = c.noData, i = c.type;
@@ -7374,16 +7374,16 @@ function Xc(c, e) {
     e = s(e);
   return e;
   function s(r) {
-    return n(r) && (r = di(c, r)), r;
+    return n(r) && (r = mi(c, r)), r;
   }
   function n(r) {
-    if (Pt(i)) {
+    if (Ut(i)) {
       const o = r.elements;
       for (let a = 0, l = t.length; a < l; a++)
         if (t[a] !== o[a])
           return !1;
       return !0;
-    } else if (Dt(i)) {
+    } else if (Vt(i)) {
       for (let o = 0, a = t.length; o < a; o++)
         if (t[o] !== r.getComponent(o))
           return !1;
@@ -7392,7 +7392,7 @@ function Xc(c, e) {
       return t === r;
   }
 }
-function $c(c, e) {
+function ah(c, e) {
   switch (c) {
     case "INT8":
       return Math.max(e / 127, -1);
@@ -7413,7 +7413,7 @@ function $c(c, e) {
       return Number(e) / 18446744073709552e3;
   }
 }
-function Zc(c, e) {
+function lh(c, e) {
   const {
     type: t,
     componentType: i,
@@ -7422,45 +7422,45 @@ function Zc(c, e) {
     normalized: r
   } = c;
   if (Array.isArray(e))
-    for (let d = 0, A = e.length; d < A; d++)
+    for (let d = 0, u = e.length; d < u; d++)
       e[d] = o(e[d]);
   else
     e = o(e);
   return e;
   function o(d) {
-    return Pt(t) ? d = l(d) : Dt(t) ? d = a(d) : d = h(d), d;
+    return Ut(t) ? d = l(d) : Vt(t) ? d = a(d) : d = h(d), d;
   }
   function a(d) {
     return d.x = h(d.x), d.y = h(d.y), "z" in d && (d.z = h(d.z)), "w" in d && (d.w = h(d.w)), d;
   }
   function l(d) {
-    const A = d.elements;
-    for (let u = 0, p = A.length; u < p; u++)
-      A[u] = h(A[u]);
+    const u = d.elements;
+    for (let A = 0, p = u.length; A < p; A++)
+      u[A] = h(u[A]);
     return d;
   }
   function h(d) {
-    return r && (d = $c(i, d)), (r || Kc(i)) && (d = d * s + n), d;
+    return r && (d = ah(i, d)), (r || nh(i)) && (d = d * s + n), d;
   }
 }
-function Os(c, e, t = null) {
+function Ys(c, e, t = null) {
   if (c.array) {
     Array.isArray(e) || (e = new Array(c.count || 0)), e.length = t !== null ? t : c.count;
     for (let i = 0, s = e.length; i < s; i++)
-      Fn(c.type, e[i]) || (e[i] = Ss(c));
+      Hn(c.type, e[i]) || (e[i] = Ps(c));
   } else
-    Fn(c.type, e) || (e = Ss(c));
+    Hn(c.type, e) || (e = Ps(c));
   return e;
 }
-function ui(c, e) {
+function gi(c, e) {
   for (const t in e)
     t in c || delete e[t];
   for (const t in c) {
     const i = c[t];
-    e[t] = Os(i, e[t]);
+    e[t] = Ys(i, e[t]);
   }
 }
-function eh(c) {
+function ch(c) {
   switch (c) {
     case "ENUM":
       return 1;
@@ -7487,28 +7487,28 @@ function eh(c) {
       return -1;
   }
 }
-class Ti {
+class Qi {
   constructor(e, t, i = null) {
-    this.name = t.name || null, this.description = t.description || null, this.type = t.type, this.componentType = t.componentType || null, this.enumType = t.enumType || null, this.array = t.array || !1, this.count = t.count || 0, this.normalized = t.normalized || !1, this.offset = t.offset || 0, this.scale = Y(t, "scale", 1), this.max = Y(t, "max", 1 / 0), this.min = Y(t, "min", -1 / 0), this.required = t.required || !1, this.noData = Y(t, "noData", null), this.default = Y(t, "default", null), this.semantic = Y(t, "semantic", null), this.enumSet = null, this.accessorProperty = i, i && (this.offset = Y(i, "offset", this.offset), this.scale = Y(i, "scale", this.scale), this.max = Y(i, "max", this.max), this.min = Y(i, "min", this.min)), t.type === "ENUM" && (this.enumSet = e[this.enumType], this.componentType === null && (this.componentType = Y(this.enumSet, "valueType", "UINT16")));
+    this.name = t.name || null, this.description = t.description || null, this.type = t.type, this.componentType = t.componentType || null, this.enumType = t.enumType || null, this.array = t.array || !1, this.count = t.count || 0, this.normalized = t.normalized || !1, this.offset = t.offset || 0, this.scale = K(t, "scale", 1), this.max = K(t, "max", 1 / 0), this.min = K(t, "min", -1 / 0), this.required = t.required || !1, this.noData = K(t, "noData", null), this.default = K(t, "default", null), this.semantic = K(t, "semantic", null), this.enumSet = null, this.accessorProperty = i, i && (this.offset = K(i, "offset", this.offset), this.scale = K(i, "scale", this.scale), this.max = K(i, "max", this.max), this.min = K(i, "min", this.min)), t.type === "ENUM" && (this.enumSet = e[this.enumType], this.componentType === null && (this.componentType = K(this.enumSet, "valueType", "UINT16")));
   }
   // shape the given target to match the data type of the property
   // enums are set to their integer value
   shapeToProperty(e, t = null) {
-    return Os(this, e, t);
+    return Ys(this, e, t);
   }
   // resolve the given object to the default value for the property for a single element
   // enums are set to a default string
   resolveDefaultElement(e) {
-    return di(this, e);
+    return mi(this, e);
   }
   // resolve the target to the default value for the property for every element if it's an array
   // enums are set to a default string
   resolveDefault(e) {
-    return Jc(this, e);
+    return rh(this, e);
   }
   // converts any instances of no data to the default value
   resolveNoData(e) {
-    return Xc(this, e);
+    return oh(this, e);
   }
   // converts enums integers in the given target to strings
   resolveEnumsToStrings(e) {
@@ -7527,10 +7527,10 @@ class Ti {
   }
   // apply scales
   adjustValueScaleOffset(e) {
-    return bo(this.type) ? Zc(this, e) : e;
+    return Mo(this.type) ? lh(this, e) : e;
   }
 }
-class Gs {
+class Ks {
   constructor(e, t = {}, i = {}, s = null) {
     this.definition = e, this.class = t[e.class], this.className = e.class, this.enums = i, this.data = s, this.name = "name" in e ? e.name : null, this.properties = null;
   }
@@ -7542,25 +7542,25 @@ class Gs {
   }
   dispose() {
   }
-  _initProperties(e = Ti) {
+  _initProperties(e = Qi) {
     const t = {};
     for (const i in this.class.properties)
       t[i] = new e(this.enums, this.class.properties[i], this.definition.properties[i]);
     this.properties = t;
   }
 }
-class th extends Ti {
+class hh extends Qi {
   constructor(e, t, i = null) {
     super(e, t, i), this.attribute = i?.attribute ?? null;
   }
 }
-class ih extends Gs {
+class dh extends Ks {
   constructor(...e) {
-    super(...e), this.isPropertyAttributeAccessor = !0, this._initProperties(th);
+    super(...e), this.isPropertyAttributeAccessor = !0, this._initProperties(hh);
   }
   getData(e, t, i = {}) {
     const s = this.properties;
-    ui(s, i);
+    gi(s, i);
     for (const n in s)
       i[n] = this.getPropertyValue(n, e, t, i[n]);
     return i;
@@ -7575,11 +7575,11 @@ class ih extends Gs {
     } else throw new Error("PropertyAttributeAccessor: Requested class property does not exist.");
     s = n.shapeToProperty(s);
     const o = i.getAttribute(n.attribute.toLowerCase());
-    if (Pt(r)) {
+    if (Ut(r)) {
       const a = s.elements;
       for (let l = 0, h = a.length; l < h; l < h)
         a[l] = o.getComponent(t, l);
-    } else if (Dt(r))
+    } else if (Vt(r))
       s.fromBufferAttribute(o, t);
     else if (r === "SCALAR" || r === "ENUM")
       s = o.getX(t);
@@ -7588,15 +7588,15 @@ class ih extends Gs {
     return s = n.adjustValueScaleOffset(s), s = n.resolveEnumsToStrings(s), s = n.resolveNoData(s), s;
   }
 }
-class sh extends Ti {
+class uh extends Qi {
   constructor(e, t, i = null) {
-    super(e, t, i), this.values = i?.values ?? null, this.valueLength = eh(this.type), this.arrayOffsets = Y(i, "arrayOffsets", null), this.stringOffsets = Y(i, "stringOffsets", null), this.arrayOffsetType = Y(i, "arrayOffsetType", "UINT32"), this.stringOffsetType = Y(i, "stringOffsetType", "UINT32");
+    super(e, t, i), this.values = i?.values ?? null, this.valueLength = ch(this.type), this.arrayOffsets = K(i, "arrayOffsets", null), this.stringOffsets = K(i, "stringOffsets", null), this.arrayOffsetType = K(i, "arrayOffsetType", "UINT32"), this.stringOffsetType = K(i, "stringOffsetType", "UINT32");
   }
   // returns the necessary array length based on the array offsets if present
   getArrayLengthFromId(e, t) {
     let i = this.count;
     if (this.arrayOffsets !== null) {
-      const { arrayOffsets: s, arrayOffsetType: n } = this, r = xt(n), o = new r(e[s]);
+      const { arrayOffsets: s, arrayOffsetType: n } = this, r = Dt(n), o = new r(e[s]);
       i = o[t + 1] - o[t];
     }
     return i;
@@ -7606,39 +7606,39 @@ class sh extends Ti {
   getIndexOffsetFromId(e, t) {
     let i = t;
     if (this.arrayOffsets) {
-      const { arrayOffsets: s, arrayOffsetType: n } = this, r = xt(n);
+      const { arrayOffsets: s, arrayOffsetType: n } = this, r = Dt(n);
       i = new r(e[s])[i];
     } else this.array && (i *= this.count);
     return i;
   }
 }
-class nh extends Gs {
+class Ah extends Ks {
   constructor(...e) {
-    super(...e), this.isPropertyTableAccessor = !0, this.count = this.definition.count, this._initProperties(sh);
+    super(...e), this.isPropertyTableAccessor = !0, this.count = this.definition.count, this._initProperties(uh);
   }
   getData(e, t = {}) {
     const i = this.properties;
-    ui(i, t);
+    gi(i, t);
     for (const s in i)
       t[s] = this.getPropertyValue(s, e, t[s]);
     return t;
   }
   // reads an individual element
   _readValueAtIndex(e, t, i, s = null) {
-    const n = this.properties[e], { componentType: r, type: o } = n, a = this.data, l = a[n.values], h = xt(r, o), d = new h(l), A = n.getIndexOffsetFromId(a, t);
-    if (bo(o) || o === "ENUM")
-      return yo(d, (A + i) * n.valueLength, o, s);
+    const n = this.properties[e], { componentType: r, type: o } = n, a = this.data, l = a[n.values], h = Dt(r, o), d = new h(l), u = n.getIndexOffsetFromId(a, t);
+    if (Mo(o) || o === "ENUM")
+      return Io(d, (u + i) * n.valueLength, o, s);
     if (o === "STRING") {
-      let u = A + i, p = 0;
+      let A = u + i, p = 0;
       if (n.stringOffsets !== null) {
-        const { stringOffsets: g, stringOffsetType: b } = n, y = xt(b), w = new y(a[g]);
-        p = w[u + 1] - w[u], u = w[u];
+        const { stringOffsets: g, stringOffsetType: b } = n, y = Dt(b), w = new y(a[g]);
+        p = w[A + 1] - w[A], A = w[A];
       }
-      const f = new Uint8Array(d.buffer, u, p);
-      s = new TextDecoder().decode(f);
+      const m = new Uint8Array(d.buffer, A, p);
+      s = new TextDecoder().decode(m);
     } else if (o === "BOOLEAN") {
-      const u = A + i, p = Math.floor(u / 8), f = u % 8;
-      s = (d[p] >> f & 1) === 1;
+      const A = u + i, p = Math.floor(A / 8), m = A % 8;
+      s = (d[p] >> m & 1) === 1;
     }
     return s;
   }
@@ -7660,16 +7660,16 @@ class nh extends Gs {
     return i = s.adjustValueScaleOffset(i), i = s.resolveEnumsToStrings(i), i = s.resolveNoData(i), i;
   }
 }
-const gt = /* @__PURE__ */ new ga();
-class Un {
+const vt = /* @__PURE__ */ new Ia();
+class zn {
   constructor() {
-    this._renderer = new Aa(), this._target = new en(1, 1), this._texTarget = new en(), this._quad = new mo(new Rr({
-      blending: ma,
-      blendDst: fa,
-      blendSrc: pa,
+    this._renderer = new va(), this._target = new an(1, 1), this._texTarget = new an(), this._quad = new Eo(new Vr({
+      blending: Ma,
+      blendDst: Sa,
+      blendSrc: Ea,
       uniforms: {
         map: { value: null },
-        pixel: { value: new V() }
+        pixel: { value: new O() }
       },
       vertexShader: (
         /* glsl */
@@ -7714,60 +7714,60 @@ class Un {
   // takes the texture, pixel to read from, and pixel to render in to
   renderPixelToTarget(e, t, i) {
     const { _renderer: s, _target: n } = this;
-    gt.min.copy(t), gt.max.copy(t), gt.max.x += 1, gt.max.y += 1, s.initRenderTarget(n), s.copyTextureToTexture(e, n.texture, gt, i, 0);
+    vt.min.copy(t), vt.max.copy(t), vt.max.x += 1, vt.max.y += 1, s.initRenderTarget(n), s.copyTextureToTexture(e, n.texture, vt, i, 0);
   }
 }
 const Qe = /* @__PURE__ */ new class {
   constructor() {
     let c = null;
-    Object.getOwnPropertyNames(Un.prototype).forEach((e) => {
-      e !== "constructor" && (this[e] = (...t) => (c = c || new Un(), c[e](...t)));
+    Object.getOwnPropertyNames(zn.prototype).forEach((e) => {
+      e !== "constructor" && (this[e] = (...t) => (c = c || new zn(), c[e](...t)));
     });
   }
-}(), Vn = /* @__PURE__ */ new V(), Nn = /* @__PURE__ */ new V(), On = /* @__PURE__ */ new V();
-function rh(c, e) {
+}(), qn = /* @__PURE__ */ new O(), jn = /* @__PURE__ */ new O(), Wn = /* @__PURE__ */ new O();
+function ph(c, e) {
   return e === 0 ? c.getAttribute("uv") : c.getAttribute(`uv${e}`);
 }
-function Co(c, e, t = new Array(3)) {
+function Bo(c, e, t = new Array(3)) {
   let i = 3 * e, s = 3 * e + 1, n = 3 * e + 2;
   return c.index && (i = c.index.getX(i), s = c.index.getX(s), n = c.index.getX(n)), t[0] = i, t[1] = s, t[2] = n, t;
 }
-function wo(c, e, t, i, s) {
-  const [n, r, o] = i, a = rh(c, e);
-  Vn.fromBufferAttribute(a, n), Nn.fromBufferAttribute(a, r), On.fromBufferAttribute(a, o), s.set(0, 0, 0).addScaledVector(Vn, t.x).addScaledVector(Nn, t.y).addScaledVector(On, t.z);
+function xo(c, e, t, i, s) {
+  const [n, r, o] = i, a = ph(c, e);
+  qn.fromBufferAttribute(a, n), jn.fromBufferAttribute(a, r), Wn.fromBufferAttribute(a, o), s.set(0, 0, 0).addScaledVector(qn, t.x).addScaledVector(jn, t.y).addScaledVector(Wn, t.z);
 }
-function Eo(c, e, t, i) {
+function To(c, e, t, i) {
   const s = c.x - Math.floor(c.x), n = c.y - Math.floor(c.y), r = Math.floor(s * e % e), o = Math.floor(n * t % t);
   return i.set(r, o), i;
 }
-const Gn = /* @__PURE__ */ new V(), Hn = /* @__PURE__ */ new V(), zn = /* @__PURE__ */ new V();
-class oh extends Ti {
+const Yn = /* @__PURE__ */ new O(), Kn = /* @__PURE__ */ new O(), Xn = /* @__PURE__ */ new O();
+class fh extends Qi {
   constructor(e, t, i = null) {
-    super(e, t, i), this.channels = Y(i, "channels", [0]), this.index = Y(i, "index", null), this.texCoord = Y(i, "texCoord", null), this.valueLength = parseInt(this.type.replace(/[^0-9]/g, "")) || 1;
+    super(e, t, i), this.channels = K(i, "channels", [0]), this.index = K(i, "index", null), this.texCoord = K(i, "texCoord", null), this.valueLength = parseInt(this.type.replace(/[^0-9]/g, "")) || 1;
   }
   // takes the buffer to read from and the value index to read
   readDataFromBuffer(e, t, i = null) {
     const s = this.type;
     if (s === "BOOLEAN" || s === "STRING")
       throw new Error("PropertyTextureAccessor: BOOLEAN and STRING types not supported.");
-    return yo(e, t * this.valueLength, s, i);
+    return Io(e, t * this.valueLength, s, i);
   }
 }
-class ah extends Gs {
+class mh extends Ks {
   constructor(...e) {
-    super(...e), this.isPropertyTextureAccessor = !0, this._asyncRead = !1, this._initProperties(oh);
+    super(...e), this.isPropertyTextureAccessor = !0, this._asyncRead = !1, this._initProperties(fh);
   }
   // Reads the full set of property data
   getData(e, t, i, s = {}) {
     const n = this.properties;
-    ui(n, s);
+    gi(n, s);
     const r = Object.keys(n), o = r.map((a) => s[a]);
     return this.getPropertyValuesAtTexel(r, e, t, i, o), r.forEach((a, l) => s[a] = o[l]), s;
   }
   // Reads the full set of property data asynchronously
   async getDataAsync(e, t, i, s = {}) {
     const n = this.properties;
-    ui(n, s);
+    gi(n, s);
     const r = Object.keys(n), o = r.map((a) => s[a]);
     return await this.getPropertyValuesAtTexelAsync(r, e, t, i, o), r.forEach((a, l) => s[a] = o[l]), s;
   }
@@ -7781,35 +7781,35 @@ class ah extends Gs {
   getPropertyValuesAtTexel(e, t, i, s, n = []) {
     for (; n.length < e.length; ) n.push(null);
     n.length = e.length, Qe.increaseSizeTo(n.length);
-    const r = this.data, o = this.definition.properties, a = this.properties, l = Co(s, t);
-    for (let A = 0, u = e.length; A < u; A++) {
-      const p = e[A];
+    const r = this.data, o = this.definition.properties, a = this.properties, l = Bo(s, t);
+    for (let u = 0, A = e.length; u < A; u++) {
+      const p = e[u];
       if (!o[p])
         continue;
-      const f = a[p], g = r[f.index];
-      wo(s, f.texCoord, i, l, Gn), Eo(Gn, g.image.width, g.image.height, Hn), zn.set(A, 0), Qe.renderPixelToTarget(g, Hn, zn);
+      const m = a[p], g = r[m.index];
+      xo(s, m.texCoord, i, l, Yn), To(Yn, g.image.width, g.image.height, Kn), Xn.set(u, 0), Qe.renderPixelToTarget(g, Kn, Xn);
     }
     const h = new Uint8Array(e.length * 4);
     if (this._asyncRead)
       return Qe.readDataAsync(h).then(() => (d.call(this), n));
     return Qe.readData(h), d.call(this), n;
     function d() {
-      for (let A = 0, u = e.length; A < u; A++) {
-        const p = e[A], f = a[p], g = f.type;
-        if (n[A] = Os(f, n[A]), f) {
+      for (let u = 0, A = e.length; u < A; u++) {
+        const p = e[u], m = a[p], g = m.type;
+        if (n[u] = Ys(m, n[u]), m) {
           if (!o[p]) {
-            n[A] = f.resolveDefault(n);
+            n[u] = m.resolveDefault(n);
             continue;
           }
         } else throw new Error("PropertyTextureAccessor: Requested property does not exist.");
-        const b = f.valueLength * (f.count || 1), y = f.channels.map((S) => h[4 * A + S]), w = f.componentType, C = xt(w, g), E = new C(b);
-        if (new Uint8Array(E.buffer).set(y), f.array) {
-          const S = n[A];
-          for (let v = 0, I = S.length; v < I; v++)
-            S[v] = f.readDataFromBuffer(E, v, S[v]);
+        const b = m.valueLength * (m.count || 1), y = m.channels.map((S) => h[4 * u + S]), w = m.componentType, C = Dt(w, g), v = new C(b);
+        if (new Uint8Array(v.buffer).set(y), m.array) {
+          const S = n[u];
+          for (let E = 0, M = S.length; E < M; E++)
+            S[E] = m.readDataFromBuffer(v, E, S[E]);
         } else
-          n[A] = f.readDataFromBuffer(E, 0, n[A]);
-        n[A] = f.adjustValueScaleOffset(n[A]), n[A] = f.resolveEnumsToStrings(n[A]), n[A] = f.resolveNoData(n[A]);
+          n[u] = m.readDataFromBuffer(v, 0, n[u]);
+        n[u] = m.adjustValueScaleOffset(n[u]), n[u] = m.resolveEnumsToStrings(n[u]), n[u] = m.resolveNoData(n[u]);
       }
     }
   }
@@ -7820,16 +7820,16 @@ class ah extends Gs {
     });
   }
 }
-class qn {
+class Jn {
   constructor(e, t, i, s = null, n = null) {
     const {
       schema: r,
       propertyTables: o = [],
       propertyTextures: a = [],
       propertyAttributes: l = []
-    } = e, { enums: h, classes: d } = r, A = o.map((f) => new nh(f, d, h, i));
-    let u = [], p = [];
-    s && (s.propertyTextures && (u = s.propertyTextures.map((f) => new ah(a[f], d, h, t))), s.propertyAttributes && (p = s.propertyAttributes.map((f) => new ih(l[f], d, h)))), this.schema = r, this.tableAccessors = A, this.textureAccessors = u, this.attributeAccessors = p, this.object = n, this.textures = t, this.nodeMetadata = s;
+    } = e, { enums: h, classes: d } = r, u = o.map((m) => new Ah(m, d, h, i));
+    let A = [], p = [];
+    s && (s.propertyTextures && (A = s.propertyTextures.map((m) => new mh(a[m], d, h, t))), s.propertyAttributes && (p = s.propertyAttributes.map((m) => new dh(l[m], d, h)))), this.schema = r, this.tableAccessors = u, this.textureAccessors = A, this.attributeAccessors = p, this.object = n, this.textures = t, this.nodeMetadata = s;
   }
   // Property Tables
   /**
@@ -7960,8 +7960,8 @@ class qn {
     this.textureAccessors.forEach((e) => e.dispose()), this.tableAccessors.forEach((e) => e.dispose()), this.attributeAccessors.forEach((e) => e.dispose());
   }
 }
-const bt = "EXT_structural_metadata";
-function lh(c, e = []) {
+const Et = "EXT_structural_metadata";
+function gh(c, e = []) {
   var t;
   const i = ((t = c.json.textures) == null ? void 0 : t.length) || 0, s = new Array(i).fill(null);
   return e.forEach(({ properties: n }) => {
@@ -7971,7 +7971,7 @@ function lh(c, e = []) {
     }
   }), Promise.all(s);
 }
-function ch(c, e = []) {
+function bh(c, e = []) {
   var t;
   const i = ((t = c.json.bufferViews) == null ? void 0 : t.length) || 0, s = new Array(i).fill(null);
   return e.forEach(({ properties: n }) => {
@@ -7981,44 +7981,44 @@ function ch(c, e = []) {
     }
   }), Promise.all(s);
 }
-class hh {
+class yh {
   constructor(e) {
-    this.parser = e, this.name = bt;
+    this.parser = e, this.name = Et;
   }
   async afterRoot({ scene: e, parser: t }) {
     const i = t.json.extensionsUsed;
-    if (!i || !i.includes(bt))
+    if (!i || !i.includes(Et))
       return;
-    let s = null, n = t.json.extensions[bt];
+    let s = null, n = t.json.extensions[Et];
     if (n.schemaUri) {
-      const { manager: l, path: h, requestHeader: d, crossOrigin: A } = t.options, u = new URL(n.schemaUri, h).toString(), p = new Pe(l);
-      p.setCrossOrigin(A), p.setResponseType("json"), p.setRequestHeader(d), s = p.loadAsync(u).then((f) => {
-        n = { ...n, schema: f };
+      const { manager: l, path: h, requestHeader: d, crossOrigin: u } = t.options, A = new URL(n.schemaUri, h).toString(), p = new Le(l);
+      p.setCrossOrigin(u), p.setResponseType("json"), p.setRequestHeader(d), s = p.loadAsync(A).then((m) => {
+        n = { ...n, schema: m };
       });
     }
     const [r, o] = await Promise.all([
-      lh(t, n.propertyTextures),
-      ch(t, n.propertyTables),
+      gh(t, n.propertyTextures),
+      bh(t, n.propertyTables),
       s
-    ]), a = new qn(n, r, o);
+    ]), a = new Jn(n, r, o);
     e.userData.structuralMetadata = a, e.traverse((l) => {
       var h;
       if (t.associations.has(l)) {
-        const { meshes: d, primitives: A } = t.associations.get(l), u = (h = t.json.meshes[d]) == null ? void 0 : h.primitives[A];
-        if (u && u.extensions && u.extensions[bt]) {
-          const p = u.extensions[bt];
-          l.userData.structuralMetadata = new qn(n, r, o, p, l);
+        const { meshes: d, primitives: u } = t.associations.get(l), A = (h = t.json.meshes[d]) == null ? void 0 : h.primitives[u];
+        if (A && A.extensions && A.extensions[Et]) {
+          const p = A.extensions[Et];
+          l.userData.structuralMetadata = new Jn(n, r, o, p, l);
         } else
           l.userData.structuralMetadata = a;
       }
     });
   }
 }
-const jn = /* @__PURE__ */ new V(), Wn = /* @__PURE__ */ new V(), Yn = /* @__PURE__ */ new V();
-function dh(c) {
+const $n = /* @__PURE__ */ new O(), Zn = /* @__PURE__ */ new O(), er = /* @__PURE__ */ new O();
+function Ch(c) {
   return c.x > c.y && c.x > c.z ? 0 : c.y > c.z ? 1 : 2;
 }
-class uh {
+class wh {
   constructor(e, t, i) {
     this.geometry = e, this.textures = t, this.data = i, this._asyncRead = !1, this.featureIds = i.featureIds.map((s) => {
       const { texture: n, ...r } = s, o = {
@@ -8070,18 +8070,18 @@ class uh {
   getFeatures(e, t) {
     const { geometry: i, textures: s, featureIds: n } = this, r = new Array(n.length).fill(null), o = n.length;
     Qe.increaseSizeTo(o);
-    const a = Co(i, e), l = a[dh(t)];
-    for (let A = 0, u = n.length; A < u; A++) {
-      const p = n[A], f = "nullFeatureId" in p ? p.nullFeatureId : null;
+    const a = Bo(i, e), l = a[Ch(t)];
+    for (let u = 0, A = n.length; u < A; u++) {
+      const p = n[u], m = "nullFeatureId" in p ? p.nullFeatureId : null;
       if ("texture" in p) {
         const g = s[p.texture.index];
-        wo(i, p.texture.texCoord, t, a, jn), Eo(jn, g.image.width, g.image.height, Wn), Yn.set(A, 0), Qe.renderPixelToTarget(s[p.texture.index], Wn, Yn);
+        xo(i, p.texture.texCoord, t, a, $n), To($n, g.image.width, g.image.height, Zn), er.set(u, 0), Qe.renderPixelToTarget(s[p.texture.index], Zn, er);
       } else if ("attribute" in p) {
         const g = i.getAttribute(`_feature_id_${p.attribute}`).getX(l);
-        g !== f && (r[A] = g);
+        g !== m && (r[u] = g);
       } else {
         const g = l;
-        g !== f && (r[A] = g);
+        g !== m && (r[u] = g);
       }
     }
     const h = new Uint8Array(o * 4);
@@ -8089,14 +8089,14 @@ class uh {
       return Qe.readDataAsync(h).then(() => (d(), r));
     return Qe.readData(h), d(), r;
     function d() {
-      const A = new Uint32Array(1);
-      for (let u = 0, p = n.length; u < p; u++) {
-        const f = n[u], g = "nullFeatureId" in f ? f.nullFeatureId : null;
-        if ("texture" in f) {
-          const { channels: b } = f.texture, y = b.map((C) => h[4 * u + C]);
-          new Uint8Array(A.buffer).set(y);
-          const w = A[0];
-          w !== g && (r[u] = w);
+      const u = new Uint32Array(1);
+      for (let A = 0, p = n.length; A < p; A++) {
+        const m = n[A], g = "nullFeatureId" in m ? m.nullFeatureId : null;
+        if ("texture" in m) {
+          const { channels: b } = m.texture, y = b.map((C) => h[4 * A + C]);
+          new Uint8Array(u.buffer).set(y);
+          const w = u[0];
+          w !== g && (r[A] = w);
         }
       }
     }
@@ -8110,27 +8110,27 @@ class uh {
     });
   }
 }
-const Ai = "EXT_mesh_features";
-function Kn(c, e, t) {
+const bi = "EXT_mesh_features";
+function tr(c, e, t) {
   c.traverse((i) => {
     var s;
     if (e.associations.has(i)) {
       const { meshes: n, primitives: r } = e.associations.get(i), o = (s = e.json.meshes[n]) == null ? void 0 : s.primitives[r];
-      o && o.extensions && o.extensions[Ai] && t(i, o.extensions[Ai]);
+      o && o.extensions && o.extensions[bi] && t(i, o.extensions[bi]);
     }
   });
 }
-class Ah {
+class vh {
   constructor(e) {
-    this.parser = e, this.name = Ai;
+    this.parser = e, this.name = bi;
   }
   async afterRoot({ scene: e, parser: t }) {
     var i;
     const s = t.json.extensionsUsed;
-    if (!s || !s.includes(Ai))
+    if (!s || !s.includes(bi))
       return;
     const n = ((i = t.json.textures) == null ? void 0 : i.length) || 0, r = new Array(n).fill(null);
-    Kn(e, t, (a, { featureIds: l }) => {
+    tr(e, t, (a, { featureIds: l }) => {
       l.forEach((h) => {
         if (h.texture && r[h.texture.index] === null) {
           const d = h.texture.index;
@@ -8139,12 +8139,12 @@ class Ah {
       });
     });
     const o = await Promise.all(r);
-    Kn(e, t, (a, l) => {
-      a.userData.meshFeatures = new uh(a.geometry, o, l);
+    tr(e, t, (a, l) => {
+      a.userData.meshFeatures = new wh(a.geometry, o, l);
     });
   }
 }
-class ph {
+class Eh {
   constructor() {
     this.name = "CESIUM_RTC";
   }
@@ -8155,7 +8155,7 @@ class ph {
     }
   }
 }
-class fh {
+class Sh {
   constructor(e) {
     e = {
       metadata: !0,
@@ -8169,18 +8169,18 @@ class fh {
     }, this.tiles = null, this.metadata = e.metadata, this.rtc = e.rtc, this.plugins = e.plugins, this.dracoLoader = e.dracoLoader, this.ktxLoader = e.ktxLoader, this.meshoptDecoder = e.meshoptDecoder, this._gltfRegex = /\.(gltf|glb)$/g, this._dracoRegex = /\.drc$/g, this._loader = null;
   }
   init(e) {
-    const t = new qe(e.manager);
-    this.dracoLoader && (t.setDRACOLoader(this.dracoLoader), e.manager.addHandler(this._dracoRegex, this.dracoLoader)), this.ktxLoader && t.setKTX2Loader(this.ktxLoader), this.meshoptDecoder && t.setMeshoptDecoder(this.meshoptDecoder), this.rtc && t.register(() => new ph()), this.metadata && (t.register(() => new hh()), t.register(() => new Ah())), this.plugins.forEach((i) => t.register(i)), e.manager.addHandler(this._gltfRegex, t), this.tiles = e, this._loader = t;
+    const t = new Ye(e.manager);
+    this.dracoLoader && (t.setDRACOLoader(this.dracoLoader), e.manager.addHandler(this._dracoRegex, this.dracoLoader)), this.ktxLoader && t.setKTX2Loader(this.ktxLoader), this.meshoptDecoder && t.setMeshoptDecoder(this.meshoptDecoder), this.rtc && t.register(() => new Eh()), this.metadata && (t.register(() => new yh()), t.register(() => new vh())), this.plugins.forEach((i) => t.register(i)), e.manager.addHandler(this._gltfRegex, t), this.tiles = e, this._loader = t;
   }
   dispose() {
     this.tiles.manager.removeHandler(this._gltfRegex), this.tiles.manager.removeHandler(this._dracoRegex), this.autoDispose && (this.ktxLoader.dispose(), this.dracoLoader.dispose());
   }
 }
-const { clamp: kd } = at;
-new mo(new Ve());
-const mh = new Tr(new Uint8Array([255, 255, 255, 255]), 1, 1);
-mh.needsUpdate = !0;
-const ai = {
+const { clamp: Zd } = ut;
+new Eo(new Ge());
+const Mh = new kr(new Uint8Array([255, 255, 255, 255]), 1, 1);
+Mh.needsUpdate = !0;
+const ui = {
   name: "standalone",
   vr: {
     framebufferScaleFactor: 0.9,
@@ -8195,7 +8195,7 @@ const ai = {
     vrMaxShadowCastingTiles: 72,
     vrShadowCasterRadius: 8
   }
-}, es = {
+}, rs = {
   name: "pcvr",
   vr: {
     framebufferScaleFactor: 1.15,
@@ -8210,25 +8210,25 @@ const ai = {
     vrMaxShadowCastingTiles: 256,
     vrShadowCasterRadius: 16
   }
-}, Jn = {
-  standalone: ai,
-  quest: ai,
-  mobile: ai,
-  pcvr: es,
-  desktop: es,
-  high: es
+}, ir = {
+  standalone: ui,
+  quest: ui,
+  mobile: ui,
+  pcvr: rs,
+  desktop: rs,
+  high: rs
 };
-function gh() {
+function Ih() {
   if (typeof navigator > "u") return "standalone";
   const c = navigator.userAgent || "", e = navigator.platform || "", t = navigator.maxTouchPoints > 0, i = /OculusBrowser|Quest|Meta Quest|Horizon/i.test(c), s = /Android|Mobile|iPhone|iPad|iPod/i.test(c) || /MacIntel/i.test(e) && t;
   return i || s ? "standalone" : "pcvr";
 }
-function vo(c = "auto") {
+function _o(c = "auto") {
   const e = String(c || "auto").toLowerCase();
-  return e === "auto" ? Jn[gh()] : Jn[e] || ai;
+  return e === "auto" ? ir[Ih()] : ir[e] || ui;
 }
-function bh(c = {}, e = "auto", t = {}) {
-  const i = vo(e);
+function Bh(c = {}, e = "auto", t = {}) {
+  const i = _o(e);
   return {
     ...c,
     performanceProfile: e || "auto",
@@ -8238,8 +8238,8 @@ function bh(c = {}, e = "auto", t = {}) {
     shadowProfile: typeof t.shadowProfile == "string" ? c.shadowProfile : i.vr.shadowProfile
   };
 }
-function yh(c = {}) {
-  const e = vo(
+function xh(c = {}) {
+  const e = _o(
     c.vrPerformanceProfile || c.resolvedVRPerformanceProfile || "auto"
   ), t = e.tileset;
   return {
@@ -8252,8 +8252,8 @@ function yh(c = {}) {
     vrShadowCasterRadius: typeof c.vrShadowCasterRadius == "number" && c.vrShadowCasterRadius > 0 ? c.vrShadowCasterRadius : t.vrShadowCasterRadius
   };
 }
-const Ch = "https://unpkg.com/three@0.179.1/examples/jsm/libs/draco/gltf/", wh = "https://unpkg.com/three@0.179.1/examples/jsm/libs/basis/", Xn = new m.Vector3(), $n = new m.Quaternion();
-class Eh extends Gc {
+const Th = "https://unpkg.com/three@0.179.1/examples/jsm/libs/draco/gltf/", _h = "https://unpkg.com/three@0.179.1/examples/jsm/libs/basis/", sr = new f.Vector3(), nr = new f.Quaternion();
+class Rh extends Jc {
   preprocessTileset(e, t, i = null) {
     const s = e.asset?.version || "1.0", [n] = s.split(".").map((o) => parseInt(o, 10));
     console.assert(
@@ -8264,9 +8264,9 @@ class Eh extends Gc {
     r = new URL(r, window.location.href).toString(), this.preprocessNode(e.root, r, i);
   }
 }
-class vh {
+class Ph {
   constructor(e = null, t = null) {
-    this.renderer = e, this.camera = t, this.activeTilesets = /* @__PURE__ */ new Set(), this.tilesetStates = /* @__PURE__ */ new Map(), this.pendingQueueTasks = [], this.xrSession = null, this._resolutionVec2 = new m.Vector2(), this.lastUpdateDurationMs = 0, this.maxUpdateDurationMs = 0, this.updateRunCount = 0, this.updateGatedCount = 0;
+    this.renderer = e, this.camera = t, this.activeTilesets = /* @__PURE__ */ new Set(), this.tilesetStates = /* @__PURE__ */ new Map(), this.pendingQueueTasks = [], this.xrSession = null, this._resolutionVec2 = new f.Vector2(), this.lastUpdateDurationMs = 0, this.maxUpdateDurationMs = 0, this.updateRunCount = 0, this.updateGatedCount = 0;
   }
   clamp(e, t, i) {
     return Math.min(i, Math.max(t, e));
@@ -8275,7 +8275,7 @@ class vh {
     this.renderer = e, this.updateResolution();
   }
   setXRSession(e = null) {
-    e !== this.xrSession && (this.xrSession = e, He.setXRSession(e));
+    e !== this.xrSession && (this.xrSession = e, je.setXRSession(e));
   }
   getResolutionConfig(e) {
     return {
@@ -8363,7 +8363,7 @@ class vh {
     }
   }
   isValidBox3(e) {
-    return !e || !(e instanceof m.Box3) || e.isEmpty() ? !1 : Number.isFinite(e.min.x) && Number.isFinite(e.min.y) && Number.isFinite(e.min.z) && Number.isFinite(e.max.x) && Number.isFinite(e.max.y) && Number.isFinite(e.max.z);
+    return !e || !(e instanceof f.Box3) || e.isEmpty() ? !1 : Number.isFinite(e.min.x) && Number.isFinite(e.min.y) && Number.isFinite(e.min.z) && Number.isFinite(e.max.x) && Number.isFinite(e.max.y) && Number.isFinite(e.max.z);
   }
   normalizeUpAxis(e = "+Y") {
     const t = String(e || "+Y").trim().toUpperCase();
@@ -8395,7 +8395,7 @@ class vh {
   getRootTransformUpVector(e) {
     const t = this.getRootTransformArray(e);
     if (!t) return null;
-    const i = new m.Vector3(t[8], t[9], t[10]);
+    const i = new f.Vector3(t[8], t[9], t[10]);
     return i.lengthSq() <= 1e-12 ? null : i.normalize();
   }
   isLikelyGeospatialTileset(e) {
@@ -8428,7 +8428,7 @@ class vh {
     if (n.lengthSq() <= 1e-12)
       return !1;
     n.normalize();
-    const r = new m.Vector3(0, 1, 0), o = new m.Quaternion().setFromUnitVectors(n, r);
+    const r = new f.Vector3(0, 1, 0), o = new f.Quaternion().setFromUnitVectors(n, r);
     return e.geoGroup.quaternion.copy(o), e.geoGroup.updateMatrixWorld(!0), e.hasGeospatialReoriented = !0, !0;
   }
   setUpAxis(e, t = "+Y") {
@@ -8455,14 +8455,14 @@ class vh {
   configureGltfExtensions(e, t = {}) {
     if (t.enableGltfExtensions === !1)
       return null;
-    const i = Ei(t, {
-      dracoDecoderPath: Ch,
-      ktx2TranscoderPath: wh
-    }), s = new Fr();
+    const i = Bi(t, {
+      dracoDecoderPath: Th,
+      ktx2TranscoderPath: _h
+    }), s = new zr();
     s.setDecoderPath(i.dracoDecoderPath);
     const n = new oe();
     n.setTranscoderPath(i.ktx2TranscoderPath), Number.isFinite(t.ktxWorkerLimit) && t.ktxWorkerLimit > 0 && n.setWorkerLimit(Math.max(1, Math.floor(t.ktxWorkerLimit))), this.renderer && n.detectSupport(this.renderer);
-    const r = new fh({
+    const r = new Sh({
       rtc: !0,
       dracoLoader: s,
       ktxLoader: n
@@ -8473,7 +8473,7 @@ class vh {
     if (!e?.isMeshBasicMaterial)
       return e;
     const i = {
-      color: e.color ? e.color.clone() : new m.Color(16777215),
+      color: e.color ? e.color.clone() : new f.Color(16777215),
       map: e.map || null,
       alphaMap: e.alphaMap || null,
       transparent: e.transparent,
@@ -8485,7 +8485,7 @@ class vh {
       vertexColors: e.vertexColors === !0,
       wireframe: e.wireframe,
       fog: e.fog
-    }, s = t === "lambert" ? new m.MeshLambertMaterial(i) : new m.MeshStandardMaterial(i);
+    }, s = t === "lambert" ? new f.MeshLambertMaterial(i) : new f.MeshStandardMaterial(i);
     return s.name = e.name || s.name, s.isMeshStandardMaterial && (s.roughness = 0.92, s.metalness = 0.03), s.toneMapped = e.toneMapped, s.visible = e.visible, s.needsUpdate = !0, s;
   }
   normalizeTileModel(e, t = null) {
@@ -8502,25 +8502,25 @@ class vh {
       const a = (l, h = -1) => {
         if (!l) return;
         let d = l;
-        l.isMeshBasicMaterial && (r.has(l) ? d = r.get(l) : (d = this.convertBasicMaterial(l, n), r.set(l, d))), d.map && (d.map.colorSpace = m.SRGBColorSpace, d.map.needsUpdate = !0, this.renderer?.initTexture?.(d.map)), d.needsUpdate = !0, h >= 0 && Array.isArray(o.material) ? o.material[h] = d : o.material = d;
+        l.isMeshBasicMaterial && (r.has(l) ? d = r.get(l) : (d = this.convertBasicMaterial(l, n), r.set(l, d))), d.map && (d.map.colorSpace = f.SRGBColorSpace, d.map.needsUpdate = !0, this.renderer?.initTexture?.(d.map)), d.needsUpdate = !0, h >= 0 && Array.isArray(o.material) ? o.material[h] = d : o.material = d;
       };
       Array.isArray(o.material) ? o.material.forEach((l, h) => a(l, h)) : a(o.material);
     });
   }
   updateBoundsAndCenter(e) {
     if (!e) return !1;
-    const { tileset: t, tilesGroup: i, upGroup: s, geoGroup: n, modelGroup: r, autoCenter: o } = e, a = new m.Box3(), l = t.getBoundingBox(a) && this.isValidBox3(a);
+    const { tileset: t, tilesGroup: i, upGroup: s, geoGroup: n, modelGroup: r, autoCenter: o } = e, a = new f.Box3(), l = t.getBoundingBox(a) && this.isValidBox3(a);
     if (o && l && !e.hasAutoCentered) {
-      const d = a.getCenter(new m.Vector3());
+      const d = a.getCenter(new f.Vector3());
       i.position.set(-d.x, -d.y, -d.z), i.updateMatrixWorld(!0), e.hasAutoCentered = !0;
     }
     r.updateMatrixWorld(!0);
-    const h = new m.Box3().setFromObject(r);
+    const h = new f.Box3().setFromObject(r);
     if (this.isValidBox3(h))
       return r.userData.boundingBox = h, !0;
     if (l) {
-      const d = a.clone(), A = new m.Matrix4().multiplyMatrices(n.matrix, s.matrix).multiply(i.matrix);
-      if (d.applyMatrix4(A), this.isValidBox3(d))
+      const d = a.clone(), u = new f.Matrix4().multiplyMatrices(n.matrix, s.matrix).multiply(i.matrix);
+      if (d.applyMatrix4(u), this.isValidBox3(d))
         return r.userData.boundingBox = d, !0;
     }
     return !1;
@@ -8604,13 +8604,13 @@ class vh {
       ),
       l,
       h
-    ), A = this.clamp(
+    ), u = this.clamp(
       Math.round(
         typeof t.adaptiveStillMaxTilesProcessed == "number" ? t.adaptiveStillMaxTilesProcessed : a
       ),
       l,
       h
-    ), u = this.clamp(
+    ), A = this.clamp(
       typeof t.adaptiveFastMovingErrorTarget == "number" ? t.adaptiveFastMovingErrorTarget : Math.max(r * 1.35, r + 6),
       i,
       s
@@ -8632,19 +8632,19 @@ class vh {
         1
       ),
       movingErrorTarget: r,
-      fastMovingErrorTarget: u,
+      fastMovingErrorTarget: A,
       stillErrorTarget: o,
       minTilesProcessed: l,
       maxTilesProcessed: h,
       movingTilesProcessed: d,
       fastMovingTilesProcessed: p,
-      stillTilesProcessed: A,
+      stillTilesProcessed: u,
       lastSampleTimeMs: 0,
       lastMovementTimeMs: 0,
-      lastPosition: new m.Vector3(),
-      lastQuaternion: new m.Quaternion(),
-      samplePosition: new m.Vector3(),
-      sampleQuaternion: new m.Quaternion(),
+      lastPosition: new f.Vector3(),
+      lastQuaternion: new f.Quaternion(),
+      samplePosition: new f.Vector3(),
+      sampleQuaternion: new f.Quaternion(),
       initialized: !1
     };
   }
@@ -8656,26 +8656,26 @@ class vh {
       s.lastSampleTimeMs = a, s.lastMovementTimeMs = a, s.lastPosition.copy(s.samplePosition), s.lastQuaternion.copy(s.sampleQuaternion), s.initialized = !0;
       return;
     }
-    const l = Math.max((a - s.lastSampleTimeMs) / 1e3, 1e-6), h = s.samplePosition.distanceTo(s.lastPosition), d = this.clamp(Math.abs(s.sampleQuaternion.dot(s.lastQuaternion)), -1, 1), A = 2 * Math.acos(d), u = h / l, p = A / l, f = u > s.linearSpeedThreshold, g = p > s.angularSpeedThreshold, b = u > s.fastLinearSpeedThreshold;
-    (f || g) && (s.lastMovementTimeMs = a);
+    const l = Math.max((a - s.lastSampleTimeMs) / 1e3, 1e-6), h = s.samplePosition.distanceTo(s.lastPosition), d = this.clamp(Math.abs(s.sampleQuaternion.dot(s.lastQuaternion)), -1, 1), u = 2 * Math.acos(d), A = h / l, p = u / l, m = A > s.linearSpeedThreshold, g = p > s.angularSpeedThreshold, b = A > s.fastLinearSpeedThreshold;
+    (m || g) && (s.lastMovementTimeMs = a);
     const w = a - s.lastMovementTimeMs >= s.settleDelayMs;
-    let C = s.stillErrorTarget, E = s.stillTilesProcessed;
-    w || (b ? (C = s.fastMovingErrorTarget, E = s.fastMovingTilesProcessed) : (C = s.movingErrorTarget, E = s.movingTilesProcessed));
+    let C = s.stillErrorTarget, v = s.stillTilesProcessed;
+    w || (b ? (C = s.fastMovingErrorTarget, v = s.fastMovingTilesProcessed) : (C = s.movingErrorTarget, v = s.movingTilesProcessed));
     const S = this.getActiveTriangleBudget(e, i);
     if (S && this.renderer?.info?.render) {
-      const I = this.renderer.info.render.triangles;
-      if (Number.isFinite(I) && I > 0) {
-        const B = S * 1.08, M = S * 0.75;
-        I > B ? (C = Math.max(C, C * 1.2 + 0.5), E = Math.max(s.minTilesProcessed, Math.round(E * 0.85))) : I < M && w && (C *= 0.92, E = Math.min(s.maxTilesProcessed, Math.round(E * 1.08)));
+      const M = this.renderer.info.render.triangles;
+      if (Number.isFinite(M) && M > 0) {
+        const B = S * 1.08, I = S * 0.75;
+        M > B ? (C = Math.max(C, C * 1.2 + 0.5), v = Math.max(s.minTilesProcessed, Math.round(v * 0.85))) : M < I && w && (C *= 0.92, v = Math.min(s.maxTilesProcessed, Math.round(v * 1.08)));
       }
     }
-    i && e.vrErrorTargetFloor > 0 && (C = Math.max(C, e.vrErrorTargetFloor)), C = this.clamp(C, r, o), E = this.clamp(
-      Math.round(E),
+    i && e.vrErrorTargetFloor > 0 && (C = Math.max(C, e.vrErrorTargetFloor)), C = this.clamp(C, r, o), v = this.clamp(
+      Math.round(v),
       s.minTilesProcessed,
       s.maxTilesProcessed
     );
-    const v = n.errorTarget + (C - n.errorTarget) * s.errorLerp;
-    Math.abs(v - n.errorTarget) > 0.04 && (n.errorTarget = v), typeof n.maxTilesProcessed == "number" && Math.abs(n.maxTilesProcessed - E) >= 1 && (n.maxTilesProcessed = E), s.lastSampleTimeMs = a, s.lastPosition.copy(s.samplePosition), s.lastQuaternion.copy(s.sampleQuaternion);
+    const E = n.errorTarget + (C - n.errorTarget) * s.errorLerp;
+    Math.abs(E - n.errorTarget) > 0.04 && (n.errorTarget = E), typeof n.maxTilesProcessed == "number" && Math.abs(n.maxTilesProcessed - v) >= 1 && (n.maxTilesProcessed = v), s.lastSampleTimeMs = a, s.lastPosition.copy(s.samplePosition), s.lastQuaternion.copy(s.sampleQuaternion);
   }
   applyOptions(e, t) {
     if (!t)
@@ -8693,12 +8693,12 @@ class vh {
   }
   load(e, t = {}) {
     return new Promise((i, s) => {
-      const n = new Eh(e), r = yh(t);
-      n.registerPlugin(new qc()), this.configureScheduling(n), this.applyOptions(n, t), this.configureGltfExtensions(n, {
+      const n = new Rh(e), r = xh(t);
+      n.registerPlugin(new eh()), this.configureScheduling(n), this.applyOptions(n, t), this.configureGltfExtensions(n, {
         ...t,
         ktxWorkerLimit: r.ktxWorkerLimit
       });
-      const o = new m.Group(), a = new m.Group(), l = new m.Group();
+      const o = new f.Group(), a = new f.Group(), l = new f.Group();
       o.add(a), a.add(l);
       const h = n.group;
       l.add(h), this.setUpAxis(l, t.up || "+Y");
@@ -8745,8 +8745,8 @@ class vh {
           posEps: typeof t.idlePositionEpsilon == "number" && t.idlePositionEpsilon > 0 ? t.idlePositionEpsilon : 0.02,
           angEps: typeof t.idleAngleEpsilon == "number" && t.idleAngleEpsilon > 0 ? t.idleAngleEpsilon : 0.01,
           heartbeatMs: typeof t.idleHeartbeatMs == "number" && t.idleHeartbeatMs >= 0 ? t.idleHeartbeatMs : 250,
-          lastPos: new m.Vector3(),
-          lastQuat: new m.Quaternion(),
+          lastPos: new f.Vector3(),
+          lastQuat: new f.Quaternion(),
           lastRealUpdateMs: 0,
           initialized: !1,
           forceUpdate: !0
@@ -8768,18 +8768,18 @@ class vh {
       }, n.addEventListener("dispose-model", d.onDisposeModel), d.onNeedsUpdate = () => {
         d.idle.forceUpdate = !0;
       }, n.addEventListener("needs-update", d.onNeedsUpdate);
-      let A = null;
-      const u = () => {
-        n.removeEventListener("load-tileset", p), n.removeEventListener("load-error", f), A && t.signal && t.signal.removeEventListener("abort", A);
+      let u = null;
+      const A = () => {
+        n.removeEventListener("load-tileset", p), n.removeEventListener("load-error", m), u && t.signal && t.signal.removeEventListener("abort", u);
       }, p = () => {
-        u(), this.applyGeospatialReorientation(d), this.updateBoundsAndCenter(d), this.activeTilesets.add(n), this.tilesetStates.set(n, d), i({ group: o, tileset: n });
-      }, f = (g) => {
-        u(), n.removeEventListener("load-model", d.onLoadModel), n.removeEventListener("dispose-model", d.onDisposeModel), n.removeEventListener("needs-update", d.onNeedsUpdate), n.dispose(), s(g?.error || new Error("Tileset failed to load"));
+        A(), this.applyGeospatialReorientation(d), this.updateBoundsAndCenter(d), this.activeTilesets.add(n), this.tilesetStates.set(n, d), i({ group: o, tileset: n });
+      }, m = (g) => {
+        A(), n.removeEventListener("load-model", d.onLoadModel), n.removeEventListener("dispose-model", d.onDisposeModel), n.removeEventListener("needs-update", d.onNeedsUpdate), n.dispose(), s(g?.error || new Error("Tileset failed to load"));
       };
-      if (n.addEventListener("load-tileset", p), n.addEventListener("load-error", f), t.signal && (A = () => {
-        u(), n.removeEventListener("load-model", d.onLoadModel), n.removeEventListener("dispose-model", d.onDisposeModel), n.removeEventListener("needs-update", d.onNeedsUpdate), n.dispose(), s(new Error("Loading cancelled"));
-      }, t.signal.addEventListener("abort", A), t.signal.aborted)) {
-        A();
+      if (n.addEventListener("load-tileset", p), n.addEventListener("load-error", m), t.signal && (u = () => {
+        A(), n.removeEventListener("load-model", d.onLoadModel), n.removeEventListener("dispose-model", d.onDisposeModel), n.removeEventListener("needs-update", d.onNeedsUpdate), n.dispose(), s(new Error("Loading cancelled"));
+      }, t.signal.addEventListener("abort", u), t.signal.aborted)) {
+        u();
         return;
       }
       n.update();
@@ -8794,9 +8794,9 @@ class vh {
       return !0;
     if (!t)
       return !1;
-    if (t.getWorldPosition(Xn), t.getWorldQuaternion($n), Xn.distanceToSquared(s.lastPos) > s.posEps * s.posEps)
+    if (t.getWorldPosition(sr), t.getWorldQuaternion(nr), sr.distanceToSquared(s.lastPos) > s.posEps * s.posEps)
       return !0;
-    const n = Math.min(1, Math.abs($n.dot(s.lastQuat)));
+    const n = Math.min(1, Math.abs(nr.dot(s.lastQuat)));
     return 2 * Math.acos(n) > s.angEps;
   }
   _markTilesUpdateRan(e, t, i) {
@@ -8876,7 +8876,7 @@ class vh {
     }), this.activeTilesets.clear(), this.tilesetStates.clear();
   }
 }
-class ot {
+class dt {
   /**
    * Constructs a new VR button.
    *
@@ -8888,14 +8888,14 @@ class ot {
     const i = document.createElement("button");
     function s() {
       let l = null;
-      async function h(u) {
-        u.addEventListener("end", d), await e.xr.setSession(u), i.textContent = "EXIT VR", l = u;
+      async function h(A) {
+        A.addEventListener("end", d), await e.xr.setSession(A), i.textContent = "EXIT VR", l = A;
       }
       function d() {
         l.removeEventListener("end", d), i.textContent = "ENTER VR", l = null;
       }
       i.style.display = "", i.style.cursor = "pointer", i.style.left = "calc(50% - 50px)", i.style.width = "100px", i.textContent = "ENTER VR";
-      const A = {
+      const u = {
         ...t,
         optionalFeatures: [
           "local-floor",
@@ -8909,11 +8909,11 @@ class ot {
       }, i.onmouseleave = function() {
         i.style.opacity = "0.5";
       }, i.onclick = function() {
-        l === null ? navigator.xr.requestSession("immersive-vr", A).then(h) : (l.end(), navigator.xr.offerSession !== void 0 && navigator.xr.offerSession("immersive-vr", A).then(h).catch((u) => {
-          console.warn(u);
+        l === null ? navigator.xr.requestSession("immersive-vr", u).then(h) : (l.end(), navigator.xr.offerSession !== void 0 && navigator.xr.offerSession("immersive-vr", u).then(h).catch((A) => {
+          console.warn(A);
         }));
-      }, navigator.xr.offerSession !== void 0 && navigator.xr.offerSession("immersive-vr", A).then(h).catch((u) => {
-        console.warn(u);
+      }, navigator.xr.offerSession !== void 0 && navigator.xr.offerSession("immersive-vr", u).then(h).catch((A) => {
+        console.warn(A);
       });
     }
     function n() {
@@ -8930,7 +8930,7 @@ class ot {
     }
     if ("xr" in navigator)
       return i.id = "VRButton", i.style.display = "none", a(i), navigator.xr.isSessionSupported("immersive-vr").then(function(l) {
-        l ? s() : r(), l && ot.xrSessionIsGranted && i.click();
+        l ? s() : r(), l && dt.xrSessionIsGranted && i.click();
       }).catch(o), i;
     {
       const l = document.createElement("a");
@@ -8946,14 +8946,14 @@ class ot {
     if (typeof navigator < "u" && "xr" in navigator) {
       if (/WebXRViewer\//i.test(navigator.userAgent)) return;
       navigator.xr.addEventListener("sessiongranted", () => {
-        ot.xrSessionIsGranted = !0;
+        dt.xrSessionIsGranted = !0;
       });
     }
   }
 }
-ot.xrSessionIsGranted = !1;
-ot.registerSessionGrantedListener();
-class Sh {
+dt.xrSessionIsGranted = !1;
+dt.registerSessionGrantedListener();
+class Dh {
   constructor(e, t, i, s = null) {
     this.renderer = e, this.camera = t, this.scene = i, this.container = s || document.body, this.isVRSupported = !1, this.isVRPresenting = !1, this.isQuest2 = !1, this.isQuest3 = !1, this.vrButton = null, this.onSessionStart = null, this.onSessionEnd = null;
   }
@@ -8985,9 +8985,10 @@ class Sh {
     try {
       this.waitForVRCSS().then(() => {
         const e = {
-          optionalFeatures: this.getOptionalFeatures()
+          optionalFeatures: this.getOptionalFeatures(),
+          domOverlay: { root: this.container }
         };
-        this.vrButton = ot.createButton(this.renderer, e), this.vrButton.innerHTML = '<span class="vr-icon">🥽</span>ENTER VR', this.vrButton.className = "vr-button--glass vr-button-available", this.vrButton.disabled = !1, this.vrButton.style.cssText = `
+        this.vrButton = dt.createButton(this.renderer, e), this.vrButton.innerHTML = '<span class="vr-icon">🥽</span>ENTER VR', this.vrButton.className = "vr-button--glass vr-button-available", this.vrButton.disabled = !1, this.vrButton.style.cssText = `
           position: fixed !important;
           bottom: 80px !important;
           left: 50% !important;
@@ -9005,7 +9006,7 @@ class Sh {
     }
   }
   getOptionalFeatures() {
-    const e = ["hand-tracking", "local-floor"];
+    const e = ["hand-tracking", "local-floor", "dom-overlay"];
     try {
       this.supportsBoundedFloor() && e.push("bounded-floor");
     } catch (t) {
@@ -9115,7 +9116,7 @@ class Sh {
     this.vrButton && this.vrButton.parentNode && this.vrButton.parentNode.removeChild(this.vrButton), this.isQuest2 = !1, this.isQuest3 = !1, this.isVRSupported = !1, this.isVRPresenting = !1;
   }
 }
-const H = {
+const j = {
   ComponentState: Object.freeze({
     DEFAULT: "default",
     TOUCHED: "touched",
@@ -9141,23 +9142,23 @@ const H = {
     VISIBILITY: "visibility"
   })
 };
-async function So(c) {
+async function Ro(c) {
   const e = await fetch(c);
   if (e.ok)
     return e.json();
   throw new Error(e.statusText);
 }
-async function Mh(c) {
+async function Qh(c) {
   if (!c)
     throw new Error("No basePath supplied");
-  return await So(`${c}/profilesList.json`);
+  return await Ro(`${c}/profilesList.json`);
 }
-async function Ih(c, e, t = null, i = !0) {
+async function Lh(c, e, t = null, i = !0) {
   if (!c)
     throw new Error("No xrInputSource supplied");
   if (!e)
     throw new Error("No basePath supplied");
-  const s = await Mh(e);
+  const s = await Qh(e);
   let n;
   if (c.profiles.some((a) => {
     const l = s[a];
@@ -9178,7 +9179,7 @@ async function Ih(c, e, t = null, i = !0) {
       deprecated: !!a.deprecated
     };
   }
-  const r = await So(n.profilePath);
+  const r = await Ro(n.profilePath);
   let o;
   if (i) {
     let a;
@@ -9190,13 +9191,13 @@ async function Ih(c, e, t = null, i = !0) {
   }
   return { profile: r, assetPath: o };
 }
-const Bh = {
+const kh = {
   xAxis: 0,
   yAxis: 0,
   button: 0,
-  state: H.ComponentState.DEFAULT
+  state: j.ComponentState.DEFAULT
 };
-function xh(c = 0, e = 0) {
+function Fh(c = 0, e = 0) {
   let t = c, i = e;
   if (Math.sqrt(c * c + e * e) > 1) {
     const r = Math.atan2(e, c);
@@ -9207,9 +9208,9 @@ function xh(c = 0, e = 0) {
     normalizedYAxis: i * 0.5 + 0.5
   };
 }
-class Th {
+class Vh {
   constructor(e) {
-    this.componentProperty = e.componentProperty, this.states = e.states, this.valueNodeName = e.valueNodeName, this.valueNodeProperty = e.valueNodeProperty, this.valueNodeProperty === H.VisualResponseProperty.TRANSFORM && (this.minNodeName = e.minNodeName, this.maxNodeName = e.maxNodeName), this.value = 0, this.updateFromComponent(Bh);
+    this.componentProperty = e.componentProperty, this.states = e.states, this.valueNodeName = e.valueNodeName, this.valueNodeProperty = e.valueNodeProperty, this.valueNodeProperty === j.VisualResponseProperty.TRANSFORM && (this.minNodeName = e.minNodeName, this.maxNodeName = e.maxNodeName), this.value = 0, this.updateFromComponent(kh);
   }
   /**
    * Computes the visual response's interpolation weight based on component state
@@ -9225,26 +9226,26 @@ class Th {
     button: i,
     state: s
   }) {
-    const { normalizedXAxis: n, normalizedYAxis: r } = xh(e, t);
+    const { normalizedXAxis: n, normalizedYAxis: r } = Fh(e, t);
     switch (this.componentProperty) {
-      case H.ComponentProperty.X_AXIS:
+      case j.ComponentProperty.X_AXIS:
         this.value = this.states.includes(s) ? n : 0.5;
         break;
-      case H.ComponentProperty.Y_AXIS:
+      case j.ComponentProperty.Y_AXIS:
         this.value = this.states.includes(s) ? r : 0.5;
         break;
-      case H.ComponentProperty.BUTTON:
+      case j.ComponentProperty.BUTTON:
         this.value = this.states.includes(s) ? i : 0;
         break;
-      case H.ComponentProperty.STATE:
-        this.valueNodeProperty === H.VisualResponseProperty.VISIBILITY ? this.value = this.states.includes(s) : this.value = this.states.includes(s) ? 1 : 0;
+      case j.ComponentProperty.STATE:
+        this.valueNodeProperty === j.VisualResponseProperty.VISIBILITY ? this.value = this.states.includes(s) : this.value = this.states.includes(s) ? 1 : 0;
         break;
       default:
         throw new Error(`Unexpected visualResponse componentProperty ${this.componentProperty}`);
     }
   }
 }
-class _h {
+class Uh {
   /**
    * @param {Object} componentId - Id of the component
    * @param {Object} componentDescription - Description of the component to be created
@@ -9253,10 +9254,10 @@ class _h {
     if (!e || !t || !t.visualResponses || !t.gamepadIndices || Object.keys(t.gamepadIndices).length === 0)
       throw new Error("Invalid arguments supplied");
     this.id = e, this.type = t.type, this.rootNodeName = t.rootNodeName, this.touchPointNodeName = t.touchPointNodeName, this.visualResponses = {}, Object.keys(t.visualResponses).forEach((i) => {
-      const s = new Th(t.visualResponses[i]);
+      const s = new Vh(t.visualResponses[i]);
       this.visualResponses[i] = s;
     }), this.gamepadIndices = Object.assign({}, t.gamepadIndices), this.values = {
-      state: H.ComponentState.DEFAULT,
+      state: j.ComponentState.DEFAULT,
       button: this.gamepadIndices.button !== void 0 ? 0 : void 0,
       xAxis: this.gamepadIndices.xAxis !== void 0 ? 0 : void 0,
       yAxis: this.gamepadIndices.yAxis !== void 0 ? 0 : void 0
@@ -9270,16 +9271,16 @@ class _h {
    * @param {Object} gamepad - The gamepad object from which the component data should be polled
    */
   updateFromGamepad(e) {
-    if (this.values.state = H.ComponentState.DEFAULT, this.gamepadIndices.button !== void 0 && e.buttons.length > this.gamepadIndices.button) {
+    if (this.values.state = j.ComponentState.DEFAULT, this.gamepadIndices.button !== void 0 && e.buttons.length > this.gamepadIndices.button) {
       const t = e.buttons[this.gamepadIndices.button];
-      this.values.button = t.value, this.values.button = this.values.button < 0 ? 0 : this.values.button, this.values.button = this.values.button > 1 ? 1 : this.values.button, t.pressed || this.values.button === 1 ? this.values.state = H.ComponentState.PRESSED : (t.touched || this.values.button > H.ButtonTouchThreshold) && (this.values.state = H.ComponentState.TOUCHED);
+      this.values.button = t.value, this.values.button = this.values.button < 0 ? 0 : this.values.button, this.values.button = this.values.button > 1 ? 1 : this.values.button, t.pressed || this.values.button === 1 ? this.values.state = j.ComponentState.PRESSED : (t.touched || this.values.button > j.ButtonTouchThreshold) && (this.values.state = j.ComponentState.TOUCHED);
     }
-    this.gamepadIndices.xAxis !== void 0 && e.axes.length > this.gamepadIndices.xAxis && (this.values.xAxis = e.axes[this.gamepadIndices.xAxis], this.values.xAxis = this.values.xAxis < -1 ? -1 : this.values.xAxis, this.values.xAxis = this.values.xAxis > 1 ? 1 : this.values.xAxis, this.values.state === H.ComponentState.DEFAULT && Math.abs(this.values.xAxis) > H.AxisTouchThreshold && (this.values.state = H.ComponentState.TOUCHED)), this.gamepadIndices.yAxis !== void 0 && e.axes.length > this.gamepadIndices.yAxis && (this.values.yAxis = e.axes[this.gamepadIndices.yAxis], this.values.yAxis = this.values.yAxis < -1 ? -1 : this.values.yAxis, this.values.yAxis = this.values.yAxis > 1 ? 1 : this.values.yAxis, this.values.state === H.ComponentState.DEFAULT && Math.abs(this.values.yAxis) > H.AxisTouchThreshold && (this.values.state = H.ComponentState.TOUCHED)), Object.values(this.visualResponses).forEach((t) => {
+    this.gamepadIndices.xAxis !== void 0 && e.axes.length > this.gamepadIndices.xAxis && (this.values.xAxis = e.axes[this.gamepadIndices.xAxis], this.values.xAxis = this.values.xAxis < -1 ? -1 : this.values.xAxis, this.values.xAxis = this.values.xAxis > 1 ? 1 : this.values.xAxis, this.values.state === j.ComponentState.DEFAULT && Math.abs(this.values.xAxis) > j.AxisTouchThreshold && (this.values.state = j.ComponentState.TOUCHED)), this.gamepadIndices.yAxis !== void 0 && e.axes.length > this.gamepadIndices.yAxis && (this.values.yAxis = e.axes[this.gamepadIndices.yAxis], this.values.yAxis = this.values.yAxis < -1 ? -1 : this.values.yAxis, this.values.yAxis = this.values.yAxis > 1 ? 1 : this.values.yAxis, this.values.state === j.ComponentState.DEFAULT && Math.abs(this.values.yAxis) > j.AxisTouchThreshold && (this.values.state = j.ComponentState.TOUCHED)), Object.values(this.visualResponses).forEach((t) => {
       t.updateFromComponent(this.values);
     });
   }
 }
-class Rh {
+class Nh {
   /**
    * @param {Object} xrInputSource - The XRInputSource to build the MotionController around
    * @param {Object} profile - The best matched profile description for the supplied xrInputSource
@@ -9292,7 +9293,7 @@ class Rh {
       throw new Error("No profile supplied");
     this.xrInputSource = e, this.assetUrl = i, this.id = t.profileId, this.layoutDescription = t.layouts[e.handedness], this.components = {}, Object.keys(this.layoutDescription.components).forEach((s) => {
       const n = this.layoutDescription.components[s];
-      this.components[s] = new _h(s, n);
+      this.components[s] = new Uh(s, n);
     }), this.updateFromGamepad();
   }
   get gripSpace() {
@@ -9319,8 +9320,8 @@ class Rh {
     });
   }
 }
-const Qh = "https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/dist/profiles", Dh = "generic-trigger";
-class Ph extends mi {
+const Oh = "https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/dist/profiles", Gh = "generic-trigger";
+class Hh extends wi {
   /**
    * Constructs a new XR controller model.
    */
@@ -9349,7 +9350,7 @@ class Ph extends mi {
     super.updateMatrixWorld(e), this.motionController && (this.motionController.updateFromGamepad(), Object.values(this.motionController.components).forEach((t) => {
       Object.values(t.visualResponses).forEach((i) => {
         const { valueNode: s, minNode: n, maxNode: r, value: o, valueNodeProperty: a } = i;
-        s && (a === H.VisualResponseProperty.VISIBILITY ? s.visible = o : a === H.VisualResponseProperty.TRANSFORM && (s.quaternion.slerpQuaternions(
+        s && (a === j.VisualResponseProperty.VISIBILITY ? s.visible = o : a === j.VisualResponseProperty.TRANSFORM && (s.quaternion.slerpQuaternions(
           n.quaternion,
           r.quaternion,
           o
@@ -9362,18 +9363,18 @@ class Ph extends mi {
     }));
   }
 }
-function Lh(c, e) {
+function zh(c, e) {
   Object.values(c.components).forEach((t) => {
     const { type: i, touchPointNodeName: s, visualResponses: n } = t;
-    if (i === H.ComponentType.TOUCHPAD)
+    if (i === j.ComponentType.TOUCHPAD)
       if (t.touchPointNode = e.getObjectByName(s), t.touchPointNode) {
-        const r = new Qr(1e-3), o = new Ve({ color: 255 }), a = new yi(r, o);
+        const r = new Ur(1e-3), o = new Ge({ color: 255 }), a = new Si(r, o);
         t.touchPointNode.add(a);
       } else
         console.warn(`Could not find touch dot, ${t.touchPointNodeName}, in touchpad component ${t.id}`);
     Object.values(n).forEach((r) => {
       const { valueNodeName: o, minNodeName: a, maxNodeName: l, valueNodeProperty: h } = r;
-      if (h === H.VisualResponseProperty.TRANSFORM) {
+      if (h === j.VisualResponseProperty.TRANSFORM) {
         if (r.minNode = e.getObjectByName(a), r.maxNode = e.getObjectByName(l), !r.minNode) {
           console.warn(`Could not find ${a} in the model`);
           return;
@@ -9387,12 +9388,12 @@ function Lh(c, e) {
     });
   });
 }
-function Zn(c, e) {
-  Lh(c.motionController, e), c.envMap && e.traverse((t) => {
+function rr(c, e) {
+  zh(c.motionController, e), c.envMap && e.traverse((t) => {
     t.isMesh && (t.material.envMap = c.envMap, t.material.needsUpdate = !0);
   }), c.add(e);
 }
-class kh {
+class qh {
   /**
    * Constructs a new XR controller model factory.
    *
@@ -9400,7 +9401,7 @@ class kh {
    * @param {?Function} [onLoad=null] - A callback that is executed when a controller model has been loaded.
    */
   constructor(e = null, t = null) {
-    this.gltfLoader = e, this.path = Qh, this._assetCache = {}, this.onLoad = t, this.gltfLoader || (this.gltfLoader = new qe());
+    this.gltfLoader = e, this.path = Oh, this._assetCache = {}, this.onLoad = t, this.gltfLoader || (this.gltfLoader = new Ye());
   }
   /**
    * Sets the path to the model repository.
@@ -9418,26 +9419,26 @@ class kh {
    * @return {XRControllerModel} The XR controller model.
    */
   createControllerModel(e) {
-    const t = new Ph();
+    const t = new Hh();
     let i = null;
     return e.addEventListener("connected", (s) => {
       const n = s.data;
-      n.targetRayMode !== "tracked-pointer" || !n.gamepad || n.hand || Ih(n, this.path, Dh).then(({ profile: r, assetPath: o }) => {
-        t.motionController = new Rh(
+      n.targetRayMode !== "tracked-pointer" || !n.gamepad || n.hand || Lh(n, this.path, Gh).then(({ profile: r, assetPath: o }) => {
+        t.motionController = new Nh(
           n,
           r,
           o
         );
         const a = this._assetCache[t.motionController.assetUrl];
         if (a)
-          i = a.scene.clone(), Zn(t, i), this.onLoad && this.onLoad(i);
+          i = a.scene.clone(), rr(t, i), this.onLoad && this.onLoad(i);
         else {
           if (!this.gltfLoader)
             throw new Error("GLTFLoader not set.");
           this.gltfLoader.setPath(""), this.gltfLoader.load(
             t.motionController.assetUrl,
             (l) => {
-              this._assetCache[t.motionController.assetUrl] = l, i = l.scene.clone(), Zn(t, i), this.onLoad && this.onLoad(i);
+              this._assetCache[t.motionController.assetUrl] = l, i = l.scene.clone(), rr(t, i), this.onLoad && this.onLoad(i);
             },
             null,
             () => {
@@ -9453,11 +9454,11 @@ class kh {
     }), t;
   }
 }
-class Fh {
+class jh {
   constructor(e, t, i = {}) {
-    this.renderer = e, this.camera = t, this.assetPaths = Ei(i), this.controller1 = null, this.controller2 = null, this.controllerGrip1 = null, this.controllerGrip2 = null, this.controllers = [], this.controllerGrips = [], this.buttonStates = /* @__PURE__ */ new Map(), this.inputDeadzone = 0.15, this.turnSmoothingFactor = 0.1, this.lastTurnInput = 0, this.onSelectStart = null, this.onSelectEnd = null, this.onSqueezeStart = null, this.onSqueezeEnd = null, this.onModeToggle = null, this.onMovementStart = null, this.onMovementStop = null, this.handsActive = !1, this.handStates = {
-      left: { pinch: !1, fist: !1, direction: new m.Vector3() },
-      right: { pinch: !1, fist: !1, direction: new m.Vector3() }
+    this.renderer = e, this.camera = t, this.assetPaths = Bi(i), this.controller1 = null, this.controller2 = null, this.controllerGrip1 = null, this.controllerGrip2 = null, this.controllers = [], this.controllerGrips = [], this.buttonStates = /* @__PURE__ */ new Map(), this.inputDeadzone = 0.15, this.turnSmoothingFactor = 0.1, this.lastTurnInput = 0, this.onSelectStart = null, this.onSelectEnd = null, this.onSqueezeStart = null, this.onSqueezeEnd = null, this.onModeToggle = null, this.onMovementStart = null, this.onMovementStop = null, this.handsActive = !1, this.handStates = {
+      left: { pinch: !1, fist: !1, direction: new f.Vector3() },
+      right: { pinch: !1, fist: !1, direction: new f.Vector3() }
     }, this._fallbackHandedness = /* @__PURE__ */ new Map();
   }
   init() {
@@ -9486,32 +9487,32 @@ class Fh {
           if (!s || !n || !s.transform || !n.transform)
             this.handStates[i].pinch = !1;
           else {
-            const a = new m.Vector3().setFromMatrixPosition(new m.Matrix4().fromArray(s.transform.matrix)), l = new m.Vector3().setFromMatrixPosition(new m.Matrix4().fromArray(n.transform.matrix)), h = a.distanceTo(l);
+            const a = new f.Vector3().setFromMatrixPosition(new f.Matrix4().fromArray(s.transform.matrix)), l = new f.Vector3().setFromMatrixPosition(new f.Matrix4().fromArray(n.transform.matrix)), h = a.distanceTo(l);
             this.handStates[i].pinch = h < 0.025;
           }
           let r = !0;
           const o = t.hand.get("wrist");
           if (o && o.transform) {
-            const a = new m.Vector3().setFromMatrixPosition(new m.Matrix4().fromArray(o.transform.matrix));
+            const a = new f.Vector3().setFromMatrixPosition(new f.Matrix4().fromArray(o.transform.matrix));
             for (const l of ["index-finger-tip", "middle-finger-tip", "ring-finger-tip", "pinky-finger-tip"]) {
               const h = t.hand.get(l);
               if (!h || !h.transform) {
                 r = !1;
                 continue;
               }
-              new m.Vector3().setFromMatrixPosition(new m.Matrix4().fromArray(h.transform.matrix)).distanceTo(a) > 0.045 && (r = !1);
+              new f.Vector3().setFromMatrixPosition(new f.Matrix4().fromArray(h.transform.matrix)).distanceTo(a) > 0.045 && (r = !1);
             }
           } else
             r = !1;
           if (this.handStates[i].fist = r, n && o && n.transform && o.transform) {
-            const a = new m.Vector3().setFromMatrixPosition(new m.Matrix4().fromArray(o.transform.matrix)), l = new m.Vector3().setFromMatrixPosition(new m.Matrix4().fromArray(n.transform.matrix));
-            this.handStates[i].direction = new m.Vector3().subVectors(l, a).normalize();
+            const a = new f.Vector3().setFromMatrixPosition(new f.Matrix4().fromArray(o.transform.matrix)), l = new f.Vector3().setFromMatrixPosition(new f.Matrix4().fromArray(n.transform.matrix));
+            this.handStates[i].direction = new f.Vector3().subVectors(l, a).normalize();
           }
         }
     }
   }
   initControllers() {
-    const e = new kh();
+    const e = new qh();
     e.setPath(this.assetPaths.webxrInputProfilesPath);
     for (let t = 0; t < 2; t++) {
       const i = this.renderer.xr.getController(t), s = this.renderer.xr.getControllerGrip(t);
@@ -9577,13 +9578,13 @@ class Fh {
       if (s.gamepad && s.handedness) {
         const n = s.gamepad, r = s.handedness;
         if (n.axes.length >= 4) {
-          const o = n.axes[2] || 0, a = n.axes[3] || 0, l = n.axes[0] || 0, h = n.axes[1] || 0, d = Math.abs(o) > this.inputDeadzone ? o : 0, A = Math.abs(a) > this.inputDeadzone ? a : 0, u = Math.abs(l) > this.inputDeadzone ? l : 0, p = Math.abs(h) > this.inputDeadzone ? h : 0;
-          r === "left" ? (d !== 0 || A !== 0) && (t = {
+          const o = n.axes[2] || 0, a = n.axes[3] || 0, l = n.axes[0] || 0, h = n.axes[1] || 0, d = Math.abs(o) > this.inputDeadzone ? o : 0, u = Math.abs(a) > this.inputDeadzone ? a : 0, A = Math.abs(l) > this.inputDeadzone ? l : 0, p = Math.abs(h) > this.inputDeadzone ? h : 0;
+          r === "left" ? (d !== 0 || u !== 0) && (t = {
             x: d,
-            y: A,
+            y: u,
             handedness: "left"
-          }) : r === "right" && (u !== 0 || p !== 0) && (i = {
-            x: u,
+          }) : r === "right" && (A !== 0 || p !== 0) && (i = {
+            x: A,
             y: p,
             handedness: "right"
           });
@@ -9636,7 +9637,7 @@ class Fh {
     }), this.controller1 = null, this.controller2 = null, this.controllerGrip1 = null, this.controllerGrip2 = null, this.controllers = [], this.controllerGrips = [], this.buttonStates.clear();
   }
 }
-class Uh {
+class Wh {
   constructor(e, t) {
     this.scene = e, this.camera = t, this.style = {
       neutralColor: 14870768,
@@ -9652,51 +9653,51 @@ class Uh {
   }
   createTeleportArc() {
     const e = [
-      new m.Vector3(0, 0, 0),
-      new m.Vector3(0, 1, -5)
-    ], t = new m.CatmullRomCurve3(e), i = new m.TubeGeometry(t, 20, 0.03, 8, !1), s = new m.MeshBasicMaterial({
+      new f.Vector3(0, 0, 0),
+      new f.Vector3(0, 1, -5)
+    ], t = new f.CatmullRomCurve3(e), i = new f.TubeGeometry(t, 20, 0.03, 8, !1), s = new f.MeshBasicMaterial({
       color: this.style.accentColor,
       transparent: !0,
       opacity: 0.62,
-      side: m.DoubleSide
+      side: f.DoubleSide
     });
-    if (this.teleportCurve = new m.Mesh(i, s), this.teleportCurve.visible = !1, this.scene.add(this.teleportCurve), !this.teleportMarker) {
-      const n = new m.RingGeometry(0.34, 0.5, 28), r = new m.MeshBasicMaterial({
+    if (this.teleportCurve = new f.Mesh(i, s), this.teleportCurve.visible = !1, this.scene.add(this.teleportCurve), !this.teleportMarker) {
+      const n = new f.RingGeometry(0.34, 0.5, 28), r = new f.MeshBasicMaterial({
         color: this.style.neutralColor,
         transparent: !0,
         opacity: 0.78,
-        side: m.DoubleSide
+        side: f.DoubleSide
       });
-      this.teleportMarker = new m.Mesh(n, r), this.teleportMarker.rotation.x = -Math.PI / 2, this.teleportMarker.visible = !1, this.scene.add(this.teleportMarker);
+      this.teleportMarker = new f.Mesh(n, r), this.teleportMarker.rotation.x = -Math.PI / 2, this.teleportMarker.visible = !1, this.scene.add(this.teleportMarker);
     }
     if (!this.teleportArch) {
       const o = 0.07999999999999999, a = 0.34 + o, l = [];
-      for (let u = 0; u <= 24; u++) {
-        const p = u / 24 * Math.PI;
-        l.push(new m.Vector3(
+      for (let A = 0; A <= 24; A++) {
+        const p = A / 24 * Math.PI;
+        l.push(new f.Vector3(
           Math.cos(p) * a,
           Math.sin(p) * a,
           0
         ));
       }
-      const h = new m.CatmullRomCurve3(l), d = new m.TubeGeometry(h, 24, o, 8, !1), A = new m.MeshBasicMaterial({
+      const h = new f.CatmullRomCurve3(l), d = new f.TubeGeometry(h, 24, o, 8, !1), u = new f.MeshBasicMaterial({
         color: this.style.accentColor,
         transparent: !0,
         opacity: 0.24,
-        side: m.DoubleSide,
+        side: f.DoubleSide,
         depthWrite: !1
       });
-      this.teleportArch = new m.Mesh(d, A), this.teleportArch.visible = !1, this.scene.add(this.teleportArch);
+      this.teleportArch = new f.Mesh(d, u), this.teleportArch.visible = !1, this.scene.add(this.teleportArch);
     }
     if (!this.teleportFloor) {
-      const n = new m.PlaneGeometry(14, 14), r = new m.MeshBasicMaterial({
+      const n = new f.PlaneGeometry(14, 14), r = new f.MeshBasicMaterial({
         color: this.style.floorColor,
         transparent: !0,
         opacity: 0.06,
-        side: m.DoubleSide,
+        side: f.DoubleSide,
         visible: !1
       });
-      this.teleportFloor = new m.Mesh(n, r), this.teleportFloor.rotation.x = -Math.PI / 2, this.teleportFloor.visible = !1, this.scene.add(this.teleportFloor);
+      this.teleportFloor = new f.Mesh(n, r), this.teleportFloor.rotation.x = -Math.PI / 2, this.teleportFloor.visible = !1, this.scene.add(this.teleportFloor);
     }
   }
   executeTeleport() {
@@ -9744,91 +9745,91 @@ class Uh {
   }
   updateTeleportArc() {
     if (!this.teleportController || !this.teleportCurve) return;
-    const e = new m.Quaternion();
+    const e = new f.Quaternion();
     this.teleportController.getWorldQuaternion(e);
-    const t = new m.Vector3(0, 0, -1);
+    const t = new f.Vector3(0, 0, -1);
     t.applyQuaternion(e);
-    const i = new m.Vector3();
+    const i = new f.Vector3();
     this.teleportController.getWorldPosition(i), i.addScaledVector(t, 0.07);
     const s = Math.sqrt(t.x * t.x + t.z * t.z);
     if (s < 0.12 && t.y > 0) {
-      const M = new m.Vector3();
-      if (this.camera.getWorldDirection(M), M.y = 0, M.lengthSq() > 0) {
-        M.normalize();
+      const I = new f.Vector3();
+      if (this.camera.getWorldDirection(I), I.y = 0, I.lengthSq() > 0) {
+        I.normalize();
         const x = 0.12 - s;
-        t.x += M.x * x, t.z += M.z * x, t.normalize();
+        t.x += I.x * x, t.z += I.z * x, t.normalize();
       }
     }
-    const n = this.teleportMaxDistance, r = Math.min(this.teleportMaxMagnitude / this.teleportThreshold, 1), o = Math.pow(r, 0.78), a = n * o, l = [], h = 32, d = -9.8, A = this.teleportFloorHeight, u = A - i.y;
+    const n = this.teleportMaxDistance, r = Math.min(this.teleportMaxMagnitude / this.teleportThreshold, 1), o = Math.pow(r, 0.78), a = n * o, l = [], h = 32, d = -9.8, u = this.teleportFloorHeight, A = u - i.y;
     let p = Math.sqrt(a * Math.abs(d) / 2);
     t.y < 0 && (p *= Math.max(0.25, 1 - Math.abs(t.y) * 0.75));
-    const f = t.x * p, g = t.z * p;
+    const m = t.x * p, g = t.z * p;
     let b = (t.y + 0.15) * p;
-    if (u > 0.5) {
-      const M = Math.sqrt(2 * Math.abs(d) * u) * 1.2;
-      b = Math.max(b, M);
+    if (A > 0.5) {
+      const I = Math.sqrt(2 * Math.abs(d) * A) * 1.2;
+      b = Math.max(b, I);
     }
     const y = b / Math.abs(d), w = 0.4 + (1 - Math.max(0, -t.y)) * 1.1, C = Math.max(y * 2.2, w);
-    let E = null, S = !1, v = i.y, I = 0;
-    const B = Math.max(8, Math.abs(u) * 1.5 + 2);
-    for (let M = 0; M <= h; M++) {
-      const x = M / h * C, R = new m.Vector3(
-        i.x + f * x,
+    let v = null, S = !1, E = i.y, M = 0;
+    const B = Math.max(8, Math.abs(A) * 1.5 + 2);
+    for (let I = 0; I <= h; I++) {
+      const x = I / h * C, P = new f.Vector3(
+        i.x + m * x,
         i.y + b * x + 0.5 * d * x * x,
         i.z + g * x
       );
-      Math.abs(R.y - i.y) > B && (R.y = i.y + Math.sign(R.y - i.y) * B), !S && R.y < v && (S = !0, I = x), l.push(R);
-      const L = S ? x - I : 0, T = S && L > 0.1;
-      if (!E && T && R.y <= A) {
-        if (M > 0) {
-          const P = l[M - 1], Q = (A - P.y) / (R.y - P.y);
-          E = new m.Vector3().lerpVectors(P, R, Q), E.y = A;
+      Math.abs(P.y - i.y) > B && (P.y = i.y + Math.sign(P.y - i.y) * B), !S && P.y < E && (S = !0, M = x), l.push(P);
+      const F = S ? x - M : 0, T = S && F > 0.1;
+      if (!v && T && P.y <= u) {
+        if (I > 0) {
+          const Q = l[I - 1], _ = (u - Q.y) / (P.y - Q.y);
+          v = new f.Vector3().lerpVectors(Q, P, _), v.y = u;
         } else
-          E = R.clone(), E.y = A;
-        l[M] = E, l.length = M + 1;
+          v = P.clone(), v.y = u;
+        l[I] = v, l.length = I + 1;
         break;
       }
-      v = R.y;
+      E = P.y;
       const U = Math.sqrt(
-        Math.pow(R.x - i.x, 2) + Math.pow(R.z - i.z, 2)
+        Math.pow(P.x - i.x, 2) + Math.pow(P.z - i.z, 2)
       );
       if (T && U > n) {
-        if (M > 0) {
-          const P = l[M - 1], Q = Math.sqrt(
-            Math.pow(P.x - i.x, 2) + Math.pow(P.z - i.z, 2)
-          ), F = U > Q ? (n - Q) / (U - Q) : 0.5;
-          E = new m.Vector3(
-            P.x + (R.x - P.x) * F,
-            A,
-            P.z + (R.z - P.z) * F
-          ), l[M] = E, l.length = M + 1;
+        if (I > 0) {
+          const Q = l[I - 1], _ = Math.sqrt(
+            Math.pow(Q.x - i.x, 2) + Math.pow(Q.z - i.z, 2)
+          ), L = U > _ ? (n - _) / (U - _) : 0.5;
+          v = new f.Vector3(
+            Q.x + (P.x - Q.x) * L,
+            u,
+            Q.z + (P.z - Q.z) * L
+          ), l[I] = v, l.length = I + 1;
         }
         break;
       }
     }
-    if (!E && l.length > 0) {
-      let M = l[0], x = 0;
-      for (let R = 1; R < l.length; R++)
-        l[R].y < M.y && (M = l[R], x = R);
-      x > l.length / 3 && (E = new m.Vector3(M.x, A, M.z), l.length = x + 1, l[x] = E);
+    if (!v && l.length > 0) {
+      let I = l[0], x = 0;
+      for (let P = 1; P < l.length; P++)
+        l[P].y < I.y && (I = l[P], x = P);
+      x > l.length / 3 && (v = new f.Vector3(I.x, u, I.z), l.length = x + 1, l[x] = v);
     }
     if (l.length > 1) {
-      const M = new m.CatmullRomCurve3(l, !1, "centripetal"), x = new m.TubeGeometry(M, 20, 0.012, 6, !1);
+      const I = new f.CatmullRomCurve3(l, !1, "centripetal"), x = new f.TubeGeometry(I, 20, 0.012, 6, !1);
       this.teleportCurve.geometry && this.teleportCurve.geometry.dispose(), this.teleportCurve.geometry = x;
     }
-    if (this.currentTeleportTarget = E ? E.clone() : null, this.teleportMarker && (E ? (this.teleportMarker.position.copy(E), this.teleportMarker.rotation.set(-Math.PI / 2, 0, 0), this.teleportMarker.material.opacity = 0.78, this.teleportMarker.material.color.setHex(this.style.neutralColor), this.teleportMarker.visible = !0) : this.teleportMarker.visible = !1), this.teleportArch)
-      if (E) {
-        this.teleportArch.position.copy(E);
-        const M = new m.Vector3();
-        this.camera.getWorldPosition(M);
-        const x = new m.Vector3(
-          M.x,
-          E.y,
-          M.z
+    if (this.currentTeleportTarget = v ? v.clone() : null, this.teleportMarker && (v ? (this.teleportMarker.position.copy(v), this.teleportMarker.rotation.set(-Math.PI / 2, 0, 0), this.teleportMarker.material.opacity = 0.78, this.teleportMarker.material.color.setHex(this.style.neutralColor), this.teleportMarker.visible = !0) : this.teleportMarker.visible = !1), this.teleportArch)
+      if (v) {
+        this.teleportArch.position.copy(v);
+        const I = new f.Vector3();
+        this.camera.getWorldPosition(I);
+        const x = new f.Vector3(
+          I.x,
+          v.y,
+          I.z
         );
         this.teleportArch.lookAt(x);
-        const R = M.distanceTo(E), L = m.MathUtils.clamp((R - 2.5) / 7.5, 0, 1);
-        this.teleportArch.material.opacity = 0.24 * L, this.teleportArch.visible = L > 0.01;
+        const P = I.distanceTo(v), F = f.MathUtils.clamp((P - 2.5) / 7.5, 0, 1);
+        this.teleportArch.material.opacity = 0.24 * F, this.teleportArch.visible = F > 0.01;
       } else
         this.teleportArch.visible = !1;
   }
@@ -9844,7 +9845,7 @@ class Uh {
       if (Math.sqrt(
         Math.pow(e.x - t.x, 2) + Math.pow(e.z - t.z, 2)
       ) <= this.teleportMaxDistance) {
-        const s = new m.Vector3(e.x, this.teleportFloorHeight, e.z);
+        const s = new f.Vector3(e.x, this.teleportFloorHeight, e.z);
         this.validTeleportPosition = s, this.executeTeleport(), this.teleportFloorHeight = null, this.currentTeleportTarget = null;
       }
     }
@@ -9871,9 +9872,9 @@ class Uh {
     this.lastSnapTurnTime = 0;
   }
 }
-class Vh {
+class Yh {
   constructor(e, t) {
-    this.camera = e, this.renderer = t, this.MOVE_SPEED = 2, this.TURN_SPEED = 1.5, this.FLY_SPEED = 1, this.currentSpeed = 0, this.targetSpeed = 0, this.currentBoostLevel = 0, this.targetBoostLevel = 0, this.SPEED_RAMP_RATE = 3, this.BOOST_RAMP_RATE = 6, this.handMoveActive = !1, this.handMoveBoost = !1, this.handMoveDirection = new m.Vector3(), this.isMoving = !1, this.inputDeadzone = 0.15, this.turnSmoothingFactor = 0.1, this.lastTurnInput = 0, this.comfortSettings = {
+    this.camera = e, this.renderer = t, this.MOVE_SPEED = 2, this.TURN_SPEED = 1.5, this.FLY_SPEED = 1, this.currentSpeed = 0, this.targetSpeed = 0, this.currentBoostLevel = 0, this.targetBoostLevel = 0, this.SPEED_RAMP_RATE = 3, this.BOOST_RAMP_RATE = 6, this.handMoveActive = !1, this.handMoveBoost = !1, this.handMoveDirection = new f.Vector3(), this.isMoving = !1, this.inputDeadzone = 0.15, this.turnSmoothingFactor = 0.1, this.lastTurnInput = 0, this.comfortSettings = {
       locomotionMode: "smooth",
       // 'smooth', 'teleport'
       turningMode: "smooth",
@@ -9909,22 +9910,22 @@ class Vh {
       return;
     if (i && t.updateHandGestures && t.handsActive) {
       t.updateHandGestures();
-      let u = null;
-      const p = new m.Vector3();
-      let f = !1;
+      let A = null;
+      const p = new f.Vector3();
+      let m = !1;
       for (const g of ["left", "right"])
         if (t.handStates[g].pinch) {
-          u = g, p.copy(t.handStates[g].direction), f = t.handStates[g].fist;
+          A = g, p.copy(t.handStates[g].direction), m = t.handStates[g].fist;
           break;
         }
-      if (u) {
-        this.handMoveActive = !0, this.handMoveBoost = f, this.handMoveDirection.copy(p);
-        const g = this.camera.parent || this.camera, b = this.MOVE_SPEED * (f ? 3 : 1) * e;
+      if (A) {
+        this.handMoveActive = !0, this.handMoveBoost = m, this.handMoveDirection.copy(p);
+        const g = this.camera.parent || this.camera, b = this.MOVE_SPEED * (m ? 3 : 1) * e;
         g.position.addScaledVector(p, b), this.isMoving = !0, this.onMovementStart && !this._wasMoving && this.onMovementStart(), this.onMovementUpdate && this.onMovementUpdate({
           isMoving: !0,
           currentSpeed: this.MOVE_SPEED,
-          isBoosted: f,
-          currentBoostLevel: f ? 1 : 0
+          isBoosted: m,
+          currentBoostLevel: m ? 1 : 0
         }), this._wasMoving = !0;
         return;
       } else
@@ -9932,40 +9933,40 @@ class Vh {
     }
     const n = this.camera.parent || this.camera;
     let r = !1, o = !1;
-    for (let u = 0; u < s.length; u++) {
-      const p = s[u];
+    for (let A = 0; A < s.length; A++) {
+      const p = s[A];
       if (!p || !p.gamepad || !p.gamepad.buttons || !p.gamepad.axes || p.gamepad.axes.length < 4)
         continue;
-      const f = p.gamepad, b = p.handedness === "left" ? t.controller1 : t.controller2;
+      const m = p.gamepad, b = p.handedness === "left" ? t.controller1 : t.controller2;
       if (!b) continue;
-      const y = f.axes[2] || 0, w = f.axes[3] || 0, C = this.comfortSettings.locomotionMode === "teleport" && this.teleportSystem && b, E = this.teleportSystem && this.teleportSystem.teleportPressed, S = E && this.teleportSystem.teleportController === b, v = E && !S;
+      const y = m.axes[2] || 0, w = m.axes[3] || 0, C = this.comfortSettings.locomotionMode === "teleport" && this.teleportSystem && b, v = this.teleportSystem && this.teleportSystem.teleportPressed, S = v && this.teleportSystem.teleportController === b, E = v && !S;
       if (p.handedness === "left") {
-        const I = f.buttons[1], B = I && I.pressed ? 3 : 1, M = this.comfortSettings.reducedMotion ? this.comfortSettings.comfortSpeed : 1;
-        if (I && I.pressed && (o = !0), C && (S || !E)) {
+        const M = m.buttons[1], B = M && M.pressed ? 3 : 1, I = this.comfortSettings.reducedMotion ? this.comfortSettings.comfortSpeed : 1;
+        if (M && M.pressed && (o = !0), C && (S || !v)) {
           this.teleportSystem.processTeleportation(b, w), this.comfortSettings.turningMode === "snap" && this.teleportSystem.processSnapTurn(y, this.comfortSettings.snapTurnAngle);
           continue;
-        } else if (v)
+        } else if (E)
           Math.abs(w) > 0.1 && this.teleportSystem.adjustFloorHeight(-w * (4 * e));
         else {
-          const x = new m.Vector3();
+          const x = new f.Vector3();
           this.camera.getWorldDirection(x), x.y = 0, x.normalize();
-          const R = new m.Vector3().crossVectors(x, this.camera.up).normalize();
+          const P = new f.Vector3().crossVectors(x, this.camera.up).normalize();
           if (Math.abs(w) > 0.1) {
-            const L = this.MOVE_SPEED * B * M * this.currentSpeed * e;
-            n.position.addScaledVector(x, -w * L), r = !0;
+            const F = this.MOVE_SPEED * B * I * this.currentSpeed * e;
+            n.position.addScaledVector(x, -w * F), r = !0;
           }
           if (Math.abs(y) > 0.1) {
-            const L = this.MOVE_SPEED * B * M * this.currentSpeed * e;
-            n.position.addScaledVector(R, y * L), r = !0;
+            const F = this.MOVE_SPEED * B * I * this.currentSpeed * e;
+            n.position.addScaledVector(P, y * F), r = !0;
           }
         }
       }
       if (p.handedness === "right") {
-        const I = f.buttons[1], B = I && I.pressed ? 3 : 1, M = this.comfortSettings.reducedMotion ? this.comfortSettings.comfortSpeed : 1;
-        if (I && I.pressed && Math.abs(w) > 0.1 && (o = !0), C && (S || !E)) {
+        const M = m.buttons[1], B = M && M.pressed ? 3 : 1, I = this.comfortSettings.reducedMotion ? this.comfortSettings.comfortSpeed : 1;
+        if (M && M.pressed && Math.abs(w) > 0.1 && (o = !0), C && (S || !v)) {
           this.teleportSystem.processTeleportation(b, w), this.comfortSettings.turningMode === "snap" && this.teleportSystem.processSnapTurn(y, this.comfortSettings.snapTurnAngle);
           continue;
-        } else if (v)
+        } else if (E)
           Math.abs(w) > 0.1 && this.teleportSystem.adjustFloorHeight(-w * (4 * e));
         else {
           if (this.comfortSettings.turningMode === "snap" && this.teleportSystem)
@@ -9973,13 +9974,13 @@ class Vh {
           else if (Math.abs(y) > this.inputDeadzone) {
             const x = this.lastTurnInput * this.turnSmoothingFactor + y * (1 - this.turnSmoothingFactor);
             if (this.lastTurnInput = x, Math.abs(x) > this.inputDeadzone) {
-              const R = this.comfortSettings.reducedMotion ? this.TURN_SPEED * 0.5 : this.TURN_SPEED, L = x * R * Math.min(e, 1 / 30);
-              n.rotation.y -= L, n.rotation.y = this.normalizeAngle(n.rotation.y);
+              const P = this.comfortSettings.reducedMotion ? this.TURN_SPEED * 0.5 : this.TURN_SPEED, F = x * P * Math.min(e, 1 / 30);
+              n.rotation.y -= F, n.rotation.y = this.normalizeAngle(n.rotation.y);
             }
           } else
             this.lastTurnInput *= 0.9;
           if (Math.abs(w) > 0.1 && this.comfortSettings.locomotionMode !== "teleport") {
-            const x = this.FLY_SPEED * B * M * this.currentSpeed * e;
+            const x = this.FLY_SPEED * B * I * this.currentSpeed * e;
             n.position.y -= w * x, r = !0;
           }
         }
@@ -9989,8 +9990,8 @@ class Vh {
     this.isMoving = r;
     const h = (this.isMoving ? this.MOVE_SPEED : 0) - this.currentSpeed;
     this.currentSpeed += h * this.SPEED_RAMP_RATE * e, this.currentSpeed = Math.max(0, this.currentSpeed);
-    const A = (o ? 1 : 0) - this.currentBoostLevel;
-    this.currentBoostLevel += A * this.BOOST_RAMP_RATE * e, this.currentBoostLevel = Math.max(0, Math.min(1, this.currentBoostLevel)), !a && this.isMoving && this.onMovementStart && this.onMovementStart(), a && !this.isMoving && this.onMovementStop && this.onMovementStop(), this.onMovementUpdate && this.onMovementUpdate({
+    const u = (o ? 1 : 0) - this.currentBoostLevel;
+    this.currentBoostLevel += u * this.BOOST_RAMP_RATE * e, this.currentBoostLevel = Math.max(0, Math.min(1, this.currentBoostLevel)), !a && this.isMoving && this.onMovementStart && this.onMovementStart(), a && !this.isMoving && this.onMovementStop && this.onMovementStop(), this.onMovementUpdate && this.onMovementUpdate({
       isMoving: this.isMoving,
       currentSpeed: this.currentSpeed,
       isBoosted: o,
@@ -10062,7 +10063,7 @@ class Vh {
     };
   }
 }
-class Nh {
+class Kh {
   constructor() {
     this.soundEnabled = !1, this.audioContext = null, this._basePath = "./sound/", this.dpvSound = null, this.dpvHighSound = null, this.ambienceSound = null, this.currentMovementSound = null, this.currentBoostSound = null, this.currentAmbienceSound = null, this.baseGainNode = null, this.boostGainNode = null, this.ambienceGainNode = null, this.baseVolumeMultiplier = 1.52, this.boostVolumeMultiplier = 1.01, this.ambienceVolume = 0.1;
   }
@@ -10197,7 +10198,7 @@ class Nh {
     this.dpvSound = null, this.dpvHighSound = null, this.ambienceSound = null, this.currentMovementSound = null, this.currentBoostSound = null, this.currentAmbienceSound = null, this.baseGainNode = null, this.boostGainNode = null, this.ambienceGainNode = null, this.soundEnabled = !1;
   }
 }
-class Oh {
+class Xh {
   /**
    * Creates a new VRManager instance
    * 
@@ -10210,7 +10211,7 @@ class Oh {
    * @param {Object} [options={}] - VR asset path options
    */
   constructor(e, t, i, s = "./sound/", n = !1, r = null, o = {}) {
-    this.renderer = e, this.camera = t, this.scene = i, this.audioPath = s, this.enableAudio = n, this.container = r, this.vrCore = new Sh(e, t, i, r), this.vrControllers = new Fh(e, t, o), this.vrTeleport = new Uh(i, t), this.vrLocomotion = new Vh(t, e), this.vrAudio = this.enableAudio ? new Nh() : null, this.isVRSupported = !1, this.isVRPresenting = !1, this.controller1 = null, this.controller2 = null, this.controllerGrip1 = null, this.controllerGrip2 = null, this.controllers = [], this.controllerGrips = [], this._preVRCameraState = {
+    this.renderer = e, this.camera = t, this.scene = i, this.audioPath = s, this.enableAudio = n, this.container = r, this.vrCore = new Dh(e, t, i, r), this.vrControllers = new jh(e, t, o), this.vrTeleport = new Wh(i, t), this.vrLocomotion = new Yh(t, e), this.vrAudio = this.enableAudio ? new Kh() : null, this.isVRSupported = !1, this.isVRPresenting = !1, this.controller1 = null, this.controller2 = null, this.controllerGrip1 = null, this.controllerGrip2 = null, this.controllers = [], this.controllerGrips = [], this._preVRCameraState = {
       target: null,
       position: null,
       zoom: null,
@@ -10481,7 +10482,7 @@ class Oh {
     return this.vrLocomotion.normalizeAngle(e);
   }
 }
-class Gh {
+class Jh {
   constructor(e, t, i, s = null) {
     this.renderer = e, this.camera = t, this.scene = i, this.container = s || document.body, this.isARSupported = !1, this.isARPresenting = !1, this.isQuest2 = !1, this.isQuest3 = !1, this.arButton = null, this.buttonObserver = null, this.onSessionStart = null, this.onSessionEnd = null, this.onSessionPause = null, this.onSessionResume = null, this.activeSession = null, this.sessionVisibilityHandler = null, this.sessionInit = null, this.sessionRequestPromise = null, this.sessionRequestGeneration = 0, this.sessionRequestTimeoutId = null, this.sessionVisibilityState = "none", this.sessionHiddenAt = 0, this.sessionResumedAt = 0, this.lastHiddenDurationMs = 0, this.failedResumeRecoveryTimer = null, this.longHiddenRecoveryTimer = null, this.sessionFrameHeartbeatId = null, this.sessionFrameWatchInterval = null, this.sessionFrameValidationTimer = null, this.lastSessionFrameAt = 0, this.sessionOfferPromise = null, this.recoverySuggested = !1, this.endingFailedResume = !1, this.failedResumeWindowMs = 2500, this.failedResumeMinHiddenMs = 1e3, this.failedResumeValidationMs = 500, this.longHiddenRecoveryMs = 12e3, this.frameStallRecoveryMs = 12e3, this.frameStallValidationMs = 1e3, this.frameStallPollMs = 1e3, this.sessionRequestTimeoutMs = 12e3, this.isDisposed = !1;
   }
@@ -10719,8 +10720,8 @@ class Gh {
     this.isDisposed = !0, this.sessionRequestGeneration += 1, this.sessionRequestTimeoutId && (clearTimeout(this.sessionRequestTimeoutId), this.sessionRequestTimeoutId = null), this.clearFailedResumeRecoveryTimer(), this.clearLongHiddenRecoveryTimer(), this.stopSessionFrameHeartbeat(), this.activeSession && this.sessionVisibilityHandler && this.activeSession.removeEventListener("visibilitychange", this.sessionVisibilityHandler), this.activeSession = null, this.sessionVisibilityHandler = null, this.sessionRequestPromise = null, this.buttonObserver && (this.buttonObserver.disconnect(), this.buttonObserver = null), this.arButton && this.arButton.parentNode && this.arButton.parentNode.removeChild(this.arButton), this.isQuest2 = !1, this.isQuest3 = !1, this.isARSupported = !1, this.isARPresenting = !1;
   }
 }
-const er = new O(), tr = new _();
-class ir {
+const or = new z(), ar = new R();
+class lr {
   /**
    * Constructs a new XR hand primitive model.
    *
@@ -10733,9 +10734,9 @@ class ir {
   constructor(e, t, i, s, n) {
     this.controller = t, this.handModel = e, this.envMap = null;
     let r;
-    !n || !n.primitive || n.primitive === "sphere" ? r = new Qr(1, 10, 10) : n.primitive === "box" && (r = new ya(1, 1, 1));
-    const o = new Qs();
-    this.handMesh = new Rs(r, o, 30), this.handMesh.frustumCulled = !1, this.handMesh.instanceMatrix.setUsage(Ca), this.handMesh.castShadow = !0, this.handMesh.receiveShadow = !0, this.handModel.add(this.handMesh), this.joints = [
+    !n || !n.primitive || n.primitive === "sphere" ? r = new Ur(1, 10, 10) : n.primitive === "box" && (r = new xa(1, 1, 1));
+    const o = new Us();
+    this.handMesh = new Vs(r, o, 30), this.handMesh.frustumCulled = !1, this.handMesh.instanceMatrix.setUsage(Ta), this.handMesh.castShadow = !0, this.handMesh.receiveShadow = !0, this.handModel.add(this.handMesh), this.joints = [
       "wrist",
       "thumb-metacarpal",
       "thumb-phalanx-proximal",
@@ -10771,13 +10772,13 @@ class ir {
     let i = 0;
     for (let s = 0; s < this.joints.length; s++) {
       const n = t[this.joints[s]];
-      n.visible && (tr.setScalar(n.jointRadius || 8e-3), er.compose(n.position, n.quaternion, tr), this.handMesh.setMatrixAt(s, er), i++);
+      n.visible && (ar.setScalar(n.jointRadius || 8e-3), or.compose(n.position, n.quaternion, ar), this.handMesh.setMatrixAt(s, or), i++);
     }
     this.handMesh.count = i, this.handMesh.instanceMatrix.needsUpdate = !0;
   }
 }
-const Hh = "https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/dist/profiles/generic-hand/";
-class zh {
+const $h = "https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0/dist/profiles/generic-hand/";
+class Zh {
   /**
    * Constructs a new XR hand mesh model.
    *
@@ -10789,7 +10790,7 @@ class zh {
    * @param {?Function} [onLoad=null] - A callback that is executed when a controller model has been loaded.
    */
   constructor(e, t, i, s, n = null, r = null) {
-    this.controller = t, this.handModel = e, this.bones = [], n === null && (n = new qe(), n.setPath(i || Hh)), n.load(`${s}.glb`, (o) => {
+    this.controller = t, this.handModel = e, this.bones = [], n === null && (n = new Ye(), n.setPath(i || $h)), n.load(`${s}.glb`, (o) => {
       const a = o.scene.children[0];
       this.handModel.add(a);
       const l = a.getObjectByProperty("type", "SkinnedMesh");
@@ -10820,8 +10821,8 @@ class zh {
         "pinky-finger-phalanx-distal",
         "pinky-finger-tip"
       ].forEach((d) => {
-        const A = a.getObjectByName(d);
-        A !== void 0 ? A.jointName = d : console.warn(`Couldn't find ${d} in ${s} hand mesh`), this.bones.push(A);
+        const u = a.getObjectByName(d);
+        u !== void 0 ? u.jointName = d : console.warn(`Couldn't find ${d} in ${s} hand mesh`), this.bones.push(u);
       }), r && r(a);
     });
   }
@@ -10842,7 +10843,7 @@ class zh {
     }
   }
 }
-class qh extends mi {
+class ed extends wi {
   /**
    * Constructs a new XR hand model.
    *
@@ -10861,7 +10862,7 @@ class qh extends mi {
     super.updateMatrixWorld(e), this.motionController && this.motionController.updateMesh();
   }
 }
-class jh {
+class td {
   /**
    * Constructs a new XR hand model factory.
    *
@@ -10888,25 +10889,25 @@ class jh {
    * @return {XRHandModel} The XR hand model.
    */
   createHandModel(e, t) {
-    const i = new qh(e);
+    const i = new ed(e);
     return e.addEventListener("connected", (s) => {
       const n = s.data;
-      n.hand && !i.motionController && (i.xrInputSource = n, t === void 0 || t === "spheres" ? i.motionController = new ir(i, e, this.path, n.handedness, { primitive: "sphere" }) : t === "boxes" ? i.motionController = new ir(i, e, this.path, n.handedness, { primitive: "box" }) : t === "mesh" && (i.motionController = new zh(i, e, this.path, n.handedness, this.gltfLoader, this.onLoad))), e.visible = !0;
+      n.hand && !i.motionController && (i.xrInputSource = n, t === void 0 || t === "spheres" ? i.motionController = new lr(i, e, this.path, n.handedness, { primitive: "sphere" }) : t === "boxes" ? i.motionController = new lr(i, e, this.path, n.handedness, { primitive: "box" }) : t === "mesh" && (i.motionController = new Zh(i, e, this.path, n.handedness, this.gltfLoader, this.onLoad))), e.visible = !0;
     }), e.addEventListener("disconnected", () => {
       e.visible = !1;
     }), i;
   }
 }
-class Wh {
+class id {
   constructor(e, t = {}) {
-    this.renderer = e, this.assetPaths = Ei(t), this.handColor = t.handColor ?? 16777215, this.handOpacity = t.handOpacity ?? 0.5, this.handModelFactory = new jh(
+    this.renderer = e, this.assetPaths = Bi(t), this.handColor = t.handColor ?? 16777215, this.handOpacity = t.handOpacity ?? 0.5, this.handModelFactory = new td(
       null,
       (i) => this.onHandModelLoaded(i)
-    ), this.handModelFactory.setPath(oi(this.assetPaths.webxrInputProfilesPath, "generic-hand/")), this.hand1 = null, this.hand2 = null, this.interactionEnabled = !0, this.dragging = !1, this.scaling = !1, this.rotating = !1, this.dragStartPos = new m.Vector3(), this.scaleStartDistance = 0, this.rotateStartAngle = 0, this.pinchIntent = {
+    ), this.handModelFactory.setPath(di(this.assetPaths.webxrInputProfilesPath, "generic-hand/")), this.hand1 = null, this.hand2 = null, this.interactionEnabled = !0, this.dragging = !1, this.scaling = !1, this.rotating = !1, this.dragStartPos = new f.Vector3(), this.scaleStartDistance = 0, this.rotateStartAngle = 0, this.pinchIntent = {
       hand1Start: 0,
       hand2Start: 0,
       delay: 100
-    }, this.inertiaActive = !1, this.posVelocity = new m.Vector3(), this.rotVelocity = 0, this.scaleVelocity = 0, this.POSITION_DAMPING = 100, this.ROTATION_DAMPING = 8, this.SCALE_DAMPING = 8, this.MAX_ROT_VELOCITY = Math.PI, this.MAX_SCALE_VELOCITY = 0.5, this.MIN_SCALE = 0.01, this.MAX_SCALE = 1, this.VELOCITY_DEAD_ZONE = 1e-3, this.DISTANCE_GAIN_THRESHOLD = 5, this.MAX_DISTANCE_GAIN = 3, this.MAX_DELTA_PER_FRAME = 0.5, this.MIN_TWO_HAND_DISTANCE = 0.04, this.MAX_ROT_DELTA_PER_FRAME = 0.35, this.VELOCITY_SMOOTHING = 0.3, this.tempVec1 = new m.Vector3(), this.tempVec2 = new m.Vector3(), this.worldUp = new m.Vector3(0, 1, 0), this.tempYawQuaternion = new m.Quaternion(), this.onGestureStart = null, this.onGestureEnd = null;
+    }, this.inertiaActive = !1, this.posVelocity = new f.Vector3(), this.rotVelocity = 0, this.scaleVelocity = 0, this.POSITION_DAMPING = 100, this.ROTATION_DAMPING = 8, this.SCALE_DAMPING = 8, this.MAX_ROT_VELOCITY = Math.PI, this.MAX_SCALE_VELOCITY = 0.5, this.MIN_SCALE = 0.01, this.MAX_SCALE = 1, this.VELOCITY_DEAD_ZONE = 1e-3, this.DISTANCE_GAIN_THRESHOLD = 5, this.MAX_DISTANCE_GAIN = 3, this.MAX_DELTA_PER_FRAME = 0.5, this.MIN_TWO_HAND_DISTANCE = 0.04, this.MAX_ROT_DELTA_PER_FRAME = 0.35, this.VELOCITY_SMOOTHING = 0.3, this.tempVec1 = new f.Vector3(), this.tempVec2 = new f.Vector3(), this.worldUp = new f.Vector3(0, 1, 0), this.tempYawQuaternion = new f.Quaternion(), this.onGestureStart = null, this.onGestureEnd = null;
   }
   init(e) {
     this.hand1 = this.setupHand(e, 0, "hand1Start"), this.hand2 = this.setupHand(e, 1, "hand2Start");
@@ -10959,14 +10960,14 @@ class Wh {
   }
   styleHandModel(e, t, i) {
     e.traverse((s) => {
-      s.isMesh && (s.material?.dispose?.(), s.material = new m.MeshStandardMaterial({
+      s.isMesh && (s.material?.dispose?.(), s.material = new f.MeshStandardMaterial({
         color: t,
         roughness: 0.8,
         metalness: 0.2,
         transparent: !0,
         opacity: i,
         depthWrite: !0,
-        side: m.FrontSide
+        side: f.FrontSide
       }));
     });
   }
@@ -10989,48 +10990,48 @@ class Wh {
         h.getWorldPosition(this.tempVec1);
         const d = this.tempVec1.clone().sub(this.dragStartPos);
         if (d.length() > this.MAX_DELTA_PER_FRAME && d.normalize().multiplyScalar(this.MAX_DELTA_PER_FRAME), i) {
-          const A = i.position.distanceTo(t.position);
-          if (A > this.DISTANCE_GAIN_THRESHOLD) {
-            const u = Math.min(
+          const u = i.position.distanceTo(t.position);
+          if (u > this.DISTANCE_GAIN_THRESHOLD) {
+            const A = Math.min(
               this.MAX_DISTANCE_GAIN,
-              1 + (A - this.DISTANCE_GAIN_THRESHOLD) / 7.5
+              1 + (u - this.DISTANCE_GAIN_THRESHOLD) / 7.5
             );
-            d.multiplyScalar(u);
+            d.multiplyScalar(A);
           }
         }
         if (t.position.add(d), e > 0) {
-          const A = d.clone().divideScalar(e);
-          this.posVelocity.lerp(A, this.VELOCITY_SMOOTHING);
+          const u = d.clone().divideScalar(e);
+          this.posVelocity.lerp(u, this.VELOCITY_SMOOTHING);
         }
         this.dragStartPos.copy(this.tempVec1);
       }
     } else if (o && a) {
       const l = this.hand1.userData.handedness === "right" && this.hand2.userData.handedness === "left", h = l ? n : s, d = l ? s : n;
       h.getWorldPosition(this.tempVec1), d.getWorldPosition(this.tempVec2);
-      const A = this.tempVec1.distanceTo(this.tempVec2);
-      if (A < this.MIN_TWO_HAND_DISTANCE) {
+      const u = this.tempVec1.distanceTo(this.tempVec2);
+      if (u < this.MIN_TWO_HAND_DISTANCE) {
         this.dragging = !1, this.scaling = !1, this.rotating = !1, this.rotVelocity = 0, this.scaleVelocity = 0;
         return;
       }
       if (!this.scaling && !this.rotating) {
-        this.dragging = !1, this.scaling = !0, this.rotating = !0, this.scaleStartDistance = A;
-        const u = this.tempVec2.x - this.tempVec1.x, p = this.tempVec2.z - this.tempVec1.z;
-        this.rotateStartAngle = Math.atan2(-p, u), this.onGestureStart && this.onGestureStart("two-hand");
+        this.dragging = !1, this.scaling = !0, this.rotating = !0, this.scaleStartDistance = u;
+        const A = this.tempVec2.x - this.tempVec1.x, p = this.tempVec2.z - this.tempVec1.z;
+        this.rotateStartAngle = Math.atan2(-p, A), this.onGestureStart && this.onGestureStart("two-hand");
       } else {
-        const u = A / this.scaleStartDistance, p = Math.log(t.scale.x), f = Math.log(u), g = p + f, b = Math.max(this.MIN_SCALE, Math.min(this.MAX_SCALE, Math.exp(g)));
+        const A = u / this.scaleStartDistance, p = Math.log(t.scale.x), m = Math.log(A), g = p + m, b = Math.max(this.MIN_SCALE, Math.min(this.MAX_SCALE, Math.exp(g)));
         if (t.scale.setScalar(b), e > 0) {
-          const S = f / e, v = Math.max(-this.MAX_SCALE_VELOCITY, Math.min(this.MAX_SCALE_VELOCITY, S));
-          this.scaleVelocity = this.scaleVelocity * (1 - this.VELOCITY_SMOOTHING) + v * this.VELOCITY_SMOOTHING;
+          const S = m / e, E = Math.max(-this.MAX_SCALE_VELOCITY, Math.min(this.MAX_SCALE_VELOCITY, S));
+          this.scaleVelocity = this.scaleVelocity * (1 - this.VELOCITY_SMOOTHING) + E * this.VELOCITY_SMOOTHING;
         }
-        this.scaleStartDistance = A;
+        this.scaleStartDistance = u;
         const y = this.tempVec2.x - this.tempVec1.x, w = this.tempVec2.z - this.tempVec1.z, C = Math.atan2(-w, y);
-        let E = C - this.rotateStartAngle;
-        if (E > Math.PI && (E -= 2 * Math.PI), E < -Math.PI && (E += 2 * Math.PI), E = Math.max(
+        let v = C - this.rotateStartAngle;
+        if (v > Math.PI && (v -= 2 * Math.PI), v < -Math.PI && (v += 2 * Math.PI), v = Math.max(
           -this.MAX_ROT_DELTA_PER_FRAME,
-          Math.min(this.MAX_ROT_DELTA_PER_FRAME, E)
-        ), this.applyWorldYaw(t, E), e > 0) {
-          const S = E / e, v = Math.max(-this.MAX_ROT_VELOCITY, Math.min(this.MAX_ROT_VELOCITY, S));
-          this.rotVelocity = this.rotVelocity * (1 - this.VELOCITY_SMOOTHING) + v * this.VELOCITY_SMOOTHING;
+          Math.min(this.MAX_ROT_DELTA_PER_FRAME, v)
+        ), this.applyWorldYaw(t, v), e > 0) {
+          const S = v / e, E = Math.max(-this.MAX_ROT_VELOCITY, Math.min(this.MAX_ROT_VELOCITY, S));
+          this.rotVelocity = this.rotVelocity * (1 - this.VELOCITY_SMOOTHING) + E * this.VELOCITY_SMOOTHING;
         }
         this.rotateStartAngle = C;
       }
@@ -11066,7 +11067,7 @@ class Wh {
     this.hand1 && this.hand1.clear(), this.hand2 && this.hand2.clear(), this.stop();
   }
 }
-class Yh extends Le {
+class sd extends ke {
   constructor(e, t, i, s = {}, n = null, r = {}) {
     super(), this.renderer = e, this.camera = t, this.scene = i, this.config = {
       enableHandTracking: !0,
@@ -11075,7 +11076,7 @@ class Yh extends Le {
       worldCubeSize: 1e3,
       worldCubeOpacity: 0.1,
       ...s
-    }, this.container = n, this.options = r, this.arCore = new Gh(e, t, i, n), this.handTracking = this.config.enableHandTracking ? new Wh(e, r) : null, this.modelGroup = new m.Group(), this.modelGroup.name = "AR Model Group", this.scene.add(this.modelGroup), this.currentModel = null, this.pendingModel = null, this.pendingModelConfig = null, this.currentModelScale = this.config.defaultScale, this.worldCube = null, this.config.enableWorldCube && this.createWorldCube(), this.isARPresenting = !1, this.previousGestureType = null, this.init();
+    }, this.container = n, this.options = r, this.arCore = new Jh(e, t, i, n), this.handTracking = this.config.enableHandTracking ? new id(e, r) : null, this.modelGroup = new f.Group(), this.modelGroup.name = "AR Model Group", this.scene.add(this.modelGroup), this.currentModel = null, this.pendingModel = null, this.pendingModelConfig = null, this.currentModelScale = this.config.defaultScale, this.worldCube = null, this.config.enableWorldCube && this.createWorldCube(), this.isARPresenting = !1, this.previousGestureType = null, this.init();
   }
   setCamera(e) {
     this.camera = e, this.arCore.camera = e;
@@ -11124,14 +11125,14 @@ class Yh extends Le {
     this.handTracking && this.handTracking.update(t, this.modelGroup, this.camera);
   }
   createWorldCube() {
-    const e = this.config.worldCubeSize, t = new m.BoxGeometry(e, e, e), i = new m.MeshBasicMaterial({
+    const e = this.config.worldCubeSize, t = new f.BoxGeometry(e, e, e), i = new f.MeshBasicMaterial({
       color: 0,
       transparent: !0,
       opacity: this.config.worldCubeOpacity,
-      side: m.BackSide,
+      side: f.BackSide,
       depthWrite: !1
     });
-    this.worldCube = new m.Mesh(t, i), this.worldCube.name = "AR World Cube", this.worldCube.visible = !1, this.scene.add(this.worldCube);
+    this.worldCube = new f.Mesh(t, i), this.worldCube.name = "AR World Cube", this.worldCube.visible = !1, this.scene.add(this.worldCube);
   }
   setWorldCubeOpacity(e) {
     this.worldCube && (this.worldCube.material.opacity = Math.max(0, Math.min(1, e)));
@@ -11176,7 +11177,7 @@ class Yh extends Le {
     this.arCore && this.arCore.dispose(), this.handTracking && this.handTracking.dispose(), this.worldCube && (this.scene.remove(this.worldCube), this.worldCube.geometry.dispose(), this.worldCube.material.dispose()), this.modelGroup && this.scene.remove(this.modelGroup), this.isARPresenting = !1, this.currentModel = null;
   }
 }
-class sr {
+class cr {
   /**
    * Initialize debug commands with a BelowViewer instance
    * 
@@ -11415,7 +11416,7 @@ class sr {
     typeof window > "u" || (delete window.camera, delete window.scene, delete window.vertices, delete window.models, delete window.particles, delete window.vr, delete window.stereo, delete window.perfStats, delete window.debugHelp, delete window.belowViewer);
   }
 }
-class Kh {
+class nd {
   constructor(e, t = {}) {
     this.renderer = e, this.tilesetLoader = t.tilesetLoader || null, this.logIntervalMs = typeof t.logIntervalMs == "number" ? t.logIntervalMs : 2e3, this.maxSamples = 240, this.frameTimes = new Float32Array(this.maxSamples), this.sampleCount = 0, this.sampleIndex = 0, this.lastLogTimeMs = 0, this.lastSummary = null, this.overlayElement = null, this.enabled = !0, t.overlay && typeof document < "u" && this.createOverlay(t.overlayContainer || document.body);
   }
@@ -11526,7 +11527,7 @@ class Kh {
     this.enabled = !1, this.overlayElement?.parentNode && this.overlayElement.parentNode.removeChild(this.overlayElement), this.overlayElement = null, typeof window < "u" && window.__belowPerf === this.lastSummary && delete window.__belowPerf;
   }
 }
-class Jh extends Le {
+class rd extends ke {
   /**
    * Creates a new BelowViewer instance
    * 
@@ -11637,7 +11638,7 @@ class Jh extends Le {
       ktx2TranscoderPath: { type: "string", default: null },
       webxrInputProfilesPath: { type: "string", default: null }
     };
-    this.config = new wi(i).validate(t), this.config.vr = bh(
+    this.config = new Ii(i).validate(t), this.config.vr = Bh(
       this.config.vr,
       t?.vr?.performanceProfile || "auto",
       t?.vr || {}
@@ -11647,7 +11648,7 @@ class Jh extends Le {
   }
   init() {
     try {
-      this.initRenderer(), this.sceneManager = new Sa(this.config.scene), this.cameraManager = new Va(this.config.camera), this.modelLoader = new ne(this.renderer, this.config), this.tilesetLoader = new vh(this.renderer, this.cameraManager.camera), this.isConstrainedSafari = this.modelLoader?.isIOSWebKit || !1, this.initStereo(), this.renderer?.getPixelRatio ? this.originalPixelRatio = this.renderer.getPixelRatio() : typeof window < "u" && (this.originalPixelRatio = window.devicePixelRatio || 1), this.pixelRatioBeforeThrottle = this.originalPixelRatio, this.isVREnabled && this.initVR(), this.isAREnabled && this.initAR(), this.cameraManager.initControls(this.renderer.domElement), this.setupEventListeners(), this.startRenderLoop(), this.isInitialized = !0, typeof window < "u" && sr.init(this), this.config.perfStats && this.setPerfStats(!0), this.emit("initialized");
+      this.initRenderer(), this.sceneManager = new Da(this.config.scene), this.cameraManager = new Ya(this.config.camera), this.modelLoader = new re(this.renderer, this.config), this.tilesetLoader = new Ph(this.renderer, this.cameraManager.camera), this.isConstrainedSafari = this.modelLoader?.isIOSWebKit || !1, this.initStereo(), this.renderer?.getPixelRatio ? this.originalPixelRatio = this.renderer.getPixelRatio() : typeof window < "u" && (this.originalPixelRatio = window.devicePixelRatio || 1), this.pixelRatioBeforeThrottle = this.originalPixelRatio, this.isVREnabled && this.initVR(), this.isAREnabled && this.initAR(), this.cameraManager.initControls(this.renderer.domElement), this.setupEventListeners(), this.startRenderLoop(), this.isInitialized = !0, typeof window < "u" && cr.init(this), this.config.perfStats && this.setPerfStats(!0), this.emit("initialized");
     } catch (e) {
       console.error("Failed to initialize BelowViewer:", e), this.emit("error", e);
     }
@@ -11674,23 +11675,23 @@ class Jh extends Le {
       });
       s ? (e.canvas = i, e.context = s) : console.warn("XR-compatible WebGL2 context unavailable; falling back to default renderer context");
     }
-    this.renderer = new m.WebGLRenderer(e), this.renderer.setSize(this.container.clientWidth, this.container.clientHeight), this.renderer.setPixelRatio(window.devicePixelRatio), this.renderer.shadowMap.enabled = !0, this.renderer.shadowMap.type = m.PCFSoftShadowMap, this.renderer.outputColorSpace = m.SRGBColorSpace;
+    this.renderer = new f.WebGLRenderer(e), this.renderer.setSize(this.container.clientWidth, this.container.clientHeight), this.renderer.setPixelRatio(window.devicePixelRatio), this.renderer.shadowMap.enabled = !0, this.renderer.shadowMap.type = f.PCFSoftShadowMap, this.renderer.outputColorSpace = f.SRGBColorSpace;
     const t = {
-      none: m.NoToneMapping,
-      linear: m.LinearToneMapping,
-      reinhard: m.ReinhardToneMapping,
-      cineon: m.CineonToneMapping,
-      "aces-filmic": m.ACESFilmicToneMapping
+      none: f.NoToneMapping,
+      linear: f.LinearToneMapping,
+      reinhard: f.ReinhardToneMapping,
+      cineon: f.CineonToneMapping,
+      "aces-filmic": f.ACESFilmicToneMapping
     };
     this.config.renderer.toneMapping && t[this.config.renderer.toneMapping] && (this.renderer.toneMapping = t[this.config.renderer.toneMapping]), this.renderer.toneMappingExposure = this.config.renderer.toneMappingExposure, this.container.appendChild(this.renderer.domElement);
   }
   initStereo() {
-    this.stereoCamera || (this.stereoCamera = new m.StereoCamera()), this.stereoCamera.eyeSep = this.stereoEyeSeparation;
+    this.stereoCamera || (this.stereoCamera = new f.StereoCamera()), this.stereoCamera.eyeSep = this.stereoEyeSeparation;
   }
   initVR() {
-    this.dolly = new m.Group(), this.dolly.add(this.cameraManager.camera), this.sceneManager.scene.add(this.dolly);
+    this.dolly = new f.Group(), this.dolly.add(this.cameraManager.camera), this.sceneManager.scene.add(this.dolly);
     const e = this.config.audioPath || "./sound/", t = this.config.enableVRAudio === !0;
-    this.vrManager = new Oh(this.renderer, this.cameraManager.camera, this.sceneManager.scene, e, t, this.container, this.config), this.applyXRFramebufferScaleFactor(), this.vrManager.setControls(this.cameraManager.controls), this.config.initialPositions && this.vrManager.setInitialPositions(this.config.initialPositions), this.vrManager.onModeToggle = () => {
+    this.vrManager = new Xh(this.renderer, this.cameraManager.camera, this.sceneManager.scene, e, t, this.container, this.config), this.applyXRFramebufferScaleFactor(), this.vrManager.setControls(this.cameraManager.controls), this.config.initialPositions && this.vrManager.setInitialPositions(this.config.initialPositions), this.vrManager.onModeToggle = () => {
       this.emit("vr-mode-toggle");
     }, this.vrManager.onMovementStart = () => {
       this.emit("vr-movement-start");
@@ -11725,7 +11726,7 @@ class Jh extends Le {
     t !== "full" && (this._shadowStateBeforeVR = {
       enabled: this.renderer.shadowMap.enabled,
       type: this.renderer.shadowMap.type
-    }, t === "off" ? this.renderer.shadowMap.enabled = !1 : this.renderer.shadowMap.type = m.PCFShadowMap, this._flagShadowMaterialsForRecompile());
+    }, t === "off" ? this.renderer.shadowMap.enabled = !1 : this.renderer.shadowMap.type = f.PCFShadowMap, this._flagShadowMaterialsForRecompile());
   }
   applyXRFramebufferScaleFactor() {
     const e = this.config.vr?.framebufferScaleFactor;
@@ -11750,7 +11751,7 @@ class Jh extends Le {
    * @returns {PerfMonitor|null} The active monitor, if any
    */
   setPerfStats(e, t = {}) {
-    return e && !this.perfMonitor ? this.perfMonitor = new Kh(this.renderer, {
+    return e && !this.perfMonitor ? this.perfMonitor = new nd(this.renderer, {
       tilesetLoader: this.tilesetLoader,
       overlay: t.overlay !== !1,
       overlayContainer: typeof document < "u" ? document.body : null
@@ -11758,7 +11759,7 @@ class Jh extends Le {
   }
   initAR() {
     const e = this.config.ar?.settings || {};
-    this.arManager = new Yh(
+    this.arManager = new sd(
       this.renderer,
       this.cameraManager.camera,
       this.sceneManager.scene,
@@ -11918,14 +11919,14 @@ class Jh extends Le {
     const t = this.getValidModelBoundingBox(e);
     if (!t)
       return;
-    const i = t.getSize(new m.Vector3()), s = t.getCenter(new m.Vector3());
+    const i = t.getSize(new f.Vector3()), s = t.getCenter(new f.Vector3());
     this.cameraManager.frameObject(s, i);
   }
   fitCameraClippingToModel(e, t = 2) {
     const i = this.getValidModelBoundingBox(e);
     if (!i || !this.cameraManager)
       return null;
-    const s = i.getSize(new m.Vector3()), n = Math.max(s.length(), s.x, s.y, s.z, 1e-3), r = Math.max(Number(t) || 2, 1), o = n * r, a = this.cameraManager.ensureMinimumFar(o);
+    const s = i.getSize(new f.Vector3()), n = Math.max(s.length(), s.x, s.y, s.z, 1e-3), r = Math.max(Number(t) || 2, 1), o = n * r, a = this.cameraManager.ensureMinimumFar(o);
     return this.emit("camera-clipping-change", {
       model: e,
       modelSize: n,
@@ -11940,14 +11941,14 @@ class Jh extends Le {
   fitCameraClipping(e = 2) {
     if (!this.loadedModels.length)
       return null;
-    const t = new m.Box3();
+    const t = new f.Box3();
     let i = !1;
     if (this.loadedModels.forEach(({ model: n }) => {
       const r = this.getValidModelBoundingBox(n);
       r && (t.union(r), i = !0);
     }), !i)
       return null;
-    const s = new m.Group();
+    const s = new f.Group();
     return s.userData.boundingBox = t, this.fitCameraClippingToModel(s, e);
   }
   setCameraClipping({ near: e, far: t } = {}) {
@@ -11960,12 +11961,12 @@ class Jh extends Le {
     return this.setCameraClipping({ far: e });
   }
   isValidBox3(e) {
-    return !e || !(e instanceof m.Box3) || e.isEmpty() ? !1 : Number.isFinite(e.min.x) && Number.isFinite(e.min.y) && Number.isFinite(e.min.z) && Number.isFinite(e.max.x) && Number.isFinite(e.max.y) && Number.isFinite(e.max.z);
+    return !e || !(e instanceof f.Box3) || e.isEmpty() ? !1 : Number.isFinite(e.min.x) && Number.isFinite(e.min.y) && Number.isFinite(e.min.z) && Number.isFinite(e.max.x) && Number.isFinite(e.max.y) && Number.isFinite(e.max.z);
   }
   getValidModelBoundingBox(e) {
     if (this.isValidBox3(e?.userData?.boundingBox))
       return e.userData.boundingBox;
-    const t = new m.Box3().setFromObject(e);
+    const t = new f.Box3().setFromObject(e);
     return this.isValidBox3(t) ? (e.userData.boundingBox = t, t) : null;
   }
   /**
@@ -11978,10 +11979,10 @@ class Jh extends Le {
   centerModelAndRecalculateBounds(e) {
     const t = this.getValidModelBoundingBox(e);
     if (!t)
-      return new m.Vector3();
-    const i = t.getCenter(new m.Vector3());
+      return new f.Vector3();
+    const i = t.getCenter(new f.Vector3());
     e.position.sub(i);
-    const s = new m.Box3().setFromObject(e);
+    const s = new f.Box3().setFromObject(e);
     return this.isValidBox3(s) ? e.userData.boundingBox = s : e.userData.boundingBox = t.clone().translate(i.clone().multiplyScalar(-1)), i;
   }
   startRenderLoop() {
@@ -11998,8 +11999,8 @@ class Jh extends Le {
           if (this.tilesetLoader?.setXRSession(this.renderer.xr.getSession()), o(), this.tilesetLoader) {
             const l = this.vrManager?.getVRStatus?.().movement?.isMoving === !0, h = typeof performance < "u" && typeof performance.now == "function" ? performance.now() : s, d = l ? 28 : 33;
             if (h - t >= d) {
-              const u = this.renderer.xr.getCamera(this.cameraManager.camera);
-              this.tilesetLoader.update(u, {
+              const A = this.renderer.xr.getCamera(this.cameraManager.camera);
+              this.tilesetLoader.update(A, {
                 isXR: !0,
                 queueOptions: {
                   maxTasks: l ? 1 : 2,
@@ -12027,7 +12028,7 @@ class Jh extends Le {
   renderSbsStereo() {
     if (!this.stereoCamera || !this.renderer || !this.sceneManager || !this.cameraManager)
       return;
-    const e = this.renderer.getSize(new m.Vector2()), t = e.width, i = e.height, s = Math.floor(t / 2), n = t - s;
+    const e = this.renderer.getSize(new f.Vector2()), t = e.width, i = e.height, s = Math.floor(t / 2), n = t - s;
     this.stereoCamera.aspect = i > 0 ? s / i : 1, this.stereoCamera.update(this.cameraManager.camera), this.renderer.setScissorTest(!0), this.renderer.setViewport(0, 0, s, i), this.renderer.setScissor(0, 0, s, i), this.renderer.render(this.sceneManager.scene, this.stereoCamera.cameraL), this.renderer.setViewport(s, 0, n, i), this.renderer.setScissor(s, 0, n, i), this.renderer.render(this.sceneManager.scene, this.stereoCamera.cameraR), this.renderer.setScissorTest(!1), this.renderer.setViewport(0, 0, t, i);
   }
   /**
@@ -12182,14 +12183,14 @@ class Jh extends Le {
     const t = this.loadedModels.findIndex((i) => i.model === e);
     if (t >= 0) {
       const { url: i, tileset: s } = this.loadedModels[t];
-      this.sceneManager.remove(e), s && this.tilesetLoader && this.tilesetLoader.disposeTileset(s), Hi(e), this.loadedModels.splice(t, 1), this.emit("model-removed", { model: e }), !this.loadedModels.some((r) => r.url === i) && this.modelLoader && this.modelLoader.releaseFromCache(i);
+      this.sceneManager.remove(e), s && this.tilesetLoader && this.tilesetLoader.disposeTileset(s), Yi(e), this.loadedModels.splice(t, 1), this.emit("model-removed", { model: e }), !this.loadedModels.some((r) => r.url === i) && this.modelLoader && this.modelLoader.releaseFromCache(i);
     }
   }
   clearModels() {
     this.arManager && this.arManager.setTargetModel(null);
     const e = new Set(this.loadedModels.map(({ url: t }) => t));
     this.loadedModels.forEach(({ model: t, tileset: i }) => {
-      i && this.tilesetLoader && this.tilesetLoader.disposeTileset(i), Hi(t), this.sceneManager.remove(t);
+      i && this.tilesetLoader && this.tilesetLoader.disposeTileset(i), Yi(t), this.sceneManager.remove(t);
     }), this.loadedModels.length = 0, e.forEach((t) => {
       this.modelLoader && this.modelLoader.releaseFromCache(t);
     }), this.cameraManager?.resetControlInteractionState?.(), this.emit("models-cleared");
@@ -12210,8 +12211,8 @@ class Jh extends Le {
    * @since 1.0.0
    */
   dispose() {
-    this.currentAbortController && this.currentAbortController.abort(), typeof window < "u" && sr.cleanup(), this.vrManager && (this.vrManager.dispose(), this.vrManager = null), this.arManager && (this.arManager.dispose(), this.arManager = null), this.renderer && this.renderer.setAnimationLoop(null), this.loadedModels.forEach(({ model: e, tileset: t }) => {
-      e.parent && e.parent.remove(e), t && this.tilesetLoader && this.tilesetLoader.disposeTileset(t), Hi(e);
+    this.currentAbortController && this.currentAbortController.abort(), typeof window < "u" && cr.cleanup(), this.vrManager && (this.vrManager.dispose(), this.vrManager = null), this.arManager && (this.arManager.dispose(), this.arManager = null), this.renderer && this.renderer.setAnimationLoop(null), this.loadedModels.forEach(({ model: e, tileset: t }) => {
+      e.parent && e.parent.remove(e), t && this.tilesetLoader && this.tilesetLoader.disposeTileset(t), Yi(e);
     }), this.loadedModels = [], this.cameraManager && (this.cameraManager.dispose(), this.cameraManager = null), this.renderer && (this.renderer.dispose(), this.renderer.domElement && this.renderer.domElement.parentNode && this.renderer.domElement.parentNode.removeChild(this.renderer.domElement), this.renderer = null), this.modelLoader && (this.modelLoader.dispose(), this.modelLoader = null), this.tilesetLoader && (this.tilesetLoader.dispose(), this.tilesetLoader = null), this.perfMonitor && (this.perfMonitor.dispose(), this.perfMonitor = null), window.removeEventListener("resize", this.onWindowResize.bind(this)), this.removeAllListeners(), this.isInitialized = !1;
   }
   applyDesktopPositions(e) {
@@ -12324,15 +12325,15 @@ class Jh extends Le {
     t && e.vr && this.vrManager ? this.vrManager.applyVRPositions(e) : !t && e.desktop && this.applyDesktopPositions(e.desktop);
   }
 }
-const nr = new lt(), Jt = new _();
-class Mo extends wa {
+const hr = new At(), ii = new R();
+class Po extends _a {
   /**
    * Constructs a new line segments geometry.
    */
   constructor() {
     super(), this.isLineSegmentsGeometry = !0, this.type = "LineSegmentsGeometry";
     const e = [-1, 2, 0, 1, 2, 0, -1, 1, 0, 1, 1, 0, -1, 0, 0, 1, 0, 0, -1, -1, 0, 1, -1, 0], t = [-1, 2, 1, 2, -1, 1, 1, 1, -1, -1, 1, -1, -1, -2, 1, -2], i = [0, 2, 1, 2, 3, 1, 2, 4, 3, 4, 5, 3, 4, 6, 5, 6, 7, 5];
-    this.setIndex(i), this.setAttribute("position", new li(e, 3)), this.setAttribute("uv", new li(t, 2));
+    this.setIndex(i), this.setAttribute("position", new Ai(e, 3)), this.setAttribute("uv", new Ai(t, 2));
   }
   /**
    * Applies the given 4x4 transformation matrix to the geometry.
@@ -12354,8 +12355,8 @@ class Mo extends wa {
   setPositions(e) {
     let t;
     e instanceof Float32Array ? t = e : Array.isArray(e) && (t = new Float32Array(e));
-    const i = new gs(t, 6, 1);
-    return this.setAttribute("instanceStart", new Ue(i, 3, 0)), this.setAttribute("instanceEnd", new Ue(i, 3, 3)), this.instanceCount = this.attributes.instanceStart.count, this.computeBoundingBox(), this.computeBoundingSphere(), this;
+    const i = new Ms(t, 6, 1);
+    return this.setAttribute("instanceStart", new Oe(i, 3, 0)), this.setAttribute("instanceEnd", new Oe(i, 3, 3)), this.instanceCount = this.attributes.instanceStart.count, this.computeBoundingBox(), this.computeBoundingSphere(), this;
   }
   /**
    * Sets the given line colors for this geometry. The length must be a multiple of six since
@@ -12367,8 +12368,8 @@ class Mo extends wa {
   setColors(e) {
     let t;
     e instanceof Float32Array ? t = e : Array.isArray(e) && (t = new Float32Array(e));
-    const i = new gs(t, 6, 1);
-    return this.setAttribute("instanceColorStart", new Ue(i, 3, 0)), this.setAttribute("instanceColorEnd", new Ue(i, 3, 3)), this;
+    const i = new Ms(t, 6, 1);
+    return this.setAttribute("instanceColorStart", new Oe(i, 3, 0)), this.setAttribute("instanceColorEnd", new Oe(i, 3, 3)), this;
   }
   /**
    * Setups this line segments geometry from the given wireframe geometry.
@@ -12395,7 +12396,7 @@ class Mo extends wa {
    * @return {LineSegmentsGeometry} A reference to this geometry.
    */
   fromMesh(e) {
-    return this.fromWireframeGeometry(new Ea(e.geometry)), this;
+    return this.fromWireframeGeometry(new Ra(e.geometry)), this;
   }
   /**
    * Setups this line segments geometry from the given line segments.
@@ -12409,40 +12410,40 @@ class Mo extends wa {
     return this.setPositions(t.attributes.position.array), this;
   }
   computeBoundingBox() {
-    this.boundingBox === null && (this.boundingBox = new lt());
+    this.boundingBox === null && (this.boundingBox = new At());
     const e = this.attributes.instanceStart, t = this.attributes.instanceEnd;
-    e !== void 0 && t !== void 0 && (this.boundingBox.setFromBufferAttribute(e), nr.setFromBufferAttribute(t), this.boundingBox.union(nr));
+    e !== void 0 && t !== void 0 && (this.boundingBox.setFromBufferAttribute(e), hr.setFromBufferAttribute(t), this.boundingBox.union(hr));
   }
   computeBoundingSphere() {
-    this.boundingSphere === null && (this.boundingSphere = new _t()), this.boundingBox === null && this.computeBoundingBox();
+    this.boundingSphere === null && (this.boundingSphere = new Lt()), this.boundingBox === null && this.computeBoundingBox();
     const e = this.attributes.instanceStart, t = this.attributes.instanceEnd;
     if (e !== void 0 && t !== void 0) {
       const i = this.boundingSphere.center;
       this.boundingBox.getCenter(i);
       let s = 0;
       for (let n = 0, r = e.count; n < r; n++)
-        Jt.fromBufferAttribute(e, n), s = Math.max(s, i.distanceToSquared(Jt)), Jt.fromBufferAttribute(t, n), s = Math.max(s, i.distanceToSquared(Jt));
+        ii.fromBufferAttribute(e, n), s = Math.max(s, i.distanceToSquared(ii)), ii.fromBufferAttribute(t, n), s = Math.max(s, i.distanceToSquared(ii));
       this.boundingSphere.radius = Math.sqrt(s), isNaN(this.boundingSphere.radius) && console.error("THREE.LineSegmentsGeometry.computeBoundingSphere(): Computed radius is NaN. The instanced position data is likely to have NaN values.", this);
     }
   }
   toJSON() {
   }
 }
-ri.line = {
+hi.line = {
   worldUnits: { value: 1 },
   linewidth: { value: 1 },
-  resolution: { value: new V(1, 1) },
+  resolution: { value: new O(1, 1) },
   dashOffset: { value: 0 },
   dashScale: { value: 1 },
   dashSize: { value: 1 },
   gapSize: { value: 1 }
   // todo FIX - maybe change to totalSize
 };
-ni.line = {
-  uniforms: Dr.merge([
-    ri.common,
-    ri.fog,
-    ri.line
+ci.line = {
+  uniforms: Nr.merge([
+    hi.common,
+    hi.fog,
+    hi.line
   ]),
   vertexShader: (
     /* glsl */
@@ -12822,7 +12823,7 @@ ni.line = {
 		`
   )
 };
-class Tt extends Rr {
+class Qt extends Vr {
   /**
    * Constructs a new line segments geometry.
    *
@@ -12835,9 +12836,9 @@ class Tt extends Rr {
   constructor(e) {
     super({
       type: "LineMaterial",
-      uniforms: Dr.clone(ni.line.uniforms),
-      vertexShader: ni.line.vertexShader,
-      fragmentShader: ni.line.fragmentShader,
+      uniforms: Nr.clone(ci.line.uniforms),
+      vertexShader: ci.line.vertexShader,
+      fragmentShader: ci.line.fragmentShader,
       clipping: !0
       // required for clipping support
     }), this.isLineMaterial = !0, this.setValues(e);
@@ -12977,17 +12978,17 @@ class Tt extends Rr {
     this.defines && (e === !0 !== this.alphaToCoverage && (this.needsUpdate = !0), e === !0 ? this.defines.USE_ALPHA_TO_COVERAGE = "" : delete this.defines.USE_ALPHA_TO_COVERAGE);
   }
 }
-const ts = new ct(), rr = new _(), or = new _(), K = new ct(), J = new ct(), pe = new ct(), is = new _(), ss = new O(), X = new va(), ar = new _(), Xt = new lt(), $t = new _t(), fe = new ct();
-let me, Ne;
-function lr(c, e, t) {
-  return fe.set(0, 0, -e, 1).applyMatrix4(c.projectionMatrix), fe.multiplyScalar(1 / fe.w), fe.x = Ne / t.width, fe.y = Ne / t.height, fe.applyMatrix4(c.projectionMatrixInverse), fe.multiplyScalar(1 / fe.w), Math.abs(Math.max(fe.x, fe.y));
+const os = new pt(), dr = new R(), ur = new R(), X = new pt(), J = new pt(), pe = new pt(), as = new R(), ls = new z(), $ = new Pa(), Ar = new R(), si = new At(), ni = new Lt(), fe = new pt();
+let me, He;
+function pr(c, e, t) {
+  return fe.set(0, 0, -e, 1).applyMatrix4(c.projectionMatrix), fe.multiplyScalar(1 / fe.w), fe.x = He / t.width, fe.y = He / t.height, fe.applyMatrix4(c.projectionMatrixInverse), fe.multiplyScalar(1 / fe.w), Math.abs(Math.max(fe.x, fe.y));
 }
-function Xh(c, e) {
+function od(c, e) {
   const t = c.matrixWorld, i = c.geometry, s = i.attributes.instanceStart, n = i.attributes.instanceEnd, r = Math.min(i.instanceCount, s.count);
   for (let o = 0, a = r; o < a; o++) {
-    X.start.fromBufferAttribute(s, o), X.end.fromBufferAttribute(n, o), X.applyMatrix4(t);
-    const l = new _(), h = new _();
-    me.distanceSqToSegment(X.start, X.end, h, l), h.distanceTo(l) < Ne * 0.5 && e.push({
+    $.start.fromBufferAttribute(s, o), $.end.fromBufferAttribute(n, o), $.applyMatrix4(t);
+    const l = new R(), h = new R();
+    me.distanceSqToSegment($.start, $.end, h, l), h.distanceTo(l) < He * 0.5 && e.push({
       point: h,
       pointOnLine: l,
       distance: me.origin.distanceTo(h),
@@ -12999,47 +13000,47 @@ function Xh(c, e) {
     });
   }
 }
-function $h(c, e, t) {
+function ad(c, e, t) {
   const i = e.projectionMatrix, n = c.material.resolution, r = c.matrixWorld, o = c.geometry, a = o.attributes.instanceStart, l = o.attributes.instanceEnd, h = Math.min(o.instanceCount, a.count), d = -e.near;
-  me.at(1, pe), pe.w = 1, pe.applyMatrix4(e.matrixWorldInverse), pe.applyMatrix4(i), pe.multiplyScalar(1 / pe.w), pe.x *= n.x / 2, pe.y *= n.y / 2, pe.z = 0, is.copy(pe), ss.multiplyMatrices(e.matrixWorldInverse, r);
-  for (let A = 0, u = h; A < u; A++) {
-    if (K.fromBufferAttribute(a, A), J.fromBufferAttribute(l, A), K.w = 1, J.w = 1, K.applyMatrix4(ss), J.applyMatrix4(ss), K.z > d && J.z > d)
+  me.at(1, pe), pe.w = 1, pe.applyMatrix4(e.matrixWorldInverse), pe.applyMatrix4(i), pe.multiplyScalar(1 / pe.w), pe.x *= n.x / 2, pe.y *= n.y / 2, pe.z = 0, as.copy(pe), ls.multiplyMatrices(e.matrixWorldInverse, r);
+  for (let u = 0, A = h; u < A; u++) {
+    if (X.fromBufferAttribute(a, u), J.fromBufferAttribute(l, u), X.w = 1, J.w = 1, X.applyMatrix4(ls), J.applyMatrix4(ls), X.z > d && J.z > d)
       continue;
-    if (K.z > d) {
-      const w = K.z - J.z, C = (K.z - d) / w;
-      K.lerp(J, C);
+    if (X.z > d) {
+      const w = X.z - J.z, C = (X.z - d) / w;
+      X.lerp(J, C);
     } else if (J.z > d) {
-      const w = J.z - K.z, C = (J.z - d) / w;
-      J.lerp(K, C);
+      const w = J.z - X.z, C = (J.z - d) / w;
+      J.lerp(X, C);
     }
-    K.applyMatrix4(i), J.applyMatrix4(i), K.multiplyScalar(1 / K.w), J.multiplyScalar(1 / J.w), K.x *= n.x / 2, K.y *= n.y / 2, J.x *= n.x / 2, J.y *= n.y / 2, X.start.copy(K), X.start.z = 0, X.end.copy(J), X.end.z = 0;
-    const f = X.closestPointToPointParameter(is, !0);
-    X.at(f, ar);
-    const g = at.lerp(K.z, J.z, f), b = g >= -1 && g <= 1, y = is.distanceTo(ar) < Ne * 0.5;
+    X.applyMatrix4(i), J.applyMatrix4(i), X.multiplyScalar(1 / X.w), J.multiplyScalar(1 / J.w), X.x *= n.x / 2, X.y *= n.y / 2, J.x *= n.x / 2, J.y *= n.y / 2, $.start.copy(X), $.start.z = 0, $.end.copy(J), $.end.z = 0;
+    const m = $.closestPointToPointParameter(as, !0);
+    $.at(m, Ar);
+    const g = ut.lerp(X.z, J.z, m), b = g >= -1 && g <= 1, y = as.distanceTo(Ar) < He * 0.5;
     if (b && y) {
-      X.start.fromBufferAttribute(a, A), X.end.fromBufferAttribute(l, A), X.start.applyMatrix4(r), X.end.applyMatrix4(r);
-      const w = new _(), C = new _();
-      me.distanceSqToSegment(X.start, X.end, C, w), t.push({
+      $.start.fromBufferAttribute(a, u), $.end.fromBufferAttribute(l, u), $.start.applyMatrix4(r), $.end.applyMatrix4(r);
+      const w = new R(), C = new R();
+      me.distanceSqToSegment($.start, $.end, C, w), t.push({
         point: C,
         pointOnLine: w,
         distance: me.origin.distanceTo(C),
         object: c,
         face: null,
-        faceIndex: A,
+        faceIndex: u,
         uv: null,
         uv1: null
       });
     }
   }
 }
-class Zh extends yi {
+class ld extends Si {
   /**
    * Constructs a new wide line.
    *
    * @param {LineSegmentsGeometry} [geometry] - The line geometry.
    * @param {LineMaterial} [material] - The line material.
    */
-  constructor(e = new Mo(), t = new Tt({ color: Math.random() * 16777215 })) {
+  constructor(e = new Po(), t = new Qt({ color: Math.random() * 16777215 })) {
     super(e, t), this.isLineSegments2 = !0, this.type = "LineSegments2";
   }
   /**
@@ -13052,9 +13053,9 @@ class Zh extends yi {
   computeLineDistances() {
     const e = this.geometry, t = e.attributes.instanceStart, i = e.attributes.instanceEnd, s = new Float32Array(2 * t.count);
     for (let r = 0, o = 0, a = t.count; r < a; r++, o += 2)
-      rr.fromBufferAttribute(t, r), or.fromBufferAttribute(i, r), s[o] = o === 0 ? 0 : s[o - 1], s[o + 1] = s[o] + rr.distanceTo(or);
-    const n = new gs(s, 2, 1);
-    return e.setAttribute("instanceDistanceStart", new Ue(n, 1, 0)), e.setAttribute("instanceDistanceEnd", new Ue(n, 1, 1)), this;
+      dr.fromBufferAttribute(t, r), ur.fromBufferAttribute(i, r), s[o] = o === 0 ? 0 : s[o - 1], s[o + 1] = s[o] + dr.distanceTo(ur);
+    const n = new Ms(s, 2, 1);
+    return e.setAttribute("instanceDistanceStart", new Oe(n, 1, 0)), e.setAttribute("instanceDistanceEnd", new Oe(n, 1, 1)), this;
   }
   /**
    * Computes intersection points between a casted ray and this instance.
@@ -13068,32 +13069,32 @@ class Zh extends yi {
     const n = e.params.Line2 !== void 0 && e.params.Line2.threshold || 0;
     me = e.ray;
     const r = this.matrixWorld, o = this.geometry, a = this.material;
-    Ne = a.linewidth + n, o.boundingSphere === null && o.computeBoundingSphere(), $t.copy(o.boundingSphere).applyMatrix4(r);
+    He = a.linewidth + n, o.boundingSphere === null && o.computeBoundingSphere(), ni.copy(o.boundingSphere).applyMatrix4(r);
     let l;
     if (i)
-      l = Ne * 0.5;
+      l = He * 0.5;
     else {
-      const d = Math.max(s.near, $t.distanceToPoint(me.origin));
-      l = lr(s, d, a.resolution);
+      const d = Math.max(s.near, ni.distanceToPoint(me.origin));
+      l = pr(s, d, a.resolution);
     }
-    if ($t.radius += l, me.intersectsSphere($t) === !1)
+    if (ni.radius += l, me.intersectsSphere(ni) === !1)
       return;
-    o.boundingBox === null && o.computeBoundingBox(), Xt.copy(o.boundingBox).applyMatrix4(r);
+    o.boundingBox === null && o.computeBoundingBox(), si.copy(o.boundingBox).applyMatrix4(r);
     let h;
     if (i)
-      h = Ne * 0.5;
+      h = He * 0.5;
     else {
-      const d = Math.max(s.near, Xt.distanceToPoint(me.origin));
-      h = lr(s, d, a.resolution);
+      const d = Math.max(s.near, si.distanceToPoint(me.origin));
+      h = pr(s, d, a.resolution);
     }
-    Xt.expandByScalar(h), me.intersectsBox(Xt) !== !1 && (i ? Xh(this, t) : $h(this, s, t));
+    si.expandByScalar(h), me.intersectsBox(si) !== !1 && (i ? od(this, t) : ad(this, s, t));
   }
   onBeforeRender(e) {
     const t = this.material.uniforms;
-    t && t.resolution && (e.getViewport(ts), this.material.uniforms.resolution.value.set(ts.z, ts.w));
+    t && t.resolution && (e.getViewport(os), this.material.uniforms.resolution.value.set(os.z, os.w));
   }
 }
-class pi extends Mo {
+class yi extends Po {
   /**
    * Constructs a new line geometry.
    */
@@ -13147,18 +13148,18 @@ class pi extends Mo {
     return this.setPositions(t.attributes.position.array), this;
   }
 }
-class Ms extends Zh {
+class Ds extends ld {
   /**
    * Constructs a new wide line.
    *
    * @param {LineGeometry} [geometry] - The line geometry.
    * @param {LineMaterial} [material] - The line material.
    */
-  constructor(e = new pi(), t = new Tt({ color: Math.random() * 16777215 })) {
+  constructor(e = new yi(), t = new Qt({ color: Math.random() * 16777215 })) {
     super(e, t), this.isLine2 = !0, this.type = "Line2";
   }
 }
-class ed {
+class cd {
   /**
    * Set the objects to use for raycasting during measurement
    * 
@@ -13209,24 +13210,24 @@ class ed {
    * 
    * @param {MeasurementSystemConfig} config - Configuration object
    */
-  constructor({ scene: e, camera: t, renderer: i, controls: s, dolly: n, uiParent: r, getRaycastInfo: o, config: a = {}, theme: l = "dark", showMeasurementLabels: h = !1, allowScaleCalibration: d = !1, onScaleCalibration: A = null, onMeasurementChange: u = null }) {
+  constructor({ scene: e, camera: t, renderer: i, controls: s, dolly: n, uiParent: r, getRaycastInfo: o, config: a = {}, theme: l = "dark", showMeasurementLabels: h = !1, allowScaleCalibration: d = !1, onScaleCalibration: u = null, onMeasurementChange: A = null }) {
     this.ghostSpheres = {
       left: null,
       right: null
-    }, this.MAX_SPHERES = 2, this.measurementSpheres = [], this.measurementLine = null, this.measurementLabel = null, this.previousTriggerState = {}, this.unifiedMeasurementPoints = [], this.unifiedMeasurementLine = null, this.desktopMeasurementPoints = [], this.desktopMeasurementLine = null, typeof window < "u" && (window.measurementSystem = this), this.scene = e, this.camera = t, this.renderer = i, this.uiParent = r || null, this.getRaycastInfo = typeof o == "function" ? o : null, this.controls = s, this.dolly = n, this.config = a, this.theme = l, this.showMeasurementLabels = h, this.allowScaleCalibration = d === !0, this.onScaleCalibration = typeof A == "function" ? A : null, this.onMeasurementChange = typeof u == "function" ? u : null, this.scaleCalibrationMultiplier = 1, this.hasScaleCalibration = !1, this.isEditingScale = !1, this._suppressPanelClick = !1, this._suppressPanelClickTimer = null, this._panelLongPressTimer = null, this._panelLongPressStart = null, this._panelLongPressReady = !1, this._panelTouchActive = !1, this.scaleEditorUsesModal = !1, this._scaleModalViewportTracking = !1, this._scaleModalAnchor = null, this._boundUpdateScaleModalPosition = () => this.updateScaleModalPosition(), this._raycastTargets = e && e.children ? e.children : [], this.enabled = !0, this.isVR = !1, this.measurementPanel = null, this.desktopMeasurementMode = !1, this.measurementSystemEnabled = !0, this.measurementAvailable = !0, this.desktopMeasurementPoints = [], this.connectionLine = null, this.desktopMeasurementLine = null, this.measurementSprite = null, this.measurementCanvas = null, this.measurementTexture = null, this.lastClickTime = 0, this.lastTriggerTime = 0, this._wasInVR = !1, this.focusAnimation = null, this._cancelFocusOnUserInput = null, this.mouse = new m.Vector2(), this.raycaster = new m.Raycaster(), this.VR_DELETE_RADIUS = Number.isFinite(a.measurementDeleteRadius) ? Math.max(0, a.measurementDeleteRadius) : 0.025, this.VR_DELETE_CANCEL_RADIUS = this.VR_DELETE_RADIUS + 0.01, this.VR_DELETE_INTENT_DELAY_MS = 200, this.VR_DELETE_HOLD_MS = Number.isFinite(a.measurementDeleteHoldDuration) ? Math.max(this.VR_DELETE_INTENT_DELAY_MS + 100, a.measurementDeleteHoldDuration) : 1250, this.VR_DELETE_HOVER_DELAY_MS = 160, this._vrDeleteStates = /* @__PURE__ */ new Map(), this._vrDeleteHoverStates = /* @__PURE__ */ new Map();
+    }, this.MAX_SPHERES = 2, this.measurementSpheres = [], this.measurementLine = null, this.measurementLabel = null, this.previousTriggerState = {}, this.unifiedMeasurementPoints = [], this.unifiedMeasurementLine = null, this.desktopMeasurementPoints = [], this.desktopMeasurementLine = null, typeof window < "u" && (window.measurementSystem = this), this.scene = e, this.camera = t, this.renderer = i, this.uiParent = r || null, this.getRaycastInfo = typeof o == "function" ? o : null, this.controls = s, this.dolly = n, this.config = a, this.theme = l, this.showMeasurementLabels = h, this.allowScaleCalibration = d === !0, this.onScaleCalibration = typeof u == "function" ? u : null, this.onMeasurementChange = typeof A == "function" ? A : null, this.scaleCalibrationMultiplier = 1, this.hasScaleCalibration = !1, this.isEditingScale = !1, this._suppressPanelClick = !1, this._suppressPanelClickTimer = null, this._panelLongPressTimer = null, this._panelLongPressStart = null, this._panelLongPressReady = !1, this._panelTouchActive = !1, this.scaleEditorUsesModal = !1, this._scaleModalViewportTracking = !1, this._scaleModalAnchor = null, this._boundUpdateScaleModalPosition = () => this.updateScaleModalPosition(), this._raycastTargets = e && e.children ? e.children : [], this.enabled = !0, this.isVR = !1, this.measurementPanel = null, this.desktopMeasurementMode = !1, this.measurementSystemEnabled = !0, this.measurementAvailable = !0, this.desktopMeasurementPoints = [], this.connectionLine = null, this.desktopMeasurementLine = null, this.measurementSprite = null, this.measurementCanvas = null, this.measurementTexture = null, this.lastClickTime = 0, this.lastTriggerTime = 0, this._wasInVR = !1, this.focusAnimation = null, this._cancelFocusOnUserInput = null, this.mouse = new f.Vector2(), this.raycaster = new f.Raycaster(), this.VR_DELETE_RADIUS = Number.isFinite(a.measurementDeleteRadius) ? Math.max(0, a.measurementDeleteRadius) : 0.025, this.VR_DELETE_CANCEL_RADIUS = this.VR_DELETE_RADIUS + 0.01, this.VR_DELETE_INTENT_DELAY_MS = 200, this.VR_DELETE_HOLD_MS = Number.isFinite(a.measurementDeleteHoldDuration) ? Math.max(this.VR_DELETE_INTENT_DELAY_MS + 100, a.measurementDeleteHoldDuration) : 1250, this.VR_DELETE_HOVER_DELAY_MS = 160, this._vrDeleteStates = /* @__PURE__ */ new Map(), this._vrDeleteHoverStates = /* @__PURE__ */ new Map();
     const p = () => {
-      let f = null, g = null;
+      let m = null, g = null;
       const b = null, y = null;
       if (e && e.children && e.children.forEach((w) => {
-        w && w.inputSource && w.inputSource.handedness && (w.inputSource.handedness === "left" && (f = w), w.inputSource.handedness === "right" && (g = w));
-      }), (!f || !g) && i && i.xr && i.xr.getController)
+        w && w.inputSource && w.inputSource.handedness && (w.inputSource.handedness === "left" && (m = w), w.inputSource.handedness === "right" && (g = w));
+      }), (!m || !g) && i && i.xr && i.xr.getController)
         try {
-          f = f || i.xr.getController(0), g = g || i.xr.getController(1);
+          m = m || i.xr.getController(0), g = g || i.xr.getController(1);
         } catch {
         }
-      f && g ? (this.attachVR({ controller1: f, controller2: g, controllerGrip1: b, controllerGrip2: y }), this.ghostSpheres && this.ghostSpheres.left && this.ghostSpheres.right && (this.ghostSpheres.left.visible = !0, this.ghostSpheres.right.visible = !0)) : (this._ghostSphereAttachRetries || (this._ghostSphereAttachRetries = 0), this._ghostSphereAttachRetries < 40 ? (this._ghostSphereAttachRetries++, setTimeout(p, 250)) : typeof window < "u" && window.console && console.warn("[MeasurementSystem] Could not find VR controllers to attach ghost spheres after multiple attempts."));
+      m && g ? (this.attachVR({ controller1: m, controller2: g, controllerGrip1: b, controllerGrip2: y }), this.ghostSpheres && this.ghostSpheres.left && this.ghostSpheres.right && (this.ghostSpheres.left.visible = !0, this.ghostSpheres.right.visible = !0)) : (this._ghostSphereAttachRetries || (this._ghostSphereAttachRetries = 0), this._ghostSphereAttachRetries < 40 ? (this._ghostSphereAttachRetries++, setTimeout(p, 250)) : typeof window < "u" && window.console && console.warn("[MeasurementSystem] Could not find VR controllers to attach ghost spheres after multiple attempts."));
     };
-    if (p(), i && i.xr && i.xr.addEventListener && i.xr.addEventListener("sessionstart", p), this.sphereGeometry = new m.SphereGeometry(0.02, 8, 6), this.placedMaterial = new m.MeshBasicMaterial({ color: 16777215 }), this.vrLineMaterial = new Tt({
+    if (p(), i && i.xr && i.xr.addEventListener && i.xr.addEventListener("sessionstart", p), this.sphereGeometry = new f.SphereGeometry(0.02, 8, 6), this.placedMaterial = new f.MeshBasicMaterial({ color: 16777215 }), this.vrLineMaterial = new Qt({
       color: 16777215,
       linewidth: 3,
       transparent: !0,
@@ -13234,7 +13235,7 @@ class ed {
       depthTest: !1,
       vertexColors: !1,
       dashed: !1
-    }), this.desktopLineMaterial = new Tt({
+    }), this.desktopLineMaterial = new Qt({
       color: 16777215,
       linewidth: 3,
       transparent: !0,
@@ -13243,18 +13244,18 @@ class ed {
       vertexColors: !1,
       dashed: !1
     }), this.MAX_DESKTOP_POINTS = 2, this.DRAG_THRESHOLD = 5, this.isDragging = !1, this.dragStartPosition = { x: 0, y: 0 }, this.createMeasurementPanel(), this.updateMeasurementPanel(), this._boundOnMouseClick = this.onMouseClick.bind(this), this._boundOnMouseDown = this.onMouseDown.bind(this), this._boundOnMouseMove = this.onMouseMove.bind(this), this._boundOnMouseUp = this.onMouseUp.bind(this), this.renderer.domElement.addEventListener("click", this._boundOnMouseClick, !1), this.renderer.domElement.addEventListener("mousedown", this._boundOnMouseDown, !1), this.renderer.domElement.addEventListener("mousemove", this._boundOnMouseMove, !1), this.renderer.domElement.addEventListener("mouseup", this._boundOnMouseUp, !1), i && i.xr && typeof i.xr.getController == "function") {
-      const f = () => {
+      const m = () => {
         if (i.xr.isPresenting) {
           const g = i.xr.getController(0), b = i.xr.getController(1), y = i.xr.getControllerGrip ? i.xr.getControllerGrip(0) : void 0, w = i.xr.getControllerGrip ? i.xr.getControllerGrip(1) : void 0;
           this.attachVR({ controller1: g, controller2: b, controllerGrip1: y, controllerGrip2: w });
         }
       };
-      if (i.xr.addEventListener && i.xr.addEventListener("sessionstart", f), i.xr.isPresenting && f(), i.xr && typeof i.xr.requestSession == "function" && !i.xr._measurementSystemPatched) {
+      if (i.xr.addEventListener && i.xr.addEventListener("sessionstart", m), i.xr.isPresenting && m(), i.xr && typeof i.xr.requestSession == "function" && !i.xr._measurementSystemPatched) {
         const g = i.xr.requestSession.bind(i.xr);
         i.xr.requestSession = async (...b) => {
           const y = await g(...b);
           return setTimeout(() => {
-            f();
+            m();
           }, 100), y;
         }, i.xr._measurementSystemPatched = !0;
       }
@@ -13336,14 +13337,14 @@ class ed {
   syncToVR() {
     if (this.desktopMeasurementPoints.length === 2) {
       if (this.clearVRMeasurement(), this.desktopMeasurementPoints.forEach((e) => {
-        const t = new m.Mesh(this.sphereGeometry, this.placedMaterial);
+        const t = new f.Mesh(this.sphereGeometry, this.placedMaterial);
         t.position.copy(e.position), this.scene.add(t), this.measurementSpheres.push(t);
       }), this.measurementSpheres.length === 2) {
-        const e = new m.BufferGeometry().setFromPoints([
+        const e = new f.BufferGeometry().setFromPoints([
           this.measurementSpheres[0].position,
           this.measurementSpheres[1].position
-        ]), t = this.vrLineMaterial || new m.LineBasicMaterial({ color: 16777215, transparent: !0, opacity: 0.8, depthTest: !1 });
-        this.connectionLine = new m.Line(e, t), this.scene.add(this.connectionLine), this.createMeasurementDisplay(this.measurementSpheres[0].position.distanceTo(this.measurementSpheres[1].position)), this.measurementSprite && !this.scene.children.includes(this.measurementSprite) && this.scene.add(this.measurementSprite);
+        ]), t = this.vrLineMaterial || new f.LineBasicMaterial({ color: 16777215, transparent: !0, opacity: 0.8, depthTest: !1 });
+        this.connectionLine = new f.Line(e, t), this.scene.add(this.connectionLine), this.createMeasurementDisplay(this.measurementSpheres[0].position.distanceTo(this.measurementSpheres[1].position)), this.measurementSprite && !this.scene.children.includes(this.measurementSprite) && this.scene.add(this.measurementSprite);
       }
       this.measurementSystemEnabled = this.measurementAvailable, this.updateMeasurementPanel();
     }
@@ -13355,14 +13356,14 @@ class ed {
         const t = this.measurementSpheres[e].position.clone();
         let i = t;
         if (this._raycastTargets && this._raycastTargets.length > 0 && this.camera) {
-          const n = t.clone().sub(this.camera.position).normalize(), r = new m.Raycaster(this.camera.position, n), o = this.getValidIntersections(r);
+          const n = t.clone().sub(this.camera.position).normalize(), r = new f.Raycaster(this.camera.position, n), o = this.getValidIntersections(r);
           o.length > 0 && (i = o[0].point);
         }
-        const s = new m.Mesh(this.sphereGeometry, this.placedMaterial);
+        const s = new f.Mesh(this.sphereGeometry, this.placedMaterial);
         s.position.copy(i), this.scene.add(s), this.desktopMeasurementPoints.push(s);
       }
       if (this.desktopMeasurementPoints.length === 2) {
-        const e = new pi();
+        const e = new yi();
         e.setPositions([
           this.desktopMeasurementPoints[0].position.x,
           this.desktopMeasurementPoints[0].position.y,
@@ -13370,10 +13371,10 @@ class ed {
           this.desktopMeasurementPoints[1].position.x,
           this.desktopMeasurementPoints[1].position.y,
           this.desktopMeasurementPoints[1].position.z
-        ]), this.desktopMeasurementLine = new Ms(e, this.desktopLineMaterial), this.desktopMeasurementLine.computeLineDistances(), this.scene.add(this.desktopMeasurementLine);
+        ]), this.desktopMeasurementLine = new Ds(e, this.desktopLineMaterial), this.desktopMeasurementLine.computeLineDistances(), this.scene.add(this.desktopMeasurementLine);
         const t = this.desktopMeasurementPoints[0].position.distanceTo(this.desktopMeasurementPoints[1].position);
         if (this.createMeasurementDisplay(t), this.measurementSprite) {
-          const i = new m.Vector3();
+          const i = new f.Vector3();
           i.addVectors(this.desktopMeasurementPoints[0].position, this.desktopMeasurementPoints[1].position), i.multiplyScalar(0.5);
           const s = Math.max(0.05, Math.min(0.2, t * 0.03));
           i.y += s, this.measurementSprite.position.copy(i), this.measurementSprite.visible = !1, this.scene.children.includes(this.measurementSprite) || this.scene.add(this.measurementSprite);
@@ -13396,17 +13397,17 @@ class ed {
     e <= 2 ? l = 0.4 + e / 2 * 0.3 : e <= 4 ? l = 0.7 + (e - 2) / 2 * 0.2 : l = 0.9 + Math.min((e - 4) / 16, 1) * 0.5;
     const h = Math.round(a * l);
     o.font = `600 ${h}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif`;
-    const d = this.formatDistance(e), u = o.measureText(d).width, p = h, f = Math.max(6, h * 0.3), g = u + f * 2, b = p + f * 2, y = (i - g) / 2, w = (s - b) / 2;
-    if (o.fillStyle = "rgba(0, 0, 0, 0.8)", o.beginPath(), o.roundRect(y, w, g, b, Math.max(4, h * 0.2)), o.fill(), o.fillStyle = "white", o.textAlign = "center", o.textBaseline = "middle", o.fillText(d, i / 2, s / 2), o.restore(), this.measurementTexture ? this.measurementTexture.needsUpdate = !0 : (this.measurementTexture = new m.CanvasTexture(this.measurementCanvas), this.measurementTexture.minFilter = m.LinearFilter, this.measurementTexture.magFilter = m.LinearFilter), !this.measurementSprite) {
-      const v = new m.SpriteMaterial({
+    const d = this.formatDistance(e), A = o.measureText(d).width, p = h, m = Math.max(6, h * 0.3), g = A + m * 2, b = p + m * 2, y = (i - g) / 2, w = (s - b) / 2;
+    if (o.fillStyle = "rgba(0, 0, 0, 0.8)", o.beginPath(), o.roundRect(y, w, g, b, Math.max(4, h * 0.2)), o.fill(), o.fillStyle = "white", o.textAlign = "center", o.textBaseline = "middle", o.fillText(d, i / 2, s / 2), o.restore(), this.measurementTexture ? this.measurementTexture.needsUpdate = !0 : (this.measurementTexture = new f.CanvasTexture(this.measurementCanvas), this.measurementTexture.minFilter = f.LinearFilter, this.measurementTexture.magFilter = f.LinearFilter), !this.measurementSprite) {
+      const E = new f.SpriteMaterial({
         map: this.measurementTexture,
         depthTest: !1,
         depthWrite: !1
       });
-      this.measurementSprite = new m.Sprite(v);
+      this.measurementSprite = new f.Sprite(E);
     }
-    const E = 0.3 * l, S = i / s;
-    return this.measurementSprite.scale.set(E * S, E, 1), this.measurementSprite;
+    const v = 0.3 * l, S = i / s;
+    return this.measurementSprite.scale.set(v * S, v, 1), this.measurementSprite;
   }
   /**
    * Attach VR controllers for VR measurement mode
@@ -13437,7 +13438,7 @@ class ed {
     this._onVRTriggerDown && [this.controller1, this.controller2].forEach((r) => {
       r && (r.removeEventListener("selectstart", this._onVRTriggerDown), r.removeEventListener("selectend", this._onVRTriggerUp), r.removeEventListener("ybuttondown", this._onVRYButtonDown), r.removeEventListener("ybuttonup", this._onVRYButtonUp));
     }), this.controller1 = e, this.controller2 = t, this.controllerGrip1 = i, this.controllerGrip2 = s;
-    const n = new m.MeshBasicMaterial({
+    const n = new f.MeshBasicMaterial({
       color: 8947848,
       // ghostly grey
       transparent: !0,
@@ -13445,7 +13446,7 @@ class ed {
       depthTest: !1,
       depthWrite: !1
     });
-    this.ghostSpheres.left && this.ghostSpheres.left.parent && this.ghostSpheres.left.parent.remove(this.ghostSpheres.left), this.ghostSpheres.right && this.ghostSpheres.right.parent && this.ghostSpheres.right.parent.remove(this.ghostSpheres.right), this.ghostSpheres.left = new m.Mesh(this.sphereGeometry, n.clone()), this.ghostSpheres.right = new m.Mesh(this.sphereGeometry, n.clone()), this.ghostSpheres.left.scale.set(0.5, 0.5, 0.5), this.ghostSpheres.right.scale.set(0.5, 0.5, 0.5), this.ghostSpheres.left.position.set(0, 0, -0.07), this.ghostSpheres.right.position.set(0, 0, -0.07), this.ghostSpheres.left.visible = !0, this.ghostSpheres.right.visible = !0, this.controller1 && this.controller1.add(this.ghostSpheres.left), this.controller2 && this.controller2.add(this.ghostSpheres.right), this.yButtonPressed = !1, this.MAX_SPHERES = 2, this.triggerState = {
+    this.ghostSpheres.left && this.ghostSpheres.left.parent && this.ghostSpheres.left.parent.remove(this.ghostSpheres.left), this.ghostSpheres.right && this.ghostSpheres.right.parent && this.ghostSpheres.right.parent.remove(this.ghostSpheres.right), this.ghostSpheres.left = new f.Mesh(this.sphereGeometry, n.clone()), this.ghostSpheres.right = new f.Mesh(this.sphereGeometry, n.clone()), this.ghostSpheres.left.scale.set(0.5, 0.5, 0.5), this.ghostSpheres.right.scale.set(0.5, 0.5, 0.5), this.ghostSpheres.left.position.set(0, 0, -0.07), this.ghostSpheres.right.position.set(0, 0, -0.07), this.ghostSpheres.left.visible = !0, this.ghostSpheres.right.visible = !0, this.controller1 && this.controller1.add(this.ghostSpheres.left), this.controller2 && this.controller2.add(this.ghostSpheres.right), this.yButtonPressed = !1, this.MAX_SPHERES = 2, this.triggerState = {
       left: !1,
       right: !1
     }, this._onVRTriggerDown || (this._onVRTriggerDown = this._handleVRTriggerDown.bind(this), this._onVRTriggerUp = this._handleVRTriggerUp.bind(this), this._onVRYButtonDown = this._handleVRYButtonDown.bind(this), this._onVRYButtonUp = this._handleVRYButtonUp.bind(this)), this.controller1 && this.controller2 && (this.controller1.addEventListener("selectstart", this._onVRTriggerDown), this.controller1.addEventListener("selectend", this._onVRTriggerUp), this.controller2.addEventListener("selectstart", this._onVRTriggerDown), this.controller2.addEventListener("selectend", this._onVRTriggerUp), this.controller1.addEventListener("ybuttondown", this._onVRYButtonDown), this.controller1.addEventListener("ybuttonup", this._onVRYButtonUp), this.controller2.addEventListener("ybuttondown", this._onVRYButtonDown), this.controller2.addEventListener("ybuttonup", this._onVRYButtonUp)), this.isVR = !0, this.refreshMeasurementDisplayForVR();
@@ -13471,13 +13472,13 @@ class ed {
     if (!this.measurementAvailable) return;
     const s = performance.now();
     if (!(this.lastTriggerTime && s - this.lastTriggerTime < 200) && (this.lastTriggerTime = s, this.measurementSystemEnabled)) {
-      const n = new m.Vector3();
+      const n = new f.Vector3();
       let r = null;
       if (t === this.controller1 && this.ghostSpheres.left ? r = this.ghostSpheres.left : t === this.controller2 && this.ghostSpheres.right && (r = this.ghostSpheres.right), r)
         r.getWorldPosition(n);
       else {
         t.getWorldPosition(n);
-        const o = new m.Vector3(0, 0, -0.05);
+        const o = new f.Vector3(0, 0, -0.05);
         o.applyQuaternion(t.quaternion), n.add(o);
       }
       this._placeVRMeasurementPoint(n);
@@ -13488,16 +13489,35 @@ class ed {
   }
   _handleVRYButtonUp() {
   }
-  _getVRControllerPosition(e, t = new m.Vector3()) {
+  _getVRControllerPosition(e, t = new f.Vector3()) {
     const i = this._getGhostSphereForController(e);
     if (i)
       i.getWorldPosition(t);
     else {
       e.getWorldPosition(t);
-      const s = new m.Vector3(0, 0, -0.05);
-      e.getWorldQuaternion(this._vrControllerQuaternion || (this._vrControllerQuaternion = new m.Quaternion())), s.applyQuaternion(this._vrControllerQuaternion), t.add(s);
+      const s = new f.Vector3(0, 0, -0.05);
+      e.getWorldQuaternion(this._vrControllerQuaternion || (this._vrControllerQuaternion = new f.Quaternion())), s.applyQuaternion(this._vrControllerQuaternion), t.add(s);
     }
     return t;
+  }
+  /**
+   * Current world-space position of BelowJS's VR placement orb. Annotation
+   * authoring deliberately shares this point so placing and moving objects
+   * feels identical to measurement instead of introducing a second cursor.
+   */
+  getVRPlacementPosition(e, t = new f.Vector3()) {
+    return e ? this._getVRControllerPosition(e, t) : null;
+  }
+  setVRPlacementOrbVisible(e, t) {
+    const i = this._getGhostSphereForController(e);
+    return i ? (i.visible = t !== !1 && this.measurementAvailable && this.measurementSystemEnabled, !0) : !1;
+  }
+  cancelVRTriggerAction(e) {
+    const t = this._vrDeleteStates.get(e);
+    t && (this._disposeVRDeleteVisual(t), this._vrDeleteStates.delete(e)), this._vrDeleteHoverStates.delete(e);
+  }
+  isVRTriggerActionActive(e) {
+    return !!(e && this._vrDeleteStates.has(e));
   }
   _getGhostSphereForController(e) {
     return e === this.controller1 ? this.ghostSpheres.left : e === this.controller2 ? this.ghostSpheres.right : null;
@@ -13532,14 +13552,14 @@ class ed {
   _createVRDeleteVisual(e) {
     const t = document.createElement("canvas");
     t.width = 128, t.height = 128;
-    const i = new m.CanvasTexture(t);
-    i.minFilter = m.LinearFilter, i.magFilter = m.LinearFilter;
-    const s = new m.SpriteMaterial({
+    const i = new f.CanvasTexture(t);
+    i.minFilter = f.LinearFilter, i.magFilter = f.LinearFilter;
+    const s = new f.SpriteMaterial({
       map: i,
       transparent: !0,
       depthTest: !1,
       depthWrite: !1
-    }), n = new m.Sprite(s);
+    }), n = new f.Sprite(s);
     n.name = "MeasurementHelperDeleteProgress", n.position.copy(e), n.scale.set(0.05, 0.05, 1), n.renderOrder = 1e3, this.scene.add(n);
     const r = { canvas: t, texture: i, material: s, sprite: n };
     return this._drawVRDeleteProgress(r, 0), r;
@@ -13604,12 +13624,12 @@ class ed {
       if (n) {
         if (n.completedAt !== null) {
           const d = Math.min((e - n.completedAt) / 180, 1);
-          s && d < 1 && (s.scale.setScalar(0.66 - d * 0.16), s.material.color.set(16741724).lerp(new m.Color(16777215), 1 - d), s.material.opacity = 0.72 - d * 0.47);
+          s && d < 1 && (s.scale.setScalar(0.66 - d * 0.16), s.material.color.set(16741724).lerp(new f.Color(16777215), 1 - d), s.material.opacity = 0.72 - d * 0.47);
           return;
         }
         if (n.inRange !== !1 && this.unifiedMeasurementPoints.includes(n.point)) {
-          const d = 0.5 + Math.sin(e / 90) * 0.5, A = n.progress || 0, u = new m.Color(16761451).lerp(new m.Color(16741724), A);
-          this._styleMeasurementPointForDelete(n.point, u, 1.13 + d * 0.035), s && (s.scale.setScalar(0.57 + d * 0.025), s.material.color.copy(u), s.material.opacity = 0.58 + A * 0.12);
+          const d = 0.5 + Math.sin(e / 90) * 0.5, u = n.progress || 0, A = new f.Color(16761451).lerp(new f.Color(16741724), u);
+          this._styleMeasurementPointForDelete(n.point, A, 1.13 + d * 0.035), s && (s.scale.setScalar(0.57 + d * 0.025), s.material.color.copy(A), s.material.opacity = 0.58 + u * 0.12);
         }
         return;
       }
@@ -13624,7 +13644,7 @@ class ed {
         return;
       }
       if (e - o.startedAt < this.VR_DELETE_HOVER_DELAY_MS) return;
-      const a = 1 - r.distance / Math.max(this.VR_DELETE_RADIUS, Number.EPSILON), l = 0.5 + Math.sin(e / 180) * 0.5, h = new m.Color(16766880);
+      const a = 1 - r.distance / Math.max(this.VR_DELETE_RADIUS, Number.EPSILON), l = 0.5 + Math.sin(e / 180) * 0.5, h = new f.Color(16766880);
       this._styleMeasurementPointForDelete(r.point, h, 1.07 + l * 0.018), s && (s.scale.setScalar(0.53 + a * 0.025), s.material.color.copy(h), s.material.opacity = 0.34 + a * 0.12);
     });
   }
@@ -13644,11 +13664,11 @@ class ed {
     }), this._vrDeleteStates.clear(), this._vrDeleteHoverStates.clear());
   }
   _getVRControllerIntersection(e) {
-    const t = new m.Matrix4();
+    const t = new f.Matrix4();
     t.identity().extractRotation(e.matrixWorld);
-    const i = new m.Vector3(), s = new m.Vector3(0, 0, -1).applyMatrix4(t);
+    const i = new f.Vector3(), s = new f.Vector3(0, 0, -1).applyMatrix4(t);
     e.getWorldPosition(i);
-    const n = new m.Raycaster(i, s.normalize()), r = this.scene && this.scene.children ? this.scene.children : [], o = this.getValidIntersections(n, r);
+    const n = new f.Raycaster(i, s.normalize()), r = this.scene && this.scene.children ? this.scene.children : [], o = this.getValidIntersections(n, r);
     return o.length > 0 ? o[0] : null;
   }
   _placeVRMeasurementPoint(e) {
@@ -13672,7 +13692,7 @@ class ed {
       const s = this.unifiedMeasurementPoints.shift();
       this._removeUnifiedMeasurementSphere(s.sphere);
     }
-    const i = new m.Mesh(this.sphereGeometry, this.placedMaterial.clone());
+    const i = new f.Mesh(this.sphereGeometry, this.placedMaterial.clone());
     i.position.copy(e), i.scale.setScalar(0.5), i.userData.isMeasurementSphere = !0, i.userData.measurementBaseScale = 0.5, this.scene.add(i), this.unifiedMeasurementPoints.push({
       position: e.clone(),
       sphere: i,
@@ -13718,7 +13738,7 @@ class ed {
     if (this.unifiedMeasurementLine && (this.scene.remove(this.unifiedMeasurementLine), this.unifiedMeasurementLine = null), this.unifiedMeasurementPoints.length !== 2 && (this.measurementSprite && (this.measurementSprite.visible = !1, this.measurementSprite.parent && this.measurementSprite.parent.remove(this.measurementSprite)), this.unifiedMeasurementPoints.forEach((e) => {
       e.sphere && (e.sphere.userData.measurementBaseScale = 0.5, e.sphere.scale.setScalar(0.5));
     })), this.unifiedMeasurementPoints.length === 2) {
-      const e = this.unifiedMeasurementPoints[0].position, t = this.unifiedMeasurementPoints[1].position, i = new pi();
+      const e = this.unifiedMeasurementPoints[0].position, t = this.unifiedMeasurementPoints[1].position, i = new yi();
       i.setPositions([
         e.x,
         e.y,
@@ -13726,14 +13746,14 @@ class ed {
         t.x,
         t.y,
         t.z
-      ]), this.unifiedMeasurementLine = new Ms(i, this.desktopLineMaterial), this.unifiedMeasurementLine.computeLineDistances(), this.unifiedMeasurementLine.userData.isMeasurementLine = !0, this.scene.add(this.unifiedMeasurementLine);
+      ]), this.unifiedMeasurementLine = new Ds(i, this.desktopLineMaterial), this.unifiedMeasurementLine.computeLineDistances(), this.unifiedMeasurementLine.userData.isMeasurementLine = !0, this.scene.add(this.unifiedMeasurementLine);
       const s = e.distanceTo(t);
       this.createMeasurementDisplay(s);
       const n = s * 100 <= 20 ? 0.125 : 0.5;
       if (this.unifiedMeasurementPoints.forEach((r) => {
         r.sphere && (r.sphere.userData.measurementBaseScale = n, r.sphere.scale.setScalar(n));
       }), this.measurementSprite) {
-        const r = new m.Vector3();
+        const r = new f.Vector3();
         r.addVectors(e, t), r.multiplyScalar(0.5);
         const o = Math.max(0.05, Math.min(0.2, s * 0.03));
         r.y += o, this.measurementSprite.position.copy(r), this.scene.children.includes(this.measurementSprite) || this.scene.add(this.measurementSprite);
@@ -13927,11 +13947,11 @@ class ed {
     const s = 12, n = i.width / 2, r = i.height / 2, o = e.offsetLeft + s, a = e.offsetLeft + e.width - s, l = e.offsetTop + s, h = e.offsetTop + e.height - s, d = Math.min(
       Math.max(this._scaleModalAnchor.left, o + n),
       a - n
-    ), A = Math.min(
+    ), u = Math.min(
       Math.max(this._scaleModalAnchor.top, l + r),
       h - r
     );
-    t.style.left = `${d}px`, t.style.top = `${A}px`;
+    t.style.left = `${d}px`, t.style.top = `${u}px`;
   }
   _clearPanelLongPress() {
     this._panelLongPressTimer && clearTimeout(this._panelLongPressTimer), this._panelLongPressTimer = null, this._panelLongPressStart = null, this._panelLongPressReady = !1, this._panelTouchActive = !1;
@@ -13970,12 +13990,12 @@ class ed {
     const e = this.getActiveScaleInput(), t = Number.parseFloat(e?.value), i = e?.dataset.unit, s = this.unifiedMeasurementPoints[0].position, n = this.unifiedMeasurementPoints[1].position, r = s.distanceTo(n);
     let o = i === "cm" ? t / 100 : t;
     if (this._scaleCalibrationEditSource === "factor") {
-      const d = this.scaleEditorUsesModal ? this.measurementModalUi?.factorInput : this.measurementUi?.factorInput, A = Number.parseFloat(d?.value);
-      if (!Number.isFinite(A) || A <= 0 || !this._scaleCalibrationEditMultiplier) {
+      const d = this.scaleEditorUsesModal ? this.measurementModalUi?.factorInput : this.measurementUi?.factorInput, u = Number.parseFloat(d?.value);
+      if (!Number.isFinite(u) || u <= 0 || !this._scaleCalibrationEditMultiplier) {
         d?.setAttribute("aria-invalid", "true"), d?.focus();
         return;
       }
-      o = r * (A / this._scaleCalibrationEditMultiplier);
+      o = r * (u / this._scaleCalibrationEditMultiplier);
     }
     if (!Number.isFinite(o) || o <= 0 || r <= 0) {
       e?.setAttribute("aria-invalid", "true"), e?.focus();
@@ -14097,8 +14117,8 @@ class ed {
     };
     this._cancelFocusOnUserInput = a, this.controls.addEventListener("start", a, { once: !0 });
     const l = () => {
-      const h = performance.now() - o, d = Math.min(h / r, 1), A = 1 - Math.pow(1 - d, 3);
-      this.controls.target.lerpVectors(t, e, A), this.camera.position.lerpVectors(i, n, A), d < 1 ? this.focusAnimation = requestAnimationFrame(l) : (this.focusAnimation = null, this._cancelFocusOnUserInput && (this.controls.removeEventListener("start", this._cancelFocusOnUserInput), this._cancelFocusOnUserInput = null));
+      const h = performance.now() - o, d = Math.min(h / r, 1), u = 1 - Math.pow(1 - d, 3);
+      this.controls.target.lerpVectors(t, e, u), this.camera.position.lerpVectors(i, n, u), d < 1 ? this.focusAnimation = requestAnimationFrame(l) : (this.focusAnimation = null, this._cancelFocusOnUserInput && (this.controls.removeEventListener("start", this._cancelFocusOnUserInput), this._cancelFocusOnUserInput = null));
     };
     this.focusAnimation = requestAnimationFrame(l);
   }
@@ -14121,7 +14141,7 @@ class ed {
     if (this.unifiedMeasurementPoints && this.unifiedMeasurementPoints.length === 2) {
       const e = this.unifiedMeasurementPoints[0].position, t = this.unifiedMeasurementPoints[1].position, i = e.distanceTo(t);
       if (this.createMeasurementDisplay(i), this.measurementSprite) {
-        const s = new m.Vector3();
+        const s = new f.Vector3();
         s.addVectors(e, t), s.multiplyScalar(0.5);
         const n = Math.max(0.05, Math.min(0.2, i * 0.03));
         s.y += n, this.measurementSprite.position.copy(s), this.scene.children.includes(this.measurementSprite) || this.scene.add(this.measurementSprite);
@@ -14131,7 +14151,7 @@ class ed {
     }
   }
 }
-class Hs {
+class Xs {
   constructor(e, t = {}) {
     this.vrManager = e, this.isComfortMode = !1, this._iconRendered = !1, this.lastToggleAt = 0, this.options = {
       containerId: t.containerId || "modelSelector",
@@ -14425,18 +14445,18 @@ class Hs {
     this.vrManager = null;
   }
   static create(e, t = {}) {
-    return new Hs(e, t);
+    return new Xs(e, t);
   }
 }
-class td {
+class hd {
   constructor(e) {
     this.scene = e, this.particleBounds = {
-      min: new m.Vector3(-50, -25, -50),
-      max: new m.Vector3(50, 25, 50)
+      min: new f.Vector3(-50, -25, -50),
+      max: new f.Vector3(50, 25, 50)
     }, this.particleCount = 1750, this.densityMultiplier = 1, this.createParticleSystem();
   }
   calculateParticleCount(e) {
-    const t = new m.Vector3();
+    const t = new f.Vector3();
     e.getSize(t);
     const s = t.clone().multiplyScalar(2.5), n = s.x * s.y * s.z, r = Math.round(n * 0.01 * this.densityMultiplier);
     return Math.max(100, Math.min(16e3, r));
@@ -14449,16 +14469,16 @@ class td {
       this.disable();
       return;
     }
-    const t = new m.Box3(this.particleBounds.min, this.particleBounds.max), i = this.calculateParticleCount(t);
+    const t = new f.Box3(this.particleBounds.min, this.particleBounds.max), i = this.calculateParticleCount(t);
     this.particles && (this.scene.remove(this.particles), this.particles.geometry && this.particles.geometry.dispose(), this.particles.material && this.particles.material.dispose(), this.particles = null), this.particleCount = i, this.createParticleSystem(), this.enable();
   }
   createParticleSystem() {
     const e = new Float32Array(this.particleCount * 3), t = new Float32Array(this.particleCount * 3), i = new Float32Array(this.particleCount);
     this.initializeParticleData(e, t, i);
-    const s = new m.BufferGeometry(), n = new Float32Array(this.particleCount);
+    const s = new f.BufferGeometry(), n = new Float32Array(this.particleCount);
     for (let r = 0; r < this.particleCount; r++)
       n[r] = r;
-    s.setAttribute("position", new m.BufferAttribute(e, 3)), s.setAttribute("originalSize", new m.BufferAttribute(i, 1)), s.setAttribute("velocity", new m.BufferAttribute(t, 3)), s.setAttribute("particleIndex", new m.BufferAttribute(n, 1)), this.originalMaterial = this.createParticleMaterial(), this.particles = new m.Points(s, this.originalMaterial), this.particles.visible = !1, this.scene.add(this.particles);
+    s.setAttribute("position", new f.BufferAttribute(e, 3)), s.setAttribute("originalSize", new f.BufferAttribute(i, 1)), s.setAttribute("velocity", new f.BufferAttribute(t, 3)), s.setAttribute("particleIndex", new f.BufferAttribute(n, 1)), this.originalMaterial = this.createParticleMaterial(), this.particles = new f.Points(s, this.originalMaterial), this.particles.visible = !1, this.scene.add(this.particles);
   }
   /**
    * Initialize particle data arrays
@@ -14481,17 +14501,17 @@ class td {
     e.width = e.height = 32;
     const t = e.getContext("2d"), i = t.createRadialGradient(16, 16, 0, 16, 16, 16);
     i.addColorStop(0, "rgba(255, 255, 255, 1)"), i.addColorStop(0.7, "rgba(255, 255, 255, 0.8)"), i.addColorStop(1, "rgba(255, 255, 255, 0)"), t.fillStyle = i, t.fillRect(0, 0, 32, 32);
-    const s = new m.CanvasTexture(e);
-    return s.needsUpdate = !0, new m.ShaderMaterial({
+    const s = new f.CanvasTexture(e);
+    return s.needsUpdate = !0, new f.ShaderMaterial({
       uniforms: {
         time: { value: 0 },
         pointTexture: { value: s },
-        color: { value: new m.Color(16777215) },
+        color: { value: new f.Color(16777215) },
         opacity: { value: 1 },
         size: { value: 2 },
         boundsMin: { value: this.particleBounds.min.clone() },
         boundsMax: { value: this.particleBounds.max.clone() },
-        fogColor: { value: new m.Color(268073) },
+        fogColor: { value: new f.Color(268073) },
         fogDensity: { value: 0 }
       },
       vertexShader: `
@@ -14573,7 +14593,7 @@ class td {
       `,
       transparent: !0,
       depthWrite: !1,
-      blending: m.NormalBlending,
+      blending: f.NormalBlending,
       fog: !1
     });
   }
@@ -14600,9 +14620,9 @@ class td {
    */
   updateBounds(e) {
     if (!e) return;
-    const t = new m.Box3().setFromObject(e), i = t.getSize(new m.Vector3()), s = t.getCenter(new m.Vector3()), r = i.clone().multiplyScalar(2.5 * 0.5);
+    const t = new f.Box3().setFromObject(e), i = t.getSize(new f.Vector3()), s = t.getCenter(new f.Vector3()), r = i.clone().multiplyScalar(2.5 * 0.5);
     this.particleBounds.min.copy(s).sub(r), this.particleBounds.max.copy(s).add(r);
-    const o = this.calculateParticleCount(new m.Box3(this.particleBounds.min, this.particleBounds.max));
+    const o = this.calculateParticleCount(new f.Box3(this.particleBounds.min, this.particleBounds.max));
     Math.abs(o - this.particleCount) > this.particleCount * 0.2 ? (this.particles && (this.scene.remove(this.particles), this.particles.geometry && this.particles.geometry.dispose(), this.particles.material && this.particles.material.dispose(), this.particles = null), this.particleCount = o, this.createParticleSystem()) : this.redistributeParticles();
   }
   /**
@@ -14630,7 +14650,7 @@ class td {
     this.particles && (this.scene.remove(this.particles), this.particles.geometry && this.particles.geometry.dispose(), this.particles.material && this.particles.material.dispose(), this.particles = null);
   }
 }
-class id {
+class dd {
   constructor(e) {
     this.scene = e, this.controllerSpotlight = null, this.spotlightTarget = null, this.isQuest2 = !1, this.isQuest3 = !1, this.detectQuestDevice(), this.createSpotlight();
   }
@@ -14648,7 +14668,7 @@ class id {
   createSpotlight(e = 25) {
     this.controllerSpotlight && (this.scene.remove(this.controllerSpotlight), this.scene.remove(this.spotlightTarget));
     const t = e * Math.PI / 180, i = (this.isQuest2, 15);
-    this.controllerSpotlight = new m.SpotLight(
+    this.controllerSpotlight = new f.SpotLight(
       16777215,
       // Pure white light
       2.5,
@@ -14663,7 +14683,7 @@ class id {
       // Higher decay for realistic underwater attenuation
     ), this.controllerSpotlight.position.set(0, 0, 0), this.controllerSpotlight.visible = !0, this.controllerSpotlight.castShadow = !0;
     const s = this.isQuest2 ? 512 : 1024;
-    this.controllerSpotlight.shadow.mapSize.width = s, this.controllerSpotlight.shadow.mapSize.height = s, this.controllerSpotlight.shadow.camera.near = 0.1, this.controllerSpotlight.shadow.camera.far = i, this.controllerSpotlight.shadow.camera.fov = e, this.controllerSpotlight.shadow.bias = -5e-4, this.controllerSpotlight.shadow.normalBias = 0.02, this.controllerSpotlight.shadow.radius = 4, this.controllerSpotlight.shadow.blurSamples = 10, this.scene.add(this.controllerSpotlight), this.spotlightTarget = new m.Object3D(), this.scene.add(this.spotlightTarget), this.controllerSpotlight.target = this.spotlightTarget;
+    this.controllerSpotlight.shadow.mapSize.width = s, this.controllerSpotlight.shadow.mapSize.height = s, this.controllerSpotlight.shadow.camera.near = 0.1, this.controllerSpotlight.shadow.camera.far = i, this.controllerSpotlight.shadow.camera.fov = e, this.controllerSpotlight.shadow.bias = -5e-4, this.controllerSpotlight.shadow.normalBias = 0.02, this.controllerSpotlight.shadow.radius = 4, this.controllerSpotlight.shadow.blurSamples = 10, this.scene.add(this.controllerSpotlight), this.spotlightTarget = new f.Object3D(), this.scene.add(this.spotlightTarget), this.controllerSpotlight.target = this.spotlightTarget;
   }
   /**
    * Switch torch shadow quality. 'reduced' is intended for VR sessions on
@@ -14694,9 +14714,9 @@ class id {
       e || console.warn("updatePosition called with null controller");
       return;
     }
-    const t = new m.Vector3(), i = new m.Quaternion();
+    const t = new f.Vector3(), i = new f.Quaternion();
     e.getWorldPosition(t), e.getWorldQuaternion(i), this.controllerSpotlight.position.copy(t);
-    const s = new m.Vector3(0, 0, -1);
+    const s = new f.Vector3(0, 0, -1);
     s.applyQuaternion(i);
     const n = t.clone().add(s.multiplyScalar(2));
     this.spotlightTarget.position.copy(n);
@@ -14704,7 +14724,7 @@ class id {
   updateCameraPosition(e) {
     if (!this.controllerSpotlight || !this.spotlightTarget) return;
     this.controllerSpotlight.position.copy(e.position);
-    const t = new m.Vector3(0, 0, -1);
+    const t = new f.Vector3(0, 0, -1);
     t.applyQuaternion(e.quaternion);
     const i = e.position.clone().add(t.multiplyScalar(8));
     this.spotlightTarget.position.copy(i);
@@ -14749,7 +14769,7 @@ class id {
     this.controllerSpotlight && (this.scene.remove(this.controllerSpotlight), this.controllerSpotlight = null), this.spotlightTarget && (this.scene.remove(this.spotlightTarget), this.spotlightTarget = null);
   }
 }
-class sd {
+class ud {
   constructor(e) {
     this.scene = e, this.overheadLight = null, this.clearModeDirectionalLight = null, this.clearModeHemisphereLight = null, this.isTransitioning = !1, this.currentMode = "survey", this.pendingAnimations = /* @__PURE__ */ new Set(), this.isDisposed = !1, this.shadowProfile = "full", this.initializeLighting();
   }
@@ -14759,7 +14779,7 @@ class sd {
       return;
     }
     try {
-      this.overheadLight = new m.AmbientLight(16777215, 0.5), this.currentMode = null;
+      this.overheadLight = new f.AmbientLight(16777215, 0.5), this.currentMode = null;
     } catch (e) {
       console.error("Failed to initialize lighting system:", e);
     }
@@ -14767,7 +14787,7 @@ class sd {
   createSurveyModeLights() {
     if (!(this.isDisposed || !this.scene))
       try {
-        this.clearModeDirectionalLight || (this.clearModeDirectionalLight = new m.DirectionalLight(16777215, 1.32), this.clearModeDirectionalLight.position.set(50, 100, 50), this.clearModeDirectionalLight.castShadow = this.shadowProfile === "full", this.clearModeDirectionalLight.shadow.mapSize.width = 2048, this.clearModeDirectionalLight.shadow.mapSize.height = 2048, this.clearModeDirectionalLight.shadow.bias = -1e-4, this.clearModeDirectionalLight.shadow.normalBias = 0.03, this.clearModeDirectionalLight.shadow.camera.near = 0.5, this.clearModeDirectionalLight.shadow.camera.far = 500, this.clearModeDirectionalLight.shadow.camera.left = -150, this.clearModeDirectionalLight.shadow.camera.right = 150, this.clearModeDirectionalLight.shadow.camera.top = 150, this.clearModeDirectionalLight.shadow.camera.bottom = -150, this.scene.add(this.clearModeDirectionalLight)), this.clearModeHemisphereLight || (this.clearModeHemisphereLight = new m.HemisphereLight(16777215, 4473924, 0.77), this.scene.add(this.clearModeHemisphereLight)), this.fillLight || (this.fillLight = new m.DirectionalLight(16777215, 0.88), this.fillLight.position.set(-10, 10, -10), this.scene.add(this.fillLight)), this.bottomLight || (this.bottomLight = new m.DirectionalLight(16777215, 0.33), this.bottomLight.position.set(0, -10, 0), this.scene.add(this.bottomLight));
+        this.clearModeDirectionalLight || (this.clearModeDirectionalLight = new f.DirectionalLight(16777215, 1.32), this.clearModeDirectionalLight.position.set(50, 100, 50), this.clearModeDirectionalLight.castShadow = this.shadowProfile === "full", this.clearModeDirectionalLight.shadow.mapSize.width = 2048, this.clearModeDirectionalLight.shadow.mapSize.height = 2048, this.clearModeDirectionalLight.shadow.bias = -1e-4, this.clearModeDirectionalLight.shadow.normalBias = 0.03, this.clearModeDirectionalLight.shadow.camera.near = 0.5, this.clearModeDirectionalLight.shadow.camera.far = 500, this.clearModeDirectionalLight.shadow.camera.left = -150, this.clearModeDirectionalLight.shadow.camera.right = 150, this.clearModeDirectionalLight.shadow.camera.top = 150, this.clearModeDirectionalLight.shadow.camera.bottom = -150, this.scene.add(this.clearModeDirectionalLight)), this.clearModeHemisphereLight || (this.clearModeHemisphereLight = new f.HemisphereLight(16777215, 4473924, 0.77), this.scene.add(this.clearModeHemisphereLight)), this.fillLight || (this.fillLight = new f.DirectionalLight(16777215, 0.88), this.fillLight.position.set(-10, 10, -10), this.scene.add(this.fillLight)), this.bottomLight || (this.bottomLight = new f.DirectionalLight(16777215, 0.33), this.bottomLight.position.set(0, -10, 0), this.scene.add(this.bottomLight));
       } catch (e) {
         console.error("Failed to create survey mode lights:", e);
       }
@@ -14802,25 +14822,25 @@ class sd {
     const a = Symbol("fade-animation");
     this.pendingAnimations.add(a);
     const l = performance.now(), h = i - t;
-    let d, A;
-    s !== void 0 && n !== void 0 && (d = new m.Color(s), A = new m.Color(n));
-    const u = (p) => {
+    let d, u;
+    s !== void 0 && n !== void 0 && (d = new f.Color(s), u = new f.Color(n));
+    const A = (p) => {
       if (!this.pendingAnimations.has(a) || this.isDisposed) {
         o && o();
         return;
       }
       try {
-        const f = p - l, g = Math.min(f / r, 1), b = 1 - Math.pow(1 - g, 3);
+        const m = p - l, g = Math.min(m / r, 1), b = 1 - Math.pow(1 - g, 3);
         if (!e || this.scene && !this.scene.children.includes(e)) {
           this.pendingAnimations.delete(a), o && o();
           return;
         }
-        e.intensity = t + h * b, d && A && e.color && e.color.lerpColors(d, A, b), g < 1 ? requestAnimationFrame(u) : (this.pendingAnimations.delete(a), o && o());
-      } catch (f) {
-        console.error("Error in lighting animation:", f), this.pendingAnimations.delete(a), o && o();
+        e.intensity = t + h * b, d && u && e.color && e.color.lerpColors(d, u, b), g < 1 ? requestAnimationFrame(A) : (this.pendingAnimations.delete(a), o && o());
+      } catch (m) {
+        console.error("Error in lighting animation:", m), this.pendingAnimations.delete(a), o && o();
       }
     };
-    requestAnimationFrame(u);
+    requestAnimationFrame(A);
   }
   cancelActiveAnimations() {
     this.pendingAnimations.clear();
@@ -14853,9 +14873,9 @@ class sd {
     });
   }
 }
-class nd {
+class Ad {
   constructor(e, t, i) {
-    this.scene = e, this.renderer = t, this.camera = i, this.isDiveModeEnabled = !1, this.currentVRMode = null, this.lighting = new sd(e), this.particles = new td(e), this.torch = new id(e), this.isQuest2 = !1, this.isQuest3 = !1, this._fallbackHandedness = /* @__PURE__ */ new Map(), this.detectQuestDevice(), this.applyModeSettings();
+    this.scene = e, this.renderer = t, this.camera = i, this.isDiveModeEnabled = !1, this.currentVRMode = null, this.lighting = new ud(e), this.particles = new hd(e), this.torch = new dd(e), this.isQuest2 = !1, this.isQuest3 = !1, this._fallbackHandedness = /* @__PURE__ */ new Map(), this.detectQuestDevice(), this.applyModeSettings();
   }
   setCamera(e) {
     this.camera = e;
@@ -14889,7 +14909,7 @@ class nd {
    */
   applyQuestOptimizations() {
     const e = Number(this.camera.userData?.belowMinimumFar);
-    this.isQuest2 ? (this.camera.far = Math.max(20, Number.isFinite(e) ? e : 0), this.camera.updateProjectionMatrix(), this.isDiveModeEnabled && (this.scene.fog = new m.FogExp2(268073, 0.084))) : (this.camera.far = Math.max(2e3, Number.isFinite(e) ? e : 0), this.camera.updateProjectionMatrix(), this.isDiveModeEnabled && (this.scene.fog = new m.FogExp2(268073, 0.056)));
+    this.isQuest2 ? (this.camera.far = Math.max(20, Number.isFinite(e) ? e : 0), this.camera.updateProjectionMatrix(), this.isDiveModeEnabled && (this.scene.fog = new f.FogExp2(268073, 0.084))) : (this.camera.far = Math.max(2e3, Number.isFinite(e) ? e : 0), this.camera.updateProjectionMatrix(), this.isDiveModeEnabled && (this.scene.fog = new f.FogExp2(268073, 0.056)));
   }
   /**
    * Apply mode-specific settings for VR vs Desktop
@@ -14901,7 +14921,7 @@ class nd {
         this.scene.fog = null;
         return;
       }
-      e ? (this.scene.fog = new m.FogExp2(268073, 0.056), this.lighting.setVRDiveMode(), this.isDiveModeEnabled && this.torch.enableTorch()) : (this.scene.fog = new m.FogExp2(268073, 5e-3), this.lighting.setDesktopDiveMode()), this.particles.updateFog(this.scene.fog);
+      e ? (this.scene.fog = new f.FogExp2(268073, 0.056), this.lighting.setVRDiveMode(), this.isDiveModeEnabled && this.torch.enableTorch()) : (this.scene.fog = new f.FogExp2(268073, 5e-3), this.lighting.setDesktopDiveMode()), this.particles.updateFog(this.scene.fog);
     }
   }
   /**
@@ -15008,8 +15028,8 @@ class nd {
             if (n.buttons[a]) {
               const l = n.buttons[a], h = `${r}-${a}`;
               this.buttonStates || (this.buttonStates = /* @__PURE__ */ new Map());
-              const d = this.buttonStates.get(h) || !1, A = l.pressed;
-              A && !d && this.toggleDiveMode(), this.buttonStates.set(h, A);
+              const d = this.buttonStates.get(h) || !1, u = l.pressed;
+              u && !d && this.toggleDiveMode(), this.buttonStates.set(h, u);
             }
           });
         }
@@ -15050,7 +15070,7 @@ class nd {
     this.lighting.dispose(), this.particles.dispose(), this.torch.dispose();
   }
 }
-class rd extends Le {
+class pd extends ke {
   /**
    * @param {Object} options
    * @param {HTMLElement} options.domElement - Element used for pointer lock
@@ -15121,9 +15141,9 @@ class rd extends Le {
   }
   setModelSizeFromObject(e) {
     if (!e) return;
-    const t = new m.Box3().setFromObject(e);
+    const t = new f.Box3().setFromObject(e);
     if (t.isEmpty()) return;
-    const i = t.getSize(new m.Vector3()), s = Math.max(i.x, i.y, i.z);
+    const i = t.getSize(new f.Vector3()), s = Math.max(i.x, i.y, i.z);
     s > 0 && Number.isFinite(s) && (this.modelSize = Math.max(1, Math.min(1e4, s)));
   }
   update(e) {
@@ -15133,12 +15153,12 @@ class rd extends Le {
       return;
     }
     if (!this.camera) return;
-    const t = this.modelSize / this.speedScale, i = this.keys.shift ? this.boostSpeed : this.baseSpeed, s = this.keys.shift ? this.slowBoostMultiplier : this.slowSpeedMultiplier, n = this.slowMode ? s : 1, r = i * n * t, o = new m.Vector3();
+    const t = this.modelSize / this.speedScale, i = this.keys.shift ? this.boostSpeed : this.baseSpeed, s = this.keys.shift ? this.slowBoostMultiplier : this.slowSpeedMultiplier, n = this.slowMode ? s : 1, r = i * n * t, o = new f.Vector3();
     this.keys.w && (o.z -= 1), this.keys.s && (o.z += 1), this.keys.a && (o.x -= 1), this.keys.d && (o.x += 1), this.keys.q && (o.y -= 1), this.keys.e && (o.y += 1), this._applyKeyboardLook(e), o.lengthSq() > 0 && (o.normalize(), o.applyQuaternion(this.camera.quaternion), this.camera.position.addScaledVector(o, r * e), this._syncControlsTarget());
   }
   _syncControlsTarget() {
     if (!this.controls || !this.camera) return;
-    const e = new m.Vector3(0, 0, -5).applyQuaternion(this.camera.quaternion);
+    const e = new f.Vector3(0, 0, -5).applyQuaternion(this.camera.quaternion);
     this.controls.target.copy(this.camera.position).add(e);
   }
   _applyKeyboardLook(e) {
@@ -15156,7 +15176,7 @@ class rd extends Le {
       this.cameraPitch = Math.abs(this.cameraPitch) <= r ? 0 : this.cameraPitch - Math.sign(this.cameraPitch) * r, t = !0;
     }
     if (!t) return;
-    const n = new m.Euler(this.cameraPitch, this.cameraYaw, 0, "YXZ");
+    const n = new f.Euler(this.cameraPitch, this.cameraYaw, 0, "YXZ");
     this.camera.quaternion.setFromEuler(n), this._syncControlsTarget();
   }
   _clampPitch(e) {
@@ -15191,13 +15211,13 @@ class rd extends Le {
   _onMouseMove(e) {
     if (!this.pointerLocked || !this.camera) return;
     this.cameraYaw -= e.movementX * this.mouseSensitivity, this.cameraPitch -= e.movementY * this.mouseSensitivity, this.cameraPitch = this._clampPitch(this.cameraPitch);
-    const t = new m.Euler(this.cameraPitch, this.cameraYaw, 0, "YXZ");
+    const t = new f.Euler(this.cameraPitch, this.cameraYaw, 0, "YXZ");
     this.camera.quaternion.setFromEuler(t), this._syncControlsTarget();
   }
   _onPointerLockChange() {
     const e = this.pointerLocked;
     if (this.pointerLocked = document.pointerLockElement === this.domElement, this.pointerLocked && !e && this.camera) {
-      const t = new m.Euler().setFromQuaternion(this.camera.quaternion, "YXZ");
+      const t = new f.Euler().setFromQuaternion(this.camera.quaternion, "YXZ");
       this.cameraYaw = t.y, this.cameraPitch = t.x;
     }
     this.controls && (this.pointerLocked ? (this._controlsEnabledBefore = this.controls.enabled, this.controls.enabled = !1) : this.controls.enabled = this._controlsEnabledBefore), this.emit("fly-mode-change", { active: this.pointerLocked, slow: this.slowMode });
@@ -15206,77 +15226,77 @@ class rd extends Le {
     this.pointerLocked && this.exitFlyMode();
   }
 }
-const Is = "belowjs-annotations", Bs = 1, Io = 120, Bo = 4e3, cr = 500;
-function ns(c) {
+const Qs = "belowjs-annotations", Ls = 1, Do = 120, Qo = 4e3, fr = 500;
+function cs(c) {
   const e = Number(c);
   return Number.isFinite(e) ? e : null;
 }
-function De(c) {
+function Ee(c) {
   if (!c || typeof c != "object") return null;
-  const e = ns(c.x), t = ns(c.y), i = ns(c.z);
+  const e = cs(c.x), t = cs(c.y), i = cs(c.z);
   return e === null || t === null || i === null ? null : { x: e, y: t, z: i };
 }
-function od(c, e = {}) {
+function fd(c, e = {}) {
   const t = [];
   if (!c || typeof c != "object")
     throw new TypeError("Annotation document must be an object.");
-  if (c.format !== Is)
+  if (c.format !== Qs)
     throw new TypeError(`Unsupported annotation format: ${String(c.format || "missing")}`);
-  if (c.version !== void 0 && c.version !== Bs)
+  if (c.version !== void 0 && c.version !== Ls)
     throw new TypeError(`Unsupported annotation document version: ${String(c.version)}`);
   const i = Array.isArray(c.annotations) ? c.annotations : [];
-  if (i.length > (e.maxAnnotations ?? cr))
-    throw new RangeError(`Annotation document exceeds the ${e.maxAnnotations ?? cr} annotation limit.`);
+  if (i.length > (e.maxAnnotations ?? fr))
+    throw new RangeError(`Annotation document exceeds the ${e.maxAnnotations ?? fr} annotation limit.`);
   const s = [], n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Set();
   let o = 1;
-  i.forEach((u, p) => {
-    if (!u || typeof u != "object") {
+  i.forEach((A, p) => {
+    if (!A || typeof A != "object") {
       t.push({ path: `annotations[${p}]`, message: "Entry is not an object." });
       return;
     }
-    const f = String(u.title || "").trim().slice(0, Io), g = De(u.position);
-    if (!f || !g) {
+    const m = String(A.title || "").trim().slice(0, Do), g = Ee(A.position);
+    if (!m || !g) {
       t.push({ path: `annotations[${p}]`, message: "Entry requires a title and finite position." });
       return;
     }
-    let b = u.id;
+    let b = A.id;
     if (b == null || r.has(b)) {
       for (; r.has(o); ) o += 1;
       b = o, o += 1;
     } else typeof b == "number" && Number.isFinite(b) && (o = Math.max(o, Math.floor(b) + 1));
     r.add(b), n.set(p, b), s.push({
       id: b,
-      title: f,
-      notes: String(u.notes || "").slice(0, Bo),
+      title: m,
+      notes: String(A.notes || "").slice(0, Qo),
       position: g,
-      collapsed: !!u.collapsed,
-      created_by: u.created_by ?? null,
-      created_at: u.created_at ?? null,
-      updated_at: u.updated_at ?? null
+      collapsed: !!A.collapsed,
+      created_by: A.created_by ?? null,
+      created_at: A.created_at ?? null,
+      updated_at: A.updated_at ?? null
     });
   });
   const a = [], l = /* @__PURE__ */ new Set();
-  (Array.isArray(c.scale_bars) ? c.scale_bars : []).forEach((u, p) => {
-    const f = u?.a, g = u?.b, b = n.get(f), y = n.get(g);
-    if (!Number.isInteger(f) || !Number.isInteger(g) || b === void 0 || y === void 0 || b === y) {
+  (Array.isArray(c.scale_bars) ? c.scale_bars : []).forEach((A, p) => {
+    const m = A?.a, g = A?.b, b = n.get(m), y = n.get(g);
+    if (!Number.isInteger(m) || !Number.isInteger(g) || b === void 0 || y === void 0 || b === y) {
       t.push({ path: `scale_bars[${p}]`, message: "Scale bar endpoints are invalid." });
       return;
     }
     const w = [String(b), String(y)].sort().join(":");
-    l.has(w) || (l.add(w), a.push({ id: u.id ?? p + 1, a: b, b: y }));
+    l.has(w) || (l.add(w), a.push({ id: A.id ?? p + 1, a: b, b: y }));
   });
-  const d = c.layer?.coordinate_space, A = d === "model" || d === "world" ? d : d ? "model" : "world";
-  return d && A !== d && t.push({ path: "layer.coordinate_space", message: 'Coordinate space must be "model" or "world".' }), {
+  const d = c.layer?.coordinate_space, u = d === "model" || d === "world" ? d : d ? "model" : "world";
+  return d && u !== d && t.push({ path: "layer.coordinate_space", message: 'Coordinate space must be "model" or "world".' }), {
     document: {
-      format: Is,
-      version: Bs,
+      format: Qs,
+      version: Ls,
       layer: {
         ...c.layer && typeof c.layer == "object" ? c.layer : {},
         name: String(c.layer?.name || "Annotations"),
         // Version 1 documents created by the original BelowVR annotation
         // runtime stored world-space ray hits and had no metadata. New BelowJS
         // exports always declare model space explicitly.
-        coordinate_space: A
+        coordinate_space: u
       },
       annotations: s,
       scale_bars: a
@@ -15284,24 +15304,24 @@ function od(c, e = {}) {
     warnings: t
   };
 }
-function ad({ layer: c, annotations: e, scaleBars: t }) {
+function md({ layer: c, annotations: e, scaleBars: t }) {
   const i = Array.from(e || []), s = new Map(i.map((r, o) => [r.id, o])), n = [];
   for (const r of Array.from(t || [])) {
     const o = s.get(r.a), a = s.get(r.b);
     o === void 0 || a === void 0 || o === a || n.push({ a: o, b: a });
   }
   return {
-    format: Is,
-    version: Bs,
+    format: Qs,
+    version: Ls,
     layer: {
       ...c || {},
       name: String(c?.name || "Annotations"),
       coordinate_space: "model"
     },
     annotations: i.map((r) => ({
-      title: String(r.title || "").slice(0, Io),
-      notes: String(r.notes || "").slice(0, Bo),
-      position: De(r.position) || { x: 0, y: 0, z: 0 },
+      title: String(r.title || "").slice(0, Do),
+      notes: String(r.notes || "").slice(0, Qo),
+      position: Ee(r.position) || { x: 0, y: 0, z: 0 },
       collapsed: !!r.collapsed,
       created_by: r.created_by ?? null,
       created_at: r.created_at ?? null,
@@ -15310,7 +15330,7 @@ function ad({ layer: c, annotations: e, scaleBars: t }) {
     scale_bars: n
   };
 }
-class ld extends Le {
+class gd extends ke {
   constructor() {
     super(), this.layer = null, this.annotations = /* @__PURE__ */ new Map(), this.scaleBars = /* @__PURE__ */ new Map(), this.selection = [], this.nextLocalId = 1, this.nextLocalScaleBarId = 1;
   }
@@ -15326,7 +15346,7 @@ class ld extends Le {
     this.replace({ layer: null, annotations: [], scale_bars: [] });
   }
   create(e) {
-    const t = e.id ?? this.nextLocalId++, i = { ...e, id: t, position: De(e.position) };
+    const t = e.id ?? this.nextLocalId++, i = { ...e, id: t, position: Ee(e.position) };
     if (!i.position) throw new TypeError("Annotation position must be finite.");
     return this.annotations.set(t, i), this.emit("change", { action: "create", annotation: i }), i;
   }
@@ -15334,7 +15354,7 @@ class ld extends Le {
     const i = this.annotations.get(e);
     if (!i) return null;
     const s = { ...i, ...t };
-    if (t.position && (s.position = De(t.position), !s.position))
+    if (t.position && (s.position = Ee(t.position), !s.position))
       throw new TypeError("Annotation position must be finite.");
     return this.annotations.set(e, s), this.emit("change", { action: "update", annotation: s }), s;
   }
@@ -15361,8 +15381,116 @@ class ld extends Le {
     return this.selection = Array.from(new Set(e || [])).filter((t) => this.annotations.has(t)), this.emit("selection-change", { selection: [...this.selection] }), [...this.selection];
   }
 }
-const Zt = 1024, ei = 220, hr = 420, cd = 920, hd = 6, dr = 30, dd = 0.22, ud = 3, ur = 3, Ke = 128, Ad = 32, Ar = 52, pd = m.MathUtils.degToRad(10), fd = m.MathUtils.degToRad(1.5), rs = 0.14, md = m.MathUtils.degToRad(20), os = 2.4, as = 6, ls = 12, Je = 0.35, xs = [0.06, 0.145, 0.3, 0.5], pr = xs.map((c) => c * 2), fr = [0.085, 0.17, 0.24, 0.4];
-function mr(c, e, t) {
+const bd = 120, yd = 4e3, Ue = () => ({ mode: "idle" });
+class Cd {
+  constructor(e, t = null) {
+    this.system = e, this.onChange = t, this.state = Ue();
+  }
+  get enabled() {
+    return this.system?.readOnly === !1;
+  }
+  setState(e) {
+    return this.state = e || Ue(), this.onChange?.(this.state), this.state;
+  }
+  beginCreate(e) {
+    return !this.enabled || !e ? !1 : (this.cancel(), this.system.select?.([]), this.system.beginXRCreateDraft?.(e), this.setState({
+      mode: "create",
+      position: { ...e },
+      title: "",
+      notes: "",
+      field: "title",
+      shift: !0
+    }), !0);
+  }
+  beginEdit(e) {
+    if (!this.enabled) return !1;
+    const t = this.system?.annotations?.get(e);
+    return !t || this.system.remoteEditorOf?.(e) ? !1 : (this.cancel(), this.system.select?.([e]), this.system.beginXREditDraft?.(e, t.title, t.notes || ""), this.setState({
+      mode: "edit",
+      annotationId: e,
+      title: String(t.title || ""),
+      notes: String(t.notes || ""),
+      field: "title",
+      shift: !1
+    }), !0);
+  }
+  beginMove(e) {
+    if (!this.enabled) return !1;
+    const t = this.system?.annotations?.get(e);
+    return t ? (this.cancel(), this.system.select?.([e]), this.setState({
+      mode: "move",
+      annotationId: e,
+      originalPosition: { ...t.position },
+      previewPosition: null
+    }), !0) : !1;
+  }
+  previewMove(e) {
+    return this.state.mode !== "move" || !e ? !1 : (this.state.previewPosition = { ...e }, this.system.previewXRMove?.(this.state.annotationId, this.state.previewPosition), this.onChange?.(this.state), !0);
+  }
+  commitMove(e = this.state.previewPosition) {
+    if (this.state.mode !== "move" || !e) return !1;
+    const { annotationId: t } = this.state;
+    return this.system.move?.(t, e) ? (this.setState(Ue()), !0) : !1;
+  }
+  beginMeasure(e) {
+    return !this.enabled || !this.system?.annotations?.has(e) ? !1 : (this.cancel(), this.system.select?.([e]), this.setState({ mode: "measure", annotationId: e, hoverId: null }), !0);
+  }
+  setMeasureHover(e) {
+    if (this.state.mode !== "measure") return;
+    const t = e === this.state.annotationId ? null : e;
+    this.state.hoverId !== t && (this.state.hoverId = t, this.onChange?.(this.state));
+  }
+  commitMeasure(e) {
+    if (this.state.mode !== "measure" || e === this.state.annotationId || !this.system?.annotations?.has(e)) return !1;
+    const t = this.state.annotationId;
+    return this.system.select?.([t, e]), this.system.createScaleBar?.(t, e) ? (this.setState(Ue()), !0) : !1;
+  }
+  requestDelete(e) {
+    return !this.enabled || !this.system?.annotations?.has(e) ? !1 : (this.cancel(), this.system.select?.([e]), this.setState({ mode: "delete", annotationId: e }), !0);
+  }
+  deleteNow(e = this.state.annotationId) {
+    if (!this.enabled || !this.system?.annotations?.has(e)) return !1;
+    this.cancel();
+    const t = this.system.remove?.(e);
+    return t && this.system.select?.([]), this.setState(Ue()), !!t;
+  }
+  activeText() {
+    return this.state.mode !== "create" && this.state.mode !== "edit" ? "" : this.state[this.state.field] || "";
+  }
+  inputKey(e) {
+    const t = this.state;
+    if (t.mode !== "create" && t.mode !== "edit") return !1;
+    if (e === "CANCEL") return this.cancel();
+    if (e === "SAVE") return this.save();
+    if (e === "FIELD")
+      t.field = t.field === "title" ? "notes" : "title", t.shift = !1;
+    else if (e === "SHIFT")
+      t.shift = !t.shift;
+    else {
+      const i = t.field, s = i === "title" ? bd : yd;
+      let n = String(t[i] || "");
+      e === "BACKSPACE" ? n = n.slice(0, -1) : e === "SPACE" && n.length < s ? n += " " : e === "ENTER" && i === "notes" && n.length < s ? n += `
+` : typeof e == "string" && e.length === 1 && n.length < s && (n += t.shift ? e.toUpperCase() : e.toLowerCase(), t.shift = !1), t[i] = n.slice(0, s);
+    }
+    return this.syncDraft(), this.onChange?.(t), !0;
+  }
+  syncDraft() {
+    const e = this.state;
+    e.mode === "create" ? this.system.updateXRCreateDraft?.(e.position, e.title) : e.mode === "edit" && this.system.updateXREditDraft?.(e.annotationId, e.title, e.notes);
+  }
+  save() {
+    const e = this.state, t = String(e.title || "").trim();
+    if (e.mode !== "create" && e.mode !== "edit" || !t) return !1;
+    let i = null;
+    return e.mode === "create" ? i = this.system.create?.({ title: t, notes: e.notes || "", position: e.position }) : i = this.system.update?.(e.annotationId, { title: t, notes: e.notes || "" }), i ? (e.mode === "create" ? this.system.endXRCreateDraft?.({ committed: !0 }) : this.system.endXREditDraft?.(), this.setState(Ue()), i.id !== void 0 && (this.system.select?.([i.id]), this.system.setXRPanelFocus?.(i.id, "view")), !0) : !1;
+  }
+  cancel() {
+    const e = this.state;
+    return e.mode === "create" && this.system.endXRCreateDraft?.({ committed: !1 }), e.mode === "edit" && this.system.endXREditDraft?.(), e.mode === "move" && e.previewPosition && this.system.previewXRMove?.(e.annotationId, e.originalPosition), e.mode === "idle" ? !1 : (this.setState(Ue()), !0);
+  }
+}
+const ri = 1024, oi = 220, mr = 420, wd = 920, vd = 1.2, gr = 6, hs = 30, Ed = 0.22, br = 0.055, Sd = 3, yr = 3, Ze = 128, Md = 32, Cr = 52, ds = 900, et = 260, Id = 0.085, Bd = f.MathUtils.degToRad(10), xd = f.MathUtils.degToRad(1.5), us = 0.14, Td = f.MathUtils.degToRad(20), As = 2.4, ps = 6, fs = 12, tt = 0.35, _d = 0.9, Rd = 0.7, Pd = 0.35, Tt = [0.06, 0.145, 0.3, 0.5], ms = Tt.map((c) => c * 2), wr = [0.085, 0.17, 0.24, 0.4];
+function vr(c, e, t) {
   const i = String(e || "").split(/\s+/).filter(Boolean), s = [];
   let n = "";
   for (const r of i) {
@@ -15371,28 +15499,56 @@ function mr(c, e, t) {
   }
   return n && s.push(n), s;
 }
-const Xe = {
+function Er(c, e, t, i = !1) {
+  const s = String(e || "");
+  if (c.measureText(s).width <= t) return s;
+  let n = s;
+  for (; n.length > 1; ) {
+    n = i ? n.slice(1) : n.slice(0, -1);
+    const r = i ? `…${n}` : `${n}…`;
+    if (c.measureText(r).width <= t) return r;
+  }
+  return "…";
+}
+const it = {
   accent: "rgb(100, 181, 246)",
   panel: "rgba(16, 20, 28, 0.9)",
   surface: "rgba(13, 18, 26, 0.85)",
   text: "rgba(255, 255, 255, 0.94)",
   muted: "rgba(255, 255, 255, 0.7)"
 };
-function cs() {
+function gs() {
   if (typeof window > "u" || typeof document > "u" || !document.documentElement)
-    return { ...Xe };
+    return { ...it };
   const c = window.getComputedStyle(document.documentElement), e = (t, i) => c.getPropertyValue(t).trim() || i;
   return {
-    accent: e("--belowjs-annotation-accent", Xe.accent),
-    panel: e("--belowjs-annotation-panel", Xe.panel),
-    surface: e("--belowjs-annotation-surface", Xe.surface),
-    text: e("--belowjs-annotation-text", Xe.text),
-    muted: e("--belowjs-annotation-muted", Xe.muted)
+    accent: e("--belowjs-annotation-accent", it.accent),
+    panel: e("--belowjs-annotation-panel", it.panel),
+    surface: e("--belowjs-annotation-surface", it.surface),
+    text: e("--belowjs-annotation-text", it.text),
+    muted: e("--belowjs-annotation-muted", it.muted)
   };
 }
-class gd {
+class Dd {
   constructor(e, t = {}) {
-    this.system = e, this.enabled = t.enabled !== !1, this.interaction = t.interaction || "select", this.group = new m.Group(), this.group.name = "BelowJSAnnotationsXR", this.group.visible = !1, this.markerMesh = null, this.markerHaloMesh = null, this.markerHitMesh = null, this.markerAtlasTexture = null, this.markerIds = [], this.signature = "", this.panel = null, this.presenceSprites = /* @__PURE__ */ new Map(), this.controllers = [], this._raycaster = new m.Raycaster(), this._matrix = new m.Matrix4(), this._origin = new m.Vector3(), this._direction = new m.Vector3(), this._cameraWorldQuaternion = new m.Quaternion(), this._cameraWorldScale = new m.Vector3(1, 1, 1), this._billboardWorldQuaternion = new m.Quaternion(), this._targetBillboardQuaternion = new m.Quaternion(), this._billboardInitialized = !1, this._billboardFollowing = !1, this._billboardRight = new m.Vector3(1, 0, 0), this._billboardUp = new m.Vector3(0, 1, 0), this._billboardNormal = new m.Vector3(0, 0, 1), this._cameraForward = new m.Vector3(0, 0, -1), this._toPoint = new m.Vector3(), this._worldUp = new m.Vector3(0, 1, 0), this._billboardMatrix = new m.Matrix4(), this._cameraWorldPosition = new m.Vector3(), this._parentWorldScale = new m.Vector3(1, 1, 1), this._worldPosition = new m.Vector3(), this._liftDirection = new m.Vector3(), this._localPosition = new m.Vector3(), this._localScale = new m.Vector3(), this._haloScale = new m.Vector3(), this._panelWorldPosition = new m.Vector3(), this._presenceWorldPosition = new m.Vector3(), this._eyeWorldPosition = new m.Vector3(), this._instanceMatrix = new m.Matrix4(), this._identityQuaternion = new m.Quaternion(), this.hoveredIds = /* @__PURE__ */ new Set(), this._theme = cs(), this._haloSelectedColor = new m.Color().setStyle(this._theme.accent), this._haloHoverColor = new m.Color(16777215), this._haloRemoteColor = new m.Color(), this._remoteHighlightColors = /* @__PURE__ */ new Map(), this._markerOpacity = null, this._markerOpacityAttr = null, this._haloOpacityAttr = null, this._occluded = null, this._occlusionVotes = null, this._markerYaw = null, this._markerFollowing = null, this._markerRight = null, this._markerSize = null, this._markerSizeZone = null, this._markerInView = null, this._markerRightAttr = null, this._haloRightAttr = null, this._occTick = 0, this._occDir = new m.Vector3(), this._occAnchorWorld = new m.Vector3(), this._occSampleWorld = new m.Vector3(), this._occRight = new m.Vector3(), this._panelRight = new m.Vector3(1, 0, 0), this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._panelInView = !1, this._trackingYaw = 0, this._trackingFollowing = !1, this._rawHeadYaw = Number.NaN, this._settledHeadYaw = Number.NaN, this._headStillFor = 0;
+    this.system = e, this.enabled = t.enabled !== !1, this.interaction = t.interaction || "auto", this._hiddenOrbController = null, this.authoring = new Cd(e, (i) => {
+      this.panel && (this.panel.userData.signature = ""), this.syncNativeEditor(i), i?.mode === "idle" && this.restorePlacementOrb();
+    }), this.group = new f.Group(), this.group.name = "BelowJSAnnotationsXR", this.group.visible = !1, this.markerMesh = null, this.markerHaloMesh = null, this.markerHitMesh = null, this.markerAtlasTexture = null, this.markerIds = [], this.signature = "", this.panel = null, this.nativeEditor = null, this.scaleBarVisuals = /* @__PURE__ */ new Map(), this.toolPreview = null, this.presenceSprites = /* @__PURE__ */ new Map(), this.controllers = [], this._raycaster = new f.Raycaster(), this._matrix = new f.Matrix4(), this._origin = new f.Vector3(), this._direction = new f.Vector3(), this._cameraWorldQuaternion = new f.Quaternion(), this._cameraWorldScale = new f.Vector3(1, 1, 1), this._billboardWorldQuaternion = new f.Quaternion(), this._targetBillboardQuaternion = new f.Quaternion(), this._billboardInitialized = !1, this._billboardFollowing = !1, this._billboardRight = new f.Vector3(1, 0, 0), this._billboardUp = new f.Vector3(0, 1, 0), this._billboardNormal = new f.Vector3(0, 0, 1), this._hitPlaneNormal = new f.Vector3(0, 0, 1), this._cameraForward = new f.Vector3(0, 0, -1), this._toPoint = new f.Vector3(), this._worldUp = new f.Vector3(0, 1, 0), this._billboardMatrix = new f.Matrix4(), this._cameraWorldPosition = new f.Vector3(), this._parentWorldScale = new f.Vector3(1, 1, 1), this._worldPosition = new f.Vector3(), this._liftDirection = new f.Vector3(), this._localPosition = new f.Vector3(), this._localScale = new f.Vector3(), this._haloScale = new f.Vector3(), this._panelWorldPosition = new f.Vector3(), this._panelAttachedWorldPosition = new f.Vector3(), this._creationPanelWorldPosition = new f.Vector3(), this._creationPanelPlaced = !1, this._creationPanelSettle = null, this._presenceWorldPosition = new f.Vector3(), this._surfaceWorldPosition = new f.Vector3(), this._rayHitWorldPosition = new f.Vector3(), this._eyeWorldPosition = new f.Vector3(), this._instanceMatrix = new f.Matrix4(), this._identityQuaternion = new f.Quaternion(), this.hoveredIds = /* @__PURE__ */ new Set(), this._theme = gs(), this._haloSelectedColor = new f.Color().setStyle(this._theme.accent), this._haloHoverColor = new f.Color(16777215), this._haloRemoteColor = new f.Color(), this._remoteHighlightColors = /* @__PURE__ */ new Map(), this._markerOpacity = null, this._markerOpacityAttr = null, this._haloOpacityAttr = null, this._occluded = null, this._occlusionVotes = null, this._markerYaw = null, this._markerFollowing = null, this._markerRight = null, this._markerSize = null, this._markerSizeZone = null, this._markerInView = null, this._markerRightAttr = null, this._haloRightAttr = null, this._occTick = 0, this._occDir = new f.Vector3(), this._occAnchorWorld = new f.Vector3(), this._occSampleWorld = new f.Vector3(), this._occRight = new f.Vector3(), this._panelRight = new f.Vector3(1, 0, 0), this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._panelInView = !1, this._trackingYaw = 0, this._trackingFollowing = !1, this._rawHeadYaw = Number.NaN, this._settledHeadYaw = Number.NaN, this._headStillFor = 0, this._panelHoverAction = null, this._selectedScaleBarId = null, this._lastMovePreviewAt = 0;
+  }
+  get canAuthor() {
+    return this.interaction !== "select" && this.authoring.enabled;
+  }
+  hidePlacementOrb(e) {
+    e && (this._hiddenOrbController && this._hiddenOrbController !== e && this.system.setVRPlacementOrbVisible?.(this._hiddenOrbController, !0), this._hiddenOrbController = e, this.system.setVRPlacementOrbVisible?.(e, !1));
+  }
+  restorePlacementOrb() {
+    this._hiddenOrbController && (this.system.setVRPlacementOrbVisible?.(this._hiddenOrbController, !0), this._hiddenOrbController = null);
+  }
+  cancelAuthoring() {
+    this.authoring.cancel(), this.restorePlacementOrb();
+    for (const e of this.controllers)
+      e.gripMove && this.system.setVRPlacementOrbVisible?.(e.controller, !0), e.gripMove = !1, e.press = null, e.lastMovePoint = null, e.pickupFrom = null, e.focusEditorOnSelect = null;
+    this.toolPreview && (this.toolPreview.visible = !1), this.disposeNativeEditor();
   }
   attach(e) {
     this.group.parent !== e && (this.group.removeFromParent(), e?.add?.(this.group)), this.bindControllers(), this.signature = "", this._billboardInitialized = !1, this._billboardFollowing = !1, this._rawHeadYaw = Number.NaN, this._settledHeadYaw = Number.NaN, this._headStillFor = 0;
@@ -15409,45 +15565,87 @@ class gd {
           connected: !!i.userData?.initialised,
           inputSource: i.userData?.inputSource || null,
           hoveredId: void 0,
+          hoveredTarget: null,
           rayFade: 0,
+          press: null,
+          gripMove: !1,
+          pickupFrom: null,
+          focusEditorOnSelect: null,
+          onSelectStart: null,
+          onSelectEnd: null,
           onSelect: null,
+          onSqueezeStart: null,
+          onSqueezeEnd: null,
           onConnected: null,
           onDisconnected: null
         };
-        n.onSelect = (o) => this.selectFromController(i, o), n.onConnected = (o) => {
-          n.connected = !0, n.inputSource = o?.data || o?.inputSource || n.inputSource;
+        n.onSelectStart = (r) => this.onControllerSelectStart(n, r), n.onSelectEnd = (r) => this.onControllerSelectEnd(n, r), n.onSelect = (r) => this.onControllerSelect(n, r), n.onSqueezeStart = (r) => this.onControllerSqueezeStart(n, r), n.onSqueezeEnd = (r) => this.onControllerSqueezeEnd(n, r), n.onConnected = (r) => {
+          n.connected = !0, n.inputSource = r?.data || r?.inputSource || n.inputSource;
         }, n.onDisconnected = () => {
-          n.connected = !1, n.inputSource = null, n.hoveredId = void 0, n.rayFade = 0, s.visible = !1;
-        }, i.add(s), i.addEventListener("connected", n.onConnected), i.addEventListener("disconnected", n.onDisconnected);
-        const r = n.onSelect;
-        i.addEventListener("selectstart", r), this.controllers.push(n);
+          n.gripMove && this.system.setVRPlacementOrbVisible?.(n.controller, !0), n.connected = !1, n.inputSource = null, n.hoveredId = void 0, n.hoveredTarget = null, n.press = null, n.gripMove = !1, n.pickupFrom = null, n.focusEditorOnSelect = null, n.rayFade = 0, s.visible = !1;
+        }, i.add(s), i.addEventListener("connected", n.onConnected), i.addEventListener("disconnected", n.onDisconnected), i.addEventListener("selectstart", n.onSelectStart), i.addEventListener("selectend", n.onSelectEnd), i.addEventListener("select", n.onSelect), i.addEventListener("squeezestart", n.onSqueezeStart), i.addEventListener("squeezeend", n.onSqueezeEnd), this.controllers.push(n);
       }
   }
   createControllerRay() {
-    const e = new m.BufferGeometry().setFromPoints([
-      new m.Vector3(0, 0, 0),
-      new m.Vector3(0, 0, -1)
-    ]), t = new m.LineBasicMaterial({
+    const e = new f.BufferGeometry().setFromPoints([
+      new f.Vector3(0, 0, 0),
+      new f.Vector3(0, 0, -1)
+    ]), t = new f.LineBasicMaterial({
       color: 16055295,
       transparent: !0,
       opacity: 0.72,
       depthTest: !1,
       depthWrite: !1
-    }), i = new m.Line(e, t);
-    i.name = "BelowJSAnnotationControllerRay", i.scale.z = hd, i.renderOrder = 1e3, i.visible = !1;
-    const s = new m.Mesh(
-      new m.RingGeometry(0.66, 1, 28),
-      new m.MeshBasicMaterial({
+    }), i = new f.Line(e, t);
+    i.name = "BelowJSAnnotationControllerRay", i.scale.z = gr, i.renderOrder = 1e3, i.visible = !1;
+    const s = new f.Mesh(
+      new f.RingGeometry(0.66, 1, 28),
+      new f.MeshBasicMaterial({
         color: 16777215,
         transparent: !0,
         opacity: 0,
         depthTest: !1,
         depthWrite: !1,
-        side: m.DoubleSide,
+        side: f.DoubleSide,
         toneMapped: !1
       })
     );
-    return s.name = "BelowJSAnnotationControllerReticle", s.position.z = -1, s.renderOrder = 1001, s.visible = !1, i.add(s), i.userData.reticle = s, i;
+    s.name = "BelowJSAnnotationControllerReticle", s.position.z = -1, s.renderOrder = 1001, s.visible = !1;
+    const n = new f.Mesh(
+      new f.RingGeometry(0.66, 1, 48),
+      new f.ShaderMaterial({
+        uniforms: {
+          progress: { value: 0 },
+          arcColor: { value: new f.Color(6600182) },
+          arcOpacity: { value: 0 }
+        },
+        vertexShader: `
+          varying vec2 vArcUv;
+          void main() {
+            vArcUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          varying vec2 vArcUv;
+          uniform float progress;
+          uniform vec3 arcColor;
+          uniform float arcOpacity;
+          void main() {
+            float angle = atan(vArcUv.x - 0.5, vArcUv.y - 0.5);
+            float amount = (angle + 3.14159265) / 6.2831853;
+            if (amount > progress || progress <= 0.0) discard;
+            gl_FragColor = vec4(arcColor, arcOpacity);
+          }
+        `,
+        transparent: !0,
+        depthTest: !1,
+        depthWrite: !1,
+        side: f.DoubleSide,
+        toneMapped: !1
+      })
+    );
+    return n.position.z = 1e-3, n.renderOrder = 1002, s.add(n), s.userData.holdArc = n, i.add(s), i.userData.reticle = s, i;
   }
   pulseHaptics(e, t, i) {
     const s = e?.hapticActuators?.[0] || e?.vibrationActuator;
@@ -15457,10 +15655,209 @@ class gd {
     } catch {
     }
   }
+  setControllerRay(e) {
+    e.updateWorldMatrix?.(!0, !1), this._matrix.identity().extractRotation(e.matrixWorld), this._origin.setFromMatrixPosition(e.matrixWorld), this._direction.set(0, 0, -1).applyMatrix4(this._matrix).normalize(), this._raycaster.set(this._origin, this._direction), this._raycaster.far = hs;
+  }
   getControllerHit(e) {
     const t = this.markerHitMesh || this.markerMesh;
-    if (!(!this.group.visible || !t || this.interaction !== "select"))
-      return e.updateWorldMatrix?.(!0, !1), t.updateWorldMatrix?.(!0, !1), this._matrix.identity().extractRotation(e.matrixWorld), this._origin.setFromMatrixPosition(e.matrixWorld), this._direction.set(0, 0, -1).applyMatrix4(this._matrix).normalize(), this._raycaster.set(this._origin, this._direction), this._raycaster.far = dr, this._raycaster.intersectObject(t, !1)[0] || null;
+    if (!(!this.group.visible || !t))
+      return t.updateWorldMatrix?.(!0, !1), this.setControllerRay(e), this._raycaster.intersectObject(t, !1)[0] || null;
+  }
+  getBillboardHit(e, t, i) {
+    if (!e?.parent || !e.visible || !t?.length) return null;
+    e.getWorldPosition(this._rayHitWorldPosition);
+    const s = e.userData.right || this._panelRight;
+    this._hitPlaneNormal.crossVectors(s, this._worldUp).normalize();
+    const n = this._direction.dot(this._hitPlaneNormal);
+    if (Math.abs(n) < 1e-5) return null;
+    this._toPoint.copy(this._rayHitWorldPosition).sub(this._origin);
+    const r = this._toPoint.dot(this._hitPlaneNormal) / n;
+    if (r < 0.02 || r > hs) return null;
+    this._worldPosition.copy(this._direction).multiplyScalar(r).add(this._origin), this._toPoint.copy(this._worldPosition).sub(this._rayHitWorldPosition), e.getWorldScale(this._localScale);
+    const o = Math.abs(this._localScale.x), a = Math.abs(this._localScale.y);
+    if (o < 1e-6 || a < 1e-6) return null;
+    const l = this._toPoint.dot(s) / o + 0.5, h = 0.5 - this._toPoint.dot(this._worldUp) / a;
+    if (l < 0 || l > 1 || h < 0 || h > 1) return null;
+    const d = e.userData.canvas, u = l * (d?.width || 1), A = h * (d?.height || 1), p = t.find((m) => u >= m.x && u <= m.x + m.w && A >= m.y && A <= m.y + m.h);
+    return p ? { type: i, distance: r, point: this._worldPosition.clone(), ...p } : null;
+  }
+  isAnnotationObject(e) {
+    let t = e;
+    for (; t; ) {
+      if (t === this.group) return !0;
+      t = t.parent;
+    }
+    return !1;
+  }
+  getSurfaceHit(e, t = !1) {
+    t || this.setControllerRay(e);
+    const i = this.system.raycastTriGrids?.(this._origin, this._direction);
+    if (i)
+      return this._surfaceWorldPosition.set(i.x, i.y, i.z), {
+        type: "surface",
+        distance: this._surfaceWorldPosition.distanceTo(this._origin),
+        point: this._surfaceWorldPosition.clone()
+      };
+    const s = this.system._activeModel || this.system.getModelRoot?.();
+    if (!s) return null;
+    s.updateWorldMatrix?.(!0, !1);
+    const n = this._raycaster.intersectObject(s, !0).find((r) => r.object?.isMesh && r.object.visible && !this.isAnnotationObject(r.object));
+    return n ? { type: "surface", distance: n.distance, point: n.point.clone() } : null;
+  }
+  getControllerTarget(e, t = !1) {
+    this.setControllerRay(e);
+    const i = [], s = this.getBillboardHit(this.panel, this.panel?.userData?.hitRegions, "panel");
+    s && i.push(s);
+    for (const [a, l] of this.scaleBarVisuals) {
+      const h = this.getBillboardHit(l.label, l.label?.userData?.hitRegions, "scale-bar");
+      h && i.push({ ...h, scaleBarId: a });
+    }
+    const n = this.markerHitMesh || this.markerMesh;
+    let r = null;
+    if (n) {
+      n.updateWorldMatrix?.(!0, !1);
+      const a = this._raycaster.intersectObject(n, !1)[0], l = a?.instanceId === void 0 ? void 0 : this.markerIds[a.instanceId];
+      l !== void 0 && (r = {
+        type: "marker",
+        annotationId: l,
+        instanceId: a.instanceId,
+        distance: a.distance,
+        point: a.point
+      }), r && i.push(r);
+    }
+    if (t) {
+      const a = this.getSurfaceHit(e, !0);
+      a && i.push(a);
+    }
+    const o = r ? i.filter((a) => !(a.type === "panel" && a.action === "noop")) : i;
+    return o.sort((a, l) => a.distance - l.distance), o[0] || null;
+  }
+  inputSourceFor(e, t = null) {
+    return t?.data || t?.inputSource || e.inputSource || e.controller.userData?.inputSource || null;
+  }
+  claimAnnotationTrigger(e) {
+    e.controller.userData.belowjsAnnotationTrigger = !0, this.system.cancelVRTriggerAction?.(e.controller);
+  }
+  onControllerSelectStart(e, t = null) {
+    e.inputSource = this.inputSourceFor(e, t);
+    const i = this.getControllerTarget(e.controller, !1);
+    e.press = {
+      target: i,
+      startedAt: performance.now(),
+      longFired: !1,
+      creationBlocked: !i && !!this.system.isVRLocomotionIntent?.(),
+      tick: 0,
+      progress: 0
+    }, i && i.type !== "surface" && this.claimAnnotationTrigger(e), this.authoring.state.mode !== "idle" && this.claimAnnotationTrigger(e);
+  }
+  onControllerSelectEnd(e, t = null) {
+    e.inputSource = this.inputSourceFor(e, t);
+    const i = e.press;
+    if (e.press = null, !i || i.longFired) return;
+    const s = this.getControllerTarget(e.controller, !1);
+    this.activateTarget(s || i.target, e, t);
+  }
+  onControllerSelect(e, t = null) {
+    e.inputSource = this.inputSourceFor(e, t);
+    const i = e.focusEditorOnSelect;
+    e.focusEditorOnSelect = null, i && this.focusNativeEditor(i);
+  }
+  onControllerSqueezeStart(e, t = null) {
+    if (!this.canAuthor || e.gripMove || this.authoring.state.mode !== "idle" && this.authoring.state.mode !== "move") return;
+    e.inputSource = this.inputSourceFor(e, t);
+    const i = this.authoring.state.mode === "move" ? this.authoring.state.annotationId : null, s = i === null && this.system.selection?.length === 1 ? this.system.selection[0] : null, n = this.getNearbyMarker(e.controller), r = i !== null || s !== null ? this.getControllerTarget(e.controller, !1) : null, o = r?.type === "marker" ? r.annotationId : null, l = i !== null && o === i ? i : (s !== null && o === s ? s : null) ?? n;
+    if (l === null || i !== null && l !== i) return;
+    const h = this.system.annotations.get(l);
+    h && (i === null && !this.authoring.beginMove(l) || (e.gripMove = !0, e.gripStartedAt = performance.now(), e.pickupFrom = { ...h.position }, e.lastMovePoint = null, this.hidePlacementOrb(e.controller), this.panel && (this.panel.userData.signature = ""), this.pulseHaptics(e.inputSource?.gamepad, 0.28, 34)));
+  }
+  onControllerSqueezeEnd(e, t = null) {
+    if (!e.gripMove) return;
+    e.inputSource = this.inputSourceFor(e, t), e.gripMove = !1, this.restorePlacementOrb();
+    const i = !!(e.lastMovePoint && this.authoring.commitMove(e.lastMovePoint));
+    i || this.authoring.cancel(), this.pulseHaptics(e.inputSource?.gamepad, i ? 0.48 : 0.16, i ? 45 : 25), e.lastMovePoint = null, e.pickupFrom = null, this.panel && (this.panel.userData.signature = "");
+  }
+  getNearbyMarker(e) {
+    const t = this.system.getVRPlacementPosition?.(e, this._surfaceWorldPosition);
+    if (!t) return null;
+    this.group.updateWorldMatrix?.(!0, !1);
+    let i = null, s = Id;
+    for (const n of this.system.sortedAnnotations?.() || []) {
+      const r = n.position;
+      this._worldPosition.set(
+        r.x,
+        r.y,
+        r.z
+      ).applyMatrix4(this.group.matrixWorld);
+      const o = t.distanceTo(this._worldPosition);
+      o <= s && (s = o, i = n.id);
+    }
+    return i;
+  }
+  activateTarget(e, t, i = null) {
+    if (!e)
+      return this.authoring.state.mode === "idle" && this.system.selection?.length && (this.system.select([]), this.system.setXRPanelFocus?.(null)), !1;
+    const s = this.inputSourceFor(t, i)?.gamepad;
+    if (e.type === "panel")
+      return this.claimAnnotationTrigger(t), this.activatePanelAction(e.action, s, t);
+    if (e.type === "scale-bar") {
+      if (this.claimAnnotationTrigger(t), e.action === "delete-scale-bar") {
+        const n = !!(this.canAuthor && this.system.removeScaleBar?.(e.scaleBarId));
+        return n && (this._selectedScaleBarId = null, this.pulseHaptics(s, 0.7, 75)), n;
+      }
+      if (e.action === "collapse-scale-bar-ends") {
+        const n = this.system.scaleBars?.get(e.scaleBarId), r = n?.data || n, o = [r?.a, r?.b].filter((h) => this.system.annotations?.has(h)), a = o.length > 0 && o.every(
+          (h) => this.system.annotations.get(h)?.collapsed
+        );
+        let l = !1;
+        for (const h of o)
+          l = !!this.system.update?.(h, { collapsed: !a }) || l;
+        return l && this.pulseHaptics(s, 0.35, 40), l;
+      }
+      return this._selectedScaleBarId = this._selectedScaleBarId === e.scaleBarId ? null : e.scaleBarId, this.pulseHaptics(s, 0.28, 30), !0;
+    }
+    if (e.type === "marker") {
+      if (this.claimAnnotationTrigger(t), this.authoring.state.mode === "measure") {
+        const r = this.authoring.commitMeasure(e.annotationId);
+        return r && this.pulseHaptics(s, 0.5, 50), r;
+      }
+      this.authoring.state.mode !== "idle" && this.authoring.cancel();
+      const n = this.system.selection?.length === 1 && this.system.selection[0] === e.annotationId;
+      return this.system.select(n ? [] : [e.annotationId]), this.system.setXRPanelFocus?.(n ? null : e.annotationId, "view"), this.pulseHaptics(s, 0.35, 35), !0;
+    }
+    return !1;
+  }
+  activatePanelAction(e, t, i = null) {
+    const s = this.system.selection?.[0];
+    let n = !1;
+    return e === "close" || e === "cancel" ? (n = this.authoring.cancel() || !0, e === "close" && (this.system.select([]), this.system.setXRPanelFocus?.(null))) : e === "edit" ? n = this.authoring.beginEdit(s) : e === "move" ? n = this.authoring.beginMove(s) : e === "measure" ? n = this.authoring.beginMeasure(s) : e === "delete" ? n = this.authoring.requestDelete(s) : e === "confirm-delete" ? n = this.authoring.deleteNow(s) : e === "save" ? n = this.authoring.save() : (e === "field-title" || e === "field-notes") && (this.authoring.state.field = e === "field-title" ? "title" : "notes", this.authoring.onChange?.(this.authoring.state), i ? i.focusEditorOnSelect = this.authoring.state.field : this.focusNativeEditor(this.authoring.state.field), n = !0), n && this.pulseHaptics(
+      t,
+      e === "confirm-delete" ? 0.7 : 0.26,
+      e === "confirm-delete" ? 75 : 30
+    ), n;
+  }
+  updateHeldAction(e, t) {
+    const i = e.press;
+    if (!i || i.longFired || !this.canAuthor || (!i.target && (this.system.isVRMeasurementTriggerActive?.(e.controller) || this.system.isVRLocomotionIntent?.()) && (i.creationBlocked = !0), i.creationBlocked) || i.target?.type === "scale-bar") return;
+    const s = t - i.startedAt;
+    if (s < et) return;
+    const n = this.getControllerTarget(e.controller, !1);
+    if (i.target?.type === "marker" && n?.type !== "marker") return;
+    const r = f.MathUtils.clamp(
+      (s - et) / (ds - et),
+      0,
+      1
+    );
+    i.progress = r;
+    const o = Math.floor(r * 4);
+    if (o > i.tick && o < 4 && (i.tick = o, this.pulseHaptics(e.inputSource?.gamepad, 0.08 + o * 0.05, 14 + o * 3)), !(s < ds)) {
+      if (i.target?.type === "marker")
+        i.longFired = this.authoring.deleteNow(i.target.annotationId);
+      else if (!i.target && !n) {
+        const a = this.system.getVRPlacementPosition?.(e.controller, this._surfaceWorldPosition), l = a && this.system.worldPositionToModel?.(a);
+        i.longFired = !!(l && this.authoring.beginCreate(l)), i.longFired && (this.hidePlacementOrb(e.controller), e.focusEditorOnSelect = "title");
+      }
+      i.longFired && (this.claimAnnotationTrigger(e), this.pulseHaptics(e.inputSource?.gamepad, 0.68, 72));
+    }
   }
   selectFromController(e, t = null) {
     const i = this.getControllerHit(e);
@@ -15487,31 +15884,34 @@ class gd {
       o.position.z,
       o.collapsed ? 1 : 0
     ].join(":")).join("|");
-    r !== this.signature && (this.signature = r, this.rebuildMarkers(n)), this._theme = cs(), this._haloSelectedColor.setStyle(this._theme.accent), this.updateFacing(e), this.updateMarkerTransforms(n, e), this.updateControllerInteractions(), this.syncPresence(e), this.updatePanel(e);
+    r !== this.signature && (this.signature = r, this.rebuildMarkers(n)), this._theme = gs(), this._haloSelectedColor.setStyle(this._theme.accent), this.updateFacing(e), this.updateMarkerTransforms(n, e), this.updateControllerInteractions(), this.syncPresence(e), this.syncScaleBars(e), this.updateToolPreview(e), this.updatePanel(e);
   }
   disposeMarkerMeshes() {
     this.markerMesh && (this.markerMesh.removeFromParent(), this.markerMesh.geometry.dispose(), this.markerMesh.material.dispose()), this.markerHaloMesh && (this.markerHaloMesh.removeFromParent(), this.markerHaloMesh.geometry.dispose(), this.markerHaloMesh.material.dispose()), this.markerHitMesh && (this.markerHitMesh.removeFromParent(), this.markerHitMesh.geometry.dispose(), this.markerHitMesh.material.dispose()), this.markerMesh = null, this.markerHaloMesh = null, this.markerHitMesh = null, this._markerOpacity = null, this._markerOpacityAttr = null, this._haloOpacityAttr = null, this._occluded = null, this._occlusionVotes = null, this._markerYaw = null, this._markerFollowing = null, this._markerRight = null, this._markerSize = null, this._markerSizeZone = null, this._markerInView = null, this._markerRightAttr = null, this._haloRightAttr = null, this.markerAtlasTexture?.dispose(), this.markerAtlasTexture = null;
   }
   createMarkerAtlas(e) {
     if (typeof document > "u") return null;
-    const t = Math.min(Ad, Math.max(1, e)), i = Math.max(1, Math.ceil(e / t)), s = document.createElement("canvas");
-    s.width = t * Ke, s.height = i * Ke;
-    const n = s.getContext("2d");
-    n.textAlign = "center", n.textBaseline = "middle";
-    for (let o = 0; o < e; o += 1) {
-      const a = o % t, l = Math.floor(o / t), h = a * Ke + Ke / 2, d = l * Ke + Ke / 2;
-      n.save(), n.shadowColor = "rgba(0, 0, 0, 0.5)", n.shadowBlur = 12, n.fillStyle = "rgba(16, 22, 32, 0.92)", n.beginPath(), n.arc(h, d, 44, 0, Math.PI * 2), n.fill(), n.restore(), n.strokeStyle = "rgba(255, 255, 255, 0.85)", n.lineWidth = 5, n.beginPath(), n.arc(h, d, 44, 0, Math.PI * 2), n.stroke(), n.fillStyle = "rgba(255, 255, 255, 0.96)";
-      const A = String(o + 1).length;
-      n.font = `700 ${A > 2 ? 36 : 44}px -apple-system, sans-serif`, n.fillText(String(o + 1), h, d + 2);
+    const t = Array.isArray(e) ? e : Array.from({ length: Number(e) || 0 }, () => ({ collapsed: !1 })), i = t.length, s = Math.min(Md, Math.max(1, i)), n = Math.max(1, Math.ceil(i / s)), r = document.createElement("canvas");
+    r.width = s * Ze, r.height = n * Ze;
+    const o = r.getContext("2d");
+    o.textAlign = "center", o.textBaseline = "middle";
+    let a = 0;
+    for (let h = 0; h < i; h += 1) {
+      const d = !!t[h]?.collapsed;
+      d || (a += 1);
+      const u = h % s, A = Math.floor(h / s), p = u * Ze + Ze / 2, m = A * Ze + Ze / 2;
+      o.save(), o.shadowColor = "rgba(0, 0, 0, 0.5)", o.shadowBlur = 12, o.fillStyle = "rgba(16, 22, 32, 0.92)", o.beginPath(), o.arc(p, m, 44, 0, Math.PI * 2), o.fill(), o.restore(), o.strokeStyle = "rgba(255, 255, 255, 0.85)", o.lineWidth = 5, o.beginPath(), o.arc(p, m, 44, 0, Math.PI * 2), o.stroke(), o.fillStyle = "rgba(255, 255, 255, 0.96)";
+      const g = String(a).length;
+      o.font = `700 ${g > 2 ? 36 : 44}px -apple-system, sans-serif`, d || o.fillText(String(a), p, m + 2);
     }
-    const r = new m.CanvasTexture(s);
-    return r.colorSpace = m.SRGBColorSpace, r.minFilter = m.LinearMipmapLinearFilter, r.magFilter = m.LinearFilter, r.generateMipmaps = !0, r.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1), { texture: r, columns: t, rows: i };
+    const l = new f.CanvasTexture(r);
+    return l.colorSpace = f.SRGBColorSpace, l.minFilter = f.LinearMipmapLinearFilter, l.magFilter = f.LinearFilter, l.generateMipmaps = !0, l.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1), { texture: l, columns: s, rows: n };
   }
   createMarkerMaterial(e, t, i) {
-    return new m.ShaderMaterial({
+    return new f.ShaderMaterial({
       uniforms: {
         markerAtlas: { value: e },
-        atlasScale: { value: new m.Vector2(1 / t, 1 / i) }
+        atlasScale: { value: new f.Vector2(1 / t, 1 / i) }
       },
       vertexShader: `
         attribute vec2 annotationUvOffset;
@@ -15548,12 +15948,12 @@ class gd {
       transparent: !0,
       depthTest: !1,
       depthWrite: !1,
-      side: m.DoubleSide,
+      side: f.DoubleSide,
       toneMapped: !1
     });
   }
   createHaloMaterial() {
-    return new m.ShaderMaterial({
+    return new f.ShaderMaterial({
       vertexShader: `
         attribute float annotationOpacity;
         attribute vec3 annotationRight;
@@ -15584,32 +15984,32 @@ class gd {
       transparent: !0,
       depthTest: !1,
       depthWrite: !1,
-      side: m.DoubleSide,
+      side: f.DoubleSide,
       toneMapped: !1
     });
   }
   rebuildMarkers(e) {
-    if (this.disposeMarkerMeshes(), this.markerIds = e.map((f) => f.id), !e.length)
+    if (this.disposeMarkerMeshes(), this.markerIds = e.map((m) => m.id), !e.length)
       return;
-    const t = this.createMarkerAtlas(e.length), i = new m.PlaneGeometry(2, 2), s = new Float32Array(e.length * 2), n = t?.columns || 1, r = t?.rows || 1;
-    e.forEach((f, g) => {
+    const t = this.createMarkerAtlas(e), i = new f.PlaneGeometry(2, 2), s = new Float32Array(e.length * 2), n = t?.columns || 1, r = t?.rows || 1;
+    e.forEach((m, g) => {
       s[g * 2] = g % n / n, s[g * 2 + 1] = (r - 1 - Math.floor(g / n)) / r;
-    }), i.setAttribute("annotationUvOffset", new m.InstancedBufferAttribute(s, 2)), this._markerOpacity = new Float32Array(e.length).fill(1), this._occluded = new Uint8Array(e.length), this._occlusionVotes = new Uint8Array(e.length), this._occTick = 0, this._markerOpacityAttr = new m.InstancedBufferAttribute(this._markerOpacity, 1), this._markerOpacityAttr.setUsage(m.DynamicDrawUsage), i.setAttribute("annotationOpacity", this._markerOpacityAttr), this._markerYaw = new Float32Array(e.length).fill(Number.NaN), this._markerFollowing = new Uint8Array(e.length), this._markerSize = new Float32Array(e.length).fill(Number.NaN), this._markerSizeZone = new Int8Array(e.length).fill(-1), this._markerInView = new Uint8Array(e.length), this._markerRight = new Float32Array(e.length * 3);
-    for (let f = 0; f < e.length; f += 1) this._markerRight[f * 3] = 1;
-    this._markerRightAttr = new m.InstancedBufferAttribute(this._markerRight, 3), this._markerRightAttr.setUsage(m.DynamicDrawUsage), i.setAttribute("annotationRight", this._markerRightAttr), this.markerAtlasTexture = t?.texture || null;
-    const o = t ? this.createMarkerMaterial(t.texture, n, r) : new m.MeshBasicMaterial({ color: 1597319, depthTest: !0, side: m.DoubleSide }), a = new m.InstancedMesh(i, o, e.length);
+    }), i.setAttribute("annotationUvOffset", new f.InstancedBufferAttribute(s, 2)), this._markerOpacity = new Float32Array(e.length).fill(1), this._occluded = new Uint8Array(e.length), this._occlusionVotes = new Uint8Array(e.length), this._occTick = 0, this._markerOpacityAttr = new f.InstancedBufferAttribute(this._markerOpacity, 1), this._markerOpacityAttr.setUsage(f.DynamicDrawUsage), i.setAttribute("annotationOpacity", this._markerOpacityAttr), this._markerYaw = new Float32Array(e.length).fill(Number.NaN), this._markerFollowing = new Uint8Array(e.length), this._markerSize = new Float32Array(e.length).fill(Number.NaN), this._markerSizeZone = new Int8Array(e.length).fill(-1), this._markerInView = new Uint8Array(e.length), this._markerRight = new Float32Array(e.length * 3);
+    for (let m = 0; m < e.length; m += 1) this._markerRight[m * 3] = 1;
+    this._markerRightAttr = new f.InstancedBufferAttribute(this._markerRight, 3), this._markerRightAttr.setUsage(f.DynamicDrawUsage), i.setAttribute("annotationRight", this._markerRightAttr), this.markerAtlasTexture = t?.texture || null;
+    const o = t ? this.createMarkerMaterial(t.texture, n, r) : new f.MeshBasicMaterial({ color: 1597319, depthTest: !0, side: f.DoubleSide }), a = new f.InstancedMesh(i, o, e.length);
     a.name = "BelowJSAnnotationMarkersXR", a.frustumCulled = !1;
-    const l = new m.RingGeometry(0.73, 0.8, 32);
-    this._haloOpacityAttr = new m.InstancedBufferAttribute(this._markerOpacity, 1), this._haloOpacityAttr.setUsage(m.DynamicDrawUsage), l.setAttribute("annotationOpacity", this._haloOpacityAttr), this._haloRightAttr = new m.InstancedBufferAttribute(this._markerRight, 3), this._haloRightAttr.setUsage(m.DynamicDrawUsage), l.setAttribute("annotationRight", this._haloRightAttr);
-    const h = this.createHaloMaterial(), d = new m.InstancedMesh(l, h, e.length);
+    const l = new f.RingGeometry(0.73, 0.8, 32);
+    this._haloOpacityAttr = new f.InstancedBufferAttribute(this._markerOpacity, 1), this._haloOpacityAttr.setUsage(f.DynamicDrawUsage), l.setAttribute("annotationOpacity", this._haloOpacityAttr), this._haloRightAttr = new f.InstancedBufferAttribute(this._markerRight, 3), this._haloRightAttr.setUsage(f.DynamicDrawUsage), l.setAttribute("annotationRight", this._haloRightAttr);
+    const h = this.createHaloMaterial(), d = new f.InstancedMesh(l, h, e.length);
     d.name = "BelowJSAnnotationMarkerHalosXR", d.frustumCulled = !1, d.renderOrder = 1;
-    const A = new m.SphereGeometry(1, 12, 8), u = new m.MeshBasicMaterial({
+    const u = new f.SphereGeometry(1, 12, 8), A = new f.MeshBasicMaterial({
       transparent: !0,
       opacity: 0,
       depthTest: !1,
       depthWrite: !1,
       colorWrite: !1
-    }), p = new m.InstancedMesh(A, u, e.length);
+    }), p = new f.InstancedMesh(u, A, e.length);
     p.name = "BelowJSAnnotationMarkerTargetsXR", p.frustumCulled = !1, this.markerMesh = a, this.markerHaloMesh = d, this.markerHitMesh = p, this.group.add(a), this.group.add(d), this.group.add(p), this.updateMarkerTransforms(e);
   }
   getViewCamera() {
@@ -15641,25 +16041,22 @@ class gd {
     ), this._billboardNormal.set(0, 0, 1).applyQuaternion(this._cameraWorldQuaternion), this._billboardNormal.y = 0, this._billboardNormal.lengthSq() < 1e-6 && this._billboardNormal.set(0, 0, 1), this._billboardNormal.normalize();
     const i = Math.atan2(this._billboardNormal.x, this._billboardNormal.z), s = Math.max(1 / 240, Math.min(0.1, e || 0.016));
     if (!Number.isFinite(this._rawHeadYaw))
-      this._rawHeadYaw = i, this._settledHeadYaw = i, this._headStillFor = rs;
+      this._rawHeadYaw = i, this._settledHeadYaw = i, this._headStillFor = us;
     else {
       const r = Math.atan2(
         Math.sin(i - this._rawHeadYaw),
         Math.cos(i - this._rawHeadYaw)
       ), o = Math.abs(r) / s;
-      this._headStillFor = o <= md ? Math.min(rs, this._headStillFor + s) : 0, this._rawHeadYaw = i, this._headStillFor >= rs && (this._settledHeadYaw = i);
+      this._headStillFor = o <= Td ? Math.min(us, this._headStillFor + s) : 0, this._rawHeadYaw = i, this._headStillFor >= us && (this._settledHeadYaw = i);
     }
     const n = Number.isFinite(this._settledHeadYaw) ? this._settledHeadYaw : i;
     this._cameraForward.set(0, 0, -1).applyQuaternion(this._cameraWorldQuaternion).normalize(), this._billboardNormal.set(Math.sin(n), 0, Math.cos(n)), this._billboardRight.crossVectors(this._worldUp, this._billboardNormal), this._billboardRight.normalize(), this._billboardUp.copy(this._worldUp), this._billboardMatrix.makeBasis(this._billboardRight, this._billboardUp, this._billboardNormal), this._targetBillboardQuaternion.setFromRotationMatrix(this._billboardMatrix), this._billboardWorldQuaternion.copy(this._targetBillboardQuaternion), this._billboardInitialized = !0, this._billboardFollowing = !1, this._billboardRight.set(1, 0, 0).applyQuaternion(this._billboardWorldQuaternion).normalize(), this._billboardUp.set(0, 1, 0).applyQuaternion(this._billboardWorldQuaternion).normalize();
   }
   targetYawForPoint(e) {
-    return Number.isFinite(this._settledHeadYaw) ? this._settledHeadYaw : (this._liftDirection.copy(this._cameraWorldPosition).sub(e), this._liftDirection.y = 0, this._liftDirection.lengthSq() < 1e-8 ? Math.atan2(this._billboardNormal.x, this._billboardNormal.z) : (this._liftDirection.normalize(), Math.atan2(this._liftDirection.x, this._liftDirection.z)));
+    return this._liftDirection.copy(this._cameraWorldPosition).sub(e), this._liftDirection.y = 0, this._liftDirection.lengthSq() < 1e-8 ? Math.atan2(this._billboardNormal.x, this._billboardNormal.z) : (this._liftDirection.normalize(), Math.atan2(this._liftDirection.x, this._liftDirection.z));
   }
   pointIsInView(e) {
     return this._toPoint.copy(e).sub(this._cameraWorldPosition), this._toPoint.lengthSq() < 1e-8 ? !0 : this._toPoint.normalize().dot(this._cameraForward) > 0.12;
-  }
-  immediateHeadYaw(e) {
-    return Number.isFinite(this._rawHeadYaw) ? this._rawHeadYaw : e;
   }
   stepTrackedYaw(e, t, i, s = 0.016) {
     let n = e, r = !!i;
@@ -15667,7 +16064,7 @@ class gd {
       n = t, r = !1;
     else {
       const o = Math.atan2(Math.sin(t - n), Math.cos(t - n)), a = Math.abs(o);
-      if (r ? a <= fd && (r = !1) : a >= pd && (r = !0), r) {
+      if (r ? a <= xd && (r = !1) : a >= Bd && (r = !0), r) {
         const l = 1 - Math.exp(-4.5 * Math.max(0, Math.min(0.1, s)));
         n += o * l, n = Math.atan2(Math.sin(n), Math.cos(n));
       }
@@ -15675,7 +16072,7 @@ class gd {
     return this._trackingYaw = n, this._trackingFollowing = r, n;
   }
   distanceSizeZone(e, t = -1) {
-    return t === 0 ? e > os + Je ? 1 : 0 : t === 1 ? e < os - Je ? 0 : e > as + Je ? 2 : 1 : t === 2 ? e < as - Je ? 1 : e > ls + Je ? 3 : 2 : t === 3 ? e < ls - Je ? 2 : 3 : e < os ? 0 : e < as ? 1 : e < ls ? 2 : 3;
+    return t === 0 ? e > As + tt ? 1 : 0 : t === 1 ? e < As - tt ? 0 : e > ps + tt ? 2 : 1 : t === 2 ? e < ps - tt ? 1 : e > fs + tt ? 3 : 2 : t === 3 ? e < fs - tt ? 2 : 3 : e < As ? 0 : e < ps ? 1 : e < fs ? 2 : 3;
   }
   stepSize(e, t, i = 0.016) {
     if (!Number.isFinite(e)) return t;
@@ -15686,51 +16083,62 @@ class gd {
     if (!this.markerMesh || !this.markerHaloMesh) return;
     const i = this.getViewCamera();
     this.group.updateWorldMatrix?.(!0, !1), this.group.getWorldScale(this._parentWorldScale), i && this.getHeadsetWorldPosition(this._cameraWorldPosition);
-    const s = Math.max(1e-6, Math.abs(this._parentWorldScale.x)), n = Math.max(1e-6, Math.abs(this._parentWorldScale.y)), r = Math.max(1e-6, Math.abs(this._parentWorldScale.z)), o = i && this._occTick++ % ud === 0, a = 1 - Math.exp(-8 * Math.max(0, Math.min(0.1, t)));
+    const s = Math.max(1e-6, Math.abs(this._parentWorldScale.x)), n = Math.max(1e-6, Math.abs(this._parentWorldScale.y)), r = Math.max(1e-6, Math.abs(this._parentWorldScale.z)), o = i && this._occTick++ % Sd === 0, a = 1 - Math.exp(-8 * Math.max(0, Math.min(0.1, t))), l = this.system.options?.diveLighting !== !1 ? this.system.getDiveLightState?.() : null;
     this._remoteHighlightColors.clear();
-    for (const l of this.system.remoteFocus?.values?.() || []) {
-      const h = [...l.selected || []];
-      l.editing !== null && l.editing !== void 0 && h.push(l.editing);
-      for (const d of h)
-        this._remoteHighlightColors.has(d) || this._remoteHighlightColors.set(d, l.color || this._theme.accent);
+    for (const h of this.system.remoteFocus?.values?.() || []) {
+      const d = [...h.selected || []];
+      h.editing !== null && h.editing !== void 0 && d.push(h.editing);
+      for (const u of d)
+        this._remoteHighlightColors.has(u) || this._remoteHighlightColors.set(u, h.color || this._theme.accent);
     }
-    this._identityQuaternion.identity(), e.forEach((l, h) => {
-      this._localPosition.set(l.position.x, l.position.y, l.position.z), this._worldPosition.copy(this._localPosition).applyMatrix4(this.group.matrixWorld), this._occAnchorWorld.copy(this._worldPosition);
-      const d = i ? this._cameraWorldPosition.distanceTo(this._worldPosition) : 4;
+    this._identityQuaternion.identity(), e.forEach((h, d) => {
+      const u = h.position;
+      this._localPosition.set(u.x, u.y, u.z), this._worldPosition.copy(this._localPosition).applyMatrix4(this.group.matrixWorld), this._occAnchorWorld.copy(this._worldPosition);
+      const A = i ? this._cameraWorldPosition.distanceTo(this._worldPosition) : 4;
       if (i && this._markerYaw && this._markerRight) {
-        const y = this.targetYawForPoint(this._worldPosition), w = this.pointIsInView(this._worldPosition), C = w && !this._markerInView[h], E = C ? this.immediateHeadYaw(y) : this.stepTrackedYaw(
-          this._markerYaw[h],
-          y,
-          this._markerFollowing[h],
+        const S = this.targetYawForPoint(this._worldPosition), E = this.pointIsInView(this._worldPosition), M = E && !this._markerInView[d], B = M ? S : this.stepTrackedYaw(
+          this._markerYaw[d],
+          S,
+          this._markerFollowing[d],
           t
         );
-        this._markerInView[h] = w ? 1 : 0, this._markerYaw[h] = E, this._markerFollowing[h] = C ? 0 : this._trackingFollowing ? 1 : 0, this._markerRight[h * 3] = Math.cos(E), this._markerRight[h * 3 + 1] = 0, this._markerRight[h * 3 + 2] = -Math.sin(E);
+        this._markerInView[d] = E ? 1 : 0, this._markerYaw[d] = B, this._markerFollowing[d] = M ? 0 : this._trackingFollowing ? 1 : 0, this._markerRight[d * 3] = Math.cos(B), this._markerRight[d * 3 + 1] = 0, this._markerRight[d * 3 + 2] = -Math.sin(B);
       }
-      const A = this.distanceSizeZone(d, this._markerSizeZone?.[h] ?? -1);
-      this._markerSizeZone && (this._markerSizeZone[h] = A);
-      let u = this.stepSize(this._markerSize?.[h], xs[A], t);
-      this._markerSize && (this._markerSize[h] = u), l.collapsed && (u *= 0.55), i && (this._liftDirection.copy(this._cameraWorldPosition).sub(this._worldPosition), this._liftDirection.lengthSq() > 1e-10 && (this._liftDirection.normalize(), this._worldPosition.addScaledVector(this._liftDirection, Math.max(6e-3, u * 0.55)), this._localPosition.copy(this._worldPosition), this.group.worldToLocal(this._localPosition))), this._localScale.set(u / s, u / n, u / r), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._localScale), this.markerMesh.setMatrixAt(h, this._instanceMatrix);
-      const p = this.system.selection?.includes(l.id), f = this.hoveredIds.has(l.id), g = this._remoteHighlightColors.get(l.id), b = p || f || !!g || !!this.system.markerShouldStayOpaque?.(l.id);
+      const p = this.distanceSizeZone(A, this._markerSizeZone?.[d] ?? -1);
+      this._markerSizeZone && (this._markerSizeZone[d] = p);
+      let m = this.stepSize(this._markerSize?.[d], Tt[p], t);
+      this._markerSize && (this._markerSize[d] = m), h.collapsed && (m *= 0.42), i && (this._liftDirection.copy(this._cameraWorldPosition).sub(this._worldPosition), this._liftDirection.lengthSq() > 1e-10 && (this._liftDirection.normalize(), this._worldPosition.addScaledVector(this._liftDirection, Math.max(6e-3, m * 0.55)), this._localPosition.copy(this._worldPosition), this.group.worldToLocal(this._localPosition))), this._localScale.set(m / s, m / n, m / r), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._localScale), this.markerMesh.setMatrixAt(d, this._instanceMatrix);
+      const g = this.system.selection?.includes(h.id), b = this.hoveredIds.has(h.id), y = this.authoring.state.mode === "move" && this.authoring.state.annotationId === h.id, w = !!(h.livePosition && performance.now() <= (h.liveUntil || 0)), C = this._remoteHighlightColors.get(h.id) || (w ? h.liveColor || this._theme.accent : null), v = g || b || !!C || !!this.system.markerShouldStayOpaque?.(h.id);
       if (this._markerOpacity) {
         if (o)
-          if (b)
-            this._occlusionVotes[h] = 0, this._occluded[h] = 0;
+          if (v)
+            this._occlusionVotes[d] = 0, this._occluded[d] = 0;
           else {
             this._occRight.set(
-              this._markerRight[h * 3],
+              this._markerRight[d * 3],
               0,
-              this._markerRight[h * 3 + 2]
+              this._markerRight[d * 3 + 2]
             );
-            const C = this.isPointOccluded(this._occAnchorWorld, u, this._occRight);
-            this._occlusionVotes[h] = C ? Math.min(ur, this._occlusionVotes[h] + 1) : 0, this._occluded[h] = this._occlusionVotes[h] >= ur ? 1 : 0;
+            const M = this.isPointOccluded(this._occAnchorWorld, m, this._occRight);
+            this._occlusionVotes[d] = M ? Math.min(yr, this._occlusionVotes[d] + 1) : 0, this._occluded[d] = this._occlusionVotes[d] >= yr ? 1 : 0;
           }
-        const y = b || !this._occluded[h] ? 1 : dd, w = y === 1 ? 1 - Math.exp(-18 * Math.max(0, Math.min(0.1, t))) : a;
-        this._markerOpacity[h] += (y - this._markerOpacity[h]) * w;
+        let S = v || !this._occluded[d] ? 1 : Ed;
+        if (!v && l) {
+          const M = this.system.computeLightFactor?.(
+            this._occAnchorWorld,
+            l,
+            br
+          );
+          Number.isFinite(M) && (S *= M);
+        }
+        y && (S = 0.14);
+        const E = S === 1 ? 1 - Math.exp(-18 * Math.max(0, Math.min(0.1, t))) : a;
+        this._markerOpacity[d] += (S - this._markerOpacity[d]) * E;
       }
-      g && !f && !p && this._haloRemoteColor.setStyle(g), this.markerHaloMesh.setColorAt(
-        h,
-        f ? this._haloHoverColor : g && !p ? this._haloRemoteColor : this._haloSelectedColor
-      ), this._haloScale.copy(this._localScale).multiplyScalar(b ? 1 : 1e-5), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale), this.markerHaloMesh.setMatrixAt(h, this._instanceMatrix), this.markerHitMesh && (this._haloScale.copy(this._localScale).multiplyScalar(2.15), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale), this.markerHitMesh.setMatrixAt(h, this._instanceMatrix));
+      C && !b && !g && this._haloRemoteColor.setStyle(C), this.markerHaloMesh.setColorAt(
+        d,
+        b ? this._haloHoverColor : C && !g ? this._haloRemoteColor : this._haloSelectedColor
+      ), this._haloScale.copy(this._localScale).multiplyScalar(v && !y ? 1 : 1e-5), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale), this.markerHaloMesh.setMatrixAt(d, this._instanceMatrix), this.markerHitMesh && (this._haloScale.copy(this._localScale).multiplyScalar(1.5), this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale), this.markerHitMesh.setMatrixAt(d, this._instanceMatrix));
     }), this.markerMesh.instanceMatrix.needsUpdate = !0, this.markerHaloMesh.instanceMatrix.needsUpdate = !0, this.markerHitMesh && (this.markerHitMesh.instanceMatrix.needsUpdate = !0), this.markerHaloMesh.instanceColor && (this.markerHaloMesh.instanceColor.needsUpdate = !0), this._markerOpacityAttr && (this._markerOpacityAttr.needsUpdate = !0), this._haloOpacityAttr && (this._haloOpacityAttr.needsUpdate = !0), this._markerRightAttr && (this._markerRightAttr.needsUpdate = !0), this._haloRightAttr && (this._haloRightAttr.needsUpdate = !0);
   }
   // Is the model between the headset and this world point? Uses the desktop
@@ -15741,10 +16149,10 @@ class gd {
     if (s < 1e-4) return !1;
     if (typeof this.system?.triRayBlocked == "function") {
       const d = Math.max(1e-3, t * 0.42);
-      let A = 0;
-      for (let u = 0; u < 5; u += 1)
-        this._occSampleWorld.copy(e), u === 1 && this._occSampleWorld.addScaledVector(i, d), u === 2 && this._occSampleWorld.addScaledVector(i, -d), u === 3 && this._occSampleWorld.addScaledVector(this._worldUp, d), u === 4 && this._occSampleWorld.addScaledVector(this._worldUp, -d), this.system.triRayBlocked(this._occSampleWorld, this._cameraWorldPosition, s) && (A += 1);
-      return A >= 4;
+      let u = 0;
+      for (let A = 0; A < 5; A += 1)
+        this._occSampleWorld.copy(e), A === 1 && this._occSampleWorld.addScaledVector(i, d), A === 2 && this._occSampleWorld.addScaledVector(i, -d), A === 3 && this._occSampleWorld.addScaledVector(this._worldUp, d), A === 4 && this._occSampleWorld.addScaledVector(this._worldUp, -d), this.system.triRayBlocked(this._occSampleWorld, this._cameraWorldPosition, s) && (u += 1);
+      return u >= 4;
     }
     const n = this.system?.raycastTriGrids;
     if (typeof n != "function") return !1;
@@ -15760,18 +16168,39 @@ class gd {
         t.rayFade = 0, t.ray.visible = !1;
   }
   updateControllerInteractions() {
-    this.hoveredIds.clear();
-    for (const e of this.controllers) {
-      const i = this.group.visible && (e.connected || e.controller.visible !== !1) ? this.getControllerHit(e.controller) : null, s = i?.instanceId === void 0 ? void 0 : this.markerIds[i.instanceId];
-      s !== void 0 && s !== e.hoveredId && this.pulseHaptics(e.inputSource?.gamepad, 0.12, 18), e.hoveredId = s;
-      const n = s === void 0 ? 0 : 1;
-      e.rayFade += (n - e.rayFade) * 0.34, s !== void 0 && (this.hoveredIds.add(s), e.ray.scale.z = m.MathUtils.clamp(i.distance, 0.05, dr)), e.ray.visible = e.rayFade > 0.025, e.ray.material.color.set(16055295), e.ray.material.opacity = 0.76 * e.rayFade;
-      const r = e.ray.userData.reticle;
-      if (r) {
-        const o = i ? m.MathUtils.clamp(i.distance * 6e-3, 0.014, 0.045) : 0.014;
-        r.scale.setScalar(o), r.material.opacity = 0.94 * e.rayFade, r.visible = e.ray.visible;
+    this.hoveredIds.clear(), this._panelHoverAction = null;
+    const e = performance.now();
+    for (const t of this.controllers) {
+      const s = this.group.visible && (t.connected || t.controller.visible !== !1) ? this.getControllerTarget(t.controller, !1) : null, n = s?.type === "marker" ? s.annotationId : void 0;
+      if (n !== void 0 && n !== t.hoveredId && this.pulseHaptics(t.inputSource?.gamepad, 0.12, 18), t.hoveredId = n, t.hoveredTarget = s, s?.type === "panel" && (this._panelHoverAction = s.action), this.authoring.state.mode === "measure" && this.authoring.setMeasureHover(n), this.updateHeldAction(t, e), t.gripMove && this.authoring.state.mode === "move") {
+        const a = this.system.getVRPlacementPosition?.(t.controller, this._surfaceWorldPosition), l = a && this.system.worldPositionToModel?.(a);
+        if (l) {
+          t.lastMovePoint = { ...l };
+          const h = Math.max(0, e - (t.gripStartedAt || e)), d = f.MathUtils.clamp(h / 220, 0, 1), u = 1 - Math.pow(1 - d, 3), A = t.pickupFrom || l, p = {
+            x: f.MathUtils.lerp(A.x, l.x, u),
+            y: f.MathUtils.lerp(A.y, l.y, u),
+            z: f.MathUtils.lerp(A.z, l.z, u)
+          };
+          this.authoring.state.previewPosition = p, e - this._lastMovePreviewAt >= 66 && (this._lastMovePreviewAt = e, this.system.previewXRMove?.(this.authoring.state.annotationId, p));
+        }
+      }
+      const r = s ? 1 : 0;
+      if (t.rayFade += (r - t.rayFade) * 0.34, s) {
+        const a = s.distance || gr;
+        n !== void 0 && this.hoveredIds.add(n), t.ray.scale.z = f.MathUtils.clamp(a, 0.05, hs);
+      }
+      t.ray.visible = t.rayFade > 0.025, t.ray.material.color.set(16055295), t.ray.material.opacity = 0.76 * t.rayFade;
+      const o = t.ray.userData.reticle;
+      if (o) {
+        const a = s?.distance, l = a ? f.MathUtils.clamp(a * 6e-3, 0.014, 0.045) : 0.014, h = t.press?.progress || 0;
+        o.scale.setScalar(l * (1 + h * 0.12)), o.material.color.set(h ? t.press?.target?.type === "marker" || t.press?.target?.type === "scale-bar" ? 16741724 : 6600182 : 16777215), o.material.opacity = 0.94 * t.rayFade, o.visible = t.ray.visible;
+        const d = o.userData.holdArc;
+        d && (d.material.uniforms.progress.value = h, d.material.uniforms.arcOpacity.value = h ? 0.98 : 0, d.material.uniforms.arcColor.value.set(
+          t.press?.target?.type === "marker" || t.press?.target?.type === "scale-bar" ? 16741724 : 6600182
+        ));
       }
     }
+    this.panel && this.panel.userData.hoverAction !== this._panelHoverAction && (this.panel.userData.hoverAction = this._panelHoverAction, this.panel.userData.signature = "");
   }
   collectPresenceEntries() {
     const e = [];
@@ -15793,6 +16222,14 @@ class gd {
         color: r
       });
     }
+    for (const t of this.system.annotations?.values?.() || [])
+      !t.livePosition || performance.now() > (t.liveUntil || 0) || e.push({
+        key: `move:${t.id}`,
+        kind: "move",
+        position: t.position,
+        title: "Moving…",
+        color: t.liveColor || this._theme.accent
+      });
     for (const [t, i] of this.system.remoteFocus || []) {
       if (i?.editing === null || i?.editing === void 0) continue;
       const s = this.system.annotations?.get(i.editing);
@@ -15818,8 +16255,8 @@ class gd {
     return e;
   }
   createUiCanvasTexture(e) {
-    const t = new m.CanvasTexture(e);
-    return t.colorSpace = m.SRGBColorSpace, t.minFilter = m.LinearFilter, t.magFilter = m.LinearFilter, t.generateMipmaps = !1, t.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1), t;
+    const t = new f.CanvasTexture(e);
+    return t.colorSpace = f.SRGBColorSpace, t.minFilter = f.LinearFilter, t.magFilter = f.LinearFilter, t.generateMipmaps = !1, t.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1), t;
   }
   updateUiCanvasTexture(e, t, i, s) {
     if (s) {
@@ -15831,7 +16268,7 @@ class gd {
   createPresenceSprite() {
     const e = document.createElement("canvas");
     e.width = 160, e.height = 160;
-    const t = this.createUiCanvasTexture(e), i = new m.Vector3(1, 0, 0), s = new m.ShaderMaterial({
+    const t = this.createUiCanvasTexture(e), i = new f.Vector3(1, 0, 0), s = new f.ShaderMaterial({
       uniforms: {
         presenceMap: { value: t },
         billboardRight: { value: i }
@@ -15861,29 +16298,29 @@ class gd {
       transparent: !0,
       depthTest: !1,
       depthWrite: !1,
-      side: m.DoubleSide,
+      side: f.DoubleSide,
       toneMapped: !1
-    }), n = new m.Mesh(new m.PlaneGeometry(1, 1), s);
+    }), n = new f.Mesh(new f.PlaneGeometry(1, 1), s);
     return n.renderOrder = 1002, n.userData.canvas = e, n.userData.signature = "", n.userData.aspect = 1, n.userData.right = i, n.userData.yaw = Number.NaN, n.userData.following = !1, n.userData.worldHeight = Number.NaN, n.userData.sizeZone = -1, n.userData.inView = !1, this.group.add(n), n;
   }
   drawPresenceSprite(e, t) {
-    const i = e.userData.canvas, s = i.width, n = i.height, r = String(t.title || "").trim(), o = r.length > Ar ? `${r.slice(0, Ar - 1)}…` : r, a = `${t.kind}|${t.color}|${o}`;
+    const i = e.userData.canvas, s = i.width, n = i.height, r = String(t.title || "").trim(), o = r.length > Cr ? `${r.slice(0, Cr - 1)}…` : r, a = `${t.kind}|${t.color}|${o}`;
     if (a === e.userData.signature) return;
     const l = t.color || this._theme.accent;
     let h = i.getContext("2d");
     if (!o)
       i.width = 160, i.height = 160, h = i.getContext("2d"), h.clearRect(0, 0, 160, 160), h.shadowColor = "rgba(0, 0, 0, 0.5)", h.shadowBlur = 18, h.globalAlpha = 0.58, h.fillStyle = l, h.beginPath(), h.arc(80, 80, 24, 0, Math.PI * 2), h.fill(), h.globalAlpha = 1, h.shadowBlur = 0, h.strokeStyle = "rgba(255, 255, 255, 0.72)", h.lineWidth = 5, h.beginPath(), h.arc(80, 80, 32, 0, Math.PI * 2), h.stroke();
     else {
-      const d = t.kind === "hover", A = t.kind === "edit";
+      const d = t.kind === "hover", u = t.kind === "edit" || t.kind === "move";
       h.font = `${d ? "" : "italic "}${d ? 650 : 600} ${d ? 48 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`;
-      const u = h.measureText(o).width, p = d ? 80 : 100;
-      if (i.width = Math.ceil(m.MathUtils.clamp(u + p, d ? 260 : 320, 1024)), i.height = d ? 128 : 150, h = i.getContext("2d"), h.clearRect(0, 0, i.width, i.height), h.fillStyle = this._theme.surface, h.strokeStyle = A ? l : "rgba(255, 255, 255, 0.14)", h.lineWidth = A ? 5 : 3, h.beginPath(), h.roundRect(4, 4, i.width - 8, i.height - 8, 40), h.fill(), h.stroke(), h.fillStyle = this._theme.text, h.font = `${d ? 650 : 600} ${d ? 48 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`, h.textAlign = "left", h.textBaseline = "middle", d)
+      const A = h.measureText(o).width, p = d ? 80 : 100;
+      if (i.width = Math.ceil(f.MathUtils.clamp(A + p, d ? 260 : 320, 1024)), i.height = d ? 128 : 150, h = i.getContext("2d"), h.clearRect(0, 0, i.width, i.height), h.fillStyle = this._theme.surface, h.strokeStyle = u ? l : "rgba(255, 255, 255, 0.14)", h.lineWidth = u ? 5 : 3, h.beginPath(), h.roundRect(4, 4, i.width - 8, i.height - 8, 40), h.fill(), h.stroke(), h.fillStyle = this._theme.text, h.font = `${d ? 650 : 600} ${d ? 48 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`, h.textAlign = "left", h.textBaseline = "middle", d)
         h.fillText(o, 40, 65);
       else {
         h.fillStyle = this._theme.text, h.font = "italic 600 46px -apple-system, BlinkMacSystemFont, sans-serif";
-        const f = 38;
-        h.fillText(o, f, 76);
-        const g = Math.min(i.width - 30, f + h.measureText(o).width + 12);
+        const m = 38;
+        h.fillText(o, m, 76);
+        const g = Math.min(i.width - 30, m + h.measureText(o).width + 12);
         h.fillStyle = l, h.fillRect(g, 43, 4, 66);
       }
     }
@@ -15908,61 +16345,395 @@ class gd {
     for (const o of t) {
       let a = this.presenceSprites.get(o.key);
       a || (a = this.createPresenceSprite(), this.presenceSprites.set(o.key, a)), this.drawPresenceSprite(a, o), this._presenceWorldPosition.set(o.position.x, o.position.y, o.position.z).applyMatrix4(this.group.matrixWorld);
-      const l = this._cameraWorldPosition.distanceTo(this._presenceWorldPosition), h = this.targetYawForPoint(this._presenceWorldPosition), d = this.pointIsInView(this._presenceWorldPosition), A = d && !a.userData.inView, u = A || !Number.isFinite(a.userData.yaw) ? this.immediateHeadYaw(h) : this.stepTrackedYaw(
+      const l = this._cameraWorldPosition.distanceTo(this._presenceWorldPosition), h = this.targetYawForPoint(this._presenceWorldPosition), d = this.pointIsInView(this._presenceWorldPosition), u = d && !a.userData.inView, A = u || !Number.isFinite(a.userData.yaw) ? h : this.stepTrackedYaw(
         a.userData.yaw,
         h,
         a.userData.following,
         e
       );
-      a.userData.inView = d, a.userData.yaw = u, a.userData.following = A ? !1 : this._trackingFollowing, a.userData.right.set(Math.cos(u), 0, -Math.sin(u));
-      const p = o.kind === "hover" || o.kind === "edit" || o.kind === "create-title", f = this.distanceSizeZone(l, a.userData.sizeZone);
-      a.userData.sizeZone = f;
-      const g = o.title ? pr : fr, b = this.stepSize(
+      a.userData.inView = d, a.userData.yaw = A, a.userData.following = u ? !1 : this._trackingFollowing, a.userData.right.set(Math.cos(A), 0, -Math.sin(A));
+      const p = o.kind === "hover" || o.kind === "edit" || o.kind === "move" || o.kind === "create-title", m = this.distanceSizeZone(l, a.userData.sizeZone);
+      a.userData.sizeZone = m;
+      const g = o.title ? ms : wr, b = this.stepSize(
         a.userData.worldHeight,
-        g[f],
+        g[m],
         e
       );
       a.userData.worldHeight = b, this._liftDirection.copy(this._cameraWorldPosition).sub(this._presenceWorldPosition), this._liftDirection.lengthSq() > 1e-10 && this._presenceWorldPosition.addScaledVector(this._liftDirection.normalize(), Math.max(8e-3, b * 0.18));
       const y = b * a.userData.aspect;
       if (p) {
-        const w = o.kind === "create-title" ? fr[f] * 0.5 : xs[f];
+        const w = o.kind === "create-title" ? wr[m] * 0.5 : Tt[m];
         this._presenceWorldPosition.addScaledVector(a.userData.right, w * 0.82 + y * 0.5 + 8e-3);
       }
       a.position.copy(this.group.worldToLocal(this._presenceWorldPosition)), a.scale.set(y / n, b / r, 1);
     }
   }
-  updatePanel(e = 0.016) {
-    const t = this.system.selection?.[0], i = this.system.annotations.get(t);
-    if (!i) {
-      this.panel?.removeFromParent(), this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._panelInView = !1;
+  createToolPreview() {
+    const e = document.createElement("canvas");
+    e.width = 256, e.height = 256;
+    const t = this.createUiCanvasTexture(e), i = new f.SpriteMaterial({
+      map: t,
+      transparent: !0,
+      depthTest: !1,
+      depthWrite: !1,
+      toneMapped: !1
+    }), s = new f.Sprite(i);
+    return s.name = "BelowJSAnnotationXRPickup", s.renderOrder = 1005, s.visible = !1, s.userData.canvas = e, s.userData.signature = "__unset__", this.group.add(s), s;
+  }
+  drawToolPreview(e, t, i = null) {
+    const s = i === null ? -1 : Math.round(i * 48), n = `${t ?? ""}|${s}`;
+    if (e.userData.signature === n) return;
+    const r = e.userData.canvas, o = r.getContext("2d");
+    o.clearRect(0, 0, r.width, r.height), o.shadowColor = "rgba(0, 0, 0, 0.6)", o.shadowBlur = 20, o.fillStyle = i === null ? "rgba(16, 22, 32, 0.96)" : "rgba(16, 22, 32, 0.76)", o.beginPath(), o.arc(128, 128, 82, 0, Math.PI * 2), o.fill(), o.shadowBlur = 0, o.strokeStyle = i === null ? this._theme.accent : "rgba(255,255,255,0.22)", o.lineWidth = 12, o.beginPath(), o.arc(128, 128, 86, 0, Math.PI * 2), o.stroke(), i !== null && i > 0 && (o.strokeStyle = "rgba(255,255,255,0.98)", o.lineCap = "round", o.beginPath(), o.arc(128, 128, 86, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * i), o.stroke(), o.lineCap = "butt"), o.strokeStyle = "rgba(255,255,255,0.92)", o.lineWidth = 5, o.beginPath(), o.arc(128, 128, 76, 0, Math.PI * 2), o.stroke(), t != null && (o.fillStyle = this._theme.text, o.font = `700 ${String(t).length > 2 ? 68 : 82}px -apple-system, sans-serif`, o.textAlign = "center", o.textBaseline = "middle", o.fillText(String(t), 128, 132)), e.material.map.needsUpdate = !0, e.userData.signature = n;
+  }
+  updateToolPreview() {
+    if (typeof document > "u") return;
+    const e = this.authoring.state;
+    let t = null, i = 0.02, s = null, n = null;
+    if (e.mode === "move" && e.previewPosition) {
+      t = e.previewPosition, s = e.annotationId;
+      const l = this.controllers.find((u) => u.gripMove), h = l?.gripStartedAt ? Math.max(0, performance.now() - l.gripStartedAt) : 180, d = 1 - Math.exp(-h / 75);
+      i = f.MathUtils.lerp(0.02, 0.07, d);
+    } else if (e.mode === "create")
+      t = e.position, i = 0.055;
+    else if (e.mode === "idle") {
+      const l = this.controllers.find(
+        (h) => h.press && !h.press.target && !h.press.longFired && !h.press.creationBlocked && !h.hoveredTarget && !this.system.isVRMeasurementTriggerActive?.(h.controller) && !this.system.isVRLocomotionIntent?.()
+      );
+      if (l) {
+        const h = Math.max(0, performance.now() - l.press.startedAt);
+        if (h < et) {
+          this.toolPreview && (this.toolPreview.visible = !1);
+          return;
+        }
+        const d = this.system.getVRPlacementPosition?.(l.controller, this._surfaceWorldPosition);
+        t = d && this.system.worldPositionToModel?.(d), n = f.MathUtils.clamp(
+          (h - et) / (ds - et),
+          0,
+          1
+        ), i = f.MathUtils.lerp(0.03, 0.055, n);
+      }
+    }
+    if (!t) {
+      this.toolPreview && (this.toolPreview.visible = !1);
       return;
     }
-    if (this.panel || (this.panel = this.createPanel()), (this.panel.userData.annotationId !== t || this.panel.userData.title !== i.title || this.panel.userData.notes !== i.notes || this.panel.userData.createdBy !== i.created_by || this.panel.userData.createdAt !== i.created_at) && this.drawPanel(i), this.panel.parent !== this.group && this.group.add(this.panel), this.getViewCamera()) {
-      this.group.updateWorldMatrix?.(!0, !1), this.getHeadsetWorldPosition(this._cameraWorldPosition), this.group.getWorldScale(this._parentWorldScale), this._worldPosition.set(i.position.x, i.position.y, i.position.z).applyMatrix4(this.group.matrixWorld);
-      const n = this._cameraWorldPosition.distanceTo(this._worldPosition);
-      this._panelYaw = this.immediateHeadYaw(this.targetYawForPoint(this._worldPosition)), this._panelFollowing = !1, this._panelInView = this.pointIsInView(this._worldPosition), this._panelRight.set(Math.cos(this._panelYaw), 0, -Math.sin(this._panelYaw));
-      const o = this.panel.userData.canvas?.width || hr;
-      this._panelSizeZone = this.distanceSizeZone(n, this._panelSizeZone);
-      const a = pr.map(
-        (d) => o * d / 128
+    this.toolPreview || (this.toolPreview = this.createToolPreview());
+    const r = this.system.sortedAnnotations?.() || [];
+    let o = 0, a = null;
+    for (const l of r)
+      if (l.collapsed || (o += 1), l.id === s) {
+        a = l.collapsed ? null : o;
+        break;
+      }
+    s === null && (a = o + 1), this.drawToolPreview(this.toolPreview, a, n), this.toolPreview.position.set(t.x, t.y, t.z), this.group.getWorldScale(this._parentWorldScale), this.toolPreview.scale.set(
+      i / Math.max(1e-6, Math.abs(this._parentWorldScale.x)),
+      i / Math.max(1e-6, Math.abs(this._parentWorldScale.y)),
+      1
+    ), this.toolPreview.visible = !0;
+  }
+  createScaleBarVisual() {
+    const e = new f.BufferGeometry().setFromPoints([
+      new f.Vector3(),
+      new f.Vector3(0, 1, 0)
+    ]), t = new f.Line(e, new f.LineBasicMaterial({
+      color: 16777215,
+      transparent: !0,
+      opacity: 0.18,
+      depthTest: !1,
+      depthWrite: !1,
+      toneMapped: !1
+    }));
+    t.renderOrder = 999;
+    const i = document.createElement("canvas");
+    i.width = 420, i.height = 116;
+    const s = this.createUiCanvasTexture(i), n = new f.Vector3(1, 0, 0), r = new f.ShaderMaterial({
+      uniforms: {
+        labelMap: { value: s },
+        labelOpacity: { value: 1 },
+        billboardRight: { value: n }
+      },
+      vertexShader: `
+        varying vec2 vScaleUv;
+        uniform vec3 billboardRight;
+        void main() {
+          vScaleUv = uv;
+          vec4 center = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          vec2 size = vec2(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz));
+          vec3 p = center.xyz + billboardRight * position.x * size.x
+            + vec3(0.0, 1.0, 0.0) * position.y * size.y;
+          gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vScaleUv;
+        uniform sampler2D labelMap;
+        uniform float labelOpacity;
+        void main() {
+          vec4 c = texture2D(labelMap, vScaleUv);
+          if (c.a < 0.02) discard;
+          gl_FragColor = vec4(c.rgb, c.a * labelOpacity);
+        }
+      `,
+      transparent: !0,
+      depthTest: !1,
+      depthWrite: !1,
+      side: f.DoubleSide,
+      toneMapped: !1
+    }), o = new f.Mesh(new f.PlaneGeometry(1, 1), r);
+    return o.renderOrder = 1003, o.userData = {
+      canvas: i,
+      right: n,
+      hitRegions: [{ x: 0, y: 0, w: 420, h: 116, action: "select" }],
+      signature: "",
+      sizeZone: -1,
+      worldHeight: Number.NaN,
+      yaw: Number.NaN,
+      following: !1,
+      inView: !1
+    }, this.group.add(t, o), { line: t, label: o };
+  }
+  disposeScaleBarVisual(e) {
+    e.line.removeFromParent(), e.line.geometry.dispose(), e.line.material.dispose(), e.label.removeFromParent(), e.label.material.uniforms.labelMap.value.dispose(), e.label.geometry.dispose(), e.label.material.dispose();
+  }
+  scaleBarEntries() {
+    const e = [];
+    for (const [i, s] of this.system.scaleBars || []) {
+      const n = s?.data || s;
+      n?.a !== void 0 && n?.b !== void 0 && e.push({ id: i, data: n, preview: !1 });
+    }
+    const t = this.authoring.state;
+    return t.mode === "measure" && t.hoverId !== null && t.hoverId !== void 0 && e.push({ id: "xr-measure-preview", data: { a: t.annotationId, b: t.hoverId }, preview: !0 }), e;
+  }
+  drawScaleLabel(e, t, i, s, n = !1) {
+    const r = i && !s && this.canAuthor, o = `${t}|${i}|${s}|${r}|${n}`;
+    if (e.label.userData.signature === o) return;
+    const a = e.label.userData.canvas, l = a.getContext("2d");
+    if (l.clearRect(0, 0, a.width, a.height), l.fillStyle = i || s ? "rgba(16, 22, 32, 0.94)" : "rgba(16, 22, 32, 0.76)", l.strokeStyle = i || s ? this._theme.accent : "rgba(255,255,255,0.18)", l.lineWidth = i || s ? 5 : 2, l.beginPath(), l.roundRect(4, 4, a.width - 8, a.height - 8, 36), l.fill(), l.stroke(), l.fillStyle = this._theme.text, l.font = "650 45px -apple-system, sans-serif", l.textAlign = "center", l.textBaseline = "middle", r) {
+      l.fillText(t, 170 / 2, a.height / 2 + 2), l.strokeStyle = "rgba(255,255,255,0.16)", l.lineWidth = 2;
+      for (const u of [170, 315])
+        l.beginPath(), l.moveTo(u, 18), l.lineTo(u, a.height - 18), l.stroke();
+      l.fillStyle = this._theme.text, l.font = "650 27px -apple-system, sans-serif", l.fillText(
+        n ? "Expand" : "Collapse",
+        170 + 145 / 2,
+        a.height / 2 + 2
+      ), l.fillStyle = "rgba(255, 184, 170, 0.98)", l.font = "650 27px -apple-system, sans-serif", l.fillText("Delete", 315 + (a.width - 315) / 2, a.height / 2 + 2), e.label.userData.hitRegions = [
+        { x: 0, y: 0, w: 170, h: a.height, action: "select" },
+        {
+          x: 170,
+          y: 0,
+          w: 145,
+          h: a.height,
+          action: "collapse-scale-bar-ends"
+        },
+        { x: 315, y: 0, w: a.width - 315, h: a.height, action: "delete-scale-bar" }
+      ];
+    } else
+      l.fillText(t, a.width / 2, a.height / 2 + 2), e.label.userData.hitRegions = [
+        { x: 0, y: 0, w: a.width, h: a.height, action: "select" }
+      ];
+    e.label.material.uniforms.labelMap.value.needsUpdate = !0, e.label.userData.signature = o;
+  }
+  syncScaleBars(e = 0.016) {
+    if (typeof document > "u") return;
+    const t = this.scaleBarEntries(), i = new Set(t.map((o) => String(o.id)));
+    for (const [o, a] of this.scaleBarVisuals)
+      i.has(String(o)) || (this.disposeScaleBarVisual(a), this.scaleBarVisuals.delete(o), this._selectedScaleBarId === o && (this._selectedScaleBarId = null));
+    this.group.getWorldScale(this._parentWorldScale);
+    const s = Math.max(1e-6, Math.abs(this._parentWorldScale.x)), n = Math.max(1e-6, Math.abs(this._parentWorldScale.y)), r = this.system.options?.diveLighting !== !1 ? this.system.getDiveLightState?.() : null;
+    for (const o of t) {
+      const a = this.system.annotations.get(o.data.a)?.position, l = this.system.annotations.get(o.data.b)?.position;
+      if (!a || !l) continue;
+      let h = this.scaleBarVisuals.get(o.id);
+      h || (h = this.createScaleBarVisual(), this.scaleBarVisuals.set(o.id, h));
+      const d = h.line.geometry.attributes.position;
+      d.setXYZ(0, a.x, a.y, a.z), d.setXYZ(1, l.x, l.y, l.z), d.needsUpdate = !0;
+      const u = o.preview || this._selectedScaleBarId === o.id;
+      h.line.material.color.set(u ? this._theme.accent : 16777215);
+      const A = l.x - a.x, p = l.y - a.y, m = l.z - a.z, g = Math.sqrt(A * A + p * p + m * m), b = [o.data.a, o.data.b].every(
+        (B) => this.system.annotations.get(B)?.collapsed
+      );
+      this.drawScaleLabel(h, `${g.toFixed(2)} m`, u, o.preview, b), h.label.position.set((a.x + l.x) / 2, (a.y + l.y) / 2, (a.z + l.z) / 2), h.label.getWorldPosition(this._worldPosition);
+      const y = this.targetYawForPoint(this._worldPosition), w = this.pointIsInView(this._worldPosition), C = w && !h.label.userData.inView;
+      h.label.userData.yaw = C || !Number.isFinite(h.label.userData.yaw) ? y : this.stepTrackedYaw(
+        h.label.userData.yaw,
+        y,
+        h.label.userData.following,
+        e
+      ), h.label.userData.following = C ? !1 : this._trackingFollowing, h.label.userData.inView = w, h.label.userData.right.set(
+        Math.cos(h.label.userData.yaw),
+        0,
+        -Math.sin(h.label.userData.yaw)
+      );
+      const v = u || !r ? 1 : this.system.computeLightFactor?.(
+        this._worldPosition,
+        r,
+        br
+      ) ?? 1;
+      h.line.material.opacity = (u ? 0.92 : 0.16) * v, h.label.material.uniforms.labelOpacity.value = v;
+      const S = this._cameraWorldPosition.distanceTo(this._worldPosition), E = this.distanceSizeZone(S, h.label.userData.sizeZone);
+      h.label.userData.sizeZone = E;
+      const M = this.stepSize(
+        h.label.userData.worldHeight,
+        ms[E] * 0.78,
+        e
+      );
+      h.label.userData.worldHeight = M, h.label.scale.set(M * (h.label.userData.canvas.width / 116) / s, M / n, 1);
+    }
+  }
+  createNativeEditor() {
+    const e = this.system.container || this.system.viewer?.container || document.body, t = document.createElement("div");
+    t.className = "bv-annotation-xr-native-editor", t.style.cssText = [
+      "position:fixed",
+      "left:0",
+      "top:0",
+      "width:2px",
+      "height:2px",
+      "opacity:0.001",
+      "overflow:hidden",
+      "z-index:2147483646",
+      "pointer-events:none"
+    ].join(";"), t.innerHTML = `
+      <input type="text" inputmode="text" enterkeyhint="done" autocomplete="off"
+        autocapitalize="sentences" spellcheck="true" maxlength="120" aria-label="Annotation title">
+      <textarea inputmode="text" enterkeyhint="done" autocapitalize="sentences"
+        spellcheck="true" maxlength="4000" aria-label="Annotation notes"></textarea>
+    `;
+    const i = t.querySelector("input"), s = t.querySelector("textarea");
+    let n = null;
+    const r = () => {
+      const a = this.authoring.state;
+      a.mode !== "create" && a.mode !== "edit" || (a.title = i.value.slice(0, 120), a.notes = s.value.slice(0, 4e3), this.authoring.syncDraft(), this.authoring.onChange?.(a), this.updatePanel(0));
+    }, o = () => {
+      clearTimeout(n), n = setTimeout(() => {
+        if (document.activeElement === i || document.activeElement === s) return;
+        const a = this.authoring.state;
+        a.mode === "create" && (String(a.title || "").trim() ? this.authoring.save() : this.authoring.cancel());
+      }, 0);
+    };
+    for (const a of [i, s])
+      a.style.cssText = [
+        "display:block",
+        "position:absolute",
+        "left:0",
+        "top:0",
+        "width:2px",
+        "height:2px",
+        "border:0",
+        "padding:0",
+        "font-size:16px",
+        "pointer-events:auto"
+      ].join(";"), a.addEventListener("input", r), a.addEventListener("change", r), a.addEventListener("compositionend", r), a.addEventListener("blur", o), a.addEventListener("keydown", (l) => {
+        l.stopPropagation(), l.key === "Escape" ? (l.preventDefault(), this.authoring.cancel()) : l.key === "Enter" && a === i ? (l.preventDefault(), this.authoring.save()) : l.key === "Enter" && a === s && !l.shiftKey && (l.preventDefault(), this.authoring.save());
+      });
+    return e.appendChild(t), this.nativeEditor = { root: t, title: i, notes: s, syncFromDom: r }, this.nativeEditor;
+  }
+  syncNativeEditor(e = this.authoring.state) {
+    if (typeof document > "u") return;
+    if (!(e?.mode === "create" || e?.mode === "edit")) {
+      this.disposeNativeEditor();
+      return;
+    }
+    const i = this.nativeEditor || this.createNativeEditor();
+    document.activeElement !== i.title && (i.title.value = e.title || ""), document.activeElement !== i.notes && (i.notes.value = e.notes || "");
+  }
+  focusNativeEditor(e = "title") {
+    this.syncNativeEditor();
+    const t = e === "notes" ? this.nativeEditor?.notes : this.nativeEditor?.title;
+    t?.focus?.();
+    const i = String(t?.value || "").length;
+    t?.setSelectionRange?.(i, i);
+  }
+  disposeNativeEditor() {
+    this.nativeEditor?.root?.remove(), this.nativeEditor = null;
+  }
+  panelState() {
+    const e = this.authoring.state;
+    if (e.mode === "create")
+      return {
+        mode: "create",
+        annotation: {
+          id: "xr-create",
+          title: e.title,
+          notes: e.notes,
+          position: e.position
+        }
+      };
+    const t = e.annotationId ?? this.system.selection?.[0], i = this.system.annotations.get(t);
+    return i ? e.mode === "edit" ? { mode: "edit", annotation: { ...i, title: e.title, notes: e.notes } } : { mode: e.mode === "idle" ? "view" : e.mode, annotation: i } : null;
+  }
+  beginCreationPanelSettle(e) {
+    this._creationPanelSettle = {
+      from: this._panelWorldPosition.clone(),
+      headsetOrigin: this._cameraWorldPosition.clone(),
+      annotationPosition: { ...e.position },
+      locomotionSeen: !1,
+      released: !1,
+      progress: 0
+    };
+  }
+  creationPanelSettleMatches(e) {
+    const t = this._creationPanelSettle?.annotationPosition, i = e?.position;
+    return !t || !i ? !1 : Math.abs(t.x - i.x) < 1e-6 && Math.abs(t.y - i.y) < 1e-6 && Math.abs(t.z - i.z) < 1e-6;
+  }
+  updateCreationPanelSettle(e, t = 0.016) {
+    const i = this._creationPanelSettle;
+    if (!i) return !1;
+    if (this.system.isVRLocomotionIntent?.() && (i.locomotionSeen = !0), !i.released && i.locomotionSeen && this._cameraWorldPosition.distanceTo(i.headsetOrigin) >= Pd && (i.released = !0), !i.released)
+      return this._panelWorldPosition.copy(i.from), !0;
+    i.progress = Math.min(1, i.progress + Math.max(0, t) / Rd);
+    const s = i.progress * i.progress * (3 - 2 * i.progress);
+    return this._panelWorldPosition.lerpVectors(i.from, e, s), i.progress >= 1 && (this._creationPanelSettle = null), !0;
+  }
+  updatePanel(e = 0.016) {
+    const t = this.panelState(), i = t?.annotation;
+    if (!i) {
+      this.panel?.removeFromParent(), this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._panelInView = !1, this._creationPanelPlaced = !1, this._creationPanelSettle = null;
+      return;
+    }
+    this.panel || (this.panel = this.createPanel());
+    const s = [
+      t.mode,
+      i.id,
+      i.title,
+      i.notes,
+      i.created_by,
+      i.created_at,
+      this.canAuthor,
+      this.authoring.state.field,
+      this.panel.userData.hoverAction,
+      this.controllers.some((r) => r.gripMove)
+    ].join("|");
+    if (this.panel.userData.canvas && s !== this.panel.userData.signature && this.drawPanel(i, t.mode, s), this.panel.parent !== this.group && this.group.add(this.panel), this.getViewCamera()) {
+      this.group.updateWorldMatrix?.(!0, !1), this.getHeadsetWorldPosition(this._cameraWorldPosition), this.group.getWorldScale(this._parentWorldScale);
+      const r = i.position;
+      this._worldPosition.set(r.x, r.y, r.z).applyMatrix4(this.group.matrixWorld);
+      const o = t.mode === "create";
+      o && !this._creationPanelPlaced ? (this._liftDirection.copy(this._cameraForward), this._liftDirection.lengthSq() < 1e-8 && this._liftDirection.set(0, 0, -1), this._liftDirection.normalize(), this._creationPanelWorldPosition.copy(this._cameraWorldPosition).addScaledVector(this._liftDirection, _d), this._creationPanelPlaced = !0) : o || (this._creationPanelPlaced = !1);
+      const a = !o && !!this._creationPanelSettle, l = o ? this._creationPanelWorldPosition : a ? this._panelWorldPosition : this._worldPosition, h = this._cameraWorldPosition.distanceTo(l), d = this.targetYawForPoint(l), u = this.pointIsInView(l), A = u && !this._panelInView;
+      this._panelYaw = A || !Number.isFinite(this._panelYaw) ? d : this.stepTrackedYaw(this._panelYaw, d, this._panelFollowing, e), this._panelFollowing = A ? !1 : this._trackingFollowing, this._panelInView = u, this._panelRight.set(Math.cos(this._panelYaw), 0, -Math.sin(this._panelYaw));
+      const m = this.panel.userData.canvas?.width || mr;
+      this._panelSizeZone = this.distanceSizeZone(h, this._panelSizeZone);
+      const g = ms.map(
+        (C) => m * C / 128 * vd
       );
       this._panelWorldWidth = this.stepSize(
         this._panelWorldWidth,
-        a[this._panelSizeZone],
+        g[this._panelSizeZone],
         e
       );
-      const l = this._panelWorldWidth, h = l * (this.panel.userData.aspect || ei / Zt);
-      this._panelWorldPosition.copy(this._worldPosition).addScaledVector(this._worldUp, h * 0.72 + 0.05), this.panel.position.copy(this.group.worldToLocal(this._panelWorldPosition)), this.panel.scale.set(
-        l / Math.max(1e-6, Math.abs(this._parentWorldScale.x)),
-        h / Math.max(1e-6, Math.abs(this._parentWorldScale.y)),
+      const b = this._panelWorldWidth, y = b * (this.panel.userData.aspect || oi / ri), w = Tt[this._panelSizeZone] || Tt[0];
+      o ? this._panelWorldPosition.copy(this._creationPanelWorldPosition) : (this._panelAttachedWorldPosition.copy(this._worldPosition).addScaledVector(this._worldUp, y * 0.5 + w * 0.65 + 0.02), this.updateCreationPanelSettle(this._panelAttachedWorldPosition, e) || this._panelWorldPosition.copy(this._panelAttachedWorldPosition)), this.panel.position.copy(this.group.worldToLocal(this._panelWorldPosition)), this.panel.scale.set(
+        b / Math.max(1e-6, Math.abs(this._parentWorldScale.x)),
+        y / Math.max(1e-6, Math.abs(this._parentWorldScale.y)),
         1
-      );
+      ), this.panel.userData.right = this._panelRight;
     }
   }
   createPanel() {
     const e = document.createElement("canvas");
-    e.width = Zt, e.height = ei;
-    const t = this.createUiCanvasTexture(e), i = new m.ShaderMaterial({
+    e.width = ri, e.height = oi;
+    const t = this.createUiCanvasTexture(e), i = new f.ShaderMaterial({
       uniforms: {
         panelMap: { value: t },
         billboardRight: { value: this._panelRight },
@@ -15997,57 +16768,143 @@ class gd {
       transparent: !0,
       depthTest: !1,
       depthWrite: !1,
-      side: m.DoubleSide,
+      side: f.DoubleSide,
       toneMapped: !1
-    }), s = new m.Mesh(new m.PlaneGeometry(1, 1), i);
-    return s.scale.set(1, ei / Zt, 1), s.userData.canvas = e, s.userData.aspect = ei / Zt, s.renderOrder = 1001, s;
+    }), s = new f.Mesh(new f.PlaneGeometry(1, 1), i);
+    return s.scale.set(1, oi / ri, 1), s.userData.canvas = e, s.userData.aspect = oi / ri, s.renderOrder = 1001, s;
   }
-  drawPanel(e) {
-    const t = this.panel.userData.canvas, i = t.width, s = t.height, n = this._theme || cs();
-    let r = t.getContext("2d");
-    const o = this.panel.userData.annotationId !== e.id, a = String(e.title || "Annotation"), l = String(e.notes || "").trim(), h = [];
-    if (e.created_by && h.push(String(e.created_by)), e.created_at) {
-      const E = new Date(e.created_at);
-      Number.isNaN(E.getTime()) || h.push(E.toLocaleDateString());
+  drawPanelButton(e, t, i, s = !1, n = !1, r = !1) {
+    const o = !n && this.panel.userData.hoverAction === t.action;
+    e.fillStyle = n ? "rgba(255, 255, 255, 0.025)" : o ? s ? "rgba(255, 117, 92, 0.28)" : "rgba(100, 181, 246, 0.27)" : r ? "rgba(72, 154, 218, 0.25)" : "rgba(255, 255, 255, 0.055)", e.strokeStyle = n ? "rgba(255, 255, 255, 0.09)" : o ? s ? "rgba(255, 135, 112, 0.9)" : this._theme.accent : r ? this._theme.accent : "rgba(255, 255, 255, 0.22)", e.lineWidth = o ? 4 : 2, e.beginPath(), e.roundRect(t.x, t.y, t.w, t.h, 18), e.fill(), e.stroke(), e.fillStyle = n ? "rgba(255, 255, 255, 0.34)" : s ? "rgba(255, 184, 170, 0.98)" : this._theme.text, e.font = "650 32px -apple-system, BlinkMacSystemFont, sans-serif", e.textAlign = "center", e.textBaseline = "middle", e.fillText(i, t.x + t.w / 2, t.y + t.h / 2 + 1);
+  }
+  drawPanel(e, t = "view", i = "") {
+    const s = this.panel.userData.canvas, n = s.width, r = s.height, o = this._theme || gs();
+    let a = s.getContext("2d");
+    const l = this.panel.userData.annotationId !== e.id, h = l && this.panel.userData.mode === "create" && t === "view" && this._creationPanelPlaced, d = l && t === "view" && this.creationPanelSettleMatches(e), u = t === "create", A = t === "edit", p = String(e.title || (u ? "Title" : "Annotation")), m = String(e.notes || "").trim(), g = [];
+    if (e.created_by && g.push(String(e.created_by)), e.created_at) {
+      const _ = new Date(e.created_at);
+      Number.isNaN(_.getTime()) || g.push(_.toLocaleDateString());
     }
-    const d = h.join(" · ");
-    r.font = "650 58px -apple-system, BlinkMacSystemFont, sans-serif";
-    const A = r.measureText(a).width;
-    r.font = "400 40px -apple-system, BlinkMacSystemFont, sans-serif";
-    const u = l ? r.measureText(l).width : 0;
-    r.font = "500 34px -apple-system, BlinkMacSystemFont, sans-serif";
-    const p = d ? r.measureText(d).width : 0;
-    t.width = Math.ceil(m.MathUtils.clamp(
-      Math.max(A + 84, u + 84, p + 84),
-      hr,
-      cd
-    )), r = t.getContext("2d"), r.font = "650 58px -apple-system, BlinkMacSystemFont, sans-serif";
-    const f = mr(r, a, t.width - 84).slice(0, 2);
-    r.font = "400 40px -apple-system, BlinkMacSystemFont, sans-serif";
-    const g = l ? mr(r, l, t.width - 84).slice(0, 4) : [], b = Math.max(1, f.length) * 64, y = g.length ? 18 + g.length * 48 : 0, w = d ? 52 : 0;
-    t.height = m.MathUtils.clamp(34 + b + y + w + 28, 150, 430), this.panel.userData.aspect = t.height / t.width, o && (this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._panelInView = !1), r = t.getContext("2d"), r.clearRect(0, 0, t.width, t.height), r.fillStyle = n.panel, r.strokeStyle = "rgba(255, 255, 255, 0.14)", r.lineWidth = 2, r.beginPath(), r.roundRect(4, 4, t.width - 8, t.height - 8, 24), r.fill(), r.stroke(), r.strokeStyle = "rgba(255, 255, 255, 0.06)", r.lineWidth = 1, r.beginPath(), r.moveTo(28, 7), r.lineTo(t.width - 28, 7), r.stroke(), r.textAlign = "left", r.textBaseline = "alphabetic", r.fillStyle = n.text, r.font = "650 58px -apple-system, BlinkMacSystemFont, sans-serif", f.forEach((E, S) => r.fillText(E, 42, 80 + S * 64));
-    let C = 34 + b;
-    g.length && (C += 18, r.fillStyle = n.text, r.font = "400 40px -apple-system, BlinkMacSystemFont, sans-serif", g.forEach((E, S) => r.fillText(E, 42, C + 40 + S * 48)), C += g.length * 48), d && (C += 22, r.fillStyle = n.muted, r.font = "500 34px -apple-system, BlinkMacSystemFont, sans-serif", r.fillText(d, 42, C + 34)), this.updateUiCanvasTexture(
+    const b = g.join(" · ");
+    a.font = "650 58px -apple-system, BlinkMacSystemFont, sans-serif";
+    const y = a.measureText(p).width;
+    a.font = "400 40px -apple-system, BlinkMacSystemFont, sans-serif";
+    const w = m ? a.measureText(m).width : 0;
+    a.font = "500 34px -apple-system, BlinkMacSystemFont, sans-serif";
+    const C = b ? a.measureText(b).width : 0, v = this.canAuthor && !u ? 700 : 0;
+    s.width = Math.ceil(f.MathUtils.clamp(
+      Math.max(
+        y + (u ? 100 : 84),
+        u ? 0 : w + 84,
+        u ? 0 : C + 84,
+        A ? 760 : v
+      ),
+      mr,
+      wd
+    )), a = s.getContext("2d"), a.font = "650 58px -apple-system, BlinkMacSystemFont, sans-serif";
+    const S = vr(a, p, s.width - 84).slice(0, 2);
+    a.font = "400 40px -apple-system, BlinkMacSystemFont, sans-serif";
+    const E = m ? vr(a, m, s.width - 84).slice(0, 4) : [], M = Math.max(1, S.length) * 64, B = E.length ? 18 + E.length * 48 : 0, I = b ? 52 : 0, x = u ? 0 : this.canAuthor || t !== "view" ? 106 : 0, P = A ? 260 : 0, F = t === "move" || t === "measure" ? 72 : 0;
+    s.height = u ? 150 : f.MathUtils.clamp(
+      34 + (A ? 62 : M + B + I) + P + F + x + 28,
+      150,
+      A ? 590 : 540
+    ), this.panel.userData.aspect = s.height / s.width, h ? this.beginCreationPanelSettle(e) : l && !d && (this._creationPanelSettle = null, this._panelYaw = Number.NaN, this._panelFollowing = !1, this._panelWorldWidth = Number.NaN, this._panelSizeZone = -1, this._panelInView = !1), a = s.getContext("2d"), a.clearRect(0, 0, s.width, s.height), a.fillStyle = o.panel, a.strokeStyle = "rgba(255, 255, 255, 0.14)", a.lineWidth = 2, a.beginPath(), a.roundRect(4, 4, s.width - 8, s.height - 8, 24), a.fill(), a.stroke(), a.strokeStyle = "rgba(255, 255, 255, 0.06)", a.lineWidth = 1, a.beginPath(), a.moveTo(28, 7), a.lineTo(s.width - 28, 7), a.stroke(), a.textAlign = "left", a.textBaseline = "alphabetic";
+    let T = 34;
+    const U = [];
+    if (u) {
+      const _ = String(e.title || "");
+      a.fillStyle = _ ? o.text : "rgba(255,255,255,0.38)", a.font = `${_ ? "italic " : ""}600 46px -apple-system, BlinkMacSystemFont, sans-serif`;
+      const L = Er(a, _ || "Title", s.width - 100, !!_);
+      a.fillText(L, 42, 91);
+      const k = _ ? Math.min(s.width - 42, 42 + a.measureText(L).width + 12) : 42;
+      a.fillStyle = o.accent, a.fillRect(k, 47, 4, 66), T = 116;
+    } else if (A) {
+      a.fillStyle = o.text, a.font = "650 48px -apple-system, BlinkMacSystemFont, sans-serif", a.fillText("Edit annotation", 42, 74), T = 102;
+      const _ = s.width - 84, L = [
+        { action: "field-title", y: T, h: 82, placeholder: "Title", value: e.title },
+        { action: "field-notes", y: T + 98, h: 116, placeholder: "Notes (optional)", value: e.notes }
+      ];
+      for (const k of L) {
+        const N = this.authoring.state.field === (k.action === "field-title" ? "title" : "notes");
+        a.fillStyle = N ? "rgba(100, 181, 246, 0.12)" : "rgba(255, 255, 255, 0.045)", a.strokeStyle = N ? o.accent : "rgba(255, 255, 255, 0.18)", a.lineWidth = N ? 4 : 2, a.beginPath(), a.roundRect(42, k.y, _, k.h, 18), a.fill(), a.stroke(), a.fillStyle = k.value ? o.text : "rgba(255,255,255,0.38)", a.font = `${k.value && N ? "italic " : ""}500 36px -apple-system, BlinkMacSystemFont, sans-serif`;
+        const q = String(k.value || k.placeholder).replace(/\n/g, " "), H = Er(a, q, _ - 40, N && !!k.value), W = k.y + k.h * 0.5 + 12;
+        if (a.fillText(H, 62, W), N) {
+          const Be = k.value ? Math.min(s.width - 62, 62 + a.measureText(H).width + 8) : 62;
+          a.fillStyle = o.accent, a.fillRect(Be, W - 37, 4, 44);
+        }
+        U.push({ x: 42, y: k.y, w: _, h: k.h, action: k.action });
+      }
+      T += 232;
+    } else if (a.fillStyle = o.text, a.font = "650 58px -apple-system, BlinkMacSystemFont, sans-serif", S.forEach((_, L) => a.fillText(_, 42, 80 + L * 64)), T = 34 + M, E.length && (T += 18, a.fillStyle = o.text, a.font = "400 40px -apple-system, BlinkMacSystemFont, sans-serif", E.forEach((_, L) => a.fillText(_, 42, T + 40 + L * 48)), T += E.length * 48), b && (T += 22, a.fillStyle = o.muted, a.font = "500 34px -apple-system, BlinkMacSystemFont, sans-serif", a.fillText(b, 42, T + 34), T += 44), t === "move" || t === "measure") {
+      T += 18, a.fillStyle = o.muted, a.font = "500 31px -apple-system, BlinkMacSystemFont, sans-serif";
+      const _ = t === "move" ? this.controllers.some((L) => L.gripMove) ? "Release grip to place" : "Point + squeeze, or grab it with the orb" : t === "measure" ? "Point and trigger another marker" : "";
+      a.fillText(_, 42, T + 36), T += 58;
+    }
+    const Q = [];
+    if (A ? Q.push([
+      ["cancel", "Cancel"],
+      ["save", "Save", !1, !String(e.title || "").trim(), !0]
+    ]) : t === "move" || t === "measure" ? Q.push([["cancel", "Cancel"]]) : !u && this.canAuthor && Q.push([
+      t === "delete" ? ["confirm-delete", "Confirm?", !0] : ["delete", "Delete", !0],
+      ["measure", "Measure"],
+      ["edit", "Edit", !1, !1, !0]
+    ]), Q.length) {
+      const k = s.height - (Q.length === 2 ? 156 : 86);
+      Q.forEach((N, q) => {
+        const H = k + q * 70, W = (s.width - 84 - 14 * (N.length - 1)) / N.length;
+        N.forEach(([Be, Nt, Ot, Js, Lo], ko) => {
+          const Ke = {
+            x: 42 + ko * (W + 14),
+            y: H,
+            w: W,
+            h: 58,
+            action: Js ? "noop" : Be
+          };
+          U.push({
+            ...Ke,
+            x: Ke.x - 3,
+            y: Ke.y - 4,
+            w: Ke.w + 6,
+            h: Ke.h + 8
+          }), this.drawPanelButton(a, Ke, Nt, Ot, Js, Lo);
+        });
+      });
+    }
+    U.push({ x: 0, y: 0, w: s.width, h: s.height, action: "noop" }), this.updateUiCanvasTexture(
       this.panel.material,
       "panelMap",
-      t,
-      t.width !== i || t.height !== s
-    ), this.panel.userData.annotationId = e.id, this.panel.userData.title = e.title, this.panel.userData.notes = e.notes, this.panel.userData.createdBy = e.created_by, this.panel.userData.createdAt = e.created_at;
+      s,
+      s.width !== n || s.height !== r
+    ), this.panel.userData.annotationId = e.id, this.panel.userData.title = e.title, this.panel.userData.notes = e.notes, this.panel.userData.createdBy = e.created_by, this.panel.userData.createdAt = e.created_at, this.panel.userData.mode = t, this.panel.userData.hitRegions = U, this.panel.userData.signature = i;
   }
   dispose() {
+    this.cancelAuthoring();
     for (const e of this.controllers) {
-      const { controller: t, onSelect: i, onConnected: s, onDisconnected: n, ray: r } = e;
-      t.removeEventListener("selectstart", i), t.removeEventListener("connected", s), t.removeEventListener("disconnected", n), r.removeFromParent(), r.userData.reticle?.geometry?.dispose(), r.userData.reticle?.material?.dispose(), r.geometry.dispose(), r.material.dispose();
+      const {
+        controller: t,
+        onSelectStart: i,
+        onSelectEnd: s,
+        onSelect: n,
+        onSqueezeStart: r,
+        onSqueezeEnd: o,
+        onConnected: a,
+        onDisconnected: l,
+        ray: h
+      } = e;
+      t.removeEventListener("selectstart", i), t.removeEventListener("selectend", s), t.removeEventListener("select", n), t.removeEventListener("squeezestart", r), t.removeEventListener("squeezeend", o), t.removeEventListener("connected", a), t.removeEventListener("disconnected", l), h.removeFromParent(), h.userData.reticle?.userData?.holdArc?.geometry?.dispose(), h.userData.reticle?.userData?.holdArc?.material?.dispose(), h.userData.reticle?.geometry?.dispose(), h.userData.reticle?.material?.dispose(), h.geometry.dispose(), h.material.dispose();
     }
     this.controllers = [], this.disposeMarkerMeshes();
     for (const e of this.presenceSprites.values()) this.disposePresenceSprite(e);
-    this.presenceSprites.clear(), this.panel?.material?.uniforms?.panelMap?.value?.dispose(), this.panel?.geometry?.dispose(), this.panel?.material?.dispose(), this.group.removeFromParent(), this.group.clear();
+    this.presenceSprites.clear(), this.panel?.material?.uniforms?.panelMap?.value?.dispose(), this.panel?.geometry?.dispose(), this.panel?.material?.dispose(), this.disposeNativeEditor(), this.toolPreview?.material?.map?.dispose(), this.toolPreview?.geometry?.dispose(), this.toolPreview?.material?.dispose();
+    for (const e of this.scaleBarVisuals.values()) this.disposeScaleBarVisual(e);
+    this.scaleBarVisuals.clear(), this.group.removeFromParent(), this.group.clear();
   }
 }
-const $e = 120, yt = 4e3, bd = 66, gr = 6, ti = 5, br = 4e3, yd = 8e3, Cd = 550, Ct = 0.1, ii = 0.22;
-class wd extends Le {
+const Ne = 120, st = 4e3, Qd = 66, Sr = 6, ai = 5, Mr = 4e3, Ld = 8e3, kd = 550, St = 0.1, Fd = 0.22;
+class Vd extends ke {
   constructor(e, t = {}) {
-    super(), this.viewer = e, this.mode = t.mode === "author" || t.readOnly === !1 ? "author" : "view", this.readOnly = this.mode !== "author", this.send = t.send || null, this.container = t.container || null, this.adapter = null, this._adapterUnsubscribe = null, this._loadGeneration = 0, this._loadController = null, this._pendingSource = null, this._activeModelKey = null, this._activeModel = null, this._modelReady = !1, this.store = new ld(), this.xrLayer = new gd(this, t.xr || {}), this.options = {
+    super(), this.viewer = e, this.mode = t.mode === "author" || t.readOnly === !1 ? "author" : "view", this.readOnly = this.mode !== "author", this.send = t.send || null, this.container = t.container || null, this.adapter = null, this._adapterUnsubscribe = null, this._loadGeneration = 0, this._loadController = null, this._pendingSource = null, this._activeModelKey = null, this._activeModel = null, this._modelReady = !1, this.store = new gd(), this.xrLayer = new Dd(this, t.xr || {}), this.options = {
       rightClickPing: t.rightClickPing !== !1,
       // ghost ping at right-click point, shared with the room
       occlusionFade: t.occlusionFade !== !1,
@@ -16058,13 +16915,13 @@ class wd extends Le {
       // allow callers to reveal only after viewer/model UI settles
       showToggle: t.showToggle !== !1,
       showExport: t.showExport === !0
-    }, this.layer = null, this.annotations = this.store.annotations, this.markers = /* @__PURE__ */ new Map(), this.displayPositions = /* @__PURE__ */ new Map(), this.lerping = /* @__PURE__ */ new Set(), this.pendingCreates = /* @__PURE__ */ new Map(), this.pendingOperations = /* @__PURE__ */ new Map(), this.tempIdCounter = -1, this.scaleBars = /* @__PURE__ */ new Map(), this.selection = [], this.scalePair = null, this.previewBar = null, this.remotePreviewBars = /* @__PURE__ */ new Map(), this._touchPairingAnchor = null, this._touchMultiSelectActive = !1, this.moveTarget = null, this.dragState = null, this.pings = /* @__PURE__ */ new Map(), this.userPings = /* @__PURE__ */ new Map(), this.localPingKey = null, this.pingCounter = 0, this._rightDrag = null, this.remoteFocus = /* @__PURE__ */ new Map(), this._focusInterval = null, this._editDraftTitle = "", this._editDraftNotes = "", this._editingId = null, this.occlusionFactors = /* @__PURE__ */ new Map(), this.occlusionTargets = /* @__PURE__ */ new Map(), this._grid = null, this._gridBuild = null, this._triGrids = null, this._triBuild = null, this.annotationsVisible = !0, this._visBtn = null, this._exportBtn = null, this.openPanelFor = null, this._mirroredFocusUserId = null, this.overlayEl = null, this.panelEl = null, this.menuEl = null, this.toastEl = null, this.canvasEl = null, this._detachLongPress = null, this.toastTimer = null, this.rafHandle = null, this._lastFrameTs = 0, this.destroyed = !1, this._boundOnContextMenu = (i) => this.onCanvasContextMenu(i), this._boundOnCanvasPointerDown = (i) => this.onCanvasPointerDown(i), this._boundOnCanvasPointerUp = (i) => this.onCanvasPointerUp(i), this._boundOnDocPointerDown = (i) => this.onDocumentPointerDown(i), this._boundOnKeyDown = (i) => this.onKeyDown(i), this._boundOnScreenshotClick = (i) => this.onScreenshotClick(i), this.init(), t.adapter && this.setAdapter(t.adapter);
+    }, this.layer = null, this.annotations = this.store.annotations, this.markers = /* @__PURE__ */ new Map(), this.displayPositions = /* @__PURE__ */ new Map(), this.lerping = /* @__PURE__ */ new Set(), this.pendingCreates = /* @__PURE__ */ new Map(), this.pendingOperations = /* @__PURE__ */ new Map(), this.tempIdCounter = -1, this.scaleBars = /* @__PURE__ */ new Map(), this.selection = [], this.scalePair = null, this.previewBar = null, this.remotePreviewBars = /* @__PURE__ */ new Map(), this._touchPairingAnchor = null, this._touchMultiSelectActive = !1, this.moveTarget = null, this.dragState = null, this.pings = /* @__PURE__ */ new Map(), this.userPings = /* @__PURE__ */ new Map(), this.localPingKey = null, this.pingCounter = 0, this._rightDrag = null, this.remoteFocus = /* @__PURE__ */ new Map(), this._focusInterval = null, this._editDraftTitle = "", this._editDraftNotes = "", this._editingId = null, this._xrPanelMode = null, this.occlusionFactors = /* @__PURE__ */ new Map(), this.occlusionTargets = /* @__PURE__ */ new Map(), this._grid = null, this._gridBuild = null, this._triGrids = null, this._triBuild = null, this.annotationsVisible = !0, this._visBtn = null, this._exportBtn = null, this.openPanelFor = null, this._mirroredFocusUserId = null, this.overlayEl = null, this.panelEl = null, this.menuEl = null, this.toastEl = null, this.canvasEl = null, this._detachLongPress = null, this.toastTimer = null, this.rafHandle = null, this._lastFrameTs = 0, this.destroyed = !1, this._boundOnContextMenu = (i) => this.onCanvasContextMenu(i), this._boundOnCanvasPointerDown = (i) => this.onCanvasPointerDown(i), this._boundOnCanvasPointerUp = (i) => this.onCanvasPointerUp(i), this._boundOnDocPointerDown = (i) => this.onDocumentPointerDown(i), this._boundOnKeyDown = (i) => this.onKeyDown(i), this._boundOnScreenshotClick = (i) => this.onScreenshotClick(i), this.init(), t.adapter && this.setAdapter(t.adapter);
   }
   get THREE() {
-    return m;
+    return f;
   }
   setMode(e) {
-    return this.mode = e === "author" ? "author" : "view", this.readOnly = this.mode !== "author", this.readOnly && this.dismissTransientUi(), this.updateControlButtons(), this.mode;
+    return this.mode = e === "author" ? "author" : "view", this.readOnly = this.mode !== "author", this.readOnly && (this.xrLayer.cancelAuthoring(), this.dismissTransientUi()), this.updateControlButtons(), this.mode;
   }
   getMode() {
     return this.mode;
@@ -16120,7 +16977,7 @@ class wd extends Le {
       ...e,
       layer: { ...e.layer, coordinate_space: "model" },
       annotations: Array.isArray(e.annotations) ? e.annotations.map((i) => {
-        const s = De(i?.position);
+        const s = Ee(i?.position);
         if (!s) return i;
         const n = t.worldToLocal(
           t.position.clone().set(s.x, s.y, s.z)
@@ -16180,7 +17037,7 @@ class wd extends Le {
     this.applyState({ layer: null, annotations: [], scale_bars: [] }), this.emit("annotations-cleared", { modelKey: this._activeModelKey });
   }
   getDocument() {
-    return ad({
+    return md({
       layer: this.layer,
       annotations: this.sortedAnnotations(),
       scaleBars: Array.from(this.scaleBars.values(), (e) => e.data)
@@ -16212,7 +17069,7 @@ class wd extends Le {
     return i ? this.worldPositionToModel(i) : null;
   }
   project(e) {
-    const t = De(e), i = this.getCamera(), s = this.getCanvas();
+    const t = Ee(e), i = this.getCamera(), s = this.getCanvas();
     if (!t || !i || !s || !this.container) return null;
     const n = s.getBoundingClientRect(), r = this.container.getBoundingClientRect(), o = this.projectToOverlay(
       this.modelPositionToWorld(t),
@@ -16263,7 +17120,7 @@ class wd extends Le {
   }
   move(e, t) {
     if (this.readOnly || !this.annotations.has(e)) return null;
-    const i = De(t);
+    const i = Ee(t);
     if (!i) return null;
     const s = { ...this.annotations.get(e), position: i }, n = this.annotations.get(e);
     this.upsertAnnotation(s);
@@ -16312,6 +17169,44 @@ class wd extends Le {
   }
   refreshPresence() {
     this.sendFocus();
+  }
+  setXRPanelFocus(e, t = "view") {
+    this.openPanelFor = e ?? null, this._xrPanelMode = this.openPanelFor === null ? null : t === "edit" ? "edit" : "view", this.sendFocus();
+  }
+  beginXRCreateDraft(e) {
+    return this.readOnly || !e ? !1 : (this.removeLocalPing(), this.options.rightClickPing && (this.localPingKey = this.showPing(e, { ttlMs: null })), this.sendMessage({ type: "annotation_update", action: "ping", position: e, title: "" }, { quiet: !0 }), !0);
+  }
+  updateXRCreateDraft(e, t = "") {
+    if (this.readOnly || !e) return !1;
+    const i = this.localPingKey ? this.pings.get(this.localPingKey) : null;
+    return i && (i.position = { ...e }, i.title = String(t || ""), i.titleEl.textContent = i.title, i.titleEl.style.display = i.title ? "block" : "none"), this.sendMessage({
+      type: "annotation_update",
+      action: "ping",
+      position: e,
+      title: String(t || "")
+    }, { quiet: !0 });
+  }
+  endXRCreateDraft({ committed: e = !1 } = {}) {
+    this.removeLocalPing(e);
+  }
+  beginXREditDraft(e, t, i = "") {
+    return this.readOnly || !this.annotations.has(e) || this.remoteEditorOf(e) ? !1 : (this.openPanelFor = e, this._xrPanelMode = "edit", this._editingId = e, this._editDraftTitle = String(t || ""), this._editDraftNotes = String(i || ""), this.sendFocus(), !0);
+  }
+  updateXREditDraft(e, t, i = "") {
+    return this._editingId !== e ? !1 : (this._editDraftTitle = String(t || "").slice(0, Ne), this._editDraftNotes = String(i || "").slice(0, st), this.sendFocus(), !0);
+  }
+  endXREditDraft() {
+    const e = this._editingId;
+    this._editingId = null, this._editDraftTitle = "", this._editDraftNotes = "", this.openPanelFor = e !== null && this.annotations.has(e) ? e : null, this._xrPanelMode = this.openPanelFor === null ? null : "view", this.sendFocus();
+  }
+  previewXRMove(e, t) {
+    return this.readOnly || !this.annotations.has(e) || !Ee(t) ? !1 : this.sendMessage({
+      type: "annotation_update",
+      action: "move",
+      commit: !1,
+      id: e,
+      position: t
+    }, { quiet: !0 });
   }
   setFollowedParticipant(e) {
     this._followedParticipantId = e == null ? null : String(e), this.syncFollowedAnnotationPanel();
@@ -16362,6 +17257,15 @@ class wd extends Le {
   getRenderer() {
     return this.viewer?.getRenderer?.() || this.viewer?.renderer || this.viewer?.belowViewer?.renderer || null;
   }
+  isVRLocomotionIntent() {
+    const t = (this.viewer?.belowViewer || this.viewer)?.vrManager?.vrLocomotion;
+    if (t?.isMoving || t?.handMoveActive) return !0;
+    const i = this.getRenderer()?.xr?.getSession?.();
+    return Array.from(i?.inputSources || []).some((s) => {
+      const n = s?.gamepad?.axes;
+      return n && Array.from(n).some((r) => Math.abs(r || 0) > 0.25);
+    });
+  }
   syncCanvasListeners() {
     const e = this.getCanvas();
     e !== this.canvasEl && (this.detachCanvasListeners(this.canvasEl), this.canvasEl = e, e && (this._boundOnCanvasPointerMove || (this._boundOnCanvasPointerMove = (t) => this.onCanvasPointerMove(t)), e.addEventListener("contextmenu", this._boundOnContextMenu), e.addEventListener("pointerdown", this._boundOnCanvasPointerDown), e.addEventListener("pointerup", this._boundOnCanvasPointerUp), e.addEventListener("pointermove", this._boundOnCanvasPointerMove), this._detachLongPress = this.attachLongPress(
@@ -16406,14 +17310,31 @@ class wd extends Le {
       }
     return null;
   }
-  modelPositionToWorld(e, t = new m.Vector3()) {
+  modelPositionToWorld(e, t = new f.Vector3()) {
     t.set(e?.x || 0, e?.y || 0, e?.z || 0);
     const i = this._activeModel || this.getModelRoot();
     return i?.updateWorldMatrix?.(!0, !1), i?.localToWorld ? i.localToWorld(t) : t;
   }
   worldPositionToModel(e) {
-    const t = e?.isVector3 ? e.clone() : new m.Vector3(e?.x || 0, e?.y || 0, e?.z || 0), i = this._activeModel || this.getModelRoot();
+    const t = e?.isVector3 ? e.clone() : new f.Vector3(e?.x || 0, e?.y || 0, e?.z || 0), i = this._activeModel || this.getModelRoot();
     return i?.updateWorldMatrix?.(!0, !1), i?.worldToLocal && i.worldToLocal(t), { x: t.x, y: t.y, z: t.z };
+  }
+  getVRPlacementPosition(e, t) {
+    const i = this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem;
+    if (typeof i?.getVRPlacementPosition == "function")
+      return i.getVRPlacementPosition(e, t);
+    if (!e) return null;
+    const s = t || new f.Vector3();
+    return e.getWorldPosition(s), e.getWorldQuaternion(this._vrPlacementQuaternion || (this._vrPlacementQuaternion = new f.Quaternion())), s.add(new f.Vector3(0, 0, -0.07).applyQuaternion(this._vrPlacementQuaternion));
+  }
+  setVRPlacementOrbVisible(e, t) {
+    return (this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem)?.setVRPlacementOrbVisible?.(e, t) || !1;
+  }
+  cancelVRTriggerAction(e) {
+    (this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem)?.cancelVRTriggerAction?.(e);
+  }
+  isVRMeasurementTriggerActive(e) {
+    return !!(this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem)?.isVRTriggerActionActive?.(e);
   }
   isDynamicTilesetRoot(e) {
     if (!e) return !1;
@@ -16434,9 +17355,9 @@ class wd extends Le {
     const h = l ? null : this.gridRaycastFromClient(e, t);
     if (h) return h;
     const d = this._raycaster.intersectObject(r, !0);
-    for (const A of d)
-      if (A.object?.isMesh && A.object.visible)
-        return A.point;
+    for (const u of d)
+      if (u.object?.isMesh && u.object.visible)
+        return u.point;
     return null;
   }
   // ------------------------------------------------------------------
@@ -16487,15 +17408,28 @@ class wd extends Le {
     }
     if (t === "move" && e.preview) {
       const n = this.annotations.get(e.annotation_id);
-      n && e.position && (n.livePosition = e.position, n.liveUntil = performance.now() + 4e3, this.lerping.add(e.annotation_id), this.refreshBarsForAnnotation(e.annotation_id));
+      n && e.position && (n.livePosition = e.position, n.liveUntil = performance.now() + 4e3, n.liveParticipantId = i, n.liveColor = e.avatar_color || null, this.lerping.add(e.annotation_id), this.refreshBarsForAnnotation(e.annotation_id));
       return;
     }
     if (e.layer && (this.layer = e.layer), t === "create" && e.annotation) {
+      i !== null && this.removeUserPing(i, !0);
+      let n = null;
       if (e.client_id && this.pendingCreates.has(e.client_id)) {
-        const n = this.pendingCreates.get(e.client_id);
-        this.pendingCreates.delete(e.client_id), this.removeAnnotationLocal(n);
+        const r = this.pendingCreates.get(e.client_id);
+        n = {
+          selection: [...this.selection],
+          open: this.openPanelFor === r,
+          desktopView: this.openPanelFor === r && this.panelEl?.dataset.mode === "view",
+          tempId: r
+        }, this.pendingCreates.delete(e.client_id), this.removeAnnotationLocal(r);
       }
-      this.upsertAnnotation(e.annotation), this.flashMarker(e.annotation.id);
+      if (this.upsertAnnotation(e.annotation), n) {
+        const r = n.selection.map(
+          (o) => o === n.tempId ? e.annotation.id : o
+        );
+        r.includes(e.annotation.id) && this.select(r), n.open && (this.openPanelFor = e.annotation.id, this._xrPanelMode = "view", n.desktopView ? this.openViewPanel(e.annotation.id) : this.sendFocus());
+      }
+      this.flashMarker(e.annotation.id);
     } else if ((t === "edit" || t === "move" || t === "collapse") && e.annotation) {
       if (t === "edit") {
         const n = this.remoteFocus.get(i);
@@ -16538,7 +17472,7 @@ class wd extends Le {
    * Foundation for read-only annotation display on plain belowjs sites.
    */
   loadStaticData(e) {
-    const t = od(e), i = t.document.annotations, s = t.document.scale_bars;
+    const t = fd(e), i = t.document.annotations, s = t.document.scale_bars;
     return this.applyState({
       layer: { id: 0, ...t.document.layer },
       annotations: i,
@@ -16547,7 +17481,7 @@ class wd extends Le {
   }
   upsertAnnotation(e) {
     const t = this.annotations.get(e.id);
-    if (delete e.livePosition, delete e.liveUntil, this.annotations.set(e.id, e), t) {
+    if (delete e.livePosition, delete e.liveUntil, delete e.liveParticipantId, delete e.liveColor, this.annotations.set(e.id, e), t) {
       const i = this.markers.get(e.id), s = i?.querySelector(".bv-annotation-marker__title");
       s && (s.textContent = e.title), i?.classList.toggle("bv-annotation-marker--collapsed", !!e.collapsed), this.dragState?.id !== e.id && this.lerping.add(e.id);
     } else {
@@ -16663,21 +17597,21 @@ class wd extends Le {
       ".vr-comfort-button",
       ".comfort-glyph"
     ].flatMap(
-      (u) => Array.from(this.container.querySelectorAll(u)).concat(Array.from(document.querySelectorAll(u)))
-    ).filter((u, p, f) => {
-      if (!u || u === e || f.indexOf(u) !== p || u.closest?.(".below-ui-root--stereo-right")) return !1;
-      const g = window.getComputedStyle(u);
+      (A) => Array.from(this.container.querySelectorAll(A)).concat(Array.from(document.querySelectorAll(A)))
+    ).filter((A, p, m) => {
+      if (!A || A === e || m.indexOf(A) !== p || A.closest?.(".below-ui-root--stereo-right")) return !1;
+      const g = window.getComputedStyle(A);
       if (g.display === "none" || g.visibility === "hidden" || Number(g.opacity) === 0) return !1;
-      const b = u.getBoundingClientRect();
+      const b = A.getBoundingClientRect();
       return b.width > 0 && b.height > 0 && b.right > t.left && b.left < t.right && b.bottom > t.top && b.top < t.bottom;
     });
     if (!s.length) return;
     const n = s.reduce(
-      (u, p) => p.getBoundingClientRect().top < u.getBoundingClientRect().top ? p : u
+      (A, p) => p.getBoundingClientRect().top < A.getBoundingClientRect().top ? p : A
     ), r = s.reduce(
-      (u, p) => p.getBoundingClientRect().right > u.getBoundingClientRect().right ? p : u
-    ), o = n.getBoundingClientRect(), a = r.getBoundingClientRect(), l = this.container.getBoundingClientRect(), d = Math.max(12, Math.round(l.bottom - o.top + 14)), A = Math.max(8, Math.round(l.right - a.right));
-    e.style.bottom = `${d}px`, e.style.right = `${A}px`, this._exportBtn && (this._exportBtn.style.bottom = `${d + e.offsetHeight + 10}px`, this._exportBtn.style.right = `${A}px`);
+      (A, p) => p.getBoundingClientRect().right > A.getBoundingClientRect().right ? p : A
+    ), o = n.getBoundingClientRect(), a = r.getBoundingClientRect(), l = this.container.getBoundingClientRect(), d = Math.max(12, Math.round(l.bottom - o.top + 14)), u = Math.max(8, Math.round(l.right - a.right));
+    e.style.bottom = `${d}px`, e.style.right = `${u}px`, this._exportBtn && (this._exportBtn.style.bottom = `${d + e.offsetHeight + 10}px`, this._exportBtn.style.right = `${u}px`);
   }
   onScreenshotClick(e) {
     !e.target?.closest?.(".screenshot-button") || !this.overlayEl || (e.preventDefault(), e.stopPropagation(), e.stopImmediatePropagation?.(), this.captureAnnotatedScreenshot().catch((i) => {
@@ -16716,27 +17650,27 @@ class wd extends Le {
     const n = s.getBoundingClientRect();
     if (!n.width || !n.height)
       throw new Error("Viewer canvas is not visible");
-    const r = [], o = (u) => {
-      u?.line && (r.push([u.line, u.line.visible]), u.line.visible = !1);
+    const r = [], o = (A) => {
+      A?.line && (r.push([A.line, A.line.visible]), A.line.visible = !1);
     };
     o(this.previewBar);
-    for (const u of this.remotePreviewBars.values()) o(u);
+    for (const A of this.remotePreviewBars.values()) o(A);
     r.length > 0 && this.forceViewerRender();
     let a, l = n, h, d;
     try {
-      const u = typeof this.viewer?.captureScreenshotCanvas == "function" ? this.viewer.captureScreenshotCanvas() : null;
-      u?.canvas ? (a = u.canvas, l = u.sourceRect || n, h = u.scaleX, d = u.scaleY) : a = this.withScreenshotResolution(s, n, () => {
+      const A = typeof this.viewer?.captureScreenshotCanvas == "function" ? this.viewer.captureScreenshotCanvas() : null;
+      A?.canvas ? (a = A.canvas, l = A.sourceRect || n, h = A.scaleX, d = A.scaleY) : a = this.withScreenshotResolution(s, n, () => {
         const p = document.createElement("canvas");
         return p.width = s.width, p.height = s.height, p.getContext("2d").drawImage(s, 0, 0, p.width, p.height), p;
       });
     } finally {
-      for (const [u, p] of r) u.visible = p;
+      for (const [A, p] of r) A.visible = p;
       r.length > 0 && this.forceViewerRender();
     }
-    const A = a.getContext("2d");
-    if (h = h || a.width / l.width, d = d || a.height / l.height, i && this.drawAnnotationsForScreenshot(A, l, h, d), e) {
-      const u = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-"), p = i ? "annotations" : "screenshot", f = await this.canvasToPngBlob(a);
-      this.downloadBlob(f, t || `belowjs-${p}-${u}.png`), this.showToast(i ? "Screenshot saved with annotations" : "Screenshot saved");
+    const u = a.getContext("2d");
+    if (h = h || a.width / l.width, d = d || a.height / l.height, i && this.drawAnnotationsForScreenshot(u, l, h, d), e) {
+      const A = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-"), p = i ? "annotations" : "screenshot", m = await this.canvasToPngBlob(a);
+      this.downloadBlob(m, t || `belowjs-${p}-${A}.png`), this.showToast(i ? "Screenshot saved with annotations" : "Screenshot saved");
     }
     return a;
   }
@@ -16768,13 +17702,13 @@ class wd extends Le {
     if (!l) return;
     const h = window.getComputedStyle(l), d = l.getBoundingClientRect();
     if (!d.width || !d.height || h.visibility === "hidden") return;
-    const A = Math.max(0, Math.min(1, a * Number(h.opacity || 1))), u = (d.left + d.width / 2 - s.left) * n, p = (d.top + d.height / 2 - s.top) * r, f = Math.max(d.width * n, d.height * r) / 2;
-    if (![u, p, f].every(Number.isFinite) || f <= 0) return;
-    e.save(), e.globalAlpha = A, e.fillStyle = h.backgroundColor || "rgba(13, 18, 26, 0.78)";
+    const u = Math.max(0, Math.min(1, a * Number(h.opacity || 1))), A = (d.left + d.width / 2 - s.left) * n, p = (d.top + d.height / 2 - s.top) * r, m = Math.max(d.width * n, d.height * r) / 2;
+    if (![A, p, m].every(Number.isFinite) || m <= 0) return;
+    e.save(), e.globalAlpha = u, e.fillStyle = h.backgroundColor || "rgba(13, 18, 26, 0.78)";
     const g = i.classList.contains("bv-annotation-marker--selected"), b = i.classList.contains("bv-annotation-marker--remote-selected");
-    e.strokeStyle = g ? "rgba(100, 181, 246, 0.55)" : b ? "rgba(255, 255, 255, 0.55)" : h.borderColor || "rgba(255, 255, 255, 0.85)", e.lineWidth = Math.max(1, parseFloat(h.borderWidth || "1.5") * Math.max(n, r)), e.beginPath(), e.arc(u, p, f, 0, Math.PI * 2), e.fill(), e.stroke();
+    e.strokeStyle = g ? "rgba(100, 181, 246, 0.55)" : b ? "rgba(255, 255, 255, 0.55)" : h.borderColor || "rgba(255, 255, 255, 0.85)", e.lineWidth = Math.max(1, parseFloat(h.borderWidth || "1.5") * Math.max(n, r)), e.beginPath(), e.arc(A, p, m, 0, Math.PI * 2), e.fill(), e.stroke();
     const y = l.textContent?.trim() || String(t);
-    y && parseFloat(h.fontSize || "0") > 0 && (e.fillStyle = h.color || "white", e.font = this.canvasFontFromStyle(h, r), e.textAlign = "center", e.textBaseline = "middle", e.fillText(y, u, p + 0.5 * r)), e.restore();
+    y && parseFloat(h.fontSize || "0") > 0 && (e.fillStyle = h.color || "white", e.font = this.canvasFontFromStyle(h, r), e.textAlign = "center", e.textBaseline = "middle", e.fillText(y, A, p + 0.5 * r)), e.restore();
     const w = i.querySelector(".bv-annotation-marker__title");
     w && this.drawTitleChipForScreenshot(e, w, a, s, n, r);
   }
@@ -16784,8 +17718,8 @@ class wd extends Le {
     if (a <= 0.01 || o.visibility === "hidden" || o.display === "none") return;
     const l = t.getBoundingClientRect();
     if (!l.width || !l.height) return;
-    const h = (l.left - s.left) * n, d = (l.top - s.top) * r, A = l.width * n, u = l.height * r;
-    ![h, d, A, u].every(Number.isFinite) || A <= 0 || u <= 0 || (e.save(), e.globalAlpha = a, this.drawRoundedRect(e, h, d, A, u, parseFloat(o.borderRadius || "8") * Math.max(n, r)), e.fillStyle = o.backgroundColor || "rgba(13, 18, 26, 0.82)", e.fill(), e.strokeStyle = o.borderColor || "rgba(255, 255, 255, 0.12)", e.lineWidth = Math.max(1, parseFloat(o.borderWidth || "1") * Math.max(n, r)), e.stroke(), e.fillStyle = o.color || "white", e.font = this.canvasFontFromStyle(o, r), e.textAlign = "left", e.textBaseline = "middle", e.beginPath(), e.rect(h + 6 * n, d, Math.max(0, A - 12 * n), u), e.clip(), e.fillText(t.textContent || "", h + 9 * n, d + u / 2), e.restore());
+    const h = (l.left - s.left) * n, d = (l.top - s.top) * r, u = l.width * n, A = l.height * r;
+    ![h, d, u, A].every(Number.isFinite) || u <= 0 || A <= 0 || (e.save(), e.globalAlpha = a, this.drawRoundedRect(e, h, d, u, A, parseFloat(o.borderRadius || "8") * Math.max(n, r)), e.fillStyle = o.backgroundColor || "rgba(13, 18, 26, 0.82)", e.fill(), e.strokeStyle = o.borderColor || "rgba(255, 255, 255, 0.12)", e.lineWidth = Math.max(1, parseFloat(o.borderWidth || "1") * Math.max(n, r)), e.stroke(), e.fillStyle = o.color || "white", e.font = this.canvasFontFromStyle(o, r), e.textAlign = "left", e.textBaseline = "middle", e.beginPath(), e.rect(h + 6 * n, d, Math.max(0, u - 12 * n), A), e.clip(), e.fillText(t.textContent || "", h + 9 * n, d + A / 2), e.restore());
   }
   drawScaleLabelForScreenshot(e, t, i, s, n) {
     if (!Number.isFinite(s) || !Number.isFinite(n) || s <= 0 || n <= 0) return;
@@ -16793,8 +17727,8 @@ class wd extends Le {
     if (r.display === "none" || r.visibility === "hidden" || o <= 0.01) return;
     const a = t.getBoundingClientRect();
     if (!a.width || !a.height) return;
-    const l = (a.left - i.left) * s, h = (a.top - i.top) * n, d = a.width * s, A = a.height * n;
-    ![l, h, d, A].every(Number.isFinite) || d <= 0 || A <= 0 || (e.save(), e.globalAlpha = Math.max(0, Math.min(1, o)), this.drawRoundedRect(e, l, h, d, A, parseFloat(r.borderRadius || "10") * Math.max(s, n)), e.fillStyle = r.backgroundColor || "rgba(13, 18, 26, 0.78)", e.fill(), e.strokeStyle = r.borderColor || "rgba(255, 255, 255, 0.12)", e.lineWidth = Math.max(1, parseFloat(r.borderWidth || "1") * Math.max(s, n)), e.stroke(), e.fillStyle = r.color || "white", e.font = this.canvasFontFromStyle(r, n), e.textAlign = "center", e.textBaseline = "middle", e.fillText(t.textContent || "", l + d / 2, h + A / 2), e.restore());
+    const l = (a.left - i.left) * s, h = (a.top - i.top) * n, d = a.width * s, u = a.height * n;
+    ![l, h, d, u].every(Number.isFinite) || d <= 0 || u <= 0 || (e.save(), e.globalAlpha = Math.max(0, Math.min(1, o)), this.drawRoundedRect(e, l, h, d, u, parseFloat(r.borderRadius || "10") * Math.max(s, n)), e.fillStyle = r.backgroundColor || "rgba(13, 18, 26, 0.78)", e.fill(), e.strokeStyle = r.borderColor || "rgba(255, 255, 255, 0.12)", e.lineWidth = Math.max(1, parseFloat(r.borderWidth || "1") * Math.max(s, n)), e.stroke(), e.fillStyle = r.color || "white", e.font = this.canvasFontFromStyle(r, n), e.textAlign = "center", e.textBaseline = "middle", e.fillText(t.textContent || "", l + d / 2, h + u / 2), e.restore());
   }
   drawRoundedRect(e, t, i, s, n, r) {
     const o = Math.min(Math.max(0, r), s / 2, n / 2);
@@ -16818,7 +17752,7 @@ class wd extends Le {
   setAnnotationsVisible(e) {
     this.annotationsVisible = !!e, this.overlayEl.style.display = e ? "" : "none";
     for (const t of this.scaleBars.values()) t.line.visible = e;
-    this.previewBar && (this.previewBar.line.visible = e), e || (this.closeMenu(), this.closePanel(), this.exitMoveMode(!1)), this._visBtn?.classList.toggle("bv-annotation-vis-button--off", !e), this._visBtn && (this._visBtn.title = e ? "Hide annotations" : "Show annotations"), this.emit("annotation-visibility-changed", { visible: this.annotationsVisible }), this.syncFollowedAnnotationPanel();
+    this.previewBar && (this.previewBar.line.visible = e), e || (this.xrLayer.cancelAuthoring(), this.closeMenu(), this.closePanel(), this.exitMoveMode(!1)), this._visBtn?.classList.toggle("bv-annotation-vis-button--off", !e), this._visBtn && (this._visBtn.title = e ? "Hide annotations" : "Show annotations"), this.emit("annotation-visibility-changed", { visible: this.annotationsVisible }), this.syncFollowedAnnotationPanel();
   }
   setAnnotationsVisibleShared(e) {
     this.setAnnotationsVisible(e), this.sendFocus();
@@ -16838,7 +17772,7 @@ class wd extends Le {
   syncDisplayPositionsToModelTransform() {
     const e = this._activeModel || this.getModelRoot();
     if (e?.matrixWorld) {
-      e.updateWorldMatrix?.(!0, !1), this._modelTransformPoint || (this._modelTransformPoint = new m.Vector3());
+      e.updateWorldMatrix?.(!0, !1), this._modelTransformPoint || (this._modelTransformPoint = new f.Vector3());
       for (const [t, i] of this.annotations) {
         if (this.dragState?.id === t || this.lerping.has(t)) continue;
         const s = this.displayPositions.get(t);
@@ -16856,15 +17790,15 @@ class wd extends Le {
     const { rect: n, hostRect: r } = s;
     if (this._probeTick = (this._probeTick || 0) + 1, i.updateMatrixWorld(), this.syncDisplayPositionsToModelTransform(), this.lerping.size > 0) {
       const h = 1 - Math.exp(-12 * e), d = performance.now();
-      for (const A of this.lerping) {
-        const u = this.annotations.get(A), p = this.displayPositions.get(A);
-        if (!u || !p) {
-          this.lerping.delete(A);
+      for (const u of this.lerping) {
+        const A = this.annotations.get(u), p = this.displayPositions.get(u);
+        if (!A || !p) {
+          this.lerping.delete(u);
           continue;
         }
-        u.livePosition && d > (u.liveUntil || 0) && (delete u.livePosition, delete u.liveUntil);
-        const f = u.livePosition || u.position, b = this.modelPositionToWorld(f, this._annotationWorldTarget || (this._annotationWorldTarget = new t.Vector3())), y = b.x - p.x, w = b.y - p.y, C = b.z - p.z, E = y * y + w * w + C * C;
-        E > 25 ? (p.x = b.x, p.y = b.y, p.z = b.z, u.livePosition || this.lerping.delete(A)) : E < 1e-6 ? (p.x = b.x, p.y = b.y, p.z = b.z, u.livePosition || this.lerping.delete(A)) : (p.x += y * h, p.y += w * h, p.z += C * h), this.refreshBarsForAnnotation(A, !0);
+        A.livePosition && d > (A.liveUntil || 0) && (delete A.livePosition, delete A.liveUntil, delete A.liveParticipantId, delete A.liveColor);
+        const m = A.livePosition || A.position, b = this.modelPositionToWorld(m, this._annotationWorldTarget || (this._annotationWorldTarget = new t.Vector3())), y = b.x - p.x, w = b.y - p.y, C = b.z - p.z, v = y * y + w * w + C * C;
+        v > 25 ? (p.x = b.x, p.y = b.y, p.z = b.z, A.livePosition || this.lerping.delete(u)) : v < 1e-6 ? (p.x = b.x, p.y = b.y, p.z = b.z, A.livePosition || this.lerping.delete(u)) : (p.x += y * h, p.y += w * h, p.z += C * h), this.refreshBarsForAnnotation(u, !0);
       }
     }
     if (this.stepOcclusionGridBuild(), this.stepTriGridBuild(), !this.annotationsVisible) return;
@@ -16874,23 +17808,24 @@ class wd extends Le {
     }
     const o = this.options.diveLighting ? this.getDiveLightState() : null, a = 1 - Math.exp(-8 * e);
     for (const [h, d] of this.markers) {
-      const A = this.displayPositions.get(h), u = A ? this.projectToOverlay(A, i, n, r) : null;
-      if (!u) {
+      const u = this.displayPositions.get(h), A = u ? this.projectToOverlay(u, i, n, r) : null;
+      if (!A) {
         d._bvVisible !== !1 && (d.style.display = "none", d._bvVisible = !1);
         continue;
       }
       if (d._bvVisible !== !0 && (d.style.display = "block", d._bvVisible = !0), !(this.dragState?.id === h && this.dragState.screenDrag)) {
-        const y = Math.round(u.x * 10) / 10, w = Math.round(u.y * 10) / 10;
+        const y = Math.round(A.x * 10) / 10, w = Math.round(A.y * 10) / 10;
         (d._bvX !== y || d._bvY !== w) && (d.style.transform = `translate3d(${y}px, ${w}px, 0)`, d._bvX = y, d._bvY = w);
       }
       let p = this.occlusionFactors.get(h) ?? 1;
-      const f = this.occlusionTargets.get(h) ?? 1;
-      p += (f - p) * a, this.occlusionFactors.set(h, p);
+      const m = this.occlusionTargets.get(h) ?? 1;
+      p += (m - p) * a, this.occlusionFactors.set(h, p);
       let g = p;
-      o && (g *= this.computeLightFactor(A, o)), this.markerShouldStayOpaque(h) && (g = 1);
+      o && (g *= this.computeLightFactor(u, o)), this.markerShouldStayOpaque(h) && (g = 1);
       const b = Math.round(g * 200) / 200;
       d._bvOpacity !== b && (d.style.opacity = String(b), d._bvOpacity = b);
     }
+    this.updateMirroredPanelPosition(r);
     for (const h of this.scaleBars.values())
       this.updateBarVisual(h, i, n, r, o);
     for (const h of this.remotePreviewBars.values())
@@ -16905,11 +17840,11 @@ class wd extends Le {
           continue;
         }
       } else d.expiresAt !== null && l > d.expiresAt && this.dismissPing(h);
-      const A = this.modelPositionToWorld(
+      const u = this.modelPositionToWorld(
         d.position,
         this._pingWorldPosition || (this._pingWorldPosition = new t.Vector3())
-      ), u = this.projectToOverlay(A, i, n, r);
-      u ? (d.el.style.display = "block", d.el.style.transform = `translate3d(${u.x}px, ${u.y}px, 0)`) : d.el.style.display = "none";
+      ), A = this.projectToOverlay(u, i, n, r);
+      A ? (d.el.style.display = "block", d.el.style.transform = `translate3d(${A.x}px, ${A.y}px, 0)`) : d.el.style.display = "none";
     }
   }
   projectToOverlay(e, t, i, s, n) {
@@ -16943,18 +17878,18 @@ class wd extends Le {
       if (o._bvVisible === !1) continue;
       const a = this.displayPositions.get(r);
       if (!a) continue;
-      const l = a.x - s.cam.x, h = a.y - s.cam.y, d = a.z - s.cam.z, A = Math.sqrt(l * l + h * h + d * d), u = Math.max(1e-3, A * n * (9 / Math.max(1, t.height)));
+      const l = a.x - s.cam.x, h = a.y - s.cam.y, d = a.z - s.cam.z, u = Math.sqrt(l * l + h * h + d * d), A = Math.max(1e-3, u * n * (9 / Math.max(1, t.height)));
       let p = 0;
       for (let g = 0; g < 5; g++) {
-        const b = g === 1 ? u : g === 2 ? -u : 0, y = g === 3 ? u : g === 4 ? -u : 0;
+        const b = g === 1 ? A : g === 2 ? -A : 0, y = g === 3 ? A : g === 4 ? -A : 0;
         s.point.set(
           a.x + s.right.x * b + s.up.x * y,
           a.y + s.right.y * b + s.up.y * y,
           a.z + s.right.z * b + s.up.z * y
-        ), this.triRayBlocked(s.point, s.cam, A) || p++;
+        ), this.triRayBlocked(s.point, s.cam, u) || p++;
       }
-      const f = p / 5;
-      this.occlusionTargets.set(r, Ct + (1 - Ct) * f);
+      const m = p / 5;
+      this.occlusionTargets.set(r, St + (1 - St) * m);
     }
   }
   /**
@@ -16968,7 +17903,7 @@ class wd extends Le {
     const r = this._blockScratch, o = Math.min(0.45, 0.35 / Math.max(1e-3, i)), a = Math.min(0.45, 0.2 / Math.max(1e-3, i));
     for (const l of n) {
       r.inv.copy(l.mesh.matrixWorld).invert(), r.p.copy(e).applyMatrix4(r.inv), r.c.copy(t).applyMatrix4(r.inv);
-      const h = r.c.x - r.p.x, d = r.c.y - r.p.y, A = r.c.z - r.p.z, u = r.p.x + h * o, p = r.p.y + d * o, f = r.p.z + A * o, g = this.raycastTriGridLocal(l, u, p, f, h, d, A);
+      const h = r.c.x - r.p.x, d = r.c.y - r.p.y, u = r.c.z - r.p.z, A = r.p.x + h * o, p = r.p.y + d * o, m = r.p.z + u * o, g = this.raycastTriGridLocal(l, A, p, m, h, d, u);
       if (g >= 0 && g < 1 - o - a) return !0;
     }
     return !1;
@@ -17001,20 +17936,20 @@ class wd extends Le {
     if (!this._gridBuild) {
       const a = new i.Box3().setFromObject(t);
       if (a.isEmpty()) return;
-      const l = a.getSize(new i.Vector3()), d = Math.max(l.x, l.y, l.z, 1e-3) / 96, A = Math.min(160, Math.max(2, Math.ceil(l.x / d) + 2)), u = Math.min(160, Math.max(2, Math.ceil(l.y / d) + 2)), p = Math.min(160, Math.max(2, Math.ceil(l.z / d) + 2)), f = [];
+      const l = a.getSize(new i.Vector3()), d = Math.max(l.x, l.y, l.z, 1e-3) / 96, u = Math.min(160, Math.max(2, Math.ceil(l.x / d) + 2)), A = Math.min(160, Math.max(2, Math.ceil(l.y / d) + 2)), p = Math.min(160, Math.max(2, Math.ceil(l.z / d) + 2)), m = [];
       t.updateWorldMatrix(!0, !0), t.traverse((g) => {
-        g.isMesh && g.visible && g.geometry?.attributes?.position && f.push(g);
+        g.isMesh && g.visible && g.geometry?.attributes?.position && m.push(g);
       }), this._gridBuild = {
         rootUuid: t.uuid,
         minX: a.min.x - d,
         minY: a.min.y - d,
         minZ: a.min.z - d,
         cell: d,
-        nx: A,
-        ny: u,
+        nx: u,
+        ny: A,
         nz: p,
-        data: new Uint8Array(A * u * p),
-        jobs: f,
+        data: new Uint8Array(u * A * p),
+        jobs: m,
         jobIndex: 0,
         vertIndex: 0
       };
@@ -17023,12 +17958,12 @@ class wd extends Le {
     let o = 0;
     for (; s.jobIndex < s.jobs.length; ) {
       const a = s.jobs[s.jobIndex], l = a.geometry.attributes.position, h = l.count, d = Math.max(1, Math.floor(h / 2e5));
-      let A = s.vertIndex;
-      for (; A < h; ) {
-        r.fromBufferAttribute(l, A).applyMatrix4(a.matrixWorld);
-        const u = (r.x - s.minX) / s.cell | 0, p = (r.y - s.minY) / s.cell | 0, f = (r.z - s.minZ) / s.cell | 0;
-        if (u >= 0 && p >= 0 && f >= 0 && u < s.nx && p < s.ny && f < s.nz && (s.data[(f * s.ny + p) * s.nx + u] = 1), A += d, ++o >= 2e3 && (o = 0, performance.now() > n)) {
-          s.vertIndex = A;
+      let u = s.vertIndex;
+      for (; u < h; ) {
+        r.fromBufferAttribute(l, u).applyMatrix4(a.matrixWorld);
+        const A = (r.x - s.minX) / s.cell | 0, p = (r.y - s.minY) / s.cell | 0, m = (r.z - s.minZ) / s.cell | 0;
+        if (A >= 0 && p >= 0 && m >= 0 && A < s.nx && p < s.ny && m < s.nz && (s.data[(m * s.ny + p) * s.nx + A] = 1), u += d, ++o >= 2e3 && (o = 0, performance.now() > n)) {
+          s.vertIndex = u;
           return;
         }
       }
@@ -17039,15 +17974,15 @@ class wd extends Le {
   gridRayOccluded(e, t, i, s, n) {
     const r = i - t.x, o = s - t.y, a = n - t.z, l = Math.sqrt(r * r + o * o + a * a);
     if (l < e.cell * 3.5) return !1;
-    const h = 1 / l, d = r * h, A = o * h, u = a * h, p = e.cell * 1.8, f = l - e.cell * 1.2, g = e.cell * 0.6;
+    const h = 1 / l, d = r * h, u = o * h, A = a * h, p = e.cell * 1.8, m = l - e.cell * 1.2, g = e.cell * 0.6;
     let b = 0;
-    for (let y = p; y < f; y += g) {
-      const w = (t.x + d * y - e.minX) / e.cell | 0, C = (t.y + A * y - e.minY) / e.cell | 0, E = (t.z + u * y - e.minZ) / e.cell | 0;
-      if (w < 0 || C < 0 || E < 0 || w >= e.nx || C >= e.ny || E >= e.nz) {
+    for (let y = p; y < m; y += g) {
+      const w = (t.x + d * y - e.minX) / e.cell | 0, C = (t.y + u * y - e.minY) / e.cell | 0, v = (t.z + A * y - e.minZ) / e.cell | 0;
+      if (w < 0 || C < 0 || v < 0 || w >= e.nx || C >= e.ny || v >= e.nz) {
         b = 0;
         continue;
       }
-      if (e.data[(E * e.ny + C) * e.nx + w]) {
+      if (e.data[(v * e.ny + C) * e.nx + w]) {
         if (++b >= 2) return !0;
       } else
         b = 0;
@@ -17059,27 +17994,27 @@ class wd extends Le {
     if (!i || !s || !n || !r) return null;
     const o = (e - r.rect.left) / r.rect.width * 2 - 1, a = -((t - r.rect.top) / r.rect.height) * 2 + 1;
     this._gridRaycaster || (this._gridRaycaster = new s.Raycaster()), this._gridRaycaster.setFromCamera({ x: o, y: a }, n);
-    const l = this._gridRaycaster.ray.origin, h = this._gridRaycaster.ray.direction, d = i.minX + i.nx * i.cell, A = i.minY + i.ny * i.cell, u = i.minZ + i.nz * i.cell;
-    let p = 0, f = 1 / 0;
+    const l = this._gridRaycaster.ray.origin, h = this._gridRaycaster.ray.direction, d = i.minX + i.nx * i.cell, u = i.minY + i.ny * i.cell, A = i.minZ + i.nz * i.cell;
+    let p = 0, m = 1 / 0;
     const g = [
       [l.x, h.x, i.minX, d],
-      [l.y, h.y, i.minY, A],
-      [l.z, h.z, i.minZ, u]
+      [l.y, h.y, i.minY, u],
+      [l.z, h.z, i.minZ, A]
     ];
-    for (const [y, w, C, E] of g) {
+    for (const [y, w, C, v] of g) {
       if (Math.abs(w) < 1e-9) {
-        if (y < C || y > E) return null;
+        if (y < C || y > v) return null;
         continue;
       }
-      const S = (C - y) / w, v = (E - y) / w;
-      p = Math.max(p, Math.min(S, v)), f = Math.min(f, Math.max(S, v));
+      const S = (C - y) / w, E = (v - y) / w;
+      p = Math.max(p, Math.min(S, E)), m = Math.min(m, Math.max(S, E));
     }
-    if (f < p) return null;
+    if (m < p) return null;
     const b = i.cell * 0.5;
-    for (let y = Math.max(p, b); y < f; y += b) {
-      const w = l.x + h.x * y, C = l.y + h.y * y, E = l.z + h.z * y, S = (w - i.minX) / i.cell | 0, v = (C - i.minY) / i.cell | 0, I = (E - i.minZ) / i.cell | 0;
-      if (!(S < 0 || v < 0 || I < 0 || S >= i.nx || v >= i.ny || I >= i.nz) && i.data[(I * i.ny + v) * i.nx + S])
-        return { x: w, y: C, z: E };
+    for (let y = Math.max(p, b); y < m; y += b) {
+      const w = l.x + h.x * y, C = l.y + h.y * y, v = l.z + h.z * y, S = (w - i.minX) / i.cell | 0, E = (C - i.minY) / i.cell | 0, M = (v - i.minZ) / i.cell | 0;
+      if (!(S < 0 || E < 0 || M < 0 || S >= i.nx || E >= i.ny || M >= i.nz) && i.data[(M * i.ny + E) * i.nx + S])
+        return { x: w, y: C, z: v };
     }
     return null;
   }
@@ -17124,7 +18059,7 @@ class wd extends Le {
       if (!i.entry) {
         const o = n.geometry;
         o.boundingBox || o.computeBoundingBox();
-        const a = o.boundingBox, l = o.attributes.position, h = o.index ? o.index.array : null, d = (h ? h.length : l.count) / 3 | 0, A = Math.max(1e-6, a.max.x - a.min.x), u = Math.max(1e-6, a.max.y - a.min.y), p = Math.max(1e-6, a.max.z - a.min.z), f = Math.max(A, u, p) / 128, g = Math.max(1, Math.min(256, Math.ceil(A / f))), b = Math.max(1, Math.min(256, Math.ceil(u / f))), y = Math.max(1, Math.min(256, Math.ceil(p / f)));
+        const a = o.boundingBox, l = o.attributes.position, h = o.index ? o.index.array : null, d = (h ? h.length : l.count) / 3 | 0, u = Math.max(1e-6, a.max.x - a.min.x), A = Math.max(1e-6, a.max.y - a.min.y), p = Math.max(1e-6, a.max.z - a.min.z), m = Math.max(u, A, p) / 128, g = Math.max(1, Math.min(256, Math.ceil(u / m))), b = Math.max(1, Math.min(256, Math.ceil(A / m))), y = Math.max(1, Math.min(256, Math.ceil(p / m)));
         i.entry = {
           mesh: n,
           posAttr: l,
@@ -17133,8 +18068,8 @@ class wd extends Le {
           minX: a.min.x,
           minY: a.min.y,
           minZ: a.min.z,
-          cellX: A / g,
-          cellY: u / b,
+          cellX: u / g,
+          cellY: A / b,
           cellZ: p / y,
           nx: g,
           ny: b,
@@ -17176,17 +18111,17 @@ class wd extends Le {
   }
   /** Map triangles [from, to) to overlapped cells: count them or write them. */
   bucketTriangles(e, t, i, s) {
-    const { posAttr: n, index: r, nx: o, ny: a, nz: l, minX: h, minY: d, minZ: A, cellX: u, cellY: p, cellZ: f } = e;
+    const { posAttr: n, index: r, nx: o, ny: a, nz: l, minX: h, minY: d, minZ: u, cellX: A, cellY: p, cellZ: m } = e;
     for (let g = t; g < i; g++) {
-      const b = r ? r[g * 3] : g * 3, y = r ? r[g * 3 + 1] : g * 3 + 1, w = r ? r[g * 3 + 2] : g * 3 + 2, C = n.getX(b), E = n.getY(b), S = n.getZ(b), v = n.getX(y), I = n.getY(y), B = n.getZ(y), M = n.getX(w), x = n.getY(w), R = n.getZ(w);
-      let L = (Math.min(C, v, M) - h) / u | 0, T = (Math.max(C, v, M) - h) / u | 0, U = (Math.min(E, I, x) - d) / p | 0, P = (Math.max(E, I, x) - d) / p | 0, Q = (Math.min(S, B, R) - A) / f | 0, F = (Math.max(S, B, R) - A) / f | 0;
-      L < 0 && (L = 0), U < 0 && (U = 0), Q < 0 && (Q = 0), T >= o && (T = o - 1), P >= a && (P = a - 1), F >= l && (F = l - 1);
-      for (let G = Q; G <= F; G++)
-        for (let z = U; z <= P; z++) {
-          const j = (G * a + z) * o;
-          for (let q = L; q <= T; q++) {
-            const re = j + q;
-            s ? e.buckets[e.offsets[re] + e.fillCursor[re]++] = g : e.counts[re + 1]++;
+      const b = r ? r[g * 3] : g * 3, y = r ? r[g * 3 + 1] : g * 3 + 1, w = r ? r[g * 3 + 2] : g * 3 + 2, C = n.getX(b), v = n.getY(b), S = n.getZ(b), E = n.getX(y), M = n.getY(y), B = n.getZ(y), I = n.getX(w), x = n.getY(w), P = n.getZ(w);
+      let F = (Math.min(C, E, I) - h) / A | 0, T = (Math.max(C, E, I) - h) / A | 0, U = (Math.min(v, M, x) - d) / p | 0, Q = (Math.max(v, M, x) - d) / p | 0, _ = (Math.min(S, B, P) - u) / m | 0, L = (Math.max(S, B, P) - u) / m | 0;
+      F < 0 && (F = 0), U < 0 && (U = 0), _ < 0 && (_ = 0), T >= o && (T = o - 1), Q >= a && (Q = a - 1), L >= l && (L = l - 1);
+      for (let k = _; k <= L; k++)
+        for (let N = U; N <= Q; N++) {
+          const q = (k * a + N) * o;
+          for (let H = F; H <= T; H++) {
+            const W = q + H;
+            s ? e.buckets[e.offsets[W] + e.fillCursor[W]++] = g : e.counts[W + 1]++;
           }
         }
     }
@@ -17221,53 +18156,53 @@ class wd extends Le {
   /** DDA walk through one grid; returns nearest hit t in local units, or -1. */
   raycastTriGridLocal(e, t, i, s, n, r, o) {
     const a = e.minX + e.nx * e.cellX, l = e.minY + e.ny * e.cellY, h = e.minZ + e.nz * e.cellZ;
-    let d = 0, A = 1 / 0;
-    const u = [
+    let d = 0, u = 1 / 0;
+    const A = [
       [t, n, e.minX, a],
       [i, r, e.minY, l],
       [s, o, e.minZ, h]
     ];
-    for (let P = 0; P < 3; P++) {
-      const [Q, F, G, z] = u[P];
-      if (Math.abs(F) < 1e-12) {
-        if (Q < G || Q > z) return -1;
+    for (let Q = 0; Q < 3; Q++) {
+      const [_, L, k, N] = A[Q];
+      if (Math.abs(L) < 1e-12) {
+        if (_ < k || _ > N) return -1;
         continue;
       }
-      const j = (G - Q) / F, q = (z - Q) / F;
-      d = Math.max(d, Math.min(j, q)), A = Math.min(A, Math.max(j, q));
+      const q = (k - _) / L, H = (N - _) / L;
+      d = Math.max(d, Math.min(q, H)), u = Math.min(u, Math.max(q, H));
     }
-    if (A < d) return -1;
-    const p = 1e-7, f = t + n * (d + p), g = i + r * (d + p), b = s + o * (d + p);
-    let y = Math.min(e.nx - 1, Math.max(0, (f - e.minX) / e.cellX | 0)), w = Math.min(e.ny - 1, Math.max(0, (g - e.minY) / e.cellY | 0)), C = Math.min(e.nz - 1, Math.max(0, (b - e.minZ) / e.cellZ | 0));
-    const E = n > 0 ? 1 : -1, S = r > 0 ? 1 : -1, v = o > 0 ? 1 : -1, I = Math.abs(e.cellX / (n || 1e-30)), B = Math.abs(e.cellY / (r || 1e-30)), M = Math.abs(e.cellZ / (o || 1e-30)), x = (P, Q, F, G, z) => Q + (G + (z > 0 ? 1 : 0)) * F;
-    let R = n !== 0 ? d + (x(f, e.minX, e.cellX, y, E) - f) / n : 1 / 0, L = r !== 0 ? d + (x(g, e.minY, e.cellY, w, S) - g) / r : 1 / 0, T = o !== 0 ? d + (x(b, e.minZ, e.cellZ, C, v) - b) / o : 1 / 0, U = 1 / 0;
-    for (let P = 0; P < 1024; P++) {
-      const Q = (C * e.ny + w) * e.nx + y, F = e.offsets[Q], G = e.offsets[Q + 1];
-      for (let j = F; j < G; j++) {
-        const q = this.rayTriangle(e, e.buckets[j], t, i, s, n, r, o);
-        q >= d - 1e-6 && q < U && (U = q);
+    if (u < d) return -1;
+    const p = 1e-7, m = t + n * (d + p), g = i + r * (d + p), b = s + o * (d + p);
+    let y = Math.min(e.nx - 1, Math.max(0, (m - e.minX) / e.cellX | 0)), w = Math.min(e.ny - 1, Math.max(0, (g - e.minY) / e.cellY | 0)), C = Math.min(e.nz - 1, Math.max(0, (b - e.minZ) / e.cellZ | 0));
+    const v = n > 0 ? 1 : -1, S = r > 0 ? 1 : -1, E = o > 0 ? 1 : -1, M = Math.abs(e.cellX / (n || 1e-30)), B = Math.abs(e.cellY / (r || 1e-30)), I = Math.abs(e.cellZ / (o || 1e-30)), x = (Q, _, L, k, N) => _ + (k + (N > 0 ? 1 : 0)) * L;
+    let P = n !== 0 ? d + (x(m, e.minX, e.cellX, y, v) - m) / n : 1 / 0, F = r !== 0 ? d + (x(g, e.minY, e.cellY, w, S) - g) / r : 1 / 0, T = o !== 0 ? d + (x(b, e.minZ, e.cellZ, C, E) - b) / o : 1 / 0, U = 1 / 0;
+    for (let Q = 0; Q < 1024; Q++) {
+      const _ = (C * e.ny + w) * e.nx + y, L = e.offsets[_], k = e.offsets[_ + 1];
+      for (let q = L; q < k; q++) {
+        const H = this.rayTriangle(e, e.buckets[q], t, i, s, n, r, o);
+        H >= d - 1e-6 && H < U && (U = H);
       }
-      const z = Math.min(R, L, T);
-      if (U <= z) return U;
-      if (z > A) break;
-      if (R <= L && R <= T) {
-        if (y += E, R += I, y < 0 || y >= e.nx) break;
-      } else if (L <= T) {
-        if (w += S, L += B, w < 0 || w >= e.ny) break;
-      } else if (C += v, T += M, C < 0 || C >= e.nz) break;
+      const N = Math.min(P, F, T);
+      if (U <= N) return U;
+      if (N > u) break;
+      if (P <= F && P <= T) {
+        if (y += v, P += M, y < 0 || y >= e.nx) break;
+      } else if (F <= T) {
+        if (w += S, F += B, w < 0 || w >= e.ny) break;
+      } else if (C += E, T += I, C < 0 || C >= e.nz) break;
     }
     return U < 1 / 0 ? U : -1;
   }
   /** Moller-Trumbore ray-triangle intersection; returns t or -1. */
   rayTriangle(e, t, i, s, n, r, o, a) {
-    const { posAttr: l, index: h } = e, d = h ? h[t * 3] : t * 3, A = h ? h[t * 3 + 1] : t * 3 + 1, u = h ? h[t * 3 + 2] : t * 3 + 2, p = l.getX(d), f = l.getY(d), g = l.getZ(d), b = l.getX(A), y = l.getY(A), w = l.getZ(A), C = l.getX(u), E = l.getY(u), S = l.getZ(u), v = b - p, I = y - f, B = w - g, M = C - p, x = E - f, R = S - g, L = o * R - a * x, T = a * M - r * R, U = r * x - o * M, P = v * L + I * T + B * U;
-    if (P > -1e-12 && P < 1e-12) return -1;
-    const Q = 1 / P, F = i - p, G = s - f, z = n - g, j = (F * L + G * T + z * U) * Q;
-    if (j < -1e-6 || j > 1 + 1e-6) return -1;
-    const q = G * B - z * I, re = z * v - F * B, Lt = F * I - G * v, zs = (r * q + o * re + a * Lt) * Q;
-    if (zs < -1e-6 || j + zs > 1 + 1e-6) return -1;
-    const qs = (M * q + x * re + R * Lt) * Q;
-    return qs > 1e-6 ? qs : -1;
+    const { posAttr: l, index: h } = e, d = h ? h[t * 3] : t * 3, u = h ? h[t * 3 + 1] : t * 3 + 1, A = h ? h[t * 3 + 2] : t * 3 + 2, p = l.getX(d), m = l.getY(d), g = l.getZ(d), b = l.getX(u), y = l.getY(u), w = l.getZ(u), C = l.getX(A), v = l.getY(A), S = l.getZ(A), E = b - p, M = y - m, B = w - g, I = C - p, x = v - m, P = S - g, F = o * P - a * x, T = a * I - r * P, U = r * x - o * I, Q = E * F + M * T + B * U;
+    if (Q > -1e-12 && Q < 1e-12) return -1;
+    const _ = 1 / Q, L = i - p, k = s - m, N = n - g, q = (L * F + k * T + N * U) * _;
+    if (q < -1e-6 || q > 1 + 1e-6) return -1;
+    const H = k * B - N * M, W = N * E - L * B, Be = L * M - k * E, Nt = (r * H + o * W + a * Be) * _;
+    if (Nt < -1e-6 || q + Nt > 1 + 1e-6) return -1;
+    const Ot = (I * H + x * W + P * Be) * _;
+    return Ot > 1e-6 ? Ot : -1;
   }
   runOcclusionTests(e) {
     const t = this._grid;
@@ -17278,7 +18213,7 @@ class wd extends Le {
       const r = this.displayPositions.get(s);
       if (!r) continue;
       const o = this.gridRayOccluded(t, r, i.x, i.y, i.z);
-      this.occlusionTargets.set(s, o ? Ct : 1);
+      this.occlusionTargets.set(s, o ? St : 1);
     }
   }
   runTilesetOcclusionTests(e, t) {
@@ -17314,16 +18249,16 @@ class wd extends Le {
       const d = this.displayPositions.get(l);
       if (!d) continue;
       s.direction.set(d.x, d.y, d.z).sub(s.camera);
-      const A = s.direction.length();
-      if (A < 1e-3) continue;
-      s.direction.multiplyScalar(1 / A), s.raycaster.set(s.camera, s.direction), s.raycaster.near = 0, s.raycaster.far = A + s.tolerance;
-      const u = s.raycaster.intersectObject(t, !0).find((g) => g.object?.isMesh && g.object.visible);
-      if (!u) {
-        this.occlusionTargets.set(l, Ct);
+      const u = s.direction.length();
+      if (u < 1e-3) continue;
+      s.direction.multiplyScalar(1 / u), s.raycaster.set(s.camera, s.direction), s.raycaster.near = 0, s.raycaster.far = u + s.tolerance;
+      const A = s.raycaster.intersectObject(t, !0).find((g) => g.object?.isMesh && g.object.visible);
+      if (!A) {
+        this.occlusionTargets.set(l, St);
         continue;
       }
-      const p = u.point.distanceTo(d), f = u.distance < A - 0.12;
-      p <= s.tolerance ? (s.offset.copy(s.camera).sub(u.point).normalize().multiplyScalar(0.03), d.x = u.point.x + s.offset.x, d.y = u.point.y + s.offset.y, d.z = u.point.z + s.offset.z, this.occlusionTargets.set(l, 1)) : this.occlusionTargets.set(l, f ? Ct : 1);
+      const p = A.point.distanceTo(d), m = A.distance < u - 0.12;
+      p <= s.tolerance ? (s.offset.copy(s.camera).sub(A.point).normalize().multiplyScalar(0.03), d.x = A.point.x + s.offset.x, d.y = A.point.y + s.offset.y, d.z = A.point.z + s.offset.z, this.occlusionTargets.set(l, 1)) : this.occlusionTargets.set(l, m ? St : 1);
     }
   }
   // ------------------------------------------------------------------
@@ -17349,16 +18284,16 @@ class wd extends Le {
       maxDistance: n.distance && n.distance > 0 ? n.distance : 30
     });
   }
-  computeLightFactor(e, t) {
-    if (t.uniformDim) return ii;
-    const i = e.x - t.position.x, s = e.y - t.position.y, n = e.z - t.position.z, r = Math.sqrt(i * i + s * s + n * n);
-    if (r < 0.25) return 1;
-    if (r > t.maxDistance) return ii;
-    const o = (i * t.direction.x + s * t.direction.y + n * t.direction.z) / r;
-    let a;
-    o >= t.cosInner ? a = 1 : o <= t.cosOuter ? a = 0 : a = (o - t.cosOuter) / (t.cosInner - t.cosOuter);
-    const l = 1 - Math.min(1, r / t.maxDistance) * 0.35;
-    return ii + (1 - ii) * a * l;
+  computeLightFactor(e, t, i = Fd) {
+    if (t.uniformDim) return i;
+    const s = e.x - t.position.x, n = e.y - t.position.y, r = e.z - t.position.z, o = Math.sqrt(s * s + n * n + r * r);
+    if (o < 0.25) return 1;
+    if (o > t.maxDistance) return i;
+    const a = (s * t.direction.x + n * t.direction.y + r * t.direction.z) / o;
+    let l;
+    a >= t.cosInner ? l = 1 : a <= t.cosOuter ? l = 0 : l = (a - t.cosOuter) / (t.cosInner - t.cosOuter);
+    const h = 1 - Math.min(1, o / t.maxDistance) * 0.35;
+    return i + (1 - i) * l * h;
   }
   // ------------------------------------------------------------------
   // Right-click: pings + context menus
@@ -17428,16 +18363,16 @@ class wd extends Le {
       if (a && a.includes(e) && !this.scaleBarForPair(a[0], a[1]))
         r.push({ label: "Create scale bar", onSelect: () => this.createScaleBarFromSelection() });
       else if (this.selection.length > 2 && this.selection.includes(e)) {
-        const l = this.selection.length, h = this.selection.slice(), d = h.every((A) => this.annotations.get(A)?.collapsed);
+        const l = this.selection.length, h = this.selection.slice(), d = h.every((u) => this.annotations.get(u)?.collapsed);
         r.push(
           {
             label: d ? `Expand ${l} markers` : `Collapse ${l} markers`,
             onSelect: () => {
-              for (const A of h)
+              for (const u of h)
                 this.sendMessage({
                   type: "annotation_update",
                   action: "collapse",
-                  id: A,
+                  id: u,
                   collapsed: !d
                 });
             }
@@ -17446,8 +18381,8 @@ class wd extends Le {
             label: `Delete ${l} markers`,
             danger: !0,
             onSelect: () => {
-              for (const A of h)
-                this.remove(A);
+              for (const u of h)
+                this.remove(u);
               this.clearSelection();
             }
           }
@@ -17489,7 +18424,7 @@ class wd extends Le {
     } else
       this._menuOnDismiss = null;
   }
-  showPing(e, { color: t = null, ttlMs: i = br, remote: s = !1 } = {}) {
+  showPing(e, { color: t = null, ttlMs: i = Mr, remote: s = !1 } = {}) {
     const n = `ping_${++this.pingCounter}`, r = document.createElement("div");
     r.className = "bv-annotation-ping" + (s ? " bv-annotation-ping--remote" : "");
     const o = document.createElement("div");
@@ -17516,7 +18451,7 @@ class wd extends Le {
       const a = this.showPing(t, { color: s, remote: !0 });
       this.userPings.set(n, a), o = this.pings.get(a);
     } else
-      o.position = { ...t }, o.color = s || o.color, o.expiresAt = performance.now() + br;
+      o.position = { ...t }, o.color = s || o.color, o.expiresAt = performance.now() + Mr;
     o.title = String(i || ""), o.title ? (o.titleEl.textContent = o.title, o.titleEl.style.display = "block") : (o.titleEl.textContent = "", o.titleEl.style.display = "none");
   }
   /** Begin a ping's graceful fade-and-shrink exit. */
@@ -17524,8 +18459,20 @@ class wd extends Le {
     const t = this.pings.get(e);
     !t || t.leaving || (t.leaving = !0, t.el.classList.add("bv-annotation-ping--leaving"), t.removeAt = performance.now() + 380);
   }
-  removeLocalPing() {
-    this.localPingKey && (this.dismissPing(this.localPingKey), this.localPingKey = null);
+  removePingNow(e) {
+    const t = this.pings.get(e);
+    if (t) {
+      t.el.remove(), this.pings.delete(e);
+      for (const [i, s] of this.userPings || [])
+        s === e && this.userPings.delete(i);
+    }
+  }
+  removeUserPing(e, t = !1) {
+    const i = this.focusUserKey(e), s = i === null ? null : this.userPings?.get(i);
+    s && (t ? this.removePingNow(s) : this.dismissPing(s), this.userPings.delete(i));
+  }
+  removeLocalPing(e = !1) {
+    this.localPingKey && (e ? this.removePingNow(this.localPingKey) : this.dismissPing(this.localPingKey), this.localPingKey = null);
   }
   expireLocalPing(e) {
     if (!this.localPingKey) return;
@@ -17548,7 +18495,7 @@ class wd extends Le {
     if (this.readOnly || this._mirroredFocusUserId !== null) return;
     const e = this.selection.slice(0, 31);
     this.openPanelFor !== null && !e.includes(this.openPanelFor) && e.push(this.openPanelFor);
-    const t = this.stickyBarIds().slice(0, 31), i = this.currentScalePair(), s = this.openPanelFor !== null && this.panelEl?.dataset.mode ? this.panelEl.dataset.mode === "edit" ? "edit" : "view" : null;
+    const t = this.stickyBarIds().slice(0, 31), i = this.currentScalePair(), s = this._xrPanelMode || (this.openPanelFor !== null && this.panelEl?.dataset.mode ? this.panelEl.dataset.mode === "edit" ? "edit" : "view" : null);
     this.sendMessage({
       type: "annotation_update",
       action: "focus",
@@ -17581,7 +18528,7 @@ class wd extends Le {
       notes: String(e.notes || ""),
       username: e.username || "",
       color: e.avatar_color || null,
-      expiresAt: performance.now() + yd
+      expiresAt: performance.now() + Ld
     }), this.applyRemoteFocusVisuals(), this.syncFollowedAnnotationPanel();
   }
   /** Who (if anyone) is editing this annotation right now. */
@@ -17670,6 +18617,23 @@ class wd extends Le {
     const a = r.getBoundingClientRect();
     this.positionFloating(o, a.right, a.top);
   }
+  updateMirroredPanelPosition(e) {
+    if (this._mirroredFocusUserId === null || this.openPanelFor === null || !this.panelEl) return;
+    const t = this.markers.get(this.openPanelFor);
+    if (!t || t._bvVisible === !1 || !Number.isFinite(t._bvX) || !Number.isFinite(t._bvY)) {
+      this.panelEl.style.display = "none";
+      return;
+    }
+    if (this.panelEl.style.display = "block", !this.panelEl._bvFollowSize) {
+      const l = this.panelEl.getBoundingClientRect();
+      this.panelEl._bvFollowSize = { width: l.width, height: l.height };
+    }
+    const { width: i, height: s } = this.panelEl._bvFollowSize;
+    let n = t._bvX + 25, r = t._bvY - 1;
+    n + i > e.width - 12 && (n = Math.max(12, t._bvX - i - 25)), r + s > e.height - 12 && (r = Math.max(12, e.height - s - 12));
+    const o = Math.round(n * 10) / 10, a = Math.round(r * 10) / 10;
+    this.panelEl._bvFollowX !== o && (this.panelEl.style.left = `${o}px`, this.panelEl._bvFollowX = o), this.panelEl._bvFollowY !== a && (this.panelEl.style.top = `${a}px`, this.panelEl._bvFollowY = a);
+  }
   refreshMirroredPanelContent(e, t, i) {
     const s = this.annotations.get(e);
     if (!s || !this.panelEl) return;
@@ -17680,17 +18644,17 @@ class wd extends Le {
     }
     if (t === "edit") {
       this.panelEl.innerHTML = `
-                <input type="text" class="bv-annotation-input-title" maxlength="${$e}" readonly>
-                <textarea class="bv-annotation-input-notes" maxlength="${yt}" readonly></textarea>
+                <input type="text" class="bv-annotation-input-title" maxlength="${Ne}" readonly>
+                <textarea class="bv-annotation-input-notes" maxlength="${st}" readonly></textarea>
                 <div class="bv-annotation-panel__meta"></div>
-            `, this.panelEl.querySelector(".bv-annotation-input-title").value = n, this.panelEl.querySelector(".bv-annotation-input-notes").value = r, this.panelEl.querySelector(".bv-annotation-panel__meta").textContent = i?.username ? `${i.username} is editing` : "Editing";
+            `, this.panelEl.querySelector(".bv-annotation-input-title").value = n, this.panelEl.querySelector(".bv-annotation-input-notes").value = r, this.panelEl.querySelector(".bv-annotation-panel__meta").textContent = i?.username ? `${i.username} is editing` : "Editing", this.panelEl._bvFollowSize = null;
       return;
     }
     this.panelEl.innerHTML = `
             <div class="bv-annotation-panel__title"></div>
             ${r ? '<div class="bv-annotation-panel__notes"></div>' : ""}
             ${o.length ? `<div class="bv-annotation-panel__meta">${o.map((a) => this.escapeHtml(a)).join(" · ")}</div>` : ""}
-        `, this.panelEl.querySelector(".bv-annotation-panel__title").textContent = n, r && (this.panelEl.querySelector(".bv-annotation-panel__notes").textContent = r);
+        `, this.panelEl.querySelector(".bv-annotation-panel__title").textContent = n, r && (this.panelEl.querySelector(".bv-annotation-panel__notes").textContent = r), this.panelEl._bvFollowSize = null;
   }
   colorWithAlpha(e, t) {
     const i = /^#([0-9a-f]{6})$/i.exec(String(e || ""));
@@ -17707,7 +18671,7 @@ class wd extends Le {
   onCanvasPointerMove(e) {
     if (this._rightDrag && !this._rightDrag.moved) {
       const t = e.clientX - this._rightDrag.x, i = e.clientY - this._rightDrag.y;
-      t * t + i * i > gr * gr && (this._rightDrag.moved = !0);
+      t * t + i * i > Sr * Sr && (this._rightDrag.moved = !0);
     }
     if (this.shouldSuppressBarHover(e)) {
       this.clearScaleBarLineHover();
@@ -17726,13 +18690,13 @@ class wd extends Le {
     const t = this._leftDown;
     if (this._leftDown = null, !(this._longPressFired && performance.now() - this._longPressFired < 700)) {
       if (this.moveTarget !== null && t) {
-        const i = e.clientX - t.x, s = e.clientY - t.y, n = i * i + s * s <= ti * ti, r = !!e.target.closest?.(".bv-annotation-marker");
+        const i = e.clientX - t.x, s = e.clientY - t.y, n = i * i + s * s <= ai * ai, r = !!e.target.closest?.(".bv-annotation-marker");
         n && !r && this.finishMoveMode(!0);
         return;
       }
       if (t) {
         const i = e.clientX - t.x, s = e.clientY - t.y;
-        if (i * i + s * s <= ti * ti) {
+        if (i * i + s * s <= ai * ai) {
           let n = null;
           for (const [r, o] of this.scaleBars)
             if (o.lineHovered) {
@@ -17821,16 +18785,16 @@ class wd extends Le {
       const h = l.clientX - this.dragState.startX, d = l.clientY - this.dragState.startY;
       if (!this.dragState.moved && h * h + d * d < 9) return;
       this.dragState.moved = !0, this.dragState.screenDrag = !0;
-      const A = this.getRects();
-      if (A) {
-        const p = Math.round((l.clientX - A.hostRect.left) * 10) / 10, f = Math.round((l.clientY - A.hostRect.top) * 10) / 10;
-        i.style.transform = `translate3d(${p}px, ${f}px, 0)`, i._bvX = p, i._bvY = f;
-      }
-      const u = this.raycastModelFromClient(l.clientX, l.clientY);
+      const u = this.getRects();
       if (u) {
-        this.dragState.lastValidPoint = u, this.applyMoveDraftPosition(e, u);
+        const p = Math.round((l.clientX - u.hostRect.left) * 10) / 10, m = Math.round((l.clientY - u.hostRect.top) * 10) / 10;
+        i.style.transform = `translate3d(${p}px, ${m}px, 0)`, i._bvX = p, i._bvY = m;
+      }
+      const A = this.raycastModelFromClient(l.clientX, l.clientY);
+      if (A) {
+        this.dragState.lastValidPoint = A, this.applyMoveDraftPosition(e, A);
         const p = performance.now();
-        p - this.dragState.lastSentAt >= bd && (this.dragState.lastSentAt = p, this.sendMessage({
+        p - this.dragState.lastSentAt >= Qd && (this.dragState.lastSentAt = p, this.sendMessage({
           type: "annotation_update",
           action: "move",
           commit: !1,
@@ -17841,12 +18805,12 @@ class wd extends Le {
     }, o = (l) => {
       if (!this.dragState || l.pointerId !== this.dragState.pointerId) return;
       l.preventDefault(), l.stopPropagation(), document.removeEventListener("pointermove", r, !0), document.removeEventListener("pointerup", o, !0), document.removeEventListener("pointercancel", a, !0);
-      const { moved: h, originalPosition: d, lastValidPoint: A } = this.dragState;
+      const { moved: h, originalPosition: d, lastValidPoint: u } = this.dragState;
       if (this.dragState = null, !h)
         return;
-      const u = this.raycastModelFromClient(l.clientX, l.clientY);
-      if (u) {
-        const p = { x: u.x, y: u.y, z: u.z };
+      const A = this.raycastModelFromClient(l.clientX, l.clientY);
+      if (A) {
+        const p = { x: A.x, y: A.y, z: A.z };
         this.applyMoveDraftPosition(e, p), this.sendMessage({
           type: "annotation_update",
           action: "move",
@@ -17854,8 +18818,8 @@ class wd extends Le {
           id: e,
           position: s.position
         }, { quiet: !0 });
-      } else if (A)
-        this.applyMoveDraftPosition(e, A), this.sendMessage({
+      } else if (u)
+        this.applyMoveDraftPosition(e, u), this.sendMessage({
           type: "annotation_update",
           action: "move",
           commit: !1,
@@ -17866,8 +18830,8 @@ class wd extends Le {
         s.position = { ...d };
         const p = this.displayPositions.get(e);
         if (p) {
-          const f = this.modelPositionToWorld(d);
-          p.x = f.x, p.y = f.y, p.z = f.z;
+          const m = this.modelPositionToWorld(d);
+          p.x = m.x, p.y = m.y, p.z = m.z;
         }
         this.refreshBarsForAnnotation(e);
       }
@@ -17933,9 +18897,9 @@ class wd extends Le {
       (i.data.a === e || i.data.b === e) && i.endpointLit !== t && (i.endpointLit = t, this.setBarHoverState(i));
   }
   makeBarLine(e) {
-    const t = new pi();
+    const t = new yi();
     t.setPositions([0, 0, 0, 0, 0, 0]);
-    const i = new Tt({
+    const i = new Qt({
       color: 16777215,
       linewidth: 1.5,
       transparent: !0,
@@ -17946,7 +18910,7 @@ class wd extends Le {
       dashed: e,
       dashSize: 0.08,
       gapSize: 0.04
-    }), s = new Ms(t, i);
+    }), s = new Ds(t, i);
     return s.frustumCulled = !1, s.renderOrder = 999, s.material.depthTest = !1, s.material.depthWrite = !1, s.material.needsUpdate = !0, s;
   }
   makeBarLabel(e) {
@@ -18033,8 +18997,8 @@ class wd extends Le {
         const a = r._bx - r._ax, l = r._by - r._ay, h = a * a + l * l;
         let d = h > 0 ? ((s - r._ax) * a + (n - r._ay) * l) / h : 0;
         d = Math.max(0, Math.min(1, d));
-        const A = s - (r._ax + a * d), u = n - (r._ay + l * d);
-        o = A * A + u * u <= 144;
+        const u = s - (r._ax + a * d), A = n - (r._ay + l * d);
+        o = u * u + A * A <= 144;
       }
       o !== r.lineHovered && (r.lineHovered = o, this.setBarHoverState(r));
     }
@@ -18208,29 +19172,33 @@ class wd extends Le {
   }
   updateBarVisual(e, t, i, s, n) {
     if (!e) return;
+    if (this.getRenderer()?.xr?.isPresenting) {
+      e.line && (e.line.visible = !1), e.labelEl && (e.labelEl.style.display = "none");
+      return;
+    }
     const r = this.barEndpoints(e);
     if (!r) {
       e.line.visible = !1, e.labelEl.style.display = "none";
       return;
     }
-    const [o, a] = r, l = a.x - o.x, h = a.y - o.y, d = a.z - o.z, A = Math.sqrt(l * l + h * h + d * d);
+    const [o, a] = r, l = a.x - o.x, h = a.y - o.y, d = a.z - o.z, u = Math.sqrt(l * l + h * h + d * d);
     if (e.dirty !== !1 && (e.line.geometry.setPositions([o.x, o.y, o.z, a.x, a.y, a.z]), e.line.computeLineDistances && e.line.computeLineDistances(), e.dirty = !1), e.preview) {
-      const x = Math.min(0.08, Math.max(0.01, A / 96)), R = Math.min(0.16, Math.max(0.02, A / 48));
-      (e.line.material.gapSize !== x || e.line.material.dashSize !== R) && (e.line.material.gapSize = x, e.line.material.dashSize = R, e.line.material.needsUpdate = !0);
+      const x = Math.min(0.08, Math.max(0.01, u / 96)), P = Math.min(0.16, Math.max(0.02, u / 48));
+      (e.line.material.gapSize !== x || e.line.material.dashSize !== P) && (e.line.material.gapSize = x, e.line.material.dashSize = P, e.line.material.needsUpdate = !0);
     }
     e.line.visible = !0;
-    const u = this.projectToOverlay(o, t, i, s, !0);
-    e._ax = u ? u.x : null, e._ay = u ? u.y : null;
+    const A = this.projectToOverlay(o, t, i, s, !0);
+    e._ax = A ? A.x : null, e._ay = A ? A.y : null;
     const p = this.projectToOverlay(a, t, i, s, !0);
     e._bx = p ? p.x : null, e._by = p ? p.y : null, this._barMid || (this._barMid = { x: 0, y: 0, z: 0 });
-    const f = this._barMid;
-    f.x = (o.x + a.x) / 2, f.y = (o.y + a.y) / 2, f.z = (o.z + a.z) / 2;
-    const g = this.projectToOverlay(f, t, i, s);
+    const m = this._barMid;
+    m.x = (o.x + a.x) / 2, m.y = (o.y + a.y) / 2, m.z = (o.z + a.z) / 2;
+    const g = this.projectToOverlay(m, t, i, s);
     if (!g) {
       e.labelEl.style.display = "none";
       return;
     }
-    const b = `${A.toFixed(2)} m`;
+    const b = `${u.toFixed(2)} m`;
     if (e.labelEl.dataset.text !== b)
       if (e.labelEl.dataset.text = b, e.preview && !e.remotePreview && !this.readOnly) {
         e.labelEl.innerHTML = "", e.labelEl.appendChild(document.createTextNode(b));
@@ -18241,12 +19209,12 @@ class wd extends Le {
     e.labelEl.style.display = "block";
     const y = Math.round(g.x * 10) / 10, w = Math.round(g.y * 10) / 10;
     (e.labelEl._bvX !== y || e.labelEl._bvY !== w) && (e.labelEl.style.transform = `translate(${y}px, ${w}px) translate(-50%, -50%)`, e.labelEl._bvX = y, e.labelEl._bvY = w);
-    const C = this.barLit(e), E = e.preview ? 0.35 : C ? 0.95 : 0.1, S = e.preview ? 0.95 : C ? 1 : 0.12, v = n ? this.computeLightFactor(f, n) : 1, I = e.sticky ? 0.5 : e.remoteSelected ? 0.35 : 0;
-    e.line.material.opacity = Math.max(I, E * v);
-    const B = Math.round(Math.max(I, S * v) * 200) / 200;
+    const C = this.barLit(e), v = e.preview ? 0.35 : C ? 0.95 : 0.1, S = e.preview ? 0.95 : C ? 1 : 0.12, E = n ? this.computeLightFactor(m, n) : 1, M = e.sticky ? 0.5 : e.remoteSelected ? 0.35 : 0;
+    e.line.material.opacity = Math.max(M, v * E);
+    const B = Math.round(Math.max(M, S * E) * 200) / 200;
     e.labelEl._bvOpacity !== B && (e.labelEl.style.opacity = String(B), e.labelEl._bvOpacity = B);
-    const M = C ? "85" : "2";
-    e.labelEl.style.zIndex !== M && (e.labelEl.style.zIndex = M);
+    const I = C ? "85" : "2";
+    e.labelEl.style.zIndex !== I && (e.labelEl.style.zIndex = I);
   }
   // ------------------------------------------------------------------
   // Panels (view popup + create/edit form)
@@ -18264,7 +19232,7 @@ class wd extends Le {
   }
   closePanel({ broadcast: e = !0 } = {}) {
     const t = this.openPanelFor !== null || this._editingId !== null, i = this._mirroredFocusUserId !== null;
-    this.openPanelFor !== null && this.markers.get(this.openPanelFor)?.classList.remove("bv-annotation-marker--active"), this.panelEl?.dataset.mode === "create" && (this.expireLocalPing(400), clearInterval(this._draftInterval), this._draftInterval = null), this._editingId = null, this._editDraftTitle = "", this._editDraftNotes = "", this._mirroredFocusUserId = null, this.openPanelFor = null, this.panelEl?.remove(), this.panelEl = null, t && e && !i && this.sendFocus();
+    this.openPanelFor !== null && this.markers.get(this.openPanelFor)?.classList.remove("bv-annotation-marker--active"), this.panelEl?.dataset.mode === "create" && (this.expireLocalPing(400), clearInterval(this._draftInterval), this._draftInterval = null), this._editingId = null, this._editDraftTitle = "", this._editDraftNotes = "", this._xrPanelMode = null, this._mirroredFocusUserId = null, this.openPanelFor = null, this.panelEl?.remove(), this.panelEl = null, t && e && !i && this.sendFocus();
   }
   dismissForFlyMode() {
     this.closeMenu(), this.closePanel(), this.exitMoveMode(!1);
@@ -18275,8 +19243,8 @@ class wd extends Le {
   openCreatePanel(e, t, i) {
     const s = this.buildPanel("create");
     s.innerHTML = `
-            <input type="text" class="bv-annotation-input-title" placeholder="Title" maxlength="${$e}">
-            <textarea class="bv-annotation-input-notes" placeholder="Notes (optional)" maxlength="${yt}"></textarea>
+            <input type="text" class="bv-annotation-input-title" placeholder="Title" maxlength="${Ne}">
+            <textarea class="bv-annotation-input-notes" placeholder="Notes (optional)" maxlength="${st}"></textarea>
             <div class="bv-annotation-panel__actions">
                 <button class="bv-annotation-btn bv-annotation-cancel">Cancel</button>
                 <button class="bv-annotation-btn bv-annotation-btn--primary bv-annotation-save">Add</button>
@@ -18287,7 +19255,7 @@ class wd extends Le {
         type: "annotation_update",
         action: "ping",
         position: e,
-        title: n.value.trim().slice(0, $e)
+        title: n.value.trim().slice(0, Ne)
       }, { quiet: !0 });
     };
     n.addEventListener("input", this.makeDraftStreamer(o)), clearInterval(this._draftInterval), this._draftInterval = setInterval(o, 2500);
@@ -18297,7 +19265,9 @@ class wd extends Le {
         n.focus();
         return;
       }
-      this.removeLocalPing(), this.createAnnotation(l, r.value, e), this.closePanel();
+      this.removeLocalPing(!0);
+      const h = this.createAnnotation(l, r.value, e);
+      h && (this.closePanel(), this.openViewPanel(h.id));
     };
     s.querySelector(".bv-annotation-save").addEventListener("click", a), s.querySelector(".bv-annotation-cancel").addEventListener("click", () => this.closePanel()), n.addEventListener("keydown", (l) => {
       l.key === "Enter" && (l.preventDefault(), a());
@@ -18352,8 +19322,8 @@ class wd extends Le {
     }
     const n = this.buildPanel("edit");
     this.openPanelFor = e, i.classList.add("bv-annotation-marker--active"), this._editingId = e, this._editDraftTitle = t.title, this._editDraftNotes = t.notes || "", this.sendFocus(), n.innerHTML = `
-            <input type="text" class="bv-annotation-input-title" placeholder="Title" maxlength="${$e}">
-            <textarea class="bv-annotation-input-notes" placeholder="Notes (optional)" maxlength="${yt}"></textarea>
+            <input type="text" class="bv-annotation-input-title" placeholder="Title" maxlength="${Ne}">
+            <textarea class="bv-annotation-input-notes" placeholder="Notes (optional)" maxlength="${st}"></textarea>
             <div class="bv-annotation-panel__actions">
                 <button class="bv-annotation-btn bv-annotation-cancel">Cancel</button>
                 <button class="bv-annotation-btn bv-annotation-btn--primary bv-annotation-save">Save</button>
@@ -18363,9 +19333,9 @@ class wd extends Le {
     r.value = t.title, o.value = t.notes || "";
     const a = this.makeDraftStreamer(() => this.sendFocus());
     r.addEventListener("input", () => {
-      this._editDraftTitle = r.value.trim().slice(0, $e), a();
+      this._editDraftTitle = r.value.trim().slice(0, Ne), a();
     }), o.addEventListener("input", () => {
-      this._editDraftNotes = o.value.slice(0, yt), a();
+      this._editDraftNotes = o.value.slice(0, st), a();
     });
     const l = () => {
       const d = r.value.trim();
@@ -18394,10 +19364,10 @@ class wd extends Le {
   // ------------------------------------------------------------------
   createAnnotation(e, t, i) {
     if (this.readOnly) return null;
-    const s = De(i), n = String(e || "").trim().slice(0, $e), r = String(t || "").slice(0, yt);
+    const s = Ee(i), n = String(e || "").trim().slice(0, Ne), r = String(t || "").slice(0, st);
     if (!s || !n || this.annotations.size >= 500) return null;
     if (!this.adapter && !this.send) {
-      const A = this.store.create({
+      const u = this.store.create({
         title: n,
         notes: r,
         position: s,
@@ -18405,8 +19375,8 @@ class wd extends Le {
         created_by: null,
         created_at: (/* @__PURE__ */ new Date()).toISOString(),
         updated_at: null
-      }), u = this.modelPositionToWorld(A.position);
-      return this.displayPositions.set(A.id, { x: u.x, y: u.y, z: u.z }), this.createMarkerElement(A), this.renumberMarkers(), this.updateControlButtons(), this.emit("annotation-changed", { action: "create", annotation: A }), A;
+      }), A = this.modelPositionToWorld(u.position);
+      return this.displayPositions.set(u.id, { x: A.x, y: A.y, z: A.z }), this.createMarkerElement(u), this.renumberMarkers(), this.updateControlButtons(), this.emit("annotation-changed", { action: "create", annotation: u }), u;
     }
     const o = this.createClientId(), a = this.tempIdCounter--, l = {
       id: a,
@@ -18466,11 +19436,11 @@ class wd extends Le {
     }, a = (h) => {
       h.pointerType !== "touch" || !h.isPrimary || (s = h.clientX, n = h.clientY, r = h.pointerId, clearTimeout(i), i = setTimeout(() => {
         i = null, this._longPressFired = performance.now(), navigator.vibrate?.(15), t(s, n);
-      }, Cd));
+      }, kd));
     }, l = (h) => {
       if (!i || h.pointerId !== r) return;
-      const d = h.clientX - s, A = h.clientY - n;
-      d * d + A * A > 64 && o();
+      const d = h.clientX - s, u = h.clientY - n;
+      d * d + u * u > 64 && o();
     };
     return e.addEventListener("pointerdown", a), e.addEventListener("pointermove", l), e.addEventListener("pointerup", o), e.addEventListener("pointercancel", o), () => {
       clearTimeout(i), e.removeEventListener("pointerdown", a), e.removeEventListener("pointermove", l), e.removeEventListener("pointerup", o), e.removeEventListener("pointercancel", o);
@@ -18503,7 +19473,7 @@ class wd extends Le {
     return t.textContent = String(e), t.innerHTML;
   }
 }
-const Ed = [
+const Ud = [
   "annotations-loaded",
   "annotations-cleared",
   "annotation-changed",
@@ -18511,9 +19481,9 @@ const Ed = [
   "annotation-visibility-changed",
   "annotation-error"
 ];
-class vd extends Le {
+class Nd extends ke {
   constructor(e, t = {}) {
-    super(), this.runtime = new wd(e, t), this._runtimeListeners = Ed.map((i) => {
+    super(), this.runtime = new Vd(e, t), this._runtimeListeners = Ud.map((i) => {
       const s = (n) => this.emit(i, n);
       return this.runtime.on(i, s), { eventName: i, listener: s };
     });
@@ -18606,7 +19576,7 @@ class vd extends Le {
     this._runtimeListeners = [], this.runtime.destroy(), this.removeAllListeners();
   }
 }
-class Ts extends Le {
+class ks extends ke {
   static _isEditableTarget(e) {
     if (!(e instanceof HTMLElement)) return !1;
     const t = e.tagName;
@@ -18658,7 +19628,7 @@ class Ts extends Le {
       initialPositions: { type: "object", default: null },
       annotations: { type: "object", default: {} }
     };
-    this.config = new wi(i).validate(t), this.options = this.config, this.currentModelKey = null, this.belowViewer = null, this.ui = {}, this.uiRoot = null, this.stereoUiMirror = null, this.stereoUiObserver = null, this.stereoUiSyncQueued = !1, this.stereoUiActive = !1, this.measurementSystem = null, this.annotations = null, this.comfortGlyph = null, this.diveSystem = null, this.fullscreenButton = null, this.screenshotButton = null, this.flyControls = null, this.lastComfortMode = null, this._vrButtonWasVisible = !1, this.isLoading = !1, this.loadingMessage = "", this.loadingModelName = "", this.loadingPercentage = 0, this.lastManualLoadingMessage = "", this.stageOverrideActive = !1, this.vrUpdateLoop = null, this.lastRequestedModelKey = null, this.recoveryHandlers = null, this.recoveryTimer = null, this.recoveryCooldownMs = 1200, this.lastRecoveryAttemptAt = 0, this.recoveryAttempts = 0, this.maxRecoveryAttempts = 3, this.hadContextLoss = !1, this.isDisposed = !1, typeof window < "u" && (window.modelViewer = this), this.init();
+    this.config = new Ii(i).validate(t), this.options = this.config, this.currentModelKey = null, this.belowViewer = null, this.ui = {}, this.uiRoot = null, this.stereoUiMirror = null, this.stereoUiObserver = null, this.stereoUiSyncQueued = !1, this.stereoUiActive = !1, this.measurementSystem = null, this.annotations = null, this.comfortGlyph = null, this.diveSystem = null, this.fullscreenButton = null, this.screenshotButton = null, this.flyControls = null, this.lastComfortMode = null, this._vrButtonWasVisible = !1, this.isLoading = !1, this.loadingMessage = "", this.loadingModelName = "", this.loadingPercentage = 0, this.lastManualLoadingMessage = "", this.stageOverrideActive = !1, this.vrUpdateLoop = null, this.lastRequestedModelKey = null, this.recoveryHandlers = null, this.recoveryTimer = null, this.recoveryCooldownMs = 1200, this.lastRecoveryAttemptAt = 0, this.recoveryAttempts = 0, this.maxRecoveryAttempts = 3, this.hadContextLoss = !1, this.isDisposed = !1, typeof window < "u" && (window.modelViewer = this), this.init();
   }
   init() {
     const e = {
@@ -18689,7 +19659,7 @@ class Ts extends Le {
       ...this.config.ktx2TranscoderPath && { ktx2TranscoderPath: this.config.ktx2TranscoderPath },
       ...this.config.webxrInputProfilesPath && { webxrInputProfilesPath: this.config.webxrInputProfilesPath }
     };
-    if (this.belowViewer = new Jh(this.container, e), this.setupEventForwarding(), this.setupRecoveryHandlers(), this.belowViewer.on("initialized", () => {
+    if (this.belowViewer = new rd(this.container, e), this.setupEventForwarding(), this.setupRecoveryHandlers(), this.belowViewer.on("initialized", () => {
       this.setupRecoveryHandlers(), this.setupFocusInteraction(), this._maybeAttachMeasurementSystem(), this._maybeAttachVRComfortGlyph(), this._maybeAttachDiveSystem(), this._maybeAttachScreenshotButton(), this._maybeAttachFullscreenButton(), this._maybeAttachFlyControls(), this._maybeAttachAnnotationSystem();
     }), this.belowViewer.isInitialized && (this.setupRecoveryHandlers(), this.setupFocusInteraction(), this._maybeAttachMeasurementSystem(), this._maybeAttachVRComfortGlyph(), this._maybeAttachDiveSystem(), this._maybeAttachScreenshotButton(), this._maybeAttachFullscreenButton(), this._maybeAttachFlyControls(), this._maybeAttachAnnotationSystem()), Object.keys(this.config.models).length > 0 && (this.createUI(), this.populateDropdown(), this.config.autoLoadFirst)) {
       const t = Object.keys(this.config.models)[0];
@@ -18700,7 +19670,7 @@ class Ts extends Le {
     if (this.annotations) return;
     const e = this.config.annotations || {}, t = Object.values(this.config.models || {}).some((s) => !!s?.annotations);
     if (e.enabled === !0 || e.enabled !== !1 && t) {
-      this.annotations = new vd(this, {
+      this.annotations = new Nd(this, {
         ...e,
         container: e.container || this.container
       });
@@ -18717,7 +19687,7 @@ class Ts extends Le {
   }
   _maybeAttachMeasurementSystem() {
     if (!this.config.enableMeasurement || this.measurementSystem) return;
-    this.measurementSystem = new ed({
+    this.measurementSystem = new cd({
       scene: this.belowViewer.sceneManager.scene,
       camera: this.belowViewer.cameraManager.camera,
       renderer: this.belowViewer.renderer,
@@ -18768,7 +19738,7 @@ class Ts extends Le {
     if (!Number.isFinite(e) || e <= 0) return !1;
     const t = this.belowViewer?.getLoadedModels?.().at(-1), i = t?.model;
     if (!i) return !1;
-    const s = i.getWorldPosition(new m.Vector3()), n = this.belowViewer?.cameraManager?.camera, r = this.belowViewer?.cameraManager?.controls;
+    const s = i.getWorldPosition(new f.Vector3()), n = this.belowViewer?.cameraManager?.camera, r = this.belowViewer?.cameraManager?.controls;
     i.scale.multiplyScalar(e), i.updateMatrixWorld(!0), n && n.position.sub(s).multiplyScalar(e).add(s), r?.target && r.target.sub(s).multiplyScalar(e).add(s), t.measurementScaleMultiplier = (t.measurementScaleMultiplier ?? 1) * e, t.options.scale = i.scale.toArray(), this.currentModelKey && this.config.models[this.currentModelKey] && (this.config.models[this.currentModelKey].scale = i.scale.toArray()), this.belowViewer.fitCameraClippingToModel?.(i, t.options?.cameraFarMultiplier ?? 2), r?.update?.();
     const o = t.measurementScaleMultiplier;
     return this.emit("model-scale-calibrated", {
@@ -18781,7 +19751,7 @@ class Ts extends Le {
   }
   async _maybeAttachVRComfortGlyph() {
     if (!this.config.enableVRComfortGlyph || this.comfortGlyph || !this.belowViewer.vrManager || !this.belowViewer.vrManager.vrCore || (await this.belowViewer.vrManager.vrCore.checkVRSupported(), !this.belowViewer.vrManager.vrCore.isVRSupported)) return;
-    this.comfortGlyph = new Hs(this.belowViewer.vrManager, {
+    this.comfortGlyph = new Xs(this.belowViewer.vrManager, {
       position: "bottom-right",
       offsetX: 20,
       offsetY: 70
@@ -18819,19 +19789,19 @@ class Ts extends Le {
       };
     }
     document.addEventListener("keydown", (s) => {
-      Ts._isEditableTarget(s.target) || s.code === "KeyC" && (s.ctrlKey || s.metaKey) && (s.preventDefault(), this.comfortGlyph && this.comfortGlyph.toggle());
+      ks._isEditableTarget(s.target) || s.code === "KeyC" && (s.ctrlKey || s.metaKey) && (s.preventDefault(), this.comfortGlyph && this.comfortGlyph.toggle());
     }), window.addEventListener("beforeunload", () => this.comfortGlyph && this.comfortGlyph.dispose());
   }
   _maybeAttachDiveSystem() {
     if (!this.config.enableDiveSystem || this.diveSystem) return;
-    this.diveSystem = new nd(
+    this.diveSystem = new Ad(
       this.belowViewer.sceneManager.scene,
       this.belowViewer.renderer,
       this.belowViewer.cameraManager.camera
     ), setTimeout(() => {
       this.diveSystem.initializeToggleSwitch();
     }, 100), document.addEventListener("keydown", (t) => {
-      if (!Ts._isEditableTarget(t.target)) {
+      if (!ks._isEditableTarget(t.target)) {
         if (t.code === "KeyZ" && !t.ctrlKey && !t.metaKey && !t.altKey) {
           if (this.belowViewer?.arManager?.isActive?.())
             return;
@@ -18876,7 +19846,7 @@ class Ts extends Le {
   }
   _maybeAttachFlyControls() {
     if (!this.config.enableFlyControls || this.flyControls || !this.belowViewer?.cameraManager || !this.belowViewer?.renderer) return;
-    this.flyControls = new rd({
+    this.flyControls = new pd({
       domElement: this.belowViewer.renderer.domElement,
       camera: this.belowViewer.cameraManager.camera,
       controls: this.belowViewer.cameraManager.controls,
@@ -19117,16 +20087,16 @@ class Ts extends Le {
       s = !1, n.x = d.clientX, n.y = d.clientY;
     }, a = (d) => {
       if (!s) {
-        const A = Math.abs(d.clientX - n.x), u = Math.abs(d.clientY - n.y);
-        (A > r || u > r) && (s = !0);
+        const u = Math.abs(d.clientX - n.x), A = Math.abs(d.clientY - n.y);
+        (u > r || A > r) && (s = !0);
       }
     }, l = () => {
       setTimeout(() => {
         s = !1;
       }, 10);
     }, h = (d) => {
-      const A = Date.now(), u = A - i < t;
-      i = A, !(this.belowViewer.renderer.xr?.isPresenting || s) && (this.measurementSystem && this.measurementSystem.desktopMeasurementMode || u && this.focusOnPoint(d));
+      const u = Date.now(), A = u - i < t;
+      i = u, !(this.belowViewer.renderer.xr?.isPresenting || s) && (this.measurementSystem && this.measurementSystem.desktopMeasurementMode || A && this.focusOnPoint(d));
     };
     e.addEventListener("mousedown", o), e.addEventListener("mousemove", a), e.addEventListener("mouseup", l), e.addEventListener("click", h), this.focusEventHandlers = {
       onMouseDown: o,
@@ -19148,8 +20118,8 @@ class Ts extends Le {
     let o = r, a = s / i.width * 2 - 1;
     const l = -(n / i.height * 2 - 1), h = this.belowViewer.getStereoSettings?.();
     if (h?.enabled === !0 && h?.mode === "sbs" && this.belowViewer.stereoCamera) {
-      const d = this.belowViewer.stereoCamera, A = i.width / 2, u = s <= A, p = u ? A : i.width - A, f = u ? s : s - A;
-      p > 0 && (a = f / p * 2 - 1), d.aspect = i.height > 0 ? A / i.height : 1, d.update(r), o = u ? d.cameraL : d.cameraR;
+      const d = this.belowViewer.stereoCamera, u = i.width / 2, A = s <= u, p = A ? u : i.width - u, m = A ? s : s - u;
+      p > 0 && (a = m / p * 2 - 1), d.aspect = i.height > 0 ? u / i.height : 1, d.update(r), o = A ? d.cameraL : d.cameraR;
     }
     return {
       mouse: { x: a, y: l },
@@ -19160,7 +20130,7 @@ class Ts extends Le {
     const t = this.getPointerRaycastInfo(e), i = t?.mouse, s = t?.camera;
     if (!i || !s)
       return;
-    const n = new m.Raycaster();
+    const n = new f.Raycaster();
     n.setFromCamera(i, s);
     let r = [];
     if (this.measurementSystem && this.measurementSystem._raycastTargets && this.measurementSystem._raycastTargets.length > 0)
@@ -19292,12 +20262,12 @@ class Ts extends Le {
       h.className = "toggle-icon", h.textContent = "📋";
       const d = document.createElement("div");
       d.className = "toggle-text", d.textContent = "Survey", l.appendChild(h), l.appendChild(d);
-      const A = document.createElement("div");
-      A.className = "toggle-option right";
       const u = document.createElement("div");
-      u.className = "toggle-icon", u.textContent = "🌊";
+      u.className = "toggle-option right";
+      const A = document.createElement("div");
+      A.className = "toggle-icon", A.textContent = "🌊";
       const p = document.createElement("div");
-      p.className = "toggle-text", p.textContent = "Dive", A.appendChild(u), A.appendChild(p), r.appendChild(l), r.appendChild(A), n.appendChild(r), i.appendChild(n);
+      p.className = "toggle-text", p.textContent = "Dive", u.appendChild(A), u.appendChild(p), r.appendChild(l), r.appendChild(u), n.appendChild(r), i.appendChild(n);
     }
     this.ui.dropdown = s, this.ui.selector = i;
   }
@@ -19347,21 +20317,21 @@ class Ts extends Le {
     this.vrLoadingCanvas || (this.vrLoadingCanvas = document.createElement("canvas")), (this.vrLoadingCanvas.width !== o || this.vrLoadingCanvas.height !== a) && (this.vrLoadingCanvas.width = o, this.vrLoadingCanvas.height = a);
     const l = this.vrLoadingCanvas.getContext("2d");
     l.setTransform(1, 0, 0, 1, 0, 0), l.clearRect(0, 0, o, a), l.save(), l.scale(s, s);
-    const h = n / 2, d = r / 2, A = 25, u = d - 40;
-    if (l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 3, l.strokeStyle = "rgba(255, 255, 255, 0.3)", l.lineWidth = 3, l.beginPath(), l.arc(h, u, A, 0, Math.PI * 2), l.stroke(), l.shadowColor = "transparent", l.shadowBlur = 0, i > 0) {
+    const h = n / 2, d = r / 2, u = 25, A = d - 40;
+    if (l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 3, l.strokeStyle = "rgba(255, 255, 255, 0.3)", l.lineWidth = 3, l.beginPath(), l.arc(h, A, u, 0, Math.PI * 2), l.stroke(), l.shadowColor = "transparent", l.shadowBlur = 0, i > 0) {
       const p = i / 100 * Math.PI * 2;
-      l.strokeStyle = "#ffffff", l.lineWidth = 3, l.beginPath(), l.arc(h, u, A, -Math.PI / 2, -Math.PI / 2 + p), l.stroke();
+      l.strokeStyle = "#ffffff", l.lineWidth = 3, l.beginPath(), l.arc(h, A, u, -Math.PI / 2, -Math.PI / 2 + p), l.stroke();
     }
-    if (l.fillStyle = "white", l.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', l.textAlign = "center", l.textBaseline = "middle", l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 2, l.shadowOffsetX = 1, l.shadowOffsetY = 1, l.fillText(`${Math.round(i)}%`, h, u), t && (l.fillStyle = "white", l.font = '600 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', l.textAlign = "center", l.textBaseline = "middle", l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 4, l.shadowOffsetX = 1, l.shadowOffsetY = 1, l.fillText(t, h, d + 20)), l.fillStyle = "rgba(255, 255, 255, 0.9)", l.font = '400 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 3, l.shadowOffsetX = 1, l.shadowOffsetY = 1, l.fillText(e, h, d + 50), l.restore(), this.vrLoadingTexture ? this.vrLoadingTexture.needsUpdate = !0 : (this.vrLoadingTexture = new m.CanvasTexture(this.vrLoadingCanvas), this.vrLoadingTexture.minFilter = m.LinearFilter, this.vrLoadingTexture.magFilter = m.LinearFilter), !this.vrLoadingSprite) {
-      const p = new m.SpriteMaterial({
+    if (l.fillStyle = "white", l.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', l.textAlign = "center", l.textBaseline = "middle", l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 2, l.shadowOffsetX = 1, l.shadowOffsetY = 1, l.fillText(`${Math.round(i)}%`, h, A), t && (l.fillStyle = "white", l.font = '600 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', l.textAlign = "center", l.textBaseline = "middle", l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 4, l.shadowOffsetX = 1, l.shadowOffsetY = 1, l.fillText(t, h, d + 20)), l.fillStyle = "rgba(255, 255, 255, 0.9)", l.font = '400 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', l.shadowColor = "rgba(0, 0, 0, 0.8)", l.shadowBlur = 3, l.shadowOffsetX = 1, l.shadowOffsetY = 1, l.fillText(e, h, d + 50), l.restore(), this.vrLoadingTexture ? this.vrLoadingTexture.needsUpdate = !0 : (this.vrLoadingTexture = new f.CanvasTexture(this.vrLoadingCanvas), this.vrLoadingTexture.minFilter = f.LinearFilter, this.vrLoadingTexture.magFilter = f.LinearFilter), !this.vrLoadingSprite) {
+      const p = new f.SpriteMaterial({
         map: this.vrLoadingTexture,
         depthTest: !1,
         depthWrite: !1,
         transparent: !0
       });
-      this.vrLoadingSprite = new m.Sprite(p);
-      const f = 0.7, g = n / r;
-      this.vrLoadingSprite.scale.set(f * g, f, 1);
+      this.vrLoadingSprite = new f.Sprite(p);
+      const m = 0.7, g = n / r;
+      this.vrLoadingSprite.scale.set(m * g, m, 1);
     }
     return this.vrLoadingSprite;
   }
@@ -19548,11 +20518,11 @@ class Ts extends Le {
   positionVRLoadingSprite() {
     if (!this.vrLoadingSprite || !this.belowViewer || !this.belowViewer.cameraManager)
       return;
-    const e = this.belowViewer.cameraManager.camera, t = 2, i = new m.Vector3();
+    const e = this.belowViewer.cameraManager.camera, t = 2, i = new f.Vector3();
     e.getWorldDirection(i);
-    const s = new m.Vector3();
+    const s = new f.Vector3();
     e.getWorldPosition(s);
-    const n = new m.Vector3();
+    const n = new f.Vector3();
     n.copy(s), n.add(i.multiplyScalar(t)), this.vrLoadingSprite.position.copy(n), this.vrLoadingSprite.lookAt(s);
   }
   updateStatus(e) {
@@ -19896,26 +20866,26 @@ class Ts extends Le {
   }
 }
 export {
-  Is as ANNOTATION_DOCUMENT_FORMAT,
-  Bs as ANNOTATION_DOCUMENT_VERSION,
-  vd as AnnotationSystem,
-  Jh as BelowViewer,
-  Va as Camera,
-  wi as ConfigValidator,
-  Le as EventSystem,
-  rd as FlyControls,
-  Ms as Line2,
-  pi as LineGeometry,
-  Tt as LineMaterial,
-  ne as ModelLoader,
-  Ts as ModelViewer,
-  Kh as PerfMonitor,
-  Sa as Scene,
-  Oh as VRManager,
-  yh as applyTilesetVRProfileDefaults,
-  bh as applyVRRenderProfileDefaults,
-  gh as detectXRPerformanceClass,
-  od as normalizeAnnotationDocument,
-  vo as resolveXRPerformanceProfile,
-  ad as serializeAnnotationDocument
+  Qs as ANNOTATION_DOCUMENT_FORMAT,
+  Ls as ANNOTATION_DOCUMENT_VERSION,
+  Nd as AnnotationSystem,
+  rd as BelowViewer,
+  Ya as Camera,
+  Ii as ConfigValidator,
+  ke as EventSystem,
+  pd as FlyControls,
+  Ds as Line2,
+  yi as LineGeometry,
+  Qt as LineMaterial,
+  re as ModelLoader,
+  ks as ModelViewer,
+  nd as PerfMonitor,
+  Da as Scene,
+  Xh as VRManager,
+  xh as applyTilesetVRProfileDefaults,
+  Bh as applyVRRenderProfileDefaults,
+  Ih as detectXRPerformanceClass,
+  fd as normalizeAnnotationDocument,
+  _o as resolveXRPerformanceProfile,
+  md as serializeAnnotationDocument
 };

@@ -112,6 +112,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         this._editDraftTitle = '';       // live draft title while our edit panel is open
         this._editDraftNotes = '';       // live draft notes while our edit panel is open
         this._editingId = null;          // annotation id our edit panel is open for
+        this._xrPanelMode = null;        // view/edit focus when the card lives in immersive XR
 
         this.occlusionFactors = new Map(); // id -> smoothed visibility factor (OCCLUDED_OPACITY..1)
         this.occlusionTargets = new Map(); // id -> target factor
@@ -155,7 +156,10 @@ export class AnnotationDesktopLayer extends EventSystem {
     setMode(mode) {
         this.mode = mode === 'author' ? 'author' : 'view';
         this.readOnly = this.mode !== 'author';
-        if (this.readOnly) this.dismissTransientUi();
+        if (this.readOnly) {
+            this.xrLayer.cancelAuthoring();
+            this.dismissTransientUi();
+        }
         this.updateControlButtons();
         return this.mode;
     }
@@ -506,6 +510,74 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.sendFocus();
     }
 
+    setXRPanelFocus(annotationId, mode = 'view') {
+        this.openPanelFor = annotationId === null || annotationId === undefined ? null : annotationId;
+        this._xrPanelMode = this.openPanelFor === null ? null : (mode === 'edit' ? 'edit' : 'view');
+        this.sendFocus();
+    }
+
+    beginXRCreateDraft(position) {
+        if (this.readOnly || !position) return false;
+        this.removeLocalPing();
+        if (this.options.rightClickPing) this.localPingKey = this.showPing(position, { ttlMs: null });
+        this.sendMessage({ type: 'annotation_update', action: 'ping', position, title: '' }, { quiet: true });
+        return true;
+    }
+
+    updateXRCreateDraft(position, title = '') {
+        if (this.readOnly || !position) return false;
+        const ping = this.localPingKey ? this.pings.get(this.localPingKey) : null;
+        if (ping) {
+            ping.position = { ...position };
+            ping.title = String(title || '');
+            ping.titleEl.textContent = ping.title;
+            ping.titleEl.style.display = ping.title ? 'block' : 'none';
+        }
+        return this.sendMessage({
+            type: 'annotation_update', action: 'ping', position, title: String(title || ''),
+        }, { quiet: true });
+    }
+
+    endXRCreateDraft({ committed = false } = {}) {
+        this.removeLocalPing(committed);
+    }
+
+    beginXREditDraft(annotationId, title, notes = '') {
+        if (this.readOnly || !this.annotations.has(annotationId) || this.remoteEditorOf(annotationId)) return false;
+        this.openPanelFor = annotationId;
+        this._xrPanelMode = 'edit';
+        this._editingId = annotationId;
+        this._editDraftTitle = String(title || '');
+        this._editDraftNotes = String(notes || '');
+        this.sendFocus();
+        return true;
+    }
+
+    updateXREditDraft(annotationId, title, notes = '') {
+        if (this._editingId !== annotationId) return false;
+        this._editDraftTitle = String(title || '').slice(0, TITLE_MAX_LENGTH);
+        this._editDraftNotes = String(notes || '').slice(0, NOTES_MAX_LENGTH);
+        this.sendFocus();
+        return true;
+    }
+
+    endXREditDraft() {
+        const annotationId = this._editingId;
+        this._editingId = null;
+        this._editDraftTitle = '';
+        this._editDraftNotes = '';
+        this.openPanelFor = annotationId !== null && this.annotations.has(annotationId) ? annotationId : null;
+        this._xrPanelMode = this.openPanelFor === null ? null : 'view';
+        this.sendFocus();
+    }
+
+    previewXRMove(annotationId, position) {
+        if (this.readOnly || !this.annotations.has(annotationId) || !normalizePosition(position)) return false;
+        return this.sendMessage({
+            type: 'annotation_update', action: 'move', commit: false, id: annotationId, position,
+        }, { quiet: true });
+    }
+
     setFollowedParticipant(participantId) {
         this._followedParticipantId = participantId === null || participantId === undefined
             ? null : String(participantId);
@@ -637,6 +709,17 @@ export class AnnotationDesktopLayer extends EventSystem {
         return this.viewer?.getRenderer?.() || this.viewer?.renderer || this.viewer?.belowViewer?.renderer || null;
     }
 
+    isVRLocomotionIntent() {
+        const belowViewer = this.viewer?.belowViewer || this.viewer;
+        const locomotion = belowViewer?.vrManager?.vrLocomotion;
+        if (locomotion?.isMoving || locomotion?.handMoveActive) return true;
+        const session = this.getRenderer()?.xr?.getSession?.();
+        return Array.from(session?.inputSources || []).some((source) => {
+            const axes = source?.gamepad?.axes;
+            return axes && Array.from(axes).some((axis) => Math.abs(axis || 0) > 0.25);
+        });
+    }
+
     syncCanvasListeners() {
         const canvas = this.getCanvas();
         if (canvas === this.canvasEl) return;
@@ -747,6 +830,34 @@ export class AnnotationDesktopLayer extends EventSystem {
         root?.updateWorldMatrix?.(true, false);
         if (root?.worldToLocal) root.worldToLocal(target);
         return { x: target.x, y: target.y, z: target.z };
+    }
+
+    getVRPlacementPosition(controller, target) {
+        const measurement = this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem;
+        if (typeof measurement?.getVRPlacementPosition === 'function') {
+            return measurement.getVRPlacementPosition(controller, target);
+        }
+        if (!controller) return null;
+        const point = target || new THREE.Vector3();
+        controller.getWorldPosition(point);
+        controller.getWorldQuaternion(this._vrPlacementQuaternion ||
+            (this._vrPlacementQuaternion = new THREE.Quaternion()));
+        return point.add(new THREE.Vector3(0, 0, -0.07).applyQuaternion(this._vrPlacementQuaternion));
+    }
+
+    setVRPlacementOrbVisible(controller, visible) {
+        const measurement = this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem;
+        return measurement?.setVRPlacementOrbVisible?.(controller, visible) || false;
+    }
+
+    cancelVRTriggerAction(controller) {
+        const measurement = this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem;
+        measurement?.cancelVRTriggerAction?.(controller);
+    }
+
+    isVRMeasurementTriggerActive(controller) {
+        const measurement = this.viewer?.measurementSystem || this.viewer?.belowViewer?.measurementSystem;
+        return !!measurement?.isVRTriggerActionActive?.(controller);
     }
 
     isDynamicTilesetRoot(root) {
@@ -902,6 +1013,8 @@ export class AnnotationDesktopLayer extends EventSystem {
             if (annotation && data.position) {
                 annotation.livePosition = data.position;
                 annotation.liveUntil = performance.now() + 4000;
+                annotation.liveParticipantId = participantId;
+                annotation.liveColor = data.avatar_color || null;
                 this.lerping.add(data.annotation_id);
                 this.refreshBarsForAnnotation(data.annotation_id);
             }
@@ -911,13 +1024,36 @@ export class AnnotationDesktopLayer extends EventSystem {
         if (data.layer) this.layer = data.layer;
 
         if (action === 'create' && data.annotation) {
+            // A committed marker replaces that participant's streamed draft
+            // cursor immediately; keeping both visible makes creation look
+            // stuck even though the server has accepted it.
+            if (participantId !== null) this.removeUserPing(participantId, true);
             // Reconcile our optimistic marker if this echo is ours.
+            let optimisticUi = null;
             if (data.client_id && this.pendingCreates.has(data.client_id)) {
                 const tempId = this.pendingCreates.get(data.client_id);
+                optimisticUi = {
+                    selection: [...this.selection],
+                    open: this.openPanelFor === tempId,
+                    desktopView: this.openPanelFor === tempId && this.panelEl?.dataset.mode === 'view',
+                    tempId,
+                };
                 this.pendingCreates.delete(data.client_id);
                 this.removeAnnotationLocal(tempId);
             }
             this.upsertAnnotation(data.annotation);
+            if (optimisticUi) {
+                const selection = optimisticUi.selection.map((id) =>
+                    id === optimisticUi.tempId ? data.annotation.id : id
+                );
+                if (selection.includes(data.annotation.id)) this.select(selection);
+                if (optimisticUi.open) {
+                    this.openPanelFor = data.annotation.id;
+                    this._xrPanelMode = 'view';
+                    if (optimisticUi.desktopView) this.openViewPanel(data.annotation.id);
+                    else this.sendFocus();
+                }
+            }
             this.flashMarker(data.annotation.id);
         } else if ((action === 'edit' || action === 'move' || action === 'collapse') && data.annotation) {
             // A committed edit ends that user's editing presence.
@@ -1011,6 +1147,8 @@ export class AnnotationDesktopLayer extends EventSystem {
         // Authoritative echo supersedes any in-flight drag preview.
         delete annotation.livePosition;
         delete annotation.liveUntil;
+        delete annotation.liveParticipantId;
+        delete annotation.liveColor;
         this.annotations.set(annotation.id, annotation);
         if (!existing) {
             const world = this.modelPositionToWorld(annotation.position);
@@ -1592,6 +1730,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         for (const bar of this.scaleBars.values()) bar.line.visible = visible;
         if (this.previewBar) this.previewBar.line.visible = visible;
         if (!visible) {
+            this.xrLayer.cancelAuthoring();
             this.closeMenu();
             this.closePanel();
             this.exitMoveMode(false);
@@ -1684,6 +1823,8 @@ export class AnnotationDesktopLayer extends EventSystem {
                 if (annotation.livePosition && nowTs > (annotation.liveUntil || 0)) {
                     delete annotation.livePosition;
                     delete annotation.liveUntil;
+                    delete annotation.liveParticipantId;
+                    delete annotation.liveColor;
                 }
                 const localTarget = annotation.livePosition || annotation.position;
                 const worldTarget = this.modelPositionToWorld(localTarget, this._annotationWorldTarget || (this._annotationWorldTarget = new THREE.Vector3()));
@@ -1785,6 +1926,11 @@ export class AnnotationDesktopLayer extends EventSystem {
                 marker._bvOpacity = rounded;
             }
         }
+
+        // Follow mode keeps a desktop-native DOM card, but it must use the
+        // marker projection from this exact camera frame. Positioning it only
+        // when focus changed left the card behind a moving headset view.
+        this.updateMirroredPanelPosition(hostRect);
 
         // 5. Scale bar lines + labels (persistent and selection preview).
         for (const bar of this.scaleBars.values()) {
@@ -2494,15 +2640,15 @@ export class AnnotationDesktopLayer extends EventSystem {
         };
     }
 
-    computeLightFactor(display, lightState) {
-        if (lightState.uniformDim) return DIVE_UNLIT_OPACITY;
+    computeLightFactor(display, lightState, unlitOpacity = DIVE_UNLIT_OPACITY) {
+        if (lightState.uniformDim) return unlitOpacity;
 
         const dx = display.x - lightState.position.x;
         const dy = display.y - lightState.position.y;
         const dz = display.z - lightState.position.z;
         const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (distance < 0.25) return 1;
-        if (distance > lightState.maxDistance) return DIVE_UNLIT_OPACITY;
+        if (distance > lightState.maxDistance) return unlitOpacity;
 
         const cosAngle = (dx * lightState.direction.x + dy * lightState.direction.y + dz * lightState.direction.z) / distance;
         let cone;
@@ -2515,7 +2661,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         }
         // Gentle distance falloff inside the beam.
         const falloff = 1 - Math.min(1, distance / lightState.maxDistance) * 0.35;
-        return DIVE_UNLIT_OPACITY + (1 - DIVE_UNLIT_OPACITY) * cone * falloff;
+        return unlitOpacity + (1 - unlitOpacity) * cone * falloff;
     }
 
     // ------------------------------------------------------------------
@@ -2758,9 +2904,29 @@ export class AnnotationDesktopLayer extends EventSystem {
         ping.removeAt = performance.now() + 380;
     }
 
-    removeLocalPing() {
+    removePingNow(key) {
+        const ping = this.pings.get(key);
+        if (!ping) return;
+        ping.el.remove();
+        this.pings.delete(key);
+        for (const [participantId, pingKey] of this.userPings || []) {
+            if (pingKey === key) this.userPings.delete(participantId);
+        }
+    }
+
+    removeUserPing(userId, immediate = false) {
+        const participantId = this.focusUserKey(userId);
+        const key = participantId === null ? null : this.userPings?.get(participantId);
+        if (!key) return;
+        if (immediate) this.removePingNow(key);
+        else this.dismissPing(key);
+        this.userPings.delete(participantId);
+    }
+
+    removeLocalPing(immediate = false) {
         if (!this.localPingKey) return;
-        this.dismissPing(this.localPingKey);
+        if (immediate) this.removePingNow(this.localPingKey);
+        else this.dismissPing(this.localPingKey);
         this.localPingKey = null;
     }
 
@@ -2803,9 +2969,9 @@ export class AnnotationDesktopLayer extends EventSystem {
         }
         const selectedBars = this.stickyBarIds().slice(0, 31);
         const selectedPair = this.currentScalePair();
-        const panelMode = (this.openPanelFor !== null && this.panelEl?.dataset.mode)
+        const panelMode = this._xrPanelMode || ((this.openPanelFor !== null && this.panelEl?.dataset.mode)
             ? (this.panelEl.dataset.mode === 'edit' ? 'edit' : 'view')
-            : null;
+            : null);
         this.sendMessage({
             type: 'annotation_update',
             action: 'focus',
@@ -3015,6 +3181,35 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.positionFloating(panel, markerRect.right, markerRect.top);
     }
 
+    updateMirroredPanelPosition(hostRect) {
+        if (this._mirroredFocusUserId === null || this.openPanelFor === null || !this.panelEl) return;
+        const marker = this.markers.get(this.openPanelFor);
+        if (!marker || marker._bvVisible === false || !Number.isFinite(marker._bvX) || !Number.isFinite(marker._bvY)) {
+            this.panelEl.style.display = 'none';
+            return;
+        }
+        this.panelEl.style.display = 'block';
+        if (!this.panelEl._bvFollowSize) {
+            const rect = this.panelEl.getBoundingClientRect();
+            this.panelEl._bvFollowSize = { width: rect.width, height: rect.height };
+        }
+        const { width, height } = this.panelEl._bvFollowSize;
+        let x = marker._bvX + 25;
+        let y = marker._bvY - 1;
+        if (x + width > hostRect.width - 12) x = Math.max(12, marker._bvX - width - 25);
+        if (y + height > hostRect.height - 12) y = Math.max(12, hostRect.height - height - 12);
+        const roundedX = Math.round(x * 10) / 10;
+        const roundedY = Math.round(y * 10) / 10;
+        if (this.panelEl._bvFollowX !== roundedX) {
+            this.panelEl.style.left = `${roundedX}px`;
+            this.panelEl._bvFollowX = roundedX;
+        }
+        if (this.panelEl._bvFollowY !== roundedY) {
+            this.panelEl.style.top = `${roundedY}px`;
+            this.panelEl._bvFollowY = roundedY;
+        }
+    }
+
     refreshMirroredPanelContent(annotationId, panelMode, focus) {
         const annotation = this.annotations.get(annotationId);
         if (!annotation || !this.panelEl) return;
@@ -3038,6 +3233,7 @@ export class AnnotationDesktopLayer extends EventSystem {
             this.panelEl.querySelector('.bv-annotation-input-notes').value = notes;
             this.panelEl.querySelector('.bv-annotation-panel__meta').textContent =
                 focus?.username ? `${focus.username} is editing` : 'Editing';
+            this.panelEl._bvFollowSize = null;
             return;
         }
 
@@ -3050,6 +3246,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         if (notes) {
             this.panelEl.querySelector('.bv-annotation-panel__notes').textContent = notes;
         }
+        this.panelEl._bvFollowSize = null;
     }
 
     colorWithAlpha(color, alpha) {
@@ -3937,6 +4134,11 @@ export class AnnotationDesktopLayer extends EventSystem {
 
     updateBarVisual(bar, camera, rect, hostRect, lightState) {
         if (!bar) return;
+        if (this.getRenderer()?.xr?.isPresenting) {
+            if (bar.line) bar.line.visible = false;
+            if (bar.labelEl) bar.labelEl.style.display = 'none';
+            return;
+        }
         const endpoints = this.barEndpoints(bar);
         if (!endpoints) {
             bar.line.visible = false;
@@ -4069,6 +4271,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         this._editingId = null;
         this._editDraftTitle = '';
         this._editDraftNotes = '';
+        this._xrPanelMode = null;
         this._mirroredFocusUserId = null;
         this.openPanelFor = null;
         this.panelEl?.remove();
@@ -4124,9 +4327,11 @@ export class AnnotationDesktopLayer extends EventSystem {
                 titleInput.focus();
                 return;
             }
-            this.removeLocalPing();
-            this.createAnnotation(title, notesInput.value, position);
+            this.removeLocalPing(true);
+            const annotation = this.createAnnotation(title, notesInput.value, position);
+            if (!annotation) return;
             this.closePanel();
+            this.openViewPanel(annotation.id);
         };
         panel.querySelector('.bv-annotation-save').addEventListener('click', save);
         panel.querySelector('.bv-annotation-cancel').addEventListener('click', () => this.closePanel());

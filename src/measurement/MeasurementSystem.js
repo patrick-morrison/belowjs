@@ -855,6 +855,36 @@ export class MeasurementSystem {
     return target;
   }
 
+  /**
+   * Current world-space position of BelowJS's VR placement orb. Annotation
+   * authoring deliberately shares this point so placing and moving objects
+   * feels identical to measurement instead of introducing a second cursor.
+   */
+  getVRPlacementPosition(controller, target = new THREE.Vector3()) {
+    if (!controller) return null;
+    return this._getVRControllerPosition(controller, target);
+  }
+
+  setVRPlacementOrbVisible(controller, visible) {
+    const orb = this._getGhostSphereForController(controller);
+    if (!orb) return false;
+    orb.visible = visible !== false && this.measurementAvailable && this.measurementSystemEnabled;
+    return true;
+  }
+
+  cancelVRTriggerAction(controller) {
+    const state = this._vrDeleteStates.get(controller);
+    if (state) {
+      this._disposeVRDeleteVisual(state);
+      this._vrDeleteStates.delete(controller);
+    }
+    this._vrDeleteHoverStates.delete(controller);
+  }
+
+  isVRTriggerActionActive(controller) {
+    return !!(controller && this._vrDeleteStates.has(controller));
+  }
+
   _getGhostSphereForController(controller) {
     if (controller === this.controller1) return this.ghostSpheres.left;
     if (controller === this.controller2) return this.ghostSpheres.right;

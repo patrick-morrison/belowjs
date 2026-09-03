@@ -10,6 +10,7 @@ import { AnnotationStore } from '../src/annotations/AnnotationStore.js';
 import { AnnotationSystem } from '../src/annotations/AnnotationSystem.js';
 import { AnnotationDesktopLayer } from '../src/annotations/AnnotationDesktopLayer.js';
 import { AnnotationXRLayer } from '../src/annotations/AnnotationXRLayer.js';
+import { AnnotationXRAuthoring } from '../src/annotations/AnnotationXRAuthoring.js';
 import { MeasurementSystem } from '../src/measurement/MeasurementSystem.js';
 import { BelowViewer } from '../src/core/BelowViewer.js';
 
@@ -23,6 +24,70 @@ const fixture = {
   ],
   scale_bars: [{ a: 0, b: 1 }]
 };
+
+test('XR authoring uses public commands for create, edit, move, delete, and scale bars', () => {
+  const annotations = new Map([
+    [1, { id: 1, title: 'Bow', notes: '', position: { x: 0, y: 0, z: 0 } }],
+    [2, { id: 2, title: 'Stern', notes: '', position: { x: 1, y: 0, z: 0 } }]
+  ]);
+  const calls = [];
+  const system = {
+    readOnly: false,
+    annotations,
+    select: (ids) => calls.push(['select', ids]),
+    beginXRCreateDraft: (position) => calls.push(['create-draft', position]),
+    updateXRCreateDraft: (position, title) => calls.push(['create-preview', position, title]),
+    endXRCreateDraft: () => calls.push(['create-end']),
+    beginXREditDraft: (id) => calls.push(['edit-draft', id]),
+    updateXREditDraft: (id, title, notes) => calls.push(['edit-preview', id, title, notes]),
+    endXREditDraft: () => calls.push(['edit-end']),
+    previewXRMove: (id, position) => calls.push(['move-preview', id, position]),
+    setXRPanelFocus: (id, mode) => calls.push(['panel', id, mode]),
+    create: (input) => ({ id: 3, ...input }),
+    update: (id, patch) => ({ ...annotations.get(id), ...patch }),
+    move: (id, position) => ({ ...annotations.get(id), position }),
+    remove: (id) => calls.push(['remove', id]) || true,
+    createScaleBar: (a, b) => calls.push(['scale', a, b]) || { a, b }
+  };
+  const authoring = new AnnotationXRAuthoring(system);
+
+  assert.equal(authoring.beginCreate({ x: 2, y: 3, z: 4 }), true);
+  authoring.inputKey('b');
+  authoring.inputKey('o');
+  authoring.inputKey('w');
+  assert.equal(authoring.save(), true);
+  assert.ok(calls.some((call) => call[0] === 'create-preview' && call[2] === 'Bow'));
+  assert.ok(calls.some((call) => call[0] === 'panel' && call[1] === 3 && call[2] === 'view'));
+
+  assert.equal(authoring.beginEdit(1), true);
+  authoring.inputKey('BACKSPACE');
+  assert.equal(authoring.save(), true);
+  assert.ok(calls.some((call) => call[0] === 'edit-preview'));
+
+  assert.equal(authoring.beginMove(1), true);
+  authoring.previewMove({ x: 4, y: 5, z: 6 });
+  assert.equal(authoring.commitMove(), true);
+
+  assert.equal(authoring.beginMeasure(1), true);
+  assert.equal(authoring.commitMeasure(2), true);
+  assert.ok(calls.some((call) => call[0] === 'scale' && call[1] === 1 && call[2] === 2));
+
+  assert.equal(authoring.deleteNow(1), true);
+  assert.ok(calls.some((call) => call[0] === 'remove' && call[1] === 1));
+});
+
+test('XR authoring disappears immediately when the layer becomes read-only', () => {
+  const system = {
+    readOnly: true,
+    annotations: new Map([[1, { id: 1, title: 'Bow', position: { x: 0, y: 0, z: 0 } }]])
+  };
+  const authoring = new AnnotationXRAuthoring(system);
+  assert.equal(authoring.beginCreate({ x: 0, y: 0, z: 0 }), false);
+  assert.equal(authoring.beginEdit(1), false);
+  assert.equal(authoring.beginMove(1), false);
+  assert.equal(authoring.beginMeasure(1), false);
+  assert.equal(authoring.deleteNow(1), false);
+});
 
 test('public annotation facade exposes commands without renderer internals', () => {
   const required = [
@@ -233,6 +298,38 @@ test('optimistic create errors roll back the matching temporary annotation', () 
   assert.equal(system.pendingCreates.has('client-a'), false);
 });
 
+test('optimistic create acknowledgement keeps the finished card and selection open', () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  const real = { id: 8, title: 'Frame', notes: '', position: { x: 1, y: 2, z: 3 } };
+  let reopened = null;
+  system.pendingOperations = new Map();
+  system.pendingCreates = new Map([['create-a', -1]]);
+  system.annotations = new Map([[-1, { ...real, id: -1, pending: true }]]);
+  system.selection = [-1];
+  system.openPanelFor = -1;
+  system.panelEl = { dataset: { mode: 'view' } };
+  system._xrPanelMode = 'view';
+  system.getMessageParticipantId = () => 'local';
+  system.getLocalParticipantId = () => 'local';
+  system.removeAnnotationLocal = (id) => {
+    system.annotations.delete(id);
+    system.selection = system.selection.filter((selected) => selected !== id);
+  };
+  system.upsertAnnotation = (annotation) => system.annotations.set(annotation.id, annotation);
+  system.select = (ids) => { system.selection = [...ids]; return system.selection; };
+  system.openViewPanel = (id) => { reopened = id; };
+  system.sendFocus = () => {};
+  system.flashMarker = () => {};
+  system.renumberMarkers = () => {};
+  system.emit = () => {};
+
+  system.applyUpdate({ action: 'create', client_id: 'create-a', annotation: real });
+
+  assert.deepEqual(system.selection, [8]);
+  assert.equal(system.openPanelFor, 8);
+  assert.equal(reopened, 8);
+});
+
 test('optimistic edit errors restore the last committed annotation', () => {
   const system = Object.create(AnnotationDesktopLayer.prototype);
   const committed = { id: 1, title: 'Committed', notes: '', position: { x: 0, y: 0, z: 0 } };
@@ -245,6 +342,58 @@ test('optimistic edit errors restore the last committed annotation', () => {
   system.onServerError({ client_id: 'edit-a', action: 'edit', message: 'Denied' });
   assert.deepEqual(restored, [committed]);
   assert.equal(system.pendingOperations.has('edit-a'), false);
+});
+
+test('remote desktop move previews retain the committed point and carry transient VR presence', () => {
+  const committedPosition = { x: 1, y: 2, z: 3 };
+  const annotation = { id: 7, title: 'Frame', position: committedPosition };
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system.pendingOperations = new Map();
+  system.annotations = new Map([[annotation.id, annotation]]);
+  system.lerping = new Set();
+  system.adapter = { getCurrentParticipantId: () => 'local' };
+  system.refreshBarsForAnnotation = () => {};
+
+  system.applyUpdate({
+    action: 'move', preview: true, annotation_id: annotation.id,
+    participant_id: 'remote', avatar_color: '#ff8800',
+    position: { x: 8, y: 9, z: 10 }
+  });
+
+  assert.equal(annotation.position, committedPosition, 'preview must not mutate the committed point');
+  assert.deepEqual(annotation.livePosition, { x: 8, y: 9, z: 10 });
+  assert.equal(annotation.liveParticipantId, 'remote');
+  assert.equal(annotation.liveColor, '#ff8800');
+  assert.equal(system.lerping.has(annotation.id), true);
+
+  const xr = new AnnotationXRLayer({ annotations: system.annotations });
+  assert.deepEqual(xr.collectPresenceEntries(), [{
+    key: 'move:7', kind: 'move', position: committedPosition,
+    title: 'Moving…', color: '#ff8800'
+  }]);
+});
+
+test('follow-mode desktop cards stay pinned to the marker projection from the same frame', () => {
+  const panel = {
+    style: {},
+    getBoundingClientRect: () => ({ width: 240, height: 120 })
+  };
+  const marker = { _bvVisible: true, _bvX: 100, _bvY: 80 };
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system._mirroredFocusUserId = 'vr-user';
+  system.openPanelFor = 4;
+  system.panelEl = panel;
+  system.markers = new Map([[4, marker]]);
+
+  system.updateMirroredPanelPosition({ width: 800, height: 600 });
+  assert.equal(panel.style.left, '125px');
+  assert.equal(panel.style.top, '79px');
+
+  marker._bvX = 180;
+  marker._bvY = 110;
+  system.updateMirroredPanelPosition({ width: 800, height: 600 });
+  assert.equal(panel.style.left, '205px');
+  assert.equal(panel.style.top, '109px');
 });
 
 test('public collapsed updates use the existing collapse protocol action', () => {
@@ -356,8 +505,130 @@ test('XR selected panels match far-label readability and open just above the poi
   const panelWorld = layer.panel.getWorldPosition(new THREE.Vector3());
   const pointWorld = new THREE.Vector3(1, 0, 0).applyMatrix4(model.matrixWorld);
   const cameraUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion).normalize();
-  assert.ok(panelScale.x > 1.9 && panelScale.x < 2.1, 'far panel should scale with its title-label tier');
+  assert.ok(panelScale.x > 2.3 && panelScale.x < 2.5,
+    'far panel should scale 1.2x above its title-label tier');
   assert.ok(panelWorld.clone().sub(pointWorld).dot(cameraUp) > 0.05, 'panel should open above its point');
+});
+
+test('XR creation cards open once in stable gaze space while the point stays anchored', () => {
+  const camera = new THREE.PerspectiveCamera();
+  camera.position.set(0, 1.6, 0);
+  camera.updateMatrixWorld(true);
+  const system = {
+    readOnly: false,
+    selection: [],
+    annotations: new Map(),
+    getCamera: () => camera
+  };
+  const layer = new AnnotationXRLayer(system);
+  const model = new THREE.Group();
+  model.add(layer.group);
+  layer.panel = new THREE.Sprite(new THREE.SpriteMaterial());
+  layer.panel.userData = { annotationId: null, aspect: 0.5 };
+  layer.authoring.state = {
+    mode: 'create', position: { x: 4, y: -2, z: -8 }, title: '', notes: '', field: 'title'
+  };
+
+  layer.updateFacing(1 / 90);
+  layer.updatePanel(1 / 90);
+  model.updateMatrixWorld(true);
+  const firstPosition = layer.panel.getWorldPosition(new THREE.Vector3());
+  const fromHeadset = firstPosition.clone().sub(camera.position);
+  assert.ok(Math.abs(fromHeadset.length() - 0.9) < 1e-6, 'creation card should be comfortably close');
+  assert.ok(fromHeadset.normalize().dot(new THREE.Vector3(0, 0, -1)) > 0.999,
+    'creation card should open directly along the current gaze');
+
+  camera.rotation.y = Math.PI / 2;
+  camera.updateMatrixWorld(true);
+  layer.updateFacing(1 / 90);
+  layer.updatePanel(1 / 90);
+  model.updateMatrixWorld(true);
+  assert.ok(layer.panel.getWorldPosition(new THREE.Vector3()).distanceTo(firstPosition) < 1e-9,
+    'creation card should remain world-stable while the system keyboard is open');
+  assert.deepEqual(layer.authoring.state.position, { x: 4, y: -2, z: -8 },
+    'placing the card must not move the authored point');
+});
+
+test('XR creation uses a compact keyboard-confirmed title chip with no unreachable controls', () => {
+  const drawnText = [];
+  const context = {
+    measureText: (value) => ({ width: String(value).length * 28 }),
+    clearRect() {}, beginPath() {}, roundRect() {}, fill() {}, stroke() {},
+    moveTo() {}, lineTo() {}, fillRect() {},
+    fillText(value) { drawnText.push(String(value)); }
+  };
+  const canvas = { width: 1024, height: 220, getContext: () => context };
+  const texture = { needsUpdate: false, dispose() {} };
+  const layer = new AnnotationXRLayer({ readOnly: false });
+  layer.createUiCanvasTexture = () => ({ needsUpdate: false, dispose() {} });
+  layer.panel = {
+    userData: { canvas, mode: null, annotationId: null, hoverAction: null },
+    material: { uniforms: { panelMap: { value: texture } } }
+  };
+
+  layer.drawPanel({
+    id: 'xr-create', title: 'Main mast step', notes: '', position: { x: 0, y: 0, z: 0 }
+  }, 'create', 'create-title');
+
+  assert.equal(canvas.height, 150);
+  assert.deepEqual(drawnText, ['Main mast step']);
+  assert.deepEqual(layer.panel.userData.hitRegions.map(({ action }) => action), ['noop']);
+
+  drawnText.length = 0;
+  layer.drawPanel({
+    id: 4, title: 'Main mast step', notes: '', position: { x: 0, y: 0, z: 0 }, collapsed: false
+  }, 'view', 'view-actions');
+  assert.deepEqual(
+    layer.panel.userData.hitRegions.map(({ action }) => action).filter((action) => action !== 'noop'),
+    ['delete', 'measure', 'edit'],
+    'collapse belongs to a scale bar, not an ordinary marker card'
+  );
+});
+
+test('XR completed creation cards wait for deliberate locomotion before settling to the marker', () => {
+  const annotation = { id: 9, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -4 } };
+  const camera = new THREE.PerspectiveCamera();
+  camera.position.set(0, 1.6, 0);
+  camera.updateMatrixWorld(true);
+  let locomotionIntent = false;
+  const system = {
+    readOnly: false,
+    selection: [annotation.id],
+    annotations: new Map([[annotation.id, annotation]]),
+    getCamera: () => camera,
+    isVRLocomotionIntent: () => locomotionIntent
+  };
+  const layer = new AnnotationXRLayer(system);
+  const model = new THREE.Group();
+  model.add(layer.group);
+  layer.panel = new THREE.Sprite(new THREE.SpriteMaterial());
+  layer.panel.userData = { annotationId: annotation.id, mode: 'view', aspect: 0.4 };
+  layer._panelWorldPosition.set(0, 1.6, -0.9);
+  layer._cameraWorldPosition.copy(camera.position);
+  layer._panelWorldWidth = 0.7;
+  layer._panelWorldHeight = 0.5;
+  layer.beginCreationPanelSettle(annotation);
+  const preserved = layer._panelWorldPosition.clone();
+
+  camera.position.x = 0.5;
+  camera.updateMatrixWorld(true);
+  layer.updateFacing(1 / 90);
+  layer.updatePanel(0.1);
+  model.updateMatrixWorld(true);
+  assert.ok(layer.panel.getWorldPosition(new THREE.Vector3()).distanceTo(preserved) < 1e-9,
+    'room-scale tracking alone should not pull the card away');
+
+  locomotionIntent = true;
+  layer.updatePanel(0.1);
+  model.updateMatrixWorld(true);
+  assert.ok(layer.panel.getWorldPosition(new THREE.Vector3()).distanceTo(preserved) > 0.01,
+    'controller locomotion beyond the threshold should begin a smooth settle');
+  assert.ok(layer._creationPanelSettle?.progress > 0 && layer._creationPanelSettle.progress < 1);
+
+  for (let index = 0; index < 8; index += 1) layer.updatePanel(0.1);
+  assert.equal(layer._creationPanelSettle, null);
+  const attached = layer.panel.getWorldPosition(new THREE.Vector3());
+  assert.ok(attached.z < -3, 'the settled card should finish above its saved marker');
 });
 
 test('XR marker and halo shaders use upright per-marker facing with stereo projection', () => {
@@ -425,6 +696,33 @@ test('XR occlusion fades whole inactive markers while selected markers remain op
   assert.ok(layer._markerOpacity[0] < 0.23, 'inactive hidden marker should ease to the readable XR fade floor');
   assert.equal(layer.markerMesh.geometry.getAttribute('annotationOpacity').array, layer._markerOpacity);
   assert.equal(layer.markerHaloMesh.geometry.getAttribute('annotationOpacity').array, layer._markerOpacity);
+});
+
+test('XR dive mode suppresses unlit marker fields while active markers remain readable', () => {
+  const annotation = { id: 12, title: 'Dark frame', notes: '', position: { x: 0, y: 0, z: 0 } };
+  const camera = new THREE.PerspectiveCamera();
+  camera.position.set(0, 0, 5);
+  camera.updateMatrixWorld(true);
+  const system = {
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]]),
+    options: { diveLighting: true },
+    getCamera: () => camera,
+    getDiveLightState: () => ({ uniformDim: true }),
+    computeLightFactor: AnnotationDesktopLayer.prototype.computeLightFactor
+  };
+  const layer = new AnnotationXRLayer(system);
+  const model = new THREE.Group();
+  model.add(layer.group);
+  model.updateMatrixWorld(true);
+  layer.rebuildMarkers([annotation]);
+
+  for (let index = 0; index < 90; index += 1) layer.updateMarkerTransforms([annotation], 1 / 60);
+  assert.ok(layer._markerOpacity[0] < 0.065, 'an inactive marker outside the torch should become quiet');
+
+  system.selection = [annotation.id];
+  for (let index = 0; index < 30; index += 1) layer.updateMarkerTransforms([annotation], 1 / 60);
+  assert.ok(layer._markerOpacity[0] > 0.98, 'selection must override dive dimming for readable interaction');
 });
 
 test('XR facing waits for a head turn to settle and never inherits pitch or roll', () => {
@@ -560,6 +858,145 @@ test('XR markers face the viewer position while remaining exactly world-upright'
   toViewer.normalize();
   assert.ok(normal.dot(toViewer) > 0.999999, 'marker plane should face the viewer position');
   assert.equal(right.y, 0, 'marker plane may yaw but must never tilt or roll');
+});
+
+test('XR off-axis markers face the headset position instead of a shared head-forward plane', () => {
+  const annotation = { id: 8, title: 'Frame', notes: '', position: { x: 3, y: 0, z: -4 } };
+  const baseCamera = new THREE.PerspectiveCamera();
+  const eyeCamera = new THREE.PerspectiveCamera();
+  eyeCamera.position.set(0, 1.7, 0);
+  eyeCamera.updateMatrixWorld(true);
+  const renderer = {
+    xr: { isPresenting: true, getCamera: () => new THREE.ArrayCamera([eyeCamera]) }
+  };
+  const layer = new AnnotationXRLayer({
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]]),
+    getCamera: () => baseCamera,
+    getRenderer: () => renderer
+  });
+  const model = new THREE.Group();
+  model.add(layer.group);
+  model.updateMatrixWorld(true);
+  layer.updateFacing(1 / 90);
+  layer.rebuildMarkers([annotation]);
+  layer.updateMarkerTransforms([annotation], 1 / 90);
+
+  const right = new THREE.Vector3(
+    layer._markerRight[0], layer._markerRight[1], layer._markerRight[2]
+  );
+  const normal = right.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+  const toHeadset = eyeCamera.position.clone().sub(new THREE.Vector3(3, 0, -4));
+  toHeadset.y = 0;
+  toHeadset.normalize();
+  assert.ok(normal.dot(toHeadset) > 0.999999, 'an off-axis marker must be face-on from its own anchor');
+});
+
+test('XR panel hit testing cannot mutate marker autorotation state', () => {
+  const layer = new AnnotationXRLayer({});
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial());
+  panel.userData.right = new THREE.Vector3(0, 0, -1);
+  panel.userData.canvas = { width: 100, height: 100 };
+  panel.visible = true;
+  layer.group.add(panel);
+  panel.updateMatrixWorld(true);
+  layer._billboardNormal.set(0.25, 0, 0.9682458366).normalize();
+  const before = layer._billboardNormal.clone();
+  layer._origin.set(0, 0, 1);
+  layer._direction.set(0, 0, -1);
+
+  layer.getBillboardHit(panel, [{ x: 0, y: 0, w: 100, h: 100, action: 'noop' }], 'panel');
+
+  assert.ok(layer._billboardNormal.distanceTo(before) < 1e-12);
+});
+
+test('XR empty card chrome does not block a marker behind it', () => {
+  const annotation = { id: 4, title: 'Frame', position: { x: 0, y: 0, z: -2 } };
+  const layer = new AnnotationXRLayer({ annotations: new Map([[annotation.id, annotation]]) });
+  layer.group.visible = true;
+  layer.panel = new THREE.Object3D();
+  layer.panel.visible = true;
+  layer.panel.userData.hitRegions = [{ action: 'noop' }];
+  layer.getBillboardHit = () => ({ type: 'panel', action: 'noop', distance: 1 });
+  layer.markerIds = [annotation.id];
+  layer.markerHitMesh = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.2, 8, 6),
+    new THREE.MeshBasicMaterial(),
+    1
+  );
+  layer.markerHitMesh.setMatrixAt(0, new THREE.Matrix4().makeTranslation(0, 0, -2));
+  layer.group.add(layer.markerHitMesh);
+  layer.group.updateMatrixWorld(true);
+  const controller = new THREE.Object3D();
+  controller.updateMatrixWorld(true);
+
+  assert.deepEqual(
+    layer.getControllerTarget(controller, false)?.annotationId,
+    annotation.id,
+    'only real card controls should win over a marker target'
+  );
+});
+
+test('XR selecting another marker cancels the open edit just like desktop click-away', () => {
+  const annotations = new Map([
+    [1, { id: 1, title: 'Bow', notes: '', position: { x: 0, y: 0, z: 0 } }],
+    [2, { id: 2, title: 'Stern', notes: '', position: { x: 1, y: 0, z: 0 } }]
+  ]);
+  let endedDrafts = 0;
+  const system = {
+    readOnly: false,
+    selection: [1],
+    annotations,
+    remoteEditorOf: () => null,
+    select(ids) { this.selection = [...ids]; },
+    beginXREditDraft: () => {},
+    endXREditDraft: () => { endedDrafts += 1; },
+    setXRPanelFocus: () => {}
+  };
+  const layer = new AnnotationXRLayer(system);
+  assert.equal(layer.authoring.beginEdit(1), true);
+  const record = { controller: new THREE.Object3D(), inputSource: null };
+
+  assert.equal(layer.activateTarget({ type: 'marker', annotationId: 2 }, record), true);
+  assert.equal(endedDrafts, 1);
+  assert.deepEqual(system.selection, [2]);
+  assert.equal(layer.authoring.state.mode, 'idle');
+});
+
+test('XR scale bars select first and delete only through their explicit action', () => {
+  const removed = [];
+  const updated = [];
+  const annotations = new Map([
+    [1, { id: 1, title: 'A', collapsed: false }],
+    [2, { id: 2, title: 'B', collapsed: false }]
+  ]);
+  const layer = new AnnotationXRLayer({
+    readOnly: false,
+    annotations,
+    scaleBars: new Map([[12, { data: { a: 1, b: 2 } }]]),
+    update(id, patch) {
+      Object.assign(annotations.get(id), patch);
+      updated.push([id, patch.collapsed]);
+      return annotations.get(id);
+    },
+    removeScaleBar(id) { removed.push(id); return true; }
+  });
+  const record = { controller: new THREE.Object3D(), inputSource: null };
+
+  assert.equal(layer.activateTarget({ type: 'scale-bar', scaleBarId: 12, action: 'select' }, record), true);
+  assert.equal(layer._selectedScaleBarId, 12);
+  assert.deepEqual(removed, []);
+
+  assert.equal(layer.activateTarget({
+    type: 'scale-bar', scaleBarId: 12, action: 'collapse-scale-bar-ends'
+  }, record), true);
+  assert.deepEqual(updated, [[1, true], [2, true]]);
+
+  assert.equal(layer.activateTarget({
+    type: 'scale-bar', scaleBarId: 12, action: 'delete-scale-bar'
+  }, record), true);
+  assert.deepEqual(removed, [12]);
+  assert.equal(layer._selectedScaleBarId, null);
 });
 
 test('XR occlusion ignores the annotation surface clearance used by desktop markers', () => {
@@ -729,6 +1166,358 @@ test('XR annotation triggers do not also commit the measurement orb', () => {
   measurement._handleVRTriggerUp({ target: controller });
   assert.equal(measurementPlacements, 0);
   assert.equal(controller.userData.belowjsAnnotationTrigger, false);
+});
+
+test('XR panel Move arms the selected marker and only the nearby orb squeeze picks it up', () => {
+  const annotation = { id: 5, title: 'Frame', notes: '', position: { x: 0, y: 0, z: 0 } };
+  const controller = new THREE.Object3D();
+  const system = {
+    readOnly: false,
+    selection: [annotation.id],
+    annotations: new Map([[annotation.id, annotation]]),
+    sortedAnnotations: () => [annotation],
+    select(ids) { this.selection = [...ids]; },
+    getVRPlacementPosition: (_controller, target) => target.set(0, 0, 0),
+    setVRPlacementOrbVisible: () => true
+  };
+  const layer = new AnnotationXRLayer(system);
+  const record = {
+    controller, ray: layer.createControllerRay(), connected: true, rayFade: 0,
+    gripMove: false, inputSource: null, lastMovePoint: null, press: null
+  };
+
+  assert.equal(layer.activatePanelAction('move', null), true);
+  assert.equal(layer.authoring.state.mode, 'move');
+  assert.equal(record.gripMove, false, 'panel action must not silently attach the marker to a ray controller');
+
+  layer.onControllerSqueezeStart(record);
+  assert.equal(record.gripMove, true, 'orb proximity plus squeeze should perform the pickup');
+  assert.equal(layer._hiddenOrbController, controller);
+});
+
+test('XR squeeze directly picks up the pointed selected marker while its card is open', () => {
+  const annotation = { id: 6, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -3 } };
+  const controller = new THREE.Object3D();
+  const system = {
+    readOnly: false,
+    selection: [annotation.id],
+    annotations: new Map([[annotation.id, annotation]]),
+    sortedAnnotations: () => [annotation],
+    select(ids) { this.selection = [...ids]; },
+    getVRPlacementPosition: (_controller, target) => target.set(0, 0, -0.07),
+    setVRPlacementOrbVisible: () => true
+  };
+  const layer = new AnnotationXRLayer(system);
+  layer.getControllerTarget = () => ({ type: 'marker', annotationId: annotation.id });
+  const record = {
+    controller, ray: layer.createControllerRay(), connected: true, rayFade: 0,
+    gripMove: false, inputSource: null, lastMovePoint: null, press: null
+  };
+
+  layer.onControllerSqueezeStart(record);
+
+  assert.equal(record.gripMove, true);
+  assert.equal(layer.authoring.state.mode, 'move');
+  assert.deepEqual(record.pickupFrom, annotation.position);
+});
+
+test('XR armed Move accepts a ray squeeze and eases the marker into the controller orb', () => {
+  const annotation = { id: 15, title: 'Frame', notes: '', position: { x: 0, y: 0, z: -2 } };
+  const controller = new THREE.Object3D();
+  controller.updateMatrixWorld(true);
+  const system = {
+    readOnly: false,
+    selection: [annotation.id],
+    annotations: new Map([[annotation.id, annotation]]),
+    sortedAnnotations: () => [annotation],
+    select(ids) { this.selection = [...ids]; },
+    getVRPlacementPosition: (_controller, target) => target.set(0, 0, -0.07),
+    worldPositionToModel: (point) => ({ x: point.x, y: point.y, z: point.z }),
+    setVRPlacementOrbVisible: () => true
+  };
+  const layer = new AnnotationXRLayer(system);
+  layer.group.visible = true;
+  layer.markerIds = [annotation.id];
+  layer.markerHitMesh = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.2, 8, 6),
+    new THREE.MeshBasicMaterial(),
+    1
+  );
+  layer.markerHitMesh.setMatrixAt(0, new THREE.Matrix4().makeTranslation(0, 0, -2));
+  layer.group.add(layer.markerHitMesh);
+  layer.group.updateMatrixWorld(true);
+  const record = {
+    controller, ray: layer.createControllerRay(), connected: true, rayFade: 0,
+    gripMove: false, inputSource: null, lastMovePoint: null, press: null
+  };
+
+  layer.activatePanelAction('move', null);
+  layer.onControllerSqueezeStart(record);
+
+  assert.equal(record.gripMove, true, 'explicit Move should permit the selected ray target at a distance');
+  assert.deepEqual(record.pickupFrom, annotation.position);
+  record.gripStartedAt = performance.now() - 110;
+  layer.controllers = [record];
+  layer.updateControllerInteractions();
+  assert.ok(layer.authoring.state.previewPosition.z < -0.07);
+  assert.ok(layer.authoring.state.previewPosition.z > -2, 'pickup should visibly travel toward the orb');
+});
+
+test('XR creation hold previews the next dense number at the placement orb', () => {
+  const controller = new THREE.Object3D();
+  const system = {
+    readOnly: false,
+    annotations: new Map([
+      [1, { id: 1, title: 'Bow', collapsed: false, position: { x: 0, y: 0, z: 0 } }],
+      [2, { id: 2, title: 'Hidden number', collapsed: true, position: { x: 1, y: 0, z: 0 } }]
+    ]),
+    sortedAnnotations() { return [...this.annotations.values()]; },
+    getVRPlacementPosition: (_controller, target) => target.set(0.1, 0.2, 0.3),
+    worldPositionToModel: (point) => ({ x: point.x, y: point.y, z: point.z })
+  };
+  const layer = new AnnotationXRLayer(system);
+  let drawn = null;
+  layer.toolPreview = new THREE.Object3D();
+  layer.drawToolPreview = (_sprite, number, progress) => { drawn = { number, progress }; };
+  layer.controllers = [{
+    controller,
+    hoveredTarget: null,
+    press: { target: null, startedAt: performance.now() - 580, longFired: false }
+  }];
+
+  const previousDocument = globalThis.document;
+  globalThis.document = {};
+  try {
+    layer.updateToolPreview();
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
+
+  assert.equal(drawn.number, 2, 'collapsed annotations must not consume the shared spoken marker number');
+  assert.ok(drawn.progress > 0.4 && drawn.progress < 0.7);
+  assert.deepEqual(layer.toolPreview.position.toArray(), [0.1, 0.2, 0.3]);
+  assert.equal(layer.toolPreview.visible, true);
+});
+
+test('XR creation hold stays quiet through the intent delay', () => {
+  const controller = new THREE.Object3D();
+  const layer = new AnnotationXRLayer({
+    readOnly: false,
+    sortedAnnotations: () => [],
+    getVRPlacementPosition: (_controller, target) => target.set(0, 0, -0.07),
+    worldPositionToModel: (point) => ({ x: point.x, y: point.y, z: point.z })
+  });
+  layer.toolPreview = new THREE.Object3D();
+  layer.toolPreview.visible = true;
+  layer.controllers = [{
+    controller,
+    hoveredTarget: null,
+    press: { target: null, startedAt: performance.now() - 100, longFired: false }
+  }];
+  const previousDocument = globalThis.document;
+  globalThis.document = {};
+  try {
+    layer.updateToolPreview();
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
+  assert.equal(layer.toolPreview.visible, false);
+});
+
+test('VR measurement-point deletion takes precedence over annotation creation hold', () => {
+  const controller = new THREE.Object3D();
+  let beganCreate = false;
+  const layer = new AnnotationXRLayer({
+    readOnly: false,
+    isVRMeasurementTriggerActive: (received) => received === controller,
+    getVRPlacementPosition: (_controller, target) => target.set(0, 0, -0.07),
+    worldPositionToModel: (point) => ({ x: point.x, y: point.y, z: point.z })
+  });
+  layer.authoring.beginCreate = () => { beganCreate = true; return true; };
+  const record = {
+    controller,
+    inputSource: null,
+    press: {
+      target: null, startedAt: performance.now() - 1200,
+      longFired: false, tick: 0, progress: 0
+    }
+  };
+  layer.controllers = [record];
+  layer.toolPreview = new THREE.Object3D();
+  layer.toolPreview.visible = true;
+
+  layer.updateHeldAction(record, performance.now());
+
+  const previousDocument = globalThis.document;
+  globalThis.document = {};
+  try {
+    layer.updateToolPreview();
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
+
+  assert.equal(beganCreate, false);
+  assert.equal(record.press.creationBlocked, true);
+  assert.equal(record.press.progress, 0, 'annotation hold UI should also stay out of the way');
+  assert.equal(layer.toolPreview.visible, false, 'annotation creation marker must stay hidden');
+});
+
+test('VR locomotion blocks drive-by annotation creation until a fresh trigger press', () => {
+  const controller = new THREE.Object3D();
+  let moving = true;
+  let beganCreate = false;
+  const layer = new AnnotationXRLayer({
+    readOnly: false,
+    isVRLocomotionIntent: () => moving,
+    getVRPlacementPosition: (_controller, target) => target.set(0, 0, -0.07),
+    worldPositionToModel: (point) => ({ x: point.x, y: point.y, z: point.z })
+  });
+  layer.authoring.beginCreate = () => { beganCreate = true; return true; };
+  const record = {
+    controller,
+    inputSource: null,
+    press: {
+      target: null, startedAt: performance.now() - 1200,
+      longFired: false, creationBlocked: false, tick: 0, progress: 0
+    }
+  };
+
+  layer.updateHeldAction(record, performance.now());
+  moving = false;
+  layer.updateHeldAction(record, performance.now() + 1000);
+
+  assert.equal(beganCreate, false);
+  assert.equal(record.press.creationBlocked, true,
+    'stopping while still held must not turn locomotion into a create gesture');
+});
+
+test('XR system keyboard focus waits for the completed WebXR select lifecycle', () => {
+  const layer = new AnnotationXRLayer({});
+  let focused = null;
+  layer.focusNativeEditor = (field) => { focused = field; };
+  const record = {
+    controller: new THREE.Object3D(),
+    inputSource: null,
+    press: { longFired: true },
+    focusEditorOnSelect: 'title'
+  };
+
+  layer.onControllerSelectEnd(record);
+  assert.equal(focused, null, 'selectend is too early for Meta Browser keyboard focus');
+  layer.onControllerSelect(record);
+  assert.equal(focused, 'title');
+  assert.equal(record.focusEditorOnSelect, null);
+});
+
+test('XR Edit lets the user choose a field before opening the Quest keyboard', () => {
+  const annotation = { id: 3, title: 'Main mast step', notes: 'Frame', position: { x: 0, y: 0, z: 0 } };
+  const system = {
+    readOnly: false,
+    selection: [annotation.id],
+    annotations: new Map([[annotation.id, annotation]]),
+    remoteEditorOf: () => null,
+    select(ids) { this.selection = [...ids]; },
+    beginXREditDraft: () => {},
+    endXREditDraft: () => {}
+  };
+  const layer = new AnnotationXRLayer(system);
+  let focused = null;
+  layer.focusNativeEditor = (field) => { focused = field; };
+  const record = {
+    controller: new THREE.Object3D(), inputSource: null, focusEditorOnSelect: null
+  };
+
+  assert.equal(layer.activatePanelAction('edit', null, record), true);
+  assert.equal(layer.authoring.state.mode, 'edit');
+  assert.equal(record.focusEditorOnSelect, null);
+  assert.equal(focused, null);
+  assert.equal(layer.activatePanelAction('field-notes', null, record), true);
+  assert.equal(record.focusEditorOnSelect, 'notes');
+  layer.onControllerSelect(record);
+  assert.equal(focused, 'notes');
+});
+
+test('XR text focus places the caret at the end instead of selecting the whole field', () => {
+  let selectedRange = null;
+  let selectedAll = false;
+  const title = {
+    value: 'Main mast step',
+    focus() {},
+    select() { selectedAll = true; },
+    setSelectionRange(start, end) { selectedRange = [start, end]; }
+  };
+  const layer = new AnnotationXRLayer({});
+  layer.nativeEditor = { title, notes: title };
+  layer.syncNativeEditor = () => {};
+
+  layer.focusNativeEditor('title');
+
+  assert.equal(selectedAll, false);
+  assert.deepEqual(selectedRange, [14, 14]);
+});
+
+test('XR system keyboard streams input and commits a titled draft when Done blurs it', async () => {
+  const previousDocument = globalThis.document;
+  const host = { appendChild: () => {} };
+  const makeInput = () => ({
+    style: {},
+    value: '',
+    listeners: new Map(),
+    addEventListener(type, listener) { this.listeners.set(type, listener); },
+    focus() { fakeDocument.activeElement = this; },
+    select() {}
+  });
+  const title = makeInput();
+  const notes = makeInput();
+  const editor = {
+    style: {},
+    innerHTML: '',
+    querySelector: (selector) => selector === 'input' ? title : notes,
+    remove: () => {}
+  };
+  const fakeDocument = {
+    activeElement: null,
+    body: host,
+    createElement: () => editor
+  };
+  globalThis.document = fakeDocument;
+  const previews = [];
+  let created = null;
+  const system = {
+    readOnly: false,
+    container: host,
+    selection: [],
+    annotations: new Map(),
+    select(ids) { this.selection = [...ids]; },
+    updateXRCreateDraft: (position, value) => previews.push({ position, value }),
+    endXRCreateDraft: () => {},
+    create(input) { created = input; return { id: 9, ...input }; }
+  };
+  try {
+    const layer = new AnnotationXRLayer(system);
+    layer.updatePanel = () => {};
+    layer.authoring.state = {
+      mode: 'create', position: { x: 1, y: 2, z: 3 }, title: '', notes: '', field: 'title'
+    };
+    layer.createNativeEditor();
+    fakeDocument.activeElement = title;
+    title.value = 'Main mast step';
+    title.listeners.get('input')();
+    assert.equal(previews.at(-1).value, 'Main mast step');
+
+    fakeDocument.activeElement = null;
+    title.listeners.get('blur')();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    assert.equal(created.title, 'Main mast step');
+    assert.deepEqual(system.selection, [9]);
+    assert.equal(layer.authoring.state.mode, 'idle');
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
 });
 
 test('XR annotation rays fade in only while a marker is targeted', () => {
@@ -934,13 +1723,17 @@ test('XR marker transforms use the live headset camera and lift targets off the 
   const matrix = new THREE.Matrix4();
   const position = new THREE.Vector3();
   const quaternion = new THREE.Quaternion();
+  const markerScale = new THREE.Vector3();
   layer.markerMesh.getMatrixAt(0, matrix);
-  matrix.decompose(position, quaternion, new THREE.Vector3());
+  matrix.decompose(position, quaternion, markerScale);
   assert.ok(position.z > 0.05, 'marker should lift toward the live headset camera');
   assert.ok(1 - Math.abs(quaternion.dot(new THREE.Quaternion())) < 1e-9, 'shader owns per-eye billboard rotation');
   layer.markerHitMesh.getMatrixAt(0, matrix);
-  matrix.decompose(position, quaternion, new THREE.Vector3());
+  const hitScale = new THREE.Vector3();
+  matrix.decompose(position, quaternion, hitScale);
   assert.ok(position.z > 0.05, 'controller target should follow the lifted marker');
+  assert.ok(Math.abs(hitScale.x / markerScale.x - 1.5) < 1e-5,
+    'controller target should be exactly 1.5x the visible marker');
 });
 
 test('XR marker sync refreshes transforms before controller hit-testing', () => {
