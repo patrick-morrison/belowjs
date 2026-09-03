@@ -495,6 +495,36 @@ test('XR facing reads the parent-resolved eye matrix without destroying the rig 
   assert.deepEqual(eyeCamera.matrix.elements, new THREE.Matrix4().elements, 'reading the pose must not rewrite the XR eye object');
 });
 
+test('XR markers snap face-on as they enter view even before head tracking settles', () => {
+  const annotation = { id: 6, title: 'Frame', notes: '', position: { x: -3, y: 0, z: 0 } };
+  const baseCamera = new THREE.PerspectiveCamera();
+  const eyeCamera = new THREE.PerspectiveCamera();
+  const xrCamera = new THREE.ArrayCamera([eyeCamera]);
+  const renderer = { xr: { isPresenting: true, getCamera: () => xrCamera } };
+  const layer = new AnnotationXRLayer({
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]]),
+    getCamera: () => baseCamera,
+    getRenderer: () => renderer
+  });
+  const model = new THREE.Group();
+  model.add(layer.group);
+  model.updateMatrixWorld(true);
+  eyeCamera.updateMatrixWorld(true);
+  layer.updateFacing(1 / 90);
+  layer.rebuildMarkers([annotation]);
+  layer.updateMarkerTransforms([annotation], 1 / 90);
+  assert.equal(layer._markerInView[0], 0);
+
+  eyeCamera.rotation.y = Math.PI / 2;
+  eyeCamera.updateMatrixWorld(true);
+  layer.updateFacing(1 / 90);
+  layer.updateMarkerTransforms([annotation], 1 / 90);
+
+  assert.equal(layer._markerInView[0], 1);
+  assert.ok(Math.abs(layer._markerYaw[0] - Math.PI / 2) < 1e-6, 'view entry should use raw current yaw immediately');
+});
+
 test('XR spatial label tracking ignores small motion and takes the shortest turn without flipping', () => {
   const layer = new AnnotationXRLayer({});
   const start = THREE.MathUtils.degToRad(170);

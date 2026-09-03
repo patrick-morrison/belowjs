@@ -99,6 +99,8 @@ export class AnnotationXRLayer {
     this._billboardRight = new THREE.Vector3(1, 0, 0);
     this._billboardUp = new THREE.Vector3(0, 1, 0);
     this._billboardNormal = new THREE.Vector3(0, 0, 1);
+    this._cameraForward = new THREE.Vector3(0, 0, -1);
+    this._toPoint = new THREE.Vector3();
     this._worldUp = new THREE.Vector3(0, 1, 0);
     this._billboardMatrix = new THREE.Matrix4();
     this._cameraWorldPosition = new THREE.Vector3();
@@ -133,6 +135,7 @@ export class AnnotationXRLayer {
     this._markerTintAmount = null;
     this._markerSize = null;
     this._markerSizeZone = null;
+    this._markerInView = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
     this._markerTintAttr = null;
@@ -147,6 +150,7 @@ export class AnnotationXRLayer {
     this._panelFollowing = false;
     this._panelWorldWidth = Number.NaN;
     this._panelSizeZone = -1;
+    this._panelInView = false;
     this._trackingYaw = 0;
     this._trackingFollowing = false;
     this._rawHeadYaw = Number.NaN;
@@ -349,6 +353,7 @@ export class AnnotationXRLayer {
     this._markerTintAmount = null;
     this._markerSize = null;
     this._markerSizeZone = null;
+    this._markerInView = null;
     this._markerRightAttr = null;
     this._haloRightAttr = null;
     this._markerTintAttr = null;
@@ -523,6 +528,7 @@ export class AnnotationXRLayer {
     this._markerFollowing = new Uint8Array(annotations.length);
     this._markerSize = new Float32Array(annotations.length).fill(Number.NaN);
     this._markerSizeZone = new Int8Array(annotations.length).fill(-1);
+    this._markerInView = new Uint8Array(annotations.length);
     this._markerRight = new Float32Array(annotations.length * 3);
     for (let index = 0; index < annotations.length; index += 1) this._markerRight[index * 3] = 1;
     this._markerRightAttr = new THREE.InstancedBufferAttribute(this._markerRight, 3);
@@ -646,6 +652,7 @@ export class AnnotationXRLayer {
       if (this._headStillFor >= HEAD_SETTLE_DELAY) this._settledHeadYaw = rawYaw;
     }
     const settledYaw = Number.isFinite(this._settledHeadYaw) ? this._settledHeadYaw : rawYaw;
+    this._cameraForward.set(0, 0, -1).applyQuaternion(this._cameraWorldQuaternion).normalize();
     this._billboardNormal.set(Math.sin(settledYaw), 0, Math.cos(settledYaw));
     this._billboardRight.crossVectors(this._worldUp, this._billboardNormal);
     this._billboardRight.normalize();
@@ -670,6 +677,16 @@ export class AnnotationXRLayer {
     }
     this._liftDirection.normalize();
     return Math.atan2(this._liftDirection.x, this._liftDirection.z);
+  }
+
+  pointIsInView(worldPoint) {
+    this._toPoint.copy(worldPoint).sub(this._cameraWorldPosition);
+    if (this._toPoint.lengthSq() < 1e-8) return true;
+    return this._toPoint.normalize().dot(this._cameraForward) > 0.12;
+  }
+
+  immediateHeadYaw(fallback) {
+    return Number.isFinite(this._rawHeadYaw) ? this._rawHeadYaw : fallback;
   }
 
   stepTrackedYaw(currentYaw, targetYaw, following, dt = 0.016) {
@@ -748,14 +765,19 @@ export class AnnotationXRLayer {
       const distance = camera ? this._cameraWorldPosition.distanceTo(this._worldPosition) : 4;
       if (camera && this._markerYaw && this._markerRight) {
         const targetYaw = this.targetYawForPoint(this._worldPosition);
-        const yaw = this.stepTrackedYaw(
-          this._markerYaw[index],
-          targetYaw,
-          this._markerFollowing[index],
-          dt
-        );
+        const inView = this.pointIsInView(this._worldPosition);
+        const enteredView = inView && !this._markerInView[index];
+        const yaw = enteredView
+          ? this.immediateHeadYaw(targetYaw)
+          : this.stepTrackedYaw(
+            this._markerYaw[index],
+            targetYaw,
+            this._markerFollowing[index],
+            dt
+          );
+        this._markerInView[index] = inView ? 1 : 0;
         this._markerYaw[index] = yaw;
-        this._markerFollowing[index] = this._trackingFollowing ? 1 : 0;
+        this._markerFollowing[index] = enteredView ? 0 : (this._trackingFollowing ? 1 : 0);
         this._markerRight[index * 3] = Math.cos(yaw);
         this._markerRight[index * 3 + 1] = 0;
         this._markerRight[index * 3 + 2] = -Math.sin(yaw);
@@ -1148,7 +1170,10 @@ export class AnnotationXRLayer {
         .set(entry.position.x, entry.position.y, entry.position.z)
         .applyMatrix4(this.group.matrixWorld);
       const distance = this._cameraWorldPosition.distanceTo(this._presenceWorldPosition);
-      const targetYaw = this.targetYawForPoint(this._presenceWorldPosition);
+      const settledTargetYaw = this.targetYawForPoint(this._presenceWorldPosition);
+      const targetYaw = Number.isFinite(sprite.userData.yaw)
+        ? settledTargetYaw
+        : this.immediateHeadYaw(settledTargetYaw);
       const yaw = this.stepTrackedYaw(
         sprite.userData.yaw,
         targetYaw,
@@ -1195,6 +1220,7 @@ export class AnnotationXRLayer {
       this._panelFollowing = false;
       this._panelWorldWidth = Number.NaN;
       this._panelSizeZone = -1;
+      this._panelInView = false;
       return;
     }
     if (!this.panel) this.panel = this.createPanel();
@@ -1215,9 +1241,17 @@ export class AnnotationXRLayer {
         .set(annotation.position.x, annotation.position.y, annotation.position.z)
         .applyMatrix4(this.group.matrixWorld);
       const distance = this._cameraWorldPosition.distanceTo(this._worldPosition);
-      const targetYaw = this.targetYawForPoint(this._worldPosition);
-      this._panelYaw = this.stepTrackedYaw(this._panelYaw, targetYaw, this._panelFollowing, dt);
-      this._panelFollowing = this._trackingFollowing;
+      const settledTargetYaw = this.targetYawForPoint(this._worldPosition);
+      const panelInView = this.pointIsInView(this._worldPosition);
+      const enteredView = panelInView && !this._panelInView;
+      if (enteredView || !Number.isFinite(this._panelYaw)) {
+        this._panelYaw = this.immediateHeadYaw(settledTargetYaw);
+        this._panelFollowing = false;
+      } else {
+        this._panelYaw = this.stepTrackedYaw(this._panelYaw, settledTargetYaw, this._panelFollowing, dt);
+        this._panelFollowing = this._trackingFollowing;
+      }
+      this._panelInView = panelInView;
       this._panelRight.set(Math.cos(this._panelYaw), 0, -Math.sin(this._panelYaw));
       const canvas = this.panel.userData.canvas;
       const canvasWidth = canvas?.width || PANEL_MIN_WIDTH;
@@ -1339,6 +1373,7 @@ export class AnnotationXRLayer {
       this._panelFollowing = false;
       this._panelWorldWidth = Number.NaN;
       this._panelSizeZone = -1;
+      this._panelInView = false;
     }
     ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
