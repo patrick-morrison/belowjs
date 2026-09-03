@@ -2710,6 +2710,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.pings.set(key, {
             el,
             titleEl,
+            title: '',
             color,
             position: { ...position },
             expiresAt: ttlMs === null ? null : performance.now() + ttlMs,
@@ -2734,10 +2735,12 @@ export class AnnotationDesktopLayer extends EventSystem {
             ping.color = color || ping.color;
             ping.expiresAt = performance.now() + REMOTE_PING_TTL_MS;
         }
-        if (title) {
-            ping.titleEl.textContent = title;
+        ping.title = String(title || '');
+        if (ping.title) {
+            ping.titleEl.textContent = ping.title;
             ping.titleEl.style.display = 'block';
         } else {
+            ping.titleEl.textContent = '';
             ping.titleEl.style.display = 'none';
         }
     }

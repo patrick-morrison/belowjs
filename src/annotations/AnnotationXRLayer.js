@@ -2,15 +2,20 @@ import * as THREE from 'three';
 
 const PANEL_WIDTH = 1024;
 const PANEL_INITIAL_HEIGHT = 220;
+const PANEL_MIN_WIDTH = 420;
+const PANEL_MAX_WIDTH = 920;
 const DEFAULT_RAY_LENGTH = 6;
 const MAX_RAY_LENGTH = 30;
-const MARKER_MIN_RADIUS = 0.025;
-const MARKER_MAX_RADIUS = 0.14;
-const OCCLUDED_MARKER_OPACITY = 0.12; // matches the desktop DOM markers' fade
+const MARKER_MIN_RADIUS = 0.03;
+const MARKER_MAX_RADIUS = 0.16;
+const OCCLUDED_MARKER_OPACITY = 0.22;
 const OCCLUSION_EVERY_N_FRAMES = 3;   // recompute visibility every 3rd frame
 const MARKER_ATLAS_CELL = 128;
 const MARKER_ATLAS_COLUMNS = 32;
 const PRESENCE_MAX_TITLE_LENGTH = 52;
+const TRACK_START_ANGLE = THREE.MathUtils.degToRad(10);
+const TRACK_STOP_ANGLE = THREE.MathUtils.degToRad(1.5);
+const TRACK_RESPONSE = 4.5;
 
 function wrapText(ctx, text, maxWidth) {
   const words = String(text || '').split(/\s+/).filter(Boolean);
@@ -102,15 +107,27 @@ export class AnnotationXRLayer {
     this._theme = readAnnotationTheme();
     this._haloSelectedColor = new THREE.Color().setStyle(this._theme.accent);
     this._haloHoverColor = new THREE.Color(0xffffff);
+    this._haloRemoteColor = new THREE.Color();
+    this._remoteHighlightColors = new Map();
     // Per-instance opacity so occluded markers fade uniformly (drawn on top,
     // never clipped) instead of being hidden by the depth buffer.
     this._markerOpacity = null;        // Float32Array, smoothed + uploaded
     this._markerOpacityAttr = null;
     this._haloOpacityAttr = null;
     this._occluded = null;             // Uint8Array of last-computed visibility
+    this._markerYaw = null;
+    this._markerFollowing = null;
+    this._markerRight = null;
+    this._markerRightAttr = null;
+    this._haloRightAttr = null;
     this._occTick = 0;
     this._occDir = new THREE.Vector3();
     this._occAnchorWorld = new THREE.Vector3();
+    this._panelRight = new THREE.Vector3(1, 0, 0);
+    this._panelYaw = Number.NaN;
+    this._panelFollowing = false;
+    this._trackingYaw = 0;
+    this._trackingFollowing = false;
   }
 
   attach(model) {
@@ -270,8 +287,8 @@ export class AnnotationXRLayer {
     this.updateFacing(dt);
     this.updateMarkerTransforms(annotations, dt);
     this.updateControllerInteractions();
-    this.syncPresence();
-    this.updatePanel();
+    this.syncPresence(dt);
+    this.updatePanel(dt);
   }
 
   disposeMarkerMeshes() {
@@ -297,6 +314,11 @@ export class AnnotationXRLayer {
     this._markerOpacityAttr = null;
     this._haloOpacityAttr = null;
     this._occluded = null;
+    this._markerYaw = null;
+    this._markerFollowing = null;
+    this._markerRight = null;
+    this._markerRightAttr = null;
+    this._haloRightAttr = null;
     this.markerAtlasTexture?.dispose();
     this.markerAtlasTexture = null;
   }
@@ -350,18 +372,15 @@ export class AnnotationXRLayer {
     return new THREE.ShaderMaterial({
       uniforms: {
         markerAtlas: { value: atlas },
-        atlasScale: { value: new THREE.Vector2(1 / columns, 1 / rows) },
-        billboardRight: { value: this._billboardRight },
-        billboardUp: { value: this._billboardUp }
+        atlasScale: { value: new THREE.Vector2(1 / columns, 1 / rows) }
       },
       vertexShader: `
         attribute vec2 annotationUvOffset;
         attribute float annotationOpacity;
+        attribute vec3 annotationRight;
         varying vec2 vAnnotationUv;
         varying float vAnnotationOpacity;
         uniform vec2 atlasScale;
-        uniform vec3 billboardRight;
-        uniform vec3 billboardUp;
         void main() {
           vAnnotationUv = uv * atlasScale + annotationUvOffset;
           vAnnotationOpacity = annotationOpacity;
@@ -372,8 +391,8 @@ export class AnnotationXRLayer {
             length(instanceModel[1].xyz)
           );
           vec3 billboardPosition = worldCenter.xyz
-            + billboardRight * position.x * billboardScale.x
-            + billboardUp * position.y * billboardScale.y;
+            + annotationRight * position.x * billboardScale.x
+            + vec3(0.0, 1.0, 0.0) * position.y * billboardScale.y;
           gl_Position = projectionMatrix * viewMatrix * vec4(billboardPosition, 1.0);
         }
       `,
@@ -397,16 +416,11 @@ export class AnnotationXRLayer {
 
   createHaloMaterial() {
     return new THREE.ShaderMaterial({
-      uniforms: {
-        billboardRight: { value: this._billboardRight },
-        billboardUp: { value: this._billboardUp }
-      },
       vertexShader: `
         attribute float annotationOpacity;
+        attribute vec3 annotationRight;
         varying vec3 vInstanceColor;
         varying float vAnnotationOpacity;
-        uniform vec3 billboardRight;
-        uniform vec3 billboardUp;
         void main() {
           vInstanceColor = instanceColor;
           vAnnotationOpacity = annotationOpacity;
@@ -417,8 +431,8 @@ export class AnnotationXRLayer {
             length(instanceModel[1].xyz)
           );
           vec3 billboardPosition = worldCenter.xyz
-            + billboardRight * position.x * billboardScale.x
-            + billboardUp * position.y * billboardScale.y;
+            + annotationRight * position.x * billboardScale.x
+            + vec3(0.0, 1.0, 0.0) * position.y * billboardScale.y;
           gl_Position = projectionMatrix * viewMatrix * vec4(billboardPosition, 1.0);
         }
       `,
@@ -460,6 +474,13 @@ export class AnnotationXRLayer {
     this._markerOpacityAttr = new THREE.InstancedBufferAttribute(this._markerOpacity, 1);
     this._markerOpacityAttr.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('annotationOpacity', this._markerOpacityAttr);
+    this._markerYaw = new Float32Array(annotations.length).fill(Number.NaN);
+    this._markerFollowing = new Uint8Array(annotations.length);
+    this._markerRight = new Float32Array(annotations.length * 3);
+    for (let index = 0; index < annotations.length; index += 1) this._markerRight[index * 3] = 1;
+    this._markerRightAttr = new THREE.InstancedBufferAttribute(this._markerRight, 3);
+    this._markerRightAttr.setUsage(THREE.DynamicDrawUsage);
+    geometry.setAttribute('annotationRight', this._markerRightAttr);
     this.markerAtlasTexture = atlas?.texture || null;
     const material = atlas
       ? this.createMarkerMaterial(atlas.texture, columns, rows)
@@ -471,6 +492,9 @@ export class AnnotationXRLayer {
     this._haloOpacityAttr = new THREE.InstancedBufferAttribute(this._markerOpacity, 1);
     this._haloOpacityAttr.setUsage(THREE.DynamicDrawUsage);
     haloGeometry.setAttribute('annotationOpacity', this._haloOpacityAttr);
+    this._haloRightAttr = new THREE.InstancedBufferAttribute(this._markerRight, 3);
+    this._haloRightAttr.setUsage(THREE.DynamicDrawUsage);
+    haloGeometry.setAttribute('annotationRight', this._haloRightAttr);
     const haloMaterial = this.createHaloMaterial();
     const haloMesh = new THREE.InstancedMesh(haloGeometry, haloMaterial, annotations.length);
     haloMesh.name = 'BelowJSAnnotationMarkerHalosXR';
@@ -527,23 +551,58 @@ export class AnnotationXRLayer {
     if (!camera) return;
     camera.updateWorldMatrix?.(true, false);
     camera.getWorldQuaternion(this._cameraWorldQuaternion);
-    this._billboardNormal.set(0, 0, 1).applyQuaternion(this._cameraWorldQuaternion).normalize();
+    // Cylindrical billboarding: use headset yaw as a fallback direction but
+    // discard pitch and roll. Spatial labels themselves track the viewer's
+    // position, not every movement of their gaze.
+    this._billboardNormal.set(0, 0, 1).applyQuaternion(this._cameraWorldQuaternion);
+    this._billboardNormal.y = 0;
+    if (this._billboardNormal.lengthSq() < 1e-6) this._billboardNormal.set(0, 0, 1);
+    this._billboardNormal.normalize();
     this._billboardRight.crossVectors(this._worldUp, this._billboardNormal);
-    if (this._billboardRight.lengthSq() < 1e-6) {
-      this._billboardRight.set(1, 0, 0).applyQuaternion(this._cameraWorldQuaternion);
-    }
     this._billboardRight.normalize();
-    this._billboardUp.crossVectors(this._billboardNormal, this._billboardRight).normalize();
+    this._billboardUp.copy(this._worldUp);
     this._billboardMatrix.makeBasis(this._billboardRight, this._billboardUp, this._billboardNormal);
     this._targetBillboardQuaternion.setFromRotationMatrix(this._billboardMatrix);
-    // Read the current WebXR eye pose on every frame. A dead zone or eased CPU
-    // quaternion leaves text visibly skewed during ordinary head movement.
-    // World-up locking still removes roll, so labels remain quiet and level.
     this._billboardWorldQuaternion.copy(this._targetBillboardQuaternion);
     this._billboardInitialized = true;
     this._billboardFollowing = false;
     this._billboardRight.set(1, 0, 0).applyQuaternion(this._billboardWorldQuaternion).normalize();
     this._billboardUp.set(0, 1, 0).applyQuaternion(this._billboardWorldQuaternion).normalize();
+  }
+
+  targetYawForPoint(worldPoint) {
+    this._liftDirection.copy(this._cameraWorldPosition).sub(worldPoint);
+    this._liftDirection.y = 0;
+    if (this._liftDirection.lengthSq() < 1e-8) {
+      return Math.atan2(this._billboardNormal.x, this._billboardNormal.z);
+    }
+    this._liftDirection.normalize();
+    return Math.atan2(this._liftDirection.x, this._liftDirection.z);
+  }
+
+  stepTrackedYaw(currentYaw, targetYaw, following, dt = 0.016) {
+    let yaw = currentYaw;
+    let isFollowing = !!following;
+    if (!Number.isFinite(yaw)) {
+      yaw = targetYaw;
+      isFollowing = false;
+    } else {
+      const delta = Math.atan2(Math.sin(targetYaw - yaw), Math.cos(targetYaw - yaw));
+      const error = Math.abs(delta);
+      if (isFollowing) {
+        if (error <= TRACK_STOP_ANGLE) isFollowing = false;
+      } else if (error >= TRACK_START_ANGLE) {
+        isFollowing = true;
+      }
+      if (isFollowing) {
+        const follow = 1 - Math.exp(-TRACK_RESPONSE * Math.max(0, Math.min(0.1, dt)));
+        yaw += delta * follow;
+        yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+      }
+    }
+    this._trackingYaw = yaw;
+    this._trackingFollowing = isFollowing;
+    return yaw;
   }
 
   updateMarkerTransforms(annotations, dt = 0.016) {
@@ -559,6 +618,14 @@ export class AnnotationXRLayer {
     // raycast is cheap but need not run every frame); opacity eases each frame.
     const refreshOcclusion = camera && (this._occTick++ % OCCLUSION_EVERY_N_FRAMES === 0);
     const opacityEase = 1 - Math.exp(-8 * Math.max(0, Math.min(0.1, dt)));
+    this._remoteHighlightColors.clear();
+    for (const focus of this.system.remoteFocus?.values?.() || []) {
+      const highlighted = [...(focus.selected || [])];
+      if (focus.editing !== null && focus.editing !== undefined) highlighted.push(focus.editing);
+      for (const id of highlighted) {
+        if (!this._remoteHighlightColors.has(id)) this._remoteHighlightColors.set(id, focus.color || this._theme.accent);
+      }
+    }
     // Visible marker planes billboard per eye in their vertex shaders. Keep
     // instance matrices rotation-free so stereo rendering never inherits a
     // stale mono/headset quaternion from the CPU frame lifecycle.
@@ -568,7 +635,21 @@ export class AnnotationXRLayer {
       this._worldPosition.copy(this._localPosition).applyMatrix4(this.group.matrixWorld);
       this._occAnchorWorld.copy(this._worldPosition); // surface point, before the camera-ward lift
       const distance = camera ? this._cameraWorldPosition.distanceTo(this._worldPosition) : 4;
-      let worldRadius = THREE.MathUtils.clamp(distance * 0.012, MARKER_MIN_RADIUS, MARKER_MAX_RADIUS);
+      if (camera && this._markerYaw && this._markerRight) {
+        const targetYaw = this.targetYawForPoint(this._worldPosition);
+        const yaw = this.stepTrackedYaw(
+          this._markerYaw[index],
+          targetYaw,
+          this._markerFollowing[index],
+          dt
+        );
+        this._markerYaw[index] = yaw;
+        this._markerFollowing[index] = this._trackingFollowing ? 1 : 0;
+        this._markerRight[index * 3] = Math.cos(yaw);
+        this._markerRight[index * 3 + 1] = 0;
+        this._markerRight[index * 3 + 2] = -Math.sin(yaw);
+      }
+      let worldRadius = THREE.MathUtils.clamp(distance * 0.0145, MARKER_MIN_RADIUS, MARKER_MAX_RADIUS);
       if (annotation.collapsed) worldRadius *= 0.55;
       if (camera) {
         this._liftDirection.copy(this._cameraWorldPosition).sub(this._worldPosition);
@@ -584,9 +665,10 @@ export class AnnotationXRLayer {
       this.markerMesh.setMatrixAt(index, this._instanceMatrix);
       const selected = this.system.selection?.includes(annotation.id);
       const hovered = this.hoveredIds.has(annotation.id);
-      const active = selected || hovered || !!this.system.markerShouldStayOpaque?.(annotation.id);
+      const remoteColor = this._remoteHighlightColors.get(annotation.id);
+      const active = selected || hovered || !!remoteColor || !!this.system.markerShouldStayOpaque?.(annotation.id);
       // Uniform occlusion fade (like the desktop markers): the whole marker
-      // dims to ~12% when the model hides it, never a half-covered clip. A
+      // dims to a still-legible XR floor when the model hides it, never a half-covered clip. A
       // selected/hovered marker stays fully opaque so its panel reads clearly.
       if (this._markerOpacity) {
         if (refreshOcclusion) {
@@ -597,7 +679,11 @@ export class AnnotationXRLayer {
       }
       // Ring only appears while hovered (white) or selected (accent); otherwise
       // it is scaled to nothing so the resting marker is just the disc.
-      this.markerHaloMesh.setColorAt(index, hovered ? this._haloHoverColor : this._haloSelectedColor);
+      if (remoteColor && !hovered && !selected) this._haloRemoteColor.setStyle(remoteColor);
+      this.markerHaloMesh.setColorAt(
+        index,
+        hovered ? this._haloHoverColor : (remoteColor && !selected ? this._haloRemoteColor : this._haloSelectedColor)
+      );
       this._haloScale.copy(this._localScale).multiplyScalar(active ? 1.7 : 0.00001);
       this._instanceMatrix.compose(this._localPosition, this._identityQuaternion, this._haloScale);
       this.markerHaloMesh.setMatrixAt(index, this._instanceMatrix);
@@ -613,24 +699,32 @@ export class AnnotationXRLayer {
     if (this.markerHaloMesh.instanceColor) this.markerHaloMesh.instanceColor.needsUpdate = true;
     if (this._markerOpacityAttr) this._markerOpacityAttr.needsUpdate = true;
     if (this._haloOpacityAttr) this._haloOpacityAttr.needsUpdate = true;
+    if (this._markerRightAttr) this._markerRightAttr.needsUpdate = true;
+    if (this._haloRightAttr) this._haloRightAttr.needsUpdate = true;
   }
 
   // Is the model between the headset and this world point? Uses the desktop
   // layer's triangle-grid raycaster (DDA-accelerated) when it is available;
   // if the grid has not been built the marker simply stays fully visible.
   isPointOccluded(worldPoint) {
+    const dist = worldPoint.distanceTo(this._cameraWorldPosition);
+    if (dist < 1e-4) return false;
+    // Reuse the desktop layer's segment test when available. It deliberately
+    // clears about 35 cm at the annotation end, so the rough photogrammetry
+    // surface holding a marker cannot be mistaken for foreground geometry.
+    if (typeof this.system?.triRayBlocked === 'function') {
+      return this.system.triRayBlocked(worldPoint, this._cameraWorldPosition, dist);
+    }
     const raycast = this.system?.raycastTriGrids;
     if (typeof raycast !== 'function') return false;
     this._occDir.copy(worldPoint).sub(this._cameraWorldPosition);
-    const dist = this._occDir.length();
-    if (dist < 1e-4) return false;
     this._occDir.multiplyScalar(1 / dist);
     const hit = raycast.call(this.system, this._cameraWorldPosition, this._occDir);
     if (!hit) return false;
     const dx = hit.x - this._cameraWorldPosition.x;
     const dy = hit.y - this._cameraWorldPosition.y;
     const dz = hit.z - this._cameraWorldPosition.z;
-    const near = dist - 0.03;
+    const near = dist - Math.min(0.35, dist * 0.45);
     return (dx * dx + dy * dy + dz * dz) < near * near;
   }
 
@@ -683,7 +777,7 @@ export class AnnotationXRLayer {
         key: `create:${participantId}`,
         kind: 'create',
         position: ping.position,
-        title: String(ping.titleEl?.textContent || ''),
+        title: String(ping.title ?? ping.titleEl?.textContent ?? ''),
         color: ping.color || this._theme.accent
       });
     }
@@ -699,6 +793,18 @@ export class AnnotationXRLayer {
         color: focus.color || this._theme.accent
       });
     }
+    for (const annotationId of this.hoveredIds) {
+      if (this.system.selection?.includes(annotationId)) continue;
+      const annotation = this.system.annotations?.get(annotationId);
+      if (!annotation?.position) continue;
+      entries.push({
+        key: `hover:${annotationId}`,
+        kind: 'hover',
+        position: annotation.position,
+        title: String(annotation.title || 'Annotation'),
+        color: this._theme.text
+      });
+    }
     return entries;
   }
 
@@ -712,17 +818,48 @@ export class AnnotationXRLayer {
     texture.magFilter = THREE.LinearFilter;
     texture.generateMipmaps = true;
     texture.anisotropy = Math.min(8, this.system.getRenderer?.()?.capabilities?.getMaxAnisotropy?.() || 1);
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: texture,
+    const right = new THREE.Vector3(1, 0, 0);
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        presenceMap: { value: texture },
+        billboardRight: { value: right }
+      },
+      vertexShader: `
+        varying vec2 vPresenceUv;
+        uniform vec3 billboardRight;
+        void main() {
+          vPresenceUv = uv;
+          vec4 worldCenter = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          vec2 billboardScale = vec2(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz));
+          vec3 billboardPosition = worldCenter.xyz
+            + billboardRight * position.x * billboardScale.x
+            + vec3(0.0, 1.0, 0.0) * position.y * billboardScale.y;
+          gl_Position = projectionMatrix * viewMatrix * vec4(billboardPosition, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vPresenceUv;
+        uniform sampler2D presenceMap;
+        void main() {
+          vec4 label = texture2D(presenceMap, vPresenceUv);
+          if (label.a < 0.02) discard;
+          gl_FragColor = label;
+        }
+      `,
       transparent: true,
       depthTest: false,
       depthWrite: false,
+      side: THREE.DoubleSide,
       toneMapped: false
-    }));
+    });
+    const sprite = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
     sprite.renderOrder = 1002;
     sprite.userData.canvas = canvas;
     sprite.userData.signature = '';
     sprite.userData.aspect = 1;
+    sprite.userData.right = right;
+    sprite.userData.yaw = Number.NaN;
+    sprite.userData.following = false;
     this.group.add(sprite);
     return sprite;
   }
@@ -755,44 +892,58 @@ export class AnnotationXRLayer {
       ctx.arc(80, 80, 36, 0, Math.PI * 2);
       ctx.stroke();
     } else {
-      ctx.font = '600 46px -apple-system, BlinkMacSystemFont, sans-serif';
+      const hover = entry.kind === 'hover';
+      const editing = entry.kind === 'edit';
+      const creating = entry.kind === 'create';
+      ctx.font = `${hover ? '' : 'italic '}${hover ? 650 : 600} ${hover ? 48 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`;
       const textWidth = ctx.measureText(title).width;
-      canvas.width = Math.ceil(THREE.MathUtils.clamp(textWidth + 150, 360, 1024));
-      canvas.height = 150;
+      const horizontalPadding = hover ? 80 : (editing ? 100 : 150);
+      canvas.width = Math.ceil(THREE.MathUtils.clamp(textWidth + horizontalPadding, hover ? 260 : 320, 1024));
+      canvas.height = hover ? 128 : 150;
       ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = this._theme.surface;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = editing ? color : 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = editing ? 5 : 3;
       ctx.beginPath();
       ctx.roundRect(4, 4, canvas.width - 8, canvas.height - 8, 40);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(52, 75, 18, 0, Math.PI * 2);
-      ctx.fill();
       ctx.fillStyle = this._theme.text;
-      ctx.font = '600 46px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = `${hover ? 650 : 600} ${hover ? 48 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(title, 88, 76);
-      const caretX = Math.min(canvas.width - 34, 88 + ctx.measureText(title).width + 12);
-      ctx.fillStyle = color;
-      ctx.fillRect(caretX, 43, 4, 66);
+      if (hover) {
+        ctx.fillText(title, 40, 65);
+      } else {
+        if (creating) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(52, 75, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = this._theme.text;
+        ctx.font = 'italic 600 46px -apple-system, BlinkMacSystemFont, sans-serif';
+        const textX = creating ? 88 : 38;
+        ctx.fillText(title, textX, 76);
+        const caretX = Math.min(canvas.width - 30, textX + ctx.measureText(title).width + 12);
+        ctx.fillStyle = color;
+        ctx.fillRect(caretX, 43, 4, 66);
+      }
     }
     sprite.userData.aspect = canvas.width / canvas.height;
     sprite.userData.signature = signature;
-    sprite.material.map.needsUpdate = true;
+    sprite.material.uniforms.presenceMap.value.needsUpdate = true;
   }
 
   disposePresenceSprite(sprite) {
     sprite.removeFromParent();
-    sprite.material?.map?.dispose();
+    sprite.material?.uniforms?.presenceMap?.value?.dispose();
+    sprite.geometry?.dispose();
     sprite.material?.dispose();
   }
 
-  syncPresence() {
+  syncPresence(dt = 0.016) {
     if (typeof document === 'undefined') return;
     const entries = this.collectPresenceEntries();
     const activeKeys = new Set(entries.map((entry) => entry.key));
@@ -820,28 +971,51 @@ export class AnnotationXRLayer {
         .set(entry.position.x, entry.position.y, entry.position.z)
         .applyMatrix4(this.group.matrixWorld);
       const distance = this._cameraWorldPosition.distanceTo(this._presenceWorldPosition);
+      const targetYaw = this.targetYawForPoint(this._presenceWorldPosition);
+      const yaw = this.stepTrackedYaw(
+        sprite.userData.yaw,
+        targetYaw,
+        sprite.userData.following,
+        dt
+      );
+      sprite.userData.yaw = yaw;
+      sprite.userData.following = this._trackingFollowing;
+      sprite.userData.right.set(Math.cos(yaw), 0, -Math.sin(yaw));
+      const attachedToMarker = entry.kind === 'hover' || entry.kind === 'edit';
       const worldHeight = entry.title
-        ? THREE.MathUtils.clamp(distance * 0.045, 0.07, 0.16)
+        ? THREE.MathUtils.clamp(distance * (attachedToMarker ? 0.028 : 0.04), 0.055, attachedToMarker ? 0.11 : 0.15)
         : THREE.MathUtils.clamp(distance * 0.024, 0.04, 0.085);
       this._liftDirection.copy(this._cameraWorldPosition).sub(this._presenceWorldPosition);
       if (this._liftDirection.lengthSq() > 1e-10) {
         this._presenceWorldPosition.addScaledVector(this._liftDirection.normalize(), Math.max(0.008, worldHeight * 0.18));
       }
-      if (entry.title) this._presenceWorldPosition.addScaledVector(this._billboardUp, worldHeight * 0.92);
+      const worldWidth = worldHeight * sprite.userData.aspect;
+      if (attachedToMarker) {
+        const markerRadius = THREE.MathUtils.clamp(distance * 0.0145, MARKER_MIN_RADIUS, MARKER_MAX_RADIUS);
+        this._presenceWorldPosition.addScaledVector(sprite.userData.right, markerRadius * 0.82 + worldWidth * 0.5 + 0.008);
+      } else if (entry.title) {
+        this._presenceWorldPosition.addScaledVector(this._worldUp, worldHeight * 0.92);
+      }
       sprite.position.copy(this.group.worldToLocal(this._presenceWorldPosition));
-      sprite.scale.set(worldHeight * sprite.userData.aspect / sx, worldHeight / sy, 1);
+      sprite.scale.set(worldWidth / sx, worldHeight / sy, 1);
     }
   }
 
-  updatePanel() {
+  updatePanel(dt = 0.016) {
     const annotationId = this.system.selection?.[0];
     const annotation = this.system.annotations.get(annotationId);
     if (!annotation) {
       this.panel?.removeFromParent();
+      this._panelYaw = Number.NaN;
+      this._panelFollowing = false;
       return;
     }
     if (!this.panel) this.panel = this.createPanel();
-    if (this.panel.userData.annotationId !== annotationId || this.panel.userData.title !== annotation.title || this.panel.userData.notes !== annotation.notes) {
+    if (this.panel.userData.annotationId !== annotationId ||
+        this.panel.userData.title !== annotation.title ||
+        this.panel.userData.notes !== annotation.notes ||
+        this.panel.userData.createdBy !== annotation.created_by ||
+        this.panel.userData.createdAt !== annotation.created_at) {
       this.drawPanel(annotation);
     }
     if (this.panel.parent !== this.group) this.group.add(this.panel);
@@ -854,11 +1028,16 @@ export class AnnotationXRLayer {
         .set(annotation.position.x, annotation.position.y, annotation.position.z)
         .applyMatrix4(this.group.matrixWorld);
       const distance = this._cameraWorldPosition.distanceTo(this._worldPosition);
-      const worldWidth = THREE.MathUtils.clamp(distance * 0.16, 0.28, 0.62);
+      const targetYaw = this.targetYawForPoint(this._worldPosition);
+      this._panelYaw = this.stepTrackedYaw(this._panelYaw, targetYaw, this._panelFollowing, dt);
+      this._panelFollowing = this._trackingFollowing;
+      this._panelRight.set(Math.cos(this._panelYaw), 0, -Math.sin(this._panelYaw));
+      const canvas = this.panel.userData.canvas;
+      const worldWidth = THREE.MathUtils.clamp(distance * 0.00016 * (canvas?.width || PANEL_MIN_WIDTH), 0.2, 0.58);
       const worldHeight = worldWidth * (this.panel.userData.aspect || (PANEL_INITIAL_HEIGHT / PANEL_WIDTH));
       this._panelWorldPosition
         .copy(this._worldPosition)
-        .addScaledVector(this._billboardUp, worldHeight * 0.72 + 0.05);
+        .addScaledVector(this._worldUp, worldHeight * 0.72 + 0.05);
       this.panel.position.copy(this.group.worldToLocal(this._panelWorldPosition));
       this.panel.scale.set(
         worldWidth / Math.max(1e-6, Math.abs(this._parentWorldScale.x)),
@@ -881,8 +1060,8 @@ export class AnnotationXRLayer {
     const material = new THREE.ShaderMaterial({
       uniforms: {
         panelMap: { value: texture },
-        billboardRight: { value: this._billboardRight },
-        billboardUp: { value: this._billboardUp }
+        billboardRight: { value: this._panelRight },
+        billboardUp: { value: this._worldUp }
       },
       vertexShader: `
         varying vec2 vPanelUv;
@@ -928,20 +1107,41 @@ export class AnnotationXRLayer {
     const canvas = this.panel.userData.canvas;
     const theme = this._theme || readAnnotationTheme();
     let ctx = canvas.getContext('2d');
-    const number = Math.max(1, this.system.sortedAnnotations?.().findIndex((item) => item.id === annotation.id) + 1 || 1);
-    const numLabel = String(number);
+    const changedAnnotation = this.panel.userData.annotationId !== annotation.id;
+    const title = String(annotation.title || 'Annotation');
+    const notes = String(annotation.notes || '').trim();
+    const metaParts = [];
+    if (annotation.created_by) metaParts.push(String(annotation.created_by));
+    if (annotation.created_at) {
+      const date = new Date(annotation.created_at);
+      if (!Number.isNaN(date.getTime())) metaParts.push(date.toLocaleDateString());
+    }
+    const meta = metaParts.join(' · ');
     ctx.font = '650 58px -apple-system, BlinkMacSystemFont, sans-serif';
-    const numW = ctx.measureText(numLabel).width;
-    const titleX = 42 + numW + 20;
-    const titleLines = wrapText(ctx, annotation.title || 'Annotation', canvas.width - titleX - 42).slice(0, 2);
+    const titleWidth = ctx.measureText(title).width;
     ctx.font = '400 40px -apple-system, BlinkMacSystemFont, sans-serif';
-    const notesLines = annotation.notes
-      ? wrapText(ctx, annotation.notes, canvas.width - 84).slice(0, 4)
-      : [];
+    const notesWidth = notes ? ctx.measureText(notes).width : 0;
+    ctx.font = '500 34px -apple-system, BlinkMacSystemFont, sans-serif';
+    const metaWidth = meta ? ctx.measureText(meta).width : 0;
+    canvas.width = Math.ceil(THREE.MathUtils.clamp(
+      Math.max(titleWidth + 84, notesWidth + 84, metaWidth + 84),
+      PANEL_MIN_WIDTH,
+      PANEL_MAX_WIDTH
+    ));
+    ctx = canvas.getContext('2d');
+    ctx.font = '650 58px -apple-system, BlinkMacSystemFont, sans-serif';
+    const titleLines = wrapText(ctx, title, canvas.width - 84).slice(0, 2);
+    ctx.font = '400 40px -apple-system, BlinkMacSystemFont, sans-serif';
+    const notesLines = notes ? wrapText(ctx, notes, canvas.width - 84).slice(0, 4) : [];
     const titleHeight = Math.max(1, titleLines.length) * 64;
-    const notesHeight = notesLines.length ? (30 + notesLines.length * 48) : 0;
-    canvas.height = THREE.MathUtils.clamp(44 + titleHeight + notesHeight + 34, 176, 430);
-    this.panel.userData.aspect = canvas.height / PANEL_WIDTH;
+    const notesHeight = notesLines.length ? (18 + notesLines.length * 48) : 0;
+    const metaHeight = meta ? 52 : 0;
+    canvas.height = THREE.MathUtils.clamp(34 + titleHeight + notesHeight + metaHeight + 28, 150, 430);
+    this.panel.userData.aspect = canvas.height / canvas.width;
+    if (changedAnnotation) {
+      this._panelYaw = Number.NaN;
+      this._panelFollowing = false;
+    }
     ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     // Glass surface: translucent charcoal, hairline white border, and a faint
@@ -957,29 +1157,31 @@ export class AnnotationXRLayer {
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(28, 7); ctx.lineTo(canvas.width - 28, 7); ctx.stroke();
-    // The index is a quiet neutral prefix, not a filled chip.
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = theme.muted;
-    ctx.font = '650 58px -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(numLabel, 42, 88);
     ctx.fillStyle = theme.text;
     ctx.font = '650 58px -apple-system, BlinkMacSystemFont, sans-serif';
-    titleLines.forEach((line, index) => ctx.fillText(line, titleX, 88 + index * 64));
+    titleLines.forEach((line, index) => ctx.fillText(line, 42, 80 + index * 64));
+    let cursorY = 34 + titleHeight;
     if (notesLines.length) {
-      const dividerY = 44 + titleHeight + 6;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(42, dividerY); ctx.lineTo(canvas.width - 42, dividerY); ctx.stroke();
-      ctx.fillStyle = theme.muted;
+      cursorY += 18;
+      ctx.fillStyle = theme.text;
       ctx.font = '400 40px -apple-system, BlinkMacSystemFont, sans-serif';
-      notesLines.forEach((line, index) => ctx.fillText(line, 42, dividerY + 54 + index * 48));
+      notesLines.forEach((line, index) => ctx.fillText(line, 42, cursorY + 40 + index * 48));
+      cursorY += notesLines.length * 48;
+    }
+    if (meta) {
+      cursorY += 22;
+      ctx.fillStyle = theme.muted;
+      ctx.font = '500 34px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(meta, 42, cursorY + 34);
     }
     this.panel.material.uniforms.panelMap.value.needsUpdate = true;
     this.panel.userData.annotationId = annotation.id;
     this.panel.userData.title = annotation.title;
     this.panel.userData.notes = annotation.notes;
+    this.panel.userData.createdBy = annotation.created_by;
+    this.panel.userData.createdAt = annotation.created_at;
   }
 
   dispose() {

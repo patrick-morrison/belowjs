@@ -355,18 +355,18 @@ test('XR selected panels stay compact and open just above the point under a rota
   const panelWorld = layer.panel.getWorldPosition(new THREE.Vector3());
   const pointWorld = new THREE.Vector3(1, 0, 0).applyMatrix4(model.matrixWorld);
   const cameraUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion).normalize();
-  assert.ok(panelScale.x <= 0.62 + 1e-9, 'panel should never become headset-filling');
-  assert.ok(panelScale.x >= 0.28 - 1e-9, 'panel should remain readable nearby');
+  assert.ok(panelScale.x <= 0.58 + 1e-9, 'panel should never become headset-filling');
+  assert.ok(panelScale.x >= 0.2 - 1e-9, 'panel should remain readable nearby');
   assert.ok(panelWorld.clone().sub(pointWorld).dot(cameraUp) > 0.05, 'panel should open above its point');
 });
 
-test('XR marker and halo shaders use a shared comfort-facing world basis with stereo projection', () => {
+test('XR marker and halo shaders use upright per-marker facing with stereo projection', () => {
   const layer = new AnnotationXRLayer({});
   const markerMaterial = layer.createMarkerMaterial(new THREE.Texture(), 1, 1);
   const haloMaterial = layer.createHaloMaterial();
   for (const material of [markerMaterial, haloMaterial]) {
-    assert.match(material.vertexShader, /uniform vec3 billboardRight/);
-    assert.match(material.vertexShader, /uniform vec3 billboardUp/);
+    assert.match(material.vertexShader, /attribute vec3 annotationRight/);
+    assert.match(material.vertexShader, /vec3\(0\.0, 1\.0, 0\.0\)/);
     assert.match(material.vertexShader, /projectionMatrix \* viewMatrix/);
     assert.match(material.vertexShader, /attribute float annotationOpacity/);
     assert.match(material.fragmentShader, /vAnnotationOpacity/);
@@ -409,12 +409,12 @@ test('XR occlusion fades whole inactive markers while selected markers remain op
 
   system.selection = [];
   for (let index = 0; index < 90; index += 1) layer.updateMarkerTransforms([annotation], 1 / 60);
-  assert.ok(layer._markerOpacity[0] < 0.13, 'inactive hidden marker should ease to the fade floor');
+  assert.ok(layer._markerOpacity[0] < 0.23, 'inactive hidden marker should ease to the readable XR fade floor');
   assert.equal(layer.markerMesh.geometry.getAttribute('annotationOpacity').array, layer._markerOpacity);
   assert.equal(layer.markerHaloMesh.geometry.getAttribute('annotationOpacity').array, layer._markerOpacity);
 });
 
-test('XR labels track the live eye pose every frame without inheriting head roll', () => {
+test('XR fallback facing uses headset yaw without inheriting pitch or roll', () => {
   const baseCamera = new THREE.PerspectiveCamera();
   const eyeCamera = new THREE.PerspectiveCamera();
   const xrCamera = new THREE.ArrayCamera([eyeCamera]);
@@ -436,6 +436,63 @@ test('XR labels track the live eye pose every frame without inheriting head roll
   assert.ok(Math.abs(layer._billboardUp.y - 1) < 0.01, 'world-up locking should remove headset roll');
 });
 
+test('XR spatial label tracking ignores small motion and takes the shortest turn without flipping', () => {
+  const layer = new AnnotationXRLayer({});
+  const start = THREE.MathUtils.degToRad(170);
+  const insideDeadZone = THREE.MathUtils.degToRad(176);
+  const acrossWrap = THREE.MathUtils.degToRad(-170);
+
+  layer.stepTrackedYaw(start, insideDeadZone, false, 1 / 60);
+  assert.ok(Math.abs(layer._trackingYaw - start) < 1e-12, 'minor motion should not animate labels');
+  assert.equal(layer._trackingFollowing, false);
+
+  layer.stepTrackedYaw(start, acrossWrap, false, 1 / 60);
+  assert.equal(layer._trackingFollowing, true);
+  assert.ok(layer._trackingYaw > start, 'the first step should follow the 20 degree route, not flip 340 degrees');
+});
+
+test('XR markers face the viewer position while remaining exactly world-upright', () => {
+  const annotation = { id: 3, title: 'Frame', notes: '', position: { x: 1, y: -0.5, z: 2 } };
+  const camera = new THREE.PerspectiveCamera();
+  camera.position.set(6, 3, 9);
+  camera.updateMatrixWorld(true);
+  const model = new THREE.Group();
+  model.rotation.set(0.35, -0.7, 0.2);
+  model.scale.set(1.4, 0.8, 1.1);
+  const layer = new AnnotationXRLayer({
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]]),
+    getCamera: () => camera
+  });
+  model.add(layer.group);
+  model.updateMatrixWorld(true);
+  layer.rebuildMarkers([annotation]);
+  layer.updateMarkerTransforms([annotation], 1 / 60);
+
+  const rightAttr = layer.markerMesh.geometry.getAttribute('annotationRight');
+  const right = new THREE.Vector3(rightAttr.getX(0), rightAttr.getY(0), rightAttr.getZ(0));
+  const normal = right.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+  const pointWorld = new THREE.Vector3(1, -0.5, 2).applyMatrix4(model.matrixWorld);
+  const toViewer = camera.position.clone().sub(pointWorld);
+  toViewer.y = 0;
+  toViewer.normalize();
+  assert.ok(normal.dot(toViewer) > 0.999999, 'marker plane should face the viewer position');
+  assert.equal(right.y, 0, 'marker plane may yaw but must never tilt or roll');
+});
+
+test('XR occlusion ignores the annotation surface clearance used by desktop markers', () => {
+  let receivedDistance = 0;
+  const layer = new AnnotationXRLayer({
+    triRayBlocked(_point, _camera, distance) {
+      receivedDistance = distance;
+      return false;
+    }
+  });
+  layer._cameraWorldPosition.set(0, 0, 0);
+  assert.equal(layer.isPointOccluded(new THREE.Vector3(0, 0, -5)), false);
+  assert.equal(receivedDistance, 5);
+});
+
 test('XR presence mirrors remote create cursors and live edit titles', () => {
   const annotation = { id: 8, title: 'Original', position: { x: 1, y: 2, z: 3 } };
   const system = {
@@ -443,6 +500,7 @@ test('XR presence mirrors remote create cursors and live edit titles', () => {
     userPings: new Map([['creator', 'ping_1']]),
     pings: new Map([['ping_1', {
       position: { x: 4, y: 5, z: 6 },
+      title: 'New frame',
       titleEl: { textContent: 'New frame' },
       color: '#ff8800',
       leaving: false
@@ -470,6 +528,56 @@ test('XR presence mirrors remote create cursors and live edit titles', () => {
       color: '#00aaff'
     }
   ]);
+});
+
+test('XR create presence clears stale streamed text when a remote draft becomes blank', () => {
+  const layer = new AnnotationXRLayer({
+    userPings: new Map([['creator', 'ping_1']]),
+    pings: new Map([['ping_1', {
+      position: { x: 0, y: 0, z: 0 },
+      title: '',
+      titleEl: { textContent: 'Stale title' },
+      leaving: false
+    }]])
+  });
+  assert.equal(layer.collectPresenceEntries()[0].title, '');
+});
+
+test('XR controller hover exposes only the compact annotation title', () => {
+  const annotation = { id: 5, title: 'Stern frame', notes: 'Longer notes stay closed', position: { x: 1, y: 2, z: 3 } };
+  const layer = new AnnotationXRLayer({
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]])
+  });
+  layer.hoveredIds.add(annotation.id);
+  assert.deepEqual(layer.collectPresenceEntries(), [{
+    key: 'hover:5',
+    kind: 'hover',
+    position: annotation.position,
+    title: 'Stern frame',
+    color: layer._theme.text
+  }]);
+});
+
+test('XR remote selection uses the same participant highlight colour as desktop', () => {
+  const annotation = { id: 4, title: 'Keel', notes: '', position: { x: 0, y: 0, z: 0 } };
+  const camera = new THREE.PerspectiveCamera();
+  camera.position.set(0, 0, 5);
+  camera.updateMatrixWorld(true);
+  const layer = new AnnotationXRLayer({
+    selection: [],
+    annotations: new Map([[annotation.id, annotation]]),
+    remoteFocus: new Map([['diver', { selected: [annotation.id], editing: null, color: '#ff6600' }]]),
+    getCamera: () => camera
+  });
+  const model = new THREE.Group();
+  model.add(layer.group);
+  model.updateMatrixWorld(true);
+  layer.rebuildMarkers([annotation]);
+  layer.updateMarkerTransforms([annotation], 1 / 60);
+  const actual = new THREE.Color();
+  layer.markerHaloMesh.getColorAt(0, actual);
+  assert.equal(actual.getHexString(), new THREE.Color('#ff6600').getHexString());
 });
 
 test('XR controller rays select a marker and trigger it again to close', () => {
@@ -637,9 +745,9 @@ test('XR marker size stays readable under non-identity model scale', () => {
   const localScale = new THREE.Vector3();
   layer.markerMesh.getMatrixAt(0, matrix);
   matrix.decompose(new THREE.Vector3(), new THREE.Quaternion(), localScale);
-  assert.ok(Math.abs(localScale.x * 3 - 0.12) < 1e-8);
-  assert.ok(Math.abs(localScale.y * 2 - 0.12) < 1e-8);
-  assert.ok(Math.abs(localScale.z * 4 - 0.12) < 1e-8);
+  assert.ok(Math.abs(localScale.x * 3 - 0.145) < 1e-8);
+  assert.ok(Math.abs(localScale.y * 2 - 0.145) < 1e-8);
+  assert.ok(Math.abs(localScale.z * 4 - 0.145) < 1e-8);
 });
 
 test('XR marker transforms use the live headset camera and lift targets off the model surface', () => {
