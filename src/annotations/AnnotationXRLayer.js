@@ -1042,6 +1042,7 @@ export class AnnotationXRLayer {
     sprite.userData.following = false;
     sprite.userData.worldHeight = Number.NaN;
     sprite.userData.sizeZone = -1;
+    sprite.userData.inView = false;
     this.group.add(sprite);
     return sprite;
   }
@@ -1156,17 +1157,19 @@ export class AnnotationXRLayer {
         .applyMatrix4(this.group.matrixWorld);
       const distance = this._cameraWorldPosition.distanceTo(this._presenceWorldPosition);
       const settledTargetYaw = this.targetYawForPoint(this._presenceWorldPosition);
-      const targetYaw = Number.isFinite(sprite.userData.yaw)
-        ? settledTargetYaw
-        : this.immediateHeadYaw(settledTargetYaw);
-      const yaw = this.stepTrackedYaw(
-        sprite.userData.yaw,
-        targetYaw,
-        sprite.userData.following,
-        dt
-      );
+      const inView = this.pointIsInView(this._presenceWorldPosition);
+      const enteredView = inView && !sprite.userData.inView;
+      const yaw = (enteredView || !Number.isFinite(sprite.userData.yaw))
+        ? this.immediateHeadYaw(settledTargetYaw)
+        : this.stepTrackedYaw(
+          sprite.userData.yaw,
+          settledTargetYaw,
+          sprite.userData.following,
+          dt
+        );
+      sprite.userData.inView = inView;
       sprite.userData.yaw = yaw;
-      sprite.userData.following = this._trackingFollowing;
+      sprite.userData.following = enteredView ? false : this._trackingFollowing;
       sprite.userData.right.set(Math.cos(yaw), 0, -Math.sin(yaw));
       const attachedToMarker = entry.kind === 'hover' || entry.kind === 'edit' || entry.kind === 'create-title';
       const sizeZone = this.distanceSizeZone(distance, sprite.userData.sizeZone);
@@ -1226,26 +1229,22 @@ export class AnnotationXRLayer {
         .set(annotation.position.x, annotation.position.y, annotation.position.z)
         .applyMatrix4(this.group.matrixWorld);
       const distance = this._cameraWorldPosition.distanceTo(this._worldPosition);
-      const settledTargetYaw = this.targetYawForPoint(this._worldPosition);
-      const panelInView = this.pointIsInView(this._worldPosition);
-      const enteredView = panelInView && !this._panelInView;
-      if (enteredView || !Number.isFinite(this._panelYaw)) {
-        this._panelYaw = this.immediateHeadYaw(settledTargetYaw);
-        this._panelFollowing = false;
-      } else {
-        this._panelYaw = this.stepTrackedYaw(this._panelYaw, settledTargetYaw, this._panelFollowing, dt);
-        this._panelFollowing = this._trackingFollowing;
-      }
-      this._panelInView = panelInView;
+      // An opened information panel is active reading UI, so it follows the
+      // exact viewer-facing yaw immediately. Resting markers and hover chips
+      // retain their quieter dead-zone/eased tracking.
+      this._panelYaw = this.immediateHeadYaw(this.targetYawForPoint(this._worldPosition));
+      this._panelFollowing = false;
+      this._panelInView = this.pointIsInView(this._worldPosition);
       this._panelRight.set(Math.cos(this._panelYaw), 0, -Math.sin(this._panelYaw));
       const canvas = this.panel.userData.canvas;
       const canvasWidth = canvas?.width || PANEL_MIN_WIDTH;
       this._panelSizeZone = this.distanceSizeZone(distance, this._panelSizeZone);
-      const panelTargets = [0.00095, 0.0014, 0.0028, 0.0045].map((scale) => THREE.MathUtils.clamp(
-        canvasWidth * scale,
-        0.4,
-        1.45
-      ));
+      // Use the same world-units-per-texture-pixel as the attached title chip.
+      // This preserves its readable angular text size through all four bands;
+      // a single global width cap made distant panels progressively tiny.
+      const panelTargets = ATTACHED_LABEL_HEIGHTS.map((height) =>
+        canvasWidth * height / 128
+      );
       this._panelWorldWidth = this.stepSize(
         this._panelWorldWidth,
         panelTargets[this._panelSizeZone],

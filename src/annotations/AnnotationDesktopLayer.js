@@ -555,14 +555,17 @@ export class AnnotationDesktopLayer extends EventSystem {
                 }
             }
         };
-        // BelowViewer emits this event from renderer.setAnimationLoop. That is
-        // the authoritative frame lifecycle in both ordinary and immersive
-        // WebXR sessions, so headset pose, marker transforms, and controller
-        // hit-testing all describe the frame that is about to be rendered.
+        // BelowViewer emits the UI phase after camera/model integrations have
+        // applied their before-render state, but before the same scene render.
+        // This keeps projected DOM markers and XR labels on the exact camera
+        // frame used for follow mode and immersive rendering.
         this._frameHost = this.viewer?.belowViewer || this.viewer;
         if (typeof this._frameHost?.on === 'function') {
             this._boundOnBeforeRender = runFrame;
-            this._frameHost.on('before-render', this._boundOnBeforeRender);
+            this._frameEventName = this._frameHost._hasBeforeRenderUiPhase
+                ? 'before-render-ui'
+                : 'before-render';
+            this._frameHost.on(this._frameEventName, this._boundOnBeforeRender);
             return;
         }
 
@@ -581,9 +584,10 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.destroyed = true;
         this._loadController?.abort();
         if (this._boundOnBeforeRender) {
-            this._frameHost?.off?.('before-render', this._boundOnBeforeRender);
+            this._frameHost?.off?.(this._frameEventName || 'before-render', this._boundOnBeforeRender);
             this._boundOnBeforeRender = null;
         }
+        this._frameEventName = null;
         this._frameHost = null;
         if (this.rafHandle) cancelAnimationFrame(this.rafHandle);
         this.detachCanvasListeners(this.canvasEl);

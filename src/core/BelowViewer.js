@@ -109,6 +109,9 @@ export class BelowViewer extends EventSystem {
     super();
     
     this.container = container;
+    // Lets overlay systems select the ordered UI projection phase while
+    // retaining a `before-render` fallback for custom viewer hosts.
+    this._hasBeforeRenderUiPhase = true;
 
     const schema = {
       scene: {
@@ -983,6 +986,12 @@ export class BelowViewer extends EventSystem {
       }
 
       this.emit('before-render', deltaTime);
+      // World/camera-driving integrations update in `before-render`. DOM and
+      // XR overlays then consume those final transforms in a distinct phase,
+      // still before the same scene render. Keeping projection out of the
+      // general update phase prevents followed cameras from leaving overlays
+      // one frame behind.
+      this.emit('before-render-ui', deltaTime);
 
       if (this.renderer && this.sceneManager && this.cameraManager) {
         const renderScene = () => {

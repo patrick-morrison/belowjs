@@ -332,7 +332,7 @@ test('stationary DOM display positions follow later model transforms', () => {
   assert.ok(Math.abs(actual.z - expected.z) < 1e-9);
 });
 
-test('XR selected panels stay compact and open just above the point under a rotated model', () => {
+test('XR selected panels match far-label readability and open just above the point', () => {
   const annotation = { id: 1, title: 'Bow', notes: 'Panel', position: { x: 1, y: 0, z: 0 } };
   const camera = new THREE.PerspectiveCamera();
   camera.position.set(0, 0, 10);
@@ -356,8 +356,7 @@ test('XR selected panels stay compact and open just above the point under a rota
   const panelWorld = layer.panel.getWorldPosition(new THREE.Vector3());
   const pointWorld = new THREE.Vector3(1, 0, 0).applyMatrix4(model.matrixWorld);
   const cameraUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion).normalize();
-  assert.ok(panelScale.x <= 1.45 + 1e-9, 'panel should remain bounded in XR');
-  assert.ok(panelScale.x >= 0.4 - 1e-9, 'panel should remain readable nearby');
+  assert.ok(panelScale.x > 1.9 && panelScale.x < 2.1, 'far panel should scale with its title-label tier');
   assert.ok(panelWorld.clone().sub(pointWorld).dot(cameraUp) > 0.05, 'panel should open above its point');
 });
 
@@ -868,7 +867,7 @@ test('XR UI canvas textures keep small Quest text crisp without reduced mip leve
   texture.dispose();
 });
 
-test('BelowViewer resolves the current XR camera before frame consumers run', () => {
+test('BelowViewer resolves XR camera, then updates integrations before projecting UI', () => {
   const calls = [];
   let animate;
   const camera = new THREE.PerspectiveCamera();
@@ -888,7 +887,9 @@ test('BelowViewer resolves the current XR camera before frame consumers run', ()
   };
   viewer.sceneManager = { scene: new THREE.Scene() };
   viewer.cameraManager = { camera, update() { calls.push('camera-manager'); } };
-  viewer.emit = (event) => { if (event === 'before-render') calls.push('before-render'); };
+  viewer.emit = (event) => {
+    if (event === 'before-render' || event === 'before-render-ui') calls.push(event);
+  };
   viewer.skipRenderDuringLoad = false;
   viewer.stereoEnabled = false;
   viewer.tilesetLoader = null;
@@ -899,7 +900,7 @@ test('BelowViewer resolves the current XR camera before frame consumers run', ()
   viewer.startRenderLoop();
   animate(16);
 
-  assert.deepEqual(calls, ['camera-manager', 'xr-camera', 'before-render', 'render']);
+  assert.deepEqual(calls, ['camera-manager', 'xr-camera', 'before-render', 'before-render-ui', 'render']);
 });
 
 test('XR marker transforms use the live headset camera and lift targets off the model surface', () => {
