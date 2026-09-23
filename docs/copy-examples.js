@@ -18,6 +18,8 @@ const EXAMPLES_DEST = path.join(rootDir, 'docs', 'examples');
 // Get version from package.json
 const packageJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
 const version = packageJson.version;
+const changelog = fs.readFileSync(path.join(rootDir, 'CHANGELOG.md'), 'utf8');
+const versionIsUnreleased = changelog.includes(`## [${version}] - Unreleased`);
 
 console.log(`Copying examples to docs with CDN imports (v${version})...`);
 
@@ -239,6 +241,13 @@ function updateDocumentationReferences(version) {
   console.log(`Updating CDN references to v${version} in documentation pages...`);
   
   for (const filename of filesToUpdate) {
+    // Keep the changelog's install block on the last published package while
+    // the next version is still marked Unreleased. Once the release receives
+    // a date, the ordinary version sync updates it with everything else.
+    if (filename === 'changelog.html' && versionIsUnreleased) {
+      console.log(`  ⏭️  Kept ${filename} on the latest published version`);
+      continue;
+    }
     const filepath = path.join(docsDir, filename);
     if (fs.existsSync(filepath)) {
       let content = fs.readFileSync(filepath, 'utf8');

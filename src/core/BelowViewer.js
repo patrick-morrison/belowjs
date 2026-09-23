@@ -253,6 +253,8 @@ export class BelowViewer extends EventSystem {
     this.pixelRatioBeforeThrottle = 1;
     this.originalPixelRatio = 1;
     this.isConstrainedSafari = false;
+    this._boundOnWindowResize = null;
+    this._containerResizeObserver = null;
     
     this.init();
   }
@@ -591,7 +593,15 @@ export class BelowViewer extends EventSystem {
   }
 
   setupEventListeners() {
-    window.addEventListener('resize', this.onWindowResize.bind(this));
+    this._boundOnWindowResize ||= () => this.onWindowResize();
+    window.addEventListener('resize', this._boundOnWindowResize);
+
+    const ContainerResizeObserver = window.ResizeObserver;
+    if (typeof ContainerResizeObserver === 'function' && this.container) {
+      this._containerResizeObserver?.disconnect();
+      this._containerResizeObserver = new ContainerResizeObserver(() => this.onWindowResize());
+      this._containerResizeObserver.observe(this.container);
+    }
     
     if (this.cameraManager) {
       this.cameraManager.on('change', () => {
@@ -608,8 +618,9 @@ export class BelowViewer extends EventSystem {
     // projection target just after Quest resumes the XR activity.
     if (this.renderer?.xr?.isPresenting) return;
     
-    const width = this.container.clientWidth;
-    const height = this.container.clientHeight;
+    const width = Math.round(this.container.clientWidth);
+    const height = Math.round(this.container.clientHeight);
+    if (width <= 0 || height <= 0) return;
     
     this.cameraManager.setSize(width, height);
     this.renderer.setSize(width, height);
@@ -1070,8 +1081,9 @@ export class BelowViewer extends EventSystem {
     const halfWidth = Math.floor(width / 2);
     const rightWidth = width - halfWidth;
 
-    // Calculate aspect ratio for each eye viewport (width/height)
-    this.stereoCamera.aspect = height > 0 ? halfWidth / height : 1.0;
+    // StereoCamera.aspect multiplies the base camera aspect; each SBS eye
+    // occupies half of the full canvas width.
+    this.stereoCamera.aspect = width > 0 ? halfWidth / width : 0.5;
     this.stereoCamera.update(this.cameraManager.camera);
 
     this.renderer.setScissorTest(true);
@@ -1098,10 +1110,19 @@ export class BelowViewer extends EventSystem {
    * @param {boolean} enabled - Whether stereo rendering is enabled.
    */
   setStereoEnabled(enabled) {
-    this.stereoEnabled = enabled === true;
+    const nextEnabled = enabled === true;
+    if (nextEnabled && this.cameraManager?.camera?.isOrthographicCamera) {
+      this.setPerspectiveCamera();
+    }
+
+    this.stereoEnabled = nextEnabled;
     if (this.stereoEnabled) {
       this.initStereo();
     }
+
+    const settings = this.getStereoSettings();
+    this.emit('stereo-changed', settings);
+    return settings;
   }
 
   /**
@@ -1125,6 +1146,9 @@ export class BelowViewer extends EventSystem {
     if (this.stereoCamera) {
       this.stereoCamera.eyeSep = clampedSeparation;
     }
+    const settings = this.getStereoSettings();
+    this.emit('stereo-changed', settings);
+    return settings;
   }
 
   /**
@@ -1134,9 +1158,12 @@ export class BelowViewer extends EventSystem {
    */
   setStereoMode(mode) {
     if (mode !== 'sbs') {
-      return;
+      return this.getStereoSettings();
     }
     this.stereoMode = mode;
+    const settings = this.getStereoSettings();
+    this.emit('stereo-changed', settings);
+    return settings;
   }
 
   /**
@@ -1199,6 +1226,10 @@ export class BelowViewer extends EventSystem {
   setOrthographicCamera() {
     if (!this.cameraManager) {
       return null;
+    }
+
+    if (this.stereoEnabled) {
+      this.setStereoEnabled(false);
     }
 
     const camera = this.cameraManager.setOrthographic(
@@ -1422,7 +1453,12 @@ export class BelowViewer extends EventSystem {
       this.perfMonitor = null;
     }
 
-    window.removeEventListener('resize', this.onWindowResize.bind(this));
+    this._containerResizeObserver?.disconnect();
+    this._containerResizeObserver = null;
+    if (this._boundOnWindowResize) {
+      window.removeEventListener('resize', this._boundOnWindowResize);
+      this._boundOnWindowResize = null;
+    }
     
     this.removeAllListeners();
     

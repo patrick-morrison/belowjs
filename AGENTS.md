@@ -92,5 +92,5 @@ This repository includes guidance for AI coding assistants (Codex CLI and Claude
 - `CHANGELOG.md` – root changelog
 - `docs/changelog.html` – docs changelog
 
-## Current (1.10.0)
+## Current (2.0.0)
 - Added: first-class model-local annotations for static, authored, collaborative, desktop/touch, and XR viewers

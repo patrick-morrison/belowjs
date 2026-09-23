@@ -6,7 +6,7 @@
 
 📖 **[Full Documentation & Examples](https://patrick-morrison.github.io/belowjs/)**
 
-> **Current Version:** `1.10.0` - First-class static, authored, collaborative, and XR annotations with model-local anchoring.
+> **Next Version:** `2.0.0` (unreleased) - First-class static, authored, collaborative, and XR annotations with model-local anchoring.
 
 **Dive Shipwrecks in Virtual Reality**
 
@@ -60,11 +60,11 @@ This gives you a complete VR-ready 3D viewer with dive lighting, measurement too
     {
         "imports": {
             "three": "https://cdn.jsdelivr.net/npm/three@0.179.1/+esm",
-            "belowjs": "https://cdn.jsdelivr.net/npm/belowjs@1.10.0/dist/belowjs.js"
+            "belowjs": "https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.js"
         }
     }
     </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/belowjs@1.10.0/dist/belowjs.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.css">
     <style>
         body, html { margin: 0; padding: 0; overflow: hidden; }
     </style>
@@ -220,11 +220,13 @@ viewer.annotations.setAdapter({
   requestSnapshot() {},
   send(operation) {},
   subscribe(listener) { return () => {}; },
+  getCurrentParticipantId() { return null; },
+  hasLocalFollowAudience() { return false; },
   dispose() {}
 });
 ```
 
-Adapter listeners receive generic `snapshot`, `operation`, `preview`, `presence`, and `error` events. Static sites omit the adapter entirely.
+`send()` receives protocol-neutral commands such as `create`, `update`, `move`, `remove`, `createScaleBar`, `removeScaleBar`, `ping`, and `focus`, using camel-cased fields. Adapter listeners return generic `snapshot`, `operation`, `preview`, `presence`, and `error` events in the same form. The host adapter alone translates those commands to its storage or WebSocket protocol. Static sites omit the adapter entirely.
 
 ### Correcting Model Scale
 

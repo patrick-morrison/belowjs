@@ -1174,7 +1174,11 @@ export class ModelViewer extends EventSystem {
     });
     this.belowViewer.on('model-load-cancelled', (data) => this.emit('model-load-cancelled', data));
     this.belowViewer.on('error', (data) => this.emit('error', data));
-    
+    this.belowViewer.on('stereo-changed', (data) => {
+      this.updateStereoUiState();
+      this.emit('stereo-changed', data);
+    });
+
 
     this.belowViewer.on('vr-session-start', (data) => {
       this.emit('vr-session-start', data);
@@ -1400,8 +1404,9 @@ export class ModelViewer extends EventSystem {
       if (eyeWidth > 0) {
         normX = (eyeX / eyeWidth) * 2 - 1;
       }
-      // Calculate aspect ratio for each eye viewport (width/height)
-      stereoCamera.aspect = rect.height > 0 ? halfWidth / rect.height : 1.0;
+      // StereoCamera.aspect multiplies the base camera aspect; each SBS eye
+      // occupies half of the full canvas width.
+      stereoCamera.aspect = rect.width > 0 ? halfWidth / rect.width : 0.5;
       stereoCamera.update(baseCamera);
       camera = isLeft ? stereoCamera.cameraL : stereoCamera.cameraR;
     }
@@ -2755,9 +2760,9 @@ export class ModelViewer extends EventSystem {
    */
   setStereoEnabled(enabled) {
     if (this.belowViewer && this.belowViewer.setStereoEnabled) {
-      this.belowViewer.setStereoEnabled(enabled);
+      return this.belowViewer.setStereoEnabled(enabled);
     }
-    this.updateStereoUiState();
+    return null;
   }
 
   /**
@@ -2767,8 +2772,9 @@ export class ModelViewer extends EventSystem {
    */
   setStereoEyeSeparation(eyeSeparation) {
     if (this.belowViewer && this.belowViewer.setStereoEyeSeparation) {
-      this.belowViewer.setStereoEyeSeparation(eyeSeparation);
+      return this.belowViewer.setStereoEyeSeparation(eyeSeparation);
     }
+    return null;
   }
 
   /**
@@ -2778,9 +2784,9 @@ export class ModelViewer extends EventSystem {
    */
   setStereoMode(mode) {
     if (this.belowViewer && this.belowViewer.setStereoMode) {
-      this.belowViewer.setStereoMode(mode);
+      return this.belowViewer.setStereoMode(mode);
     }
-    this.updateStereoUiState();
+    return null;
   }
 
   /**

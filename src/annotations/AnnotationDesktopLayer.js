@@ -58,7 +58,6 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.viewer = viewer;
         this.mode = options.mode === 'author' || options.readOnly === false ? 'author' : 'view';
         this.readOnly = this.mode !== 'author';
-        this.send = options.send || null; // (payload) => boolean, provided by collaboration
         this.container = options.container || null;
         this.adapter = null;
         this._adapterUnsubscribe = null;
@@ -86,8 +85,8 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.markers = new Map();        // id -> marker root element
         this.displayPositions = new Map(); // id -> {x,y,z} smoothed render position
         this.lerping = new Set();        // annotation ids currently easing toward position
-        this.pendingCreates = new Map(); // client_id -> temp annotation id
-        this.pendingOperations = new Map(); // client_id -> optimistic rollback record
+        this.pendingCreates = new Map(); // clientId -> temp annotation id
+        this.pendingOperations = new Map(); // clientId -> optimistic rollback record
         this.tempIdCounter = -1;
 
         this.scaleBars = new Map();      // id -> {data, line, labelEl}
@@ -101,13 +100,13 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.moveTarget = null;          // annotation id in moveable state
         this.dragState = null;           // active marker drag {id, moved, originalPosition, lastSentAt, pointerId}
         this.pings = new Map();          // key -> {el, position, expiresAt|null}
-        this.userPings = new Map();      // participant_id -> ping key (one live ping per device)
+        this.userPings = new Map();      // participantId -> ping key (one live ping per device)
         this.localPingKey = null;        // ping held open while the create menu/editor shows
         this.pingCounter = 0;
         this._rightDrag = null;          // right-button gesture tracking (menu only on a clean click)
 
         // Remote focus presence: what other users have selected / are editing.
-        this.remoteFocus = new Map();    // participant_id -> {editing, selected, selectedBars, openPanel, panelMode, title, notes, username, color, expiresAt}
+        this.remoteFocus = new Map();    // participantId -> {editing, selected, selectedBars, openPanel, panelMode, title, notes, username, color, expiresAt}
         this._focusInterval = null;      // keepalive while we're editing or have a selection
         this._editDraftTitle = '';       // live draft title while our edit panel is open
         this._editDraftNotes = '';       // live draft notes while our edit panel is open
@@ -190,10 +189,6 @@ export class AnnotationDesktopLayer extends EventSystem {
     handleAdapterEvent(event) {
         if (!event) return;
         if (!this._modelReady && event.type !== 'error') return;
-        if (event.message) {
-            this.handleSyncMessage(event.message);
-            return;
-        }
         if (event.type === 'snapshot') {
             this.applyState(event.snapshot || event.data || {});
         } else if (event.type === 'operation' || event.type === 'preview' || event.type === 'presence') {
@@ -329,7 +324,7 @@ export class AnnotationDesktopLayer extends EventSystem {
     }
 
     clear() {
-        this.applyState({ layer: null, annotations: [], scale_bars: [] });
+        this.applyState({ layer: null, annotations: [], scaleBars: [] });
         this.emit('annotations-cleared', { modelKey: this._activeModelKey });
     }
 
@@ -413,19 +408,18 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.upsertAnnotation(annotation);
         const clientId = this.createClientId();
         this.pendingOperations.set(clientId, { annotation: current });
-        const collapseOnly = Object.hasOwn(patch, 'collapsed') &&
-            !Object.hasOwn(patch, 'title') && !Object.hasOwn(patch, 'notes');
-        const operationAction = collapseOnly ? 'collapse' : 'edit';
-        const sent = this.sendMessage(collapseOnly ? {
-            type: 'annotation_update', action: 'collapse', id: annotationId,
-            client_id: clientId, collapsed: !!annotation.collapsed,
-        } : {
-            type: 'annotation_update', action: 'edit', id: annotationId,
-            client_id: clientId, title: annotation.title, notes: annotation.notes || '',
-        }, { quiet: !this.adapter && !this.send });
+        const changes = {};
+        if (Object.hasOwn(patch, 'title') || Object.hasOwn(patch, 'notes')) {
+            changes.title = annotation.title;
+            changes.notes = annotation.notes || '';
+        }
+        if (Object.hasOwn(patch, 'collapsed')) changes.collapsed = !!annotation.collapsed;
+        const sent = this.sendOperation({
+            action: 'update', annotationId, clientId, changes,
+        }, { quiet: !this.adapter });
         if (!sent) this.rollbackOptimisticOperation(clientId);
-        else if (!this.adapter && !this.send) this.pendingOperations.delete(clientId);
-        this.emit('annotation-changed', { action: operationAction, annotation });
+        else if (!this.adapter) this.pendingOperations.delete(clientId);
+        this.emit('annotation-changed', { action: 'update', annotation });
         return annotation;
     }
 
@@ -438,21 +432,19 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.upsertAnnotation(annotation);
         const clientId = this.createClientId();
         this.pendingOperations.set(clientId, { annotation: previous });
-        const sent = this.sendMessage({
-            type: 'annotation_update', action: 'move', id: annotationId,
-            client_id: clientId, position: normalized,
+        const sent = this.sendOperation({
+            action: 'move', annotationId, clientId, position: normalized, preview: false,
         });
         if (!sent) this.rollbackOptimisticOperation(clientId);
-        else if (!this.adapter && !this.send) this.pendingOperations.delete(clientId);
+        else if (!this.adapter) this.pendingOperations.delete(clientId);
         this.emit('annotation-changed', { action: 'move', annotation });
         return annotation;
     }
 
     remove(annotationId) {
         if (this.readOnly || !this.annotations.has(annotationId)) return false;
-        this.sendMessage({ type: 'annotation_update', action: 'delete', id: annotationId });
-        if (!this.adapter && !this.send) this.removeAnnotationLocal(annotationId);
-        this.emit('annotation-changed', { action: 'delete', annotationId });
+        this.sendOperation({ action: 'remove', annotationId });
+        this.emit('annotation-changed', { action: 'remove', annotationId });
         return true;
     }
 
@@ -460,8 +452,8 @@ export class AnnotationDesktopLayer extends EventSystem {
         if (this.readOnly) return null;
         const existing = this.scaleBarForPair(a, b);
         if (existing) return existing.data;
-        if (this.adapter || this.send) {
-            this.sendMessage({ type: 'annotation_update', action: 'scalebar_create', a, b });
+        if (this.adapter) {
+            this.sendOperation({ action: 'createScaleBar', annotationIds: [a, b] });
             return { a, b };
         }
         const data = this.store.createScaleBar(a, b);
@@ -471,7 +463,7 @@ export class AnnotationDesktopLayer extends EventSystem {
 
     removeScaleBar(scaleBarId) {
         if (this.readOnly || !this.scaleBars.has(scaleBarId)) return false;
-        this.sendMessage({ type: 'annotation_update', action: 'scalebar_delete', id: scaleBarId });
+        this.sendOperation({ action: 'removeScaleBar', scaleBarId });
         return true;
     }
 
@@ -520,7 +512,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         if (this.readOnly || !position) return false;
         this.removeLocalPing();
         if (this.options.rightClickPing) this.localPingKey = this.showPing(position, { ttlMs: null });
-        this.sendMessage({ type: 'annotation_update', action: 'ping', position, title: '' }, { quiet: true });
+        this.sendOperation({ action: 'ping', position, title: '' }, { quiet: true });
         return true;
     }
 
@@ -533,8 +525,8 @@ export class AnnotationDesktopLayer extends EventSystem {
             ping.titleEl.textContent = ping.title;
             ping.titleEl.style.display = ping.title ? 'block' : 'none';
         }
-        return this.sendMessage({
-            type: 'annotation_update', action: 'ping', position, title: String(title || ''),
+        return this.sendOperation({
+            action: 'ping', position, title: String(title || ''),
         }, { quiet: true });
     }
 
@@ -573,8 +565,8 @@ export class AnnotationDesktopLayer extends EventSystem {
 
     previewXRMove(annotationId, position) {
         if (this.readOnly || !this.annotations.has(annotationId) || !normalizePosition(position)) return false;
-        return this.sendMessage({
-            type: 'annotation_update', action: 'move', commit: false, id: annotationId, position,
+        return this.sendOperation({
+            action: 'move', annotationId, position, preview: true,
         }, { quiet: true });
     }
 
@@ -589,8 +581,6 @@ export class AnnotationDesktopLayer extends EventSystem {
     // ------------------------------------------------------------------
 
     init() {
-        this.injectStyles();
-
         const canvas = this.getCanvas();
         const host = this.container || canvas?.parentElement || document.body;
         this.container = host;
@@ -693,8 +683,6 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.xrLayer.dispose();
         this.removeAllListeners();
     }
-
-    injectStyles() {}
 
     // ------------------------------------------------------------------
     // Viewer access helpers
@@ -910,26 +898,8 @@ export class AnnotationDesktopLayer extends EventSystem {
     }
 
     // ------------------------------------------------------------------
-    // Sync: messages from the server (or static data)
+    // Sync: generic adapter events (or static data)
     // ------------------------------------------------------------------
-
-    handleSyncMessage(data) {
-        switch (data.type) {
-            case 'annotation_state':
-                this.applyState(data);
-                break;
-            case 'annotation_update':
-                this.applyUpdate(data);
-                break;
-            case 'annotation_error':
-                this.onServerError(data);
-                break;
-            case 'annotation_visibility':
-                // Visibility is local UI state. Follow mode mirrors it through
-                // annotation focus packets, not this legacy room-wide message.
-                break;
-        }
-    }
 
     applyState(data) {
         // Authoritative snapshot: rebuild everything (initial sync, reconnect,
@@ -957,7 +927,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.store.replace({
             layer: data.layer || null,
             annotations: data.annotations || [],
-            scale_bars: data.scale_bars || [],
+            scale_bars: data.scaleBars || [],
         });
 
         for (const annotation of this.annotations.values()) {
@@ -967,7 +937,7 @@ export class AnnotationDesktopLayer extends EventSystem {
                 this.createMarkerElement(annotation);
             }
         }
-        for (const barData of (data.scale_bars || [])) {
+        for (const barData of (data.scaleBars || [])) {
             if (barData && typeof barData.id === 'number') {
                 this.addScaleBar(barData);
             }
@@ -976,14 +946,14 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.updateControlButtons();
         // The room's default visibility applies on join only - later state
         // refreshes must not stomp a viewer's own pin-button choice.
-        if (!this._visibilityInitialized && typeof data.annotations_visible === 'boolean') {
+        if (!this._visibilityInitialized && typeof data.visible === 'boolean') {
             this._visibilityInitialized = true;
-            if (!data.annotations_visible) this.setAnnotationsVisible(false);
+            if (!data.visible) this.setAnnotationsVisible(false);
         }
     }
 
     applyUpdate(data) {
-        if (data.client_id) this.pendingOperations.delete(data.client_id);
+        if (data.clientId) this.pendingOperations.delete(data.clientId);
         const action = data.action;
         const participantId = this.getMessageParticipantId(data);
         const localParticipantId = this.getLocalParticipantId();
@@ -992,7 +962,7 @@ export class AnnotationDesktopLayer extends EventSystem {
             // Someone right-clicked the model (or is typing a draft title):
             // show/update their single transient ghost dot.
             if (data.position && participantId !== null && participantId !== localParticipantId) {
-                this.upsertUserPing(participantId, data.position, data.title, data.avatar_color || null);
+                this.upsertUserPing(participantId, data.position, data.title, data.avatarColor || null);
             }
             return;
         }
@@ -1009,14 +979,14 @@ export class AnnotationDesktopLayer extends EventSystem {
             // Live drag preview from another user - ease toward it. Previews
             // never replace the authoritative position: they ride alongside it
             // and expire, so an abandoned drag snaps back on its own.
-            const annotation = this.annotations.get(data.annotation_id);
+            const annotation = this.annotations.get(data.annotationId);
             if (annotation && data.position) {
                 annotation.livePosition = data.position;
                 annotation.liveUntil = performance.now() + 4000;
                 annotation.liveParticipantId = participantId;
-                annotation.liveColor = data.avatar_color || null;
-                this.lerping.add(data.annotation_id);
-                this.refreshBarsForAnnotation(data.annotation_id);
+                annotation.liveColor = data.avatarColor || null;
+                this.lerping.add(data.annotationId);
+                this.refreshBarsForAnnotation(data.annotationId);
             }
             return;
         }
@@ -1030,15 +1000,15 @@ export class AnnotationDesktopLayer extends EventSystem {
             if (participantId !== null) this.removeUserPing(participantId, true);
             // Reconcile our optimistic marker if this echo is ours.
             let optimisticUi = null;
-            if (data.client_id && this.pendingCreates.has(data.client_id)) {
-                const tempId = this.pendingCreates.get(data.client_id);
+            if (data.clientId && this.pendingCreates.has(data.clientId)) {
+                const tempId = this.pendingCreates.get(data.clientId);
                 optimisticUi = {
                     selection: [...this.selection],
                     open: this.openPanelFor === tempId,
                     desktopView: this.openPanelFor === tempId && this.panelEl?.dataset.mode === 'view',
                     tempId,
                 };
-                this.pendingCreates.delete(data.client_id);
+                this.pendingCreates.delete(data.clientId);
                 this.removeAnnotationLocal(tempId);
             }
             this.upsertAnnotation(data.annotation);
@@ -1055,9 +1025,9 @@ export class AnnotationDesktopLayer extends EventSystem {
                 }
             }
             this.flashMarker(data.annotation.id);
-        } else if ((action === 'edit' || action === 'move' || action === 'collapse') && data.annotation) {
+        } else if ((action === 'update' || action === 'move') && data.annotation) {
             // A committed edit ends that user's editing presence.
-            if (action === 'edit') {
+            if (action === 'update') {
                 const focus = this.remoteFocus.get(participantId);
                 if (focus && focus.editing === data.annotation.id) {
                     focus.editing = null;
@@ -1067,58 +1037,48 @@ export class AnnotationDesktopLayer extends EventSystem {
             }
             this.upsertAnnotation(data.annotation);
             if (action === 'move') this.flashMarker(data.annotation.id);
-        } else if (action === 'delete') {
-            if (this.openPanelFor === data.annotation_id) this.closePanel();
-            if (this.moveTarget === data.annotation_id) this.exitMoveMode(false);
-            this.removeAnnotationLocal(data.annotation_id);
-        } else if (action === 'scalebar_create' && data.scale_bar) {
-            this.addScaleBar(data.scale_bar);
+        } else if (action === 'remove') {
+            if (this.openPanelFor === data.annotationId) this.closePanel();
+            if (this.moveTarget === data.annotationId) this.exitMoveMode(false);
+            this.removeAnnotationLocal(data.annotationId);
+        } else if (action === 'createScaleBar' && data.scaleBar) {
+            this.addScaleBar(data.scaleBar);
             if (participantId !== null && participantId === localParticipantId) {
                 this.clearSelection();
             }
-        } else if (action === 'scalebar_delete') {
-            this.removeScaleBarVisual(data.scale_bar_id);
+        } else if (action === 'removeScaleBar') {
+            this.removeScaleBarVisual(data.scaleBarId);
         }
         this.renumberMarkers();
         this.emit('annotation-changed', {
             action,
             annotation: data.annotation || null,
-            annotationId: data.annotation_id ?? null,
-            scaleBar: data.scale_bar || null,
-            scaleBarId: data.scale_bar_id ?? null,
+            annotationId: data.annotationId ?? null,
+            scaleBar: data.scaleBar || null,
+            scaleBarId: data.scaleBarId ?? null,
             remote: true,
         });
     }
 
     onServerError(data) {
-        if (data.client_id && this.pendingCreates.has(data.client_id)) {
-            const tempId = this.pendingCreates.get(data.client_id);
-            this.pendingCreates.delete(data.client_id);
+        if (data.clientId && this.pendingCreates.has(data.clientId)) {
+            const tempId = this.pendingCreates.get(data.clientId);
+            this.pendingCreates.delete(data.clientId);
             this.removeAnnotationLocal(tempId);
             this.renumberMarkers();
         }
-        if (data.client_id) this.rollbackOptimisticOperation(data.client_id);
+        if (data.clientId) this.rollbackOptimisticOperation(data.clientId);
         this.showToast(data.message || 'Annotation action failed');
         this.emit('annotation-error', { error: new Error(data.message || 'Annotation action failed'), data });
     }
 
     getLocalParticipantId() {
-        const collaboration = typeof window !== 'undefined' ? window.collaboration : null;
-        const id = this.adapter?.getCurrentParticipantId?.() ??
-            collaboration?.getCurrentParticipantId?.() ??
-            collaboration?.currentParticipantId ??
-            collaboration?.currentUserInfo?.participant_id ??
-            collaboration?.currentUserInfo?.id;
+        const id = this.adapter?.getCurrentParticipantId?.();
         return this.focusUserKey(id);
     }
 
-    // Backwards-compatible alias for callers outside this module.
-    getLocalUserId() {
-        return this.getLocalParticipantId();
-    }
-
     getMessageParticipantId(data) {
-        return this.focusUserKey(data?.participant_id ?? data?.user_id);
+        return this.focusUserKey(data?.participantId);
     }
 
     focusUserKey(userId) {
@@ -1137,7 +1097,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.applyState({
             layer: { id: 0, ...normalized.document.layer },
             annotations,
-            scale_bars: scaleBars,
+            scaleBars,
         });
         return normalized;
     }
@@ -2612,8 +2572,7 @@ export class AnnotationDesktopLayer extends EventSystem {
     // ------------------------------------------------------------------
 
     getDiveLightState() {
-        const viewer = window.BelowJSViewer || this.viewer;
-        const diveSystem = viewer?.diveSystem;
+        const diveSystem = this.viewer?.diveSystem;
         if (!diveSystem?.isDiveModeEnabled) return null;
 
         const torch = diveSystem.torch;
@@ -2710,7 +2669,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         if (this.options.rightClickPing) {
             this.removeLocalPing();
             this.localPingKey = this.showPing(position, { ttlMs: null });
-            this.sendMessage({ type: 'annotation_update', action: 'ping', position }, { quiet: true });
+            this.sendOperation({ action: 'ping', position, title: '' }, { quiet: true });
         }
 
         this.openMenu([
@@ -2748,11 +2707,10 @@ export class AnnotationDesktopLayer extends EventSystem {
                 { label: 'Move', onSelect: () => this.enterMoveMode(annotationId) },
                 {
                     label: annotation.collapsed ? 'Expand' : 'Collapse',
-                    onSelect: () => this.sendMessage({
-                        type: 'annotation_update',
-                        action: 'collapse',
-                        id: annotationId,
-                        collapsed: !annotation.collapsed,
+                    onSelect: () => this.sendOperation({
+                        action: 'update',
+                        annotationId,
+                        changes: { collapsed: !annotation.collapsed },
                     }),
                 },
             );
@@ -2770,8 +2728,9 @@ export class AnnotationDesktopLayer extends EventSystem {
                         label: allCollapsed ? `Expand ${n} markers` : `Collapse ${n} markers`,
                         onSelect: () => {
                             for (const id of ids) {
-                                this.sendMessage({
-                                    type: 'annotation_update', action: 'collapse', id, collapsed: !allCollapsed,
+                                this.sendOperation({
+                                    action: 'update', annotationId: id,
+                                    changes: { collapsed: !allCollapsed },
                                 });
                             }
                         },
@@ -2972,18 +2931,16 @@ export class AnnotationDesktopLayer extends EventSystem {
         const panelMode = this._xrPanelMode || ((this.openPanelFor !== null && this.panelEl?.dataset.mode)
             ? (this.panelEl.dataset.mode === 'edit' ? 'edit' : 'view')
             : null);
-        this.sendMessage({
-            type: 'annotation_update',
+        this.sendOperation({
             action: 'focus',
-            annotations_visible: this.annotationsVisible,
-            editing: this._editingId,
-            open_panel: this.openPanelFor,
-            panel_mode: panelMode,
-            selected,
-            selected_pair: selectedPair,
-            selected_bars: selectedBars,
-            title: this._editDraftTitle,
-            notes: this._editDraftNotes,
+            visible: this.annotationsVisible,
+            editingAnnotationId: this._editingId,
+            openAnnotationId: this.openPanelFor,
+            panelMode,
+            selectedAnnotationIds: selected,
+            selectedPair,
+            selectedScaleBarIds: selectedBars,
+            draft: { title: this._editDraftTitle, notes: this._editDraftNotes },
         }, { quiet: true });
         // Keepalive runs while there's anything to keep alive.
         const active = this._editingId !== null || this.selection.length > 0 ||
@@ -3000,16 +2957,17 @@ export class AnnotationDesktopLayer extends EventSystem {
     upsertRemoteFocus(data) {
         const userId = this.getMessageParticipantId(data);
         if (userId === null) return;
-        const hasVisibilityState = typeof data.annotations_visible === 'boolean';
-        const annotationsVisible = hasVisibilityState ? !!data.annotations_visible : true;
-        const editing = typeof data.editing === 'number' ? data.editing : null;
-        const openPanel = typeof data.open_panel === 'number' ? data.open_panel : null;
-        const panelMode = data.panel_mode === 'edit' ? 'edit' : (data.panel_mode === 'view' ? 'view' : null);
-        const selected = Array.isArray(data.selected) ? data.selected.filter((i) => typeof i === 'number') : [];
-        const selectedPair = Array.isArray(data.selected_pair) ?
-            data.selected_pair.filter((i) => typeof i === 'number').slice(0, 2) : null;
-        const selectedBars = Array.isArray(data.selected_bars) ?
-            data.selected_bars.filter((i) => typeof i === 'number') : [];
+        const hasVisibilityState = typeof data.visible === 'boolean';
+        const annotationsVisible = hasVisibilityState ? !!data.visible : true;
+        const editing = typeof data.editingAnnotationId === 'number' ? data.editingAnnotationId : null;
+        const openPanel = typeof data.openAnnotationId === 'number' ? data.openAnnotationId : null;
+        const panelMode = data.panelMode === 'edit' ? 'edit' : (data.panelMode === 'view' ? 'view' : null);
+        const selected = Array.isArray(data.selectedAnnotationIds) ?
+            data.selectedAnnotationIds.filter((i) => typeof i === 'number') : [];
+        const selectedPair = Array.isArray(data.selectedPair) ?
+            data.selectedPair.filter((i) => typeof i === 'number').slice(0, 2) : null;
+        const selectedBars = Array.isArray(data.selectedScaleBarIds) ?
+            data.selectedScaleBarIds.filter((i) => typeof i === 'number') : [];
         if (!hasVisibilityState && editing === null && openPanel === null && selected.length === 0 && !selectedPair?.length && selectedBars.length === 0) {
             this.remoteFocus.delete(userId);
         } else {
@@ -3021,10 +2979,10 @@ export class AnnotationDesktopLayer extends EventSystem {
                 selected,
                 selectedPair: selectedPair?.length === 2 ? selectedPair : null,
                 selectedBars,
-                title: String(data.title || ''),
-                notes: String(data.notes || ''),
+                title: String(data.draft?.title || ''),
+                notes: String(data.draft?.notes || ''),
                 username: data.username || '',
-                color: data.avatar_color || null,
+                color: data.avatarColor || null,
                 expiresAt: performance.now() + REMOTE_FOCUS_TTL_MS,
             });
         }
@@ -3121,24 +3079,12 @@ export class AnnotationDesktopLayer extends EventSystem {
     }
 
     followedUserId() {
-        if (this._followedParticipantId !== undefined) return this._followedParticipantId;
-        const collaboration = typeof window !== 'undefined' ? window.collaboration : null;
-        if (!collaboration?.isFollowing || collaboration.followingUser === null || collaboration.followingUser === undefined) {
-            return null;
-        }
-        return String(collaboration.followingUser);
+        return this._followedParticipantId ?? null;
     }
 
     hasLocalFollowAudience() {
         if (typeof this.adapter?.hasLocalFollowAudience === 'function') {
             return !!this.adapter.hasLocalFollowAudience();
-        }
-        const collaboration = typeof window !== 'undefined' ? window.collaboration : null;
-        const currentUserId = collaboration?.getCurrentParticipantId?.() ?? this.getLocalParticipantId();
-        if (currentUserId === null || currentUserId === undefined || !collaboration?.followingRelationships) return false;
-        const localId = String(currentUserId);
-        for (const rel of collaboration.followingRelationships.values()) {
-            if (String(rel?.following) === localId) return true;
         }
         return false;
     }
@@ -3432,11 +3378,10 @@ export class AnnotationDesktopLayer extends EventSystem {
         // surface, so this is normally a no-op).
         this.lerping.add(id);
         this.refreshBarsForAnnotation(id);
-        this.sendMessage({
-            type: 'annotation_update',
+        this.sendOperation({
             action: 'move',
-            commit: true,
-            id,
+            annotationId: id,
+            preview: false,
             position: annotation.position,
         });
     }
@@ -3497,11 +3442,10 @@ export class AnnotationDesktopLayer extends EventSystem {
                 const now = performance.now();
                 if (now - this.dragState.lastSentAt >= MOVE_PREVIEW_INTERVAL_MS) {
                     this.dragState.lastSentAt = now;
-                    this.sendMessage({
-                        type: 'annotation_update',
+                    this.sendOperation({
                         action: 'move',
-                        commit: false,
-                        id: annotationId,
+                        annotationId,
+                        preview: true,
                         position: annotation.position,
                     }, { quiet: true });
                 }
@@ -3527,21 +3471,19 @@ export class AnnotationDesktopLayer extends EventSystem {
             if (point) {
                 const position = { x: point.x, y: point.y, z: point.z };
                 this.applyMoveDraftPosition(annotationId, position);
-                this.sendMessage({
-                    type: 'annotation_update',
+                this.sendOperation({
                     action: 'move',
-                    commit: false,
-                    id: annotationId,
+                    annotationId,
+                    preview: true,
                     position: annotation.position,
                 }, { quiet: true });
             } else if (lastValidPoint) {
                 // Dropped off-model: settle the draft on the last on-model point.
                 this.applyMoveDraftPosition(annotationId, lastValidPoint);
-                this.sendMessage({
-                    type: 'annotation_update',
+                this.sendOperation({
                     action: 'move',
-                    commit: false,
-                    id: annotationId,
+                    annotationId,
+                    preview: true,
                     position: annotation.position,
                 }, { quiet: true });
             } else {
@@ -3580,11 +3522,10 @@ export class AnnotationDesktopLayer extends EventSystem {
             }
             this.refreshBarsForAnnotation(id);
             // Snap watchers back to the real position after an aborted drag.
-            this.sendMessage({
-                type: 'annotation_update',
+            this.sendOperation({
                 action: 'move',
-                commit: false,
-                id,
+                annotationId: id,
+                preview: true,
                 position: originalPosition,
             }, { quiet: true });
         }
@@ -3780,7 +3721,7 @@ export class AnnotationDesktopLayer extends EventSystem {
             this.clearPreviewBar();
             return;
         }
-        this.sendMessage({ type: 'annotation_update', action: 'scalebar_create', a, b });
+        this.sendOperation({ action: 'createScaleBar', annotationIds: [a, b] });
     }
 
     ensurePreviewBar() {
@@ -4042,8 +3983,9 @@ export class AnnotationDesktopLayer extends EventSystem {
             label: allCollapsed ? 'Expand endpoint markers' : 'Collapse endpoint markers',
             onSelect: () => {
                 for (const id of endpointIds) {
-                    this.sendMessage({
-                        type: 'annotation_update', action: 'collapse', id, collapsed: !allCollapsed,
+                    this.sendOperation({
+                        action: 'update', annotationId: id,
+                        changes: { collapsed: !allCollapsed },
                     });
                 }
             },
@@ -4055,7 +3997,7 @@ export class AnnotationDesktopLayer extends EventSystem {
                 danger: true,
                 onSelect: () => {
                     for (const id of sticky) {
-                        this.sendMessage({ type: 'annotation_update', action: 'scalebar_delete', id });
+                        this.sendOperation({ action: 'removeScaleBar', scaleBarId: id });
                     }
                 },
             });
@@ -4063,7 +4005,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         items.push({
             label: 'Remove scale bar',
             danger: true,
-            onSelect: () => this.sendMessage({ type: 'annotation_update', action: 'scalebar_delete', id: barId }),
+            onSelect: () => this.sendOperation({ action: 'removeScaleBar', scaleBarId: barId }),
         });
         this.openMenu(items, clientX, clientY);
     }
@@ -4310,8 +4252,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         // as a keepalive so their ghost doesn't expire mid-composition.
         const sendDraft = () => {
             if (this.panelEl?.dataset.mode !== 'create') return; // panel closed mid-throttle
-            this.sendMessage({
-                type: 'annotation_update',
+            this.sendOperation({
                 action: 'ping',
                 position,
                 title: titleInput.value.trim().slice(0, TITLE_MAX_LENGTH),
@@ -4464,12 +4405,10 @@ export class AnnotationDesktopLayer extends EventSystem {
             annotation.title = title;
             annotation.notes = notesInput.value;
             this.upsertAnnotation(annotation);
-            this.sendMessage({
-                type: 'annotation_update',
-                action: 'edit',
-                id: annotationId,
-                title,
-                notes: notesInput.value,
+            this.sendOperation({
+                action: 'update',
+                annotationId,
+                changes: { title, notes: notesInput.value },
             });
             this.closePanel();
         };
@@ -4498,7 +4437,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         const normalizedTitle = String(title || '').trim().slice(0, TITLE_MAX_LENGTH);
         const normalizedNotes = String(notes || '').slice(0, NOTES_MAX_LENGTH);
         if (!normalizedPosition || !normalizedTitle || this.annotations.size >= 500) return null;
-        if (!this.adapter && !this.send) {
+        if (!this.adapter) {
             const annotation = this.store.create({
                 title: normalizedTitle,
                 notes: normalizedNotes,
@@ -4534,13 +4473,14 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.renumberMarkers();
         this.updateControlButtons();
 
-        const sent = this.sendMessage({
-            type: 'annotation_update',
+        const sent = this.sendOperation({
             action: 'create',
-            client_id: clientId,
-            title: normalizedTitle,
-            notes: normalizedNotes,
-            position: optimistic.position,
+            clientId,
+            annotation: {
+                title: normalizedTitle,
+                notes: normalizedNotes,
+                position: optimistic.position,
+            },
         });
         if (!sent) {
             this.pendingCreates.delete(clientId);
@@ -4551,36 +4491,29 @@ export class AnnotationDesktopLayer extends EventSystem {
     }
 
     requestSync() {
-        if (this.adapter?.requestSnapshot) {
-            this.adapter.requestSnapshot();
-            return;
-        }
-        this.sendMessage({ type: 'annotation_sync_request' }, { quiet: true });
+        this.adapter?.requestSnapshot?.();
     }
 
-    sendMessage(payload, { quiet = false } = {}) {
+    sendOperation(operation, { quiet = false } = {}) {
         if (this.adapter?.send) {
-            const result = this.adapter.send(payload);
+            const result = this.adapter.send(operation);
+            if (result === false && !quiet) this.showToast('Not connected - annotation not saved');
             return result !== false;
         }
-        if (!this.send) {
-            if (!this.readOnly && payload?.type === 'annotation_update') {
-                if (payload.action === 'delete') this.removeAnnotationLocal(payload.id);
-                else if (payload.action === 'scalebar_delete') this.removeScaleBarVisual(payload.id);
-                else if (payload.action === 'scalebar_create') {
-                    const bar = this.store.createScaleBar(payload.a, payload.b);
-                    if (bar) this.addScaleBar(bar);
-                } else if (payload.action === 'collapse') {
-                    const annotation = this.annotations.get(payload.id);
-                    if (annotation) this.upsertAnnotation({ ...annotation, collapsed: !!payload.collapsed });
-                }
-                return true;
-            }
-            return false;
+        if (this.readOnly) return false;
+        if (operation.action === 'remove') {
+            this.removeAnnotationLocal(operation.annotationId);
+        } else if (operation.action === 'removeScaleBar') {
+            this.removeScaleBarVisual(operation.scaleBarId);
+        } else if (operation.action === 'createScaleBar') {
+            const [a, b] = operation.annotationIds || [];
+            const bar = this.store.createScaleBar(a, b);
+            if (bar) this.addScaleBar(bar);
+        } else if (operation.action === 'update') {
+            const annotation = this.annotations.get(operation.annotationId);
+            if (annotation) this.upsertAnnotation({ ...annotation, ...operation.changes });
         }
-        const ok = this.send(payload);
-        if (!ok && !quiet) this.showToast('Not connected - annotation not saved');
-        return ok;
+        return true;
     }
 
     /**

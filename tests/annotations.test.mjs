@@ -283,7 +283,7 @@ test('adapter snapshots wait for the matching model generation', () => {
   assert.deepEqual(received, []);
   system._modelReady = true;
   system.handleAdapterEvent({ type: 'snapshot', snapshot: { annotations: [2] } });
-  system.handleAdapterEvent({ type: 'operation', data: { action: 'delete', annotation_id: 2 } });
+  system.handleAdapterEvent({ type: 'operation', operation: { action: 'remove', annotationId: 2 } });
   assert.deepEqual(received.map(([type]) => type), ['snapshot', 'operation']);
 });
 
@@ -295,7 +295,7 @@ test('optimistic create errors roll back the matching temporary annotation', () 
   system.renumberMarkers = () => {};
   system.showToast = () => {};
   system.emit = () => {};
-  system.onServerError({ client_id: 'client-a', message: 'Denied' });
+  system.onServerError({ clientId: 'client-a', message: 'Denied' });
   assert.deepEqual(removed, [-1]);
   assert.equal(system.pendingCreates.has('client-a'), false);
 });
@@ -325,7 +325,7 @@ test('optimistic create acknowledgement keeps the finished card and selection op
   system.renumberMarkers = () => {};
   system.emit = () => {};
 
-  system.applyUpdate({ action: 'create', client_id: 'create-a', annotation: real });
+  system.applyUpdate({ action: 'create', clientId: 'create-a', annotation: real });
 
   assert.deepEqual(system.selection, [8]);
   assert.equal(system.openPanelFor, 8);
@@ -341,7 +341,7 @@ test('optimistic edit errors restore the last committed annotation', () => {
   system.upsertAnnotation = (annotation) => restored.push(annotation);
   system.showToast = () => {};
   system.emit = () => {};
-  system.onServerError({ client_id: 'edit-a', action: 'edit', message: 'Denied' });
+  system.onServerError({ clientId: 'edit-a', action: 'update', message: 'Denied' });
   assert.deepEqual(restored, [committed]);
   assert.equal(system.pendingOperations.has('edit-a'), false);
 });
@@ -357,8 +357,8 @@ test('remote desktop move previews retain the committed point and carry transien
   system.refreshBarsForAnnotation = () => {};
 
   system.applyUpdate({
-    action: 'move', preview: true, annotation_id: annotation.id,
-    participant_id: 'remote', avatar_color: '#ff8800',
+    action: 'move', preview: true, annotationId: annotation.id,
+    participantId: 'remote', avatarColor: '#ff8800',
     position: { x: 8, y: 9, z: 10 }
   });
 
@@ -398,19 +398,23 @@ test('follow-mode desktop cards stay pinned to the marker projection from the sa
   assert.equal(panel.style.top, '109px');
 });
 
-test('public collapsed updates use the existing collapse protocol action', () => {
+test('public collapsed updates send a protocol-neutral update operation', () => {
   const system = Object.create(AnnotationDesktopLayer.prototype);
   system.readOnly = false;
   system.annotations = new Map([[1, { id: 1, title: 'Bow', notes: '', collapsed: false, position: { x: 0, y: 0, z: 0 } }]]);
   system.pendingOperations = new Map();
   system.adapter = { send: (payload) => { system.sent = payload; return true; } };
-  system.send = null;
   system.upsertAnnotation = (annotation) => system.annotations.set(annotation.id, annotation);
   system.emit = () => {};
   const updated = system.update(1, { collapsed: true });
   assert.equal(updated.collapsed, true);
-  assert.equal(system.sent.action, 'collapse');
-  assert.equal(system.sent.collapsed, true);
+  assert.deepEqual(system.sent, {
+    action: 'update',
+    annotationId: 1,
+    clientId: system.sent.clientId,
+    changes: { collapsed: true }
+  });
+  assert.match(system.sent.clientId, /^c\d+_/);
 });
 
 test('public export preserves version 1 scale-bar index references', () => {
