@@ -701,6 +701,14 @@ export class AnnotationDesktopLayer extends EventSystem {
         const belowViewer = this.viewer?.belowViewer || this.viewer;
         const locomotion = belowViewer?.vrManager?.vrLocomotion;
         if (locomotion?.isMoving || locomotion?.handMoveActive) return true;
+        const handTracking = belowViewer?.arManager?.handTracking;
+        if (
+            handTracking?.dragging ||
+            handTracking?.scaling ||
+            handTracking?.rotating ||
+            handTracking?.hand1?.userData?.pinch ||
+            handTracking?.hand2?.userData?.pinch
+        ) return true;
         const session = this.getRenderer()?.xr?.getSession?.();
         return Array.from(session?.inputSources || []).some((source) => {
             const axes = source?.gamepad?.axes;

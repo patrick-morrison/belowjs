@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Collaboration adapters now receive clean annotation operations instead of BelowVR WebSocket messages.
 
 ### Fixed
+- AR model manipulation no longer starts annotation creation.
 - Viewer canvases now stay fitted to their containers after layout or camera-projection changes.
 - Side-by-side stereo now keeps the correct eye proportions and mirrors viewer controls in `ModelViewer` examples.
 

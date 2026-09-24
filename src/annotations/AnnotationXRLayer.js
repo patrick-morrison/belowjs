@@ -577,6 +577,10 @@ export class AnnotationXRLayer {
     const movingAnnotation = this.system.annotations.get(annotationId);
     if (!movingAnnotation) return;
     if (armedId === null && !this.authoring.beginMove(annotationId)) return;
+    // A squeeze/grab owns this input until release. If the runtime also emits
+    // a select press for the same hand/controller, it must never mature into
+    // an annotation-creation hold after the marker leaves the pointing ray.
+    if (record.press) record.press.creationBlocked = true;
     record.gripMove = true;
     record.gripStartedAt = performance.now();
     record.pickupFrom = { ...movingAnnotation.position };
@@ -723,6 +727,8 @@ export class AnnotationXRLayer {
     // measurement system has already performed that proximity test on trigger
     // down, so this is a constant-time ownership check rather than a second hit.
     if (!press.target && (
+      record.gripMove ||
+      this.authoring.state.mode === 'move' ||
       this.system.isVRMeasurementTriggerActive?.(record.controller) ||
       this.system.isVRLocomotionIntent?.()
     )) {

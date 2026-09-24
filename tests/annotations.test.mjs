@@ -1445,6 +1445,47 @@ test('VR locomotion blocks drive-by annotation creation until a fresh trigger pr
     'stopping while still held must not turn locomotion into a create gesture');
 });
 
+test('AR manipulation pinches cannot become annotation creation holds', () => {
+  const controller = new THREE.Object3D();
+  let beganCreate = false;
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system.readOnly = false;
+  system.viewer = {
+    belowViewer: {
+      arManager: {
+        handTracking: {
+          hand1: { userData: { pinch: true } },
+          hand2: { userData: { pinch: false } },
+          dragging: false,
+          scaling: false,
+          rotating: false
+        }
+      }
+    }
+  };
+  system.getVRPlacementPosition = (_controller, target) => target.set(0, 0, -0.07);
+  system.worldPositionToModel = (point) => ({ x: point.x, y: point.y, z: point.z });
+  const layer = new AnnotationXRLayer(system);
+  layer.authoring.beginCreate = () => { beganCreate = true; return true; };
+  const record = {
+    controller,
+    inputSource: null,
+    gripMove: false,
+    press: {
+      target: null, startedAt: performance.now() - 1200,
+      longFired: false, creationBlocked: false, tick: 0, progress: 0
+    }
+  };
+
+  layer.updateHeldAction(record, performance.now());
+  system.viewer.belowViewer.arManager.handTracking.hand1.userData.pinch = false;
+  layer.updateHeldAction(record, performance.now() + 1000);
+
+  assert.equal(beganCreate, false);
+  assert.equal(record.press.creationBlocked, true,
+    'releasing an AR model grab must still require a fresh press before creating');
+});
+
 test('XR system keyboard focus is consumed once on trigger release', () => {
   const layer = new AnnotationXRLayer({});
   let focused = null;
