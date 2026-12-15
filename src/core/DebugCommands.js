@@ -190,34 +190,38 @@ export class DebugCommands {
       };
     };
 
-    window.camera.setStereo = (enable, eyeSeparation) => {
-      if (enable === undefined) {
-        const stereoInfo = {
-          enabled: viewer.stereoEnabled || false,
-          mode: viewer.stereoMode || 'sbs',
-          eyeSeparation: viewer.stereoEyeSeparation || 0.064
-        };
-        console.log('👓 Stereo information:');
-        console.table(stereoInfo);
-        console.log('');
-        console.log('Usage:');
-        console.log('  camera.setStereo(true)           - Enable stereo mode');
-        console.log('  camera.setStereo(false)          - Disable stereo mode');
-        console.log('  camera.setStereo(true, 0.065)    - Enable with custom eye separation');
-        return stereoInfo;
+    window.camera.getStereo = () => {
+      const stereoInfo = viewer.getStereoSettings?.() || {
+        enabled: viewer.stereoEnabled || false,
+        mode: viewer.stereoMode || 'sbs',
+        eyeSeparation: viewer.stereoEyeSeparation || 0.064
+      };
+      console.log('👓 Stereo information:');
+      console.table(stereoInfo);
+      return stereoInfo;
+    };
+
+    window.camera.setStereo = (enable = true, eyeSeparation) => {
+      if (typeof enable !== 'boolean') {
+        console.warn('Usage: camera.setStereo(true|false, eyeSeparation)');
+        return null;
       }
 
-      viewer.setStereoEnabled(enable);
+      const changed = viewer.setStereoEnabled(enable);
       if (eyeSeparation !== undefined) {
         viewer.setStereoEyeSeparation(eyeSeparation);
       }
 
-      console.log(`👓 Stereo ${enable ? 'enabled' : 'disabled'}`);
+      const stereoInfo = viewer.getStereoSettings?.() || changed || {
+        enabled: viewer.stereoEnabled || false,
+        mode: viewer.stereoMode || 'sbs',
+        eyeSeparation: viewer.stereoEyeSeparation || 0.064
+      };
+      console.log(`👓 Stereo ${stereoInfo.enabled ? 'enabled' : 'disabled'}`);
       if (eyeSeparation !== undefined) {
-        console.log(`👓 Eye separation: ${eyeSeparation}m`);
+        console.log(`👓 Eye separation: ${stereoInfo.eyeSeparation}m`);
       }
-
-      return { enabled: enable, eyeSeparation: viewer.stereoEyeSeparation };
+      return stereoInfo;
     };
 
     window.scene = () => {
@@ -278,6 +282,32 @@ export class DebugCommands {
         multiplier,
         toneMappingExposure: viewer.renderer?.toneMappingExposure
       };
+    };
+
+    window.scene.setBackground = (value) => {
+      const sceneManager = viewer.sceneManager;
+      const current = sceneManager?.scene?.background;
+      if (!sceneManager || !current) {
+        console.warn('Scene not initialized');
+        return null;
+      }
+
+      if (value === undefined) {
+        const color = current.isColor ? `#${current.getHexString()}` : current;
+        console.log(`Scene background: ${color}`);
+        console.log("Usage: scene.setBackground('#041729')");
+        return { color, background: current };
+      }
+
+      try {
+        const background = sceneManager.setBackground(value);
+        const color = `#${background.getHexString()}`;
+        console.log(`Scene background: ${color}`);
+        return { color, background };
+      } catch (error) {
+        console.warn("Usage: scene.setBackground('#041729')", error);
+        return null;
+      }
     };
 
     window.vertices = () => {
@@ -460,9 +490,11 @@ export class DebugCommands {
       console.log('  camera.setClipping(n, f)  - Set near/far, or one value for far only');
       console.log('  camera.fitClipping(2)     - Set far clipping to at least 2x loaded model size');
       console.log('  camera.setMaxDistance(n)  - Set desktop orbit zoom-out distance');
-      console.log('  camera.setStereo()        - Get/set stereo mode and eye separation');
+      console.log('  camera.setStereo()        - Enable stereo (pass false to disable)');
+      console.log('  camera.getStereo()        - Get stereo mode and eye separation');
       console.log('  scene()                   - Get scene information and object counts');
       console.log('  scene.setBrightness(n)    - Set scene brightness from -3 dark to +3 bright');
+      console.log('  scene.setBackground(c)    - Get/set the scene background colour');
       console.log('  vertices()                - Get scene vertex counts');
       console.log('  models()                  - Get loaded models information');
       console.log('  particles()               - Get particle system information');

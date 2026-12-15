@@ -22,12 +22,12 @@
     {
         "imports": {
             "three": "https://cdn.jsdelivr.net/npm/three@0.179.1/+esm",
-            "belowjs": "https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.js"
+            "belowjs": "https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.js"
         }
     }
     </script>
     
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.css">
     
     <style>
         body, html {
@@ -246,27 +246,6 @@
             display: none;
         }
         
-        /* Loaded state hint */
-        .loaded-hint {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.8);
-            color: #94a3b8;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 12px;
-            z-index: 1000;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .loaded-hint.visible {
-            opacity: 0.7;
-        }
-
   /* Camera snippet */
     .camera-snippet {
       position: fixed;
@@ -379,6 +358,29 @@
     .model-stats .stats-note a:hover {
       color: #cbd5e1;
     }
+    .model-stats .annotation-download-row[hidden] {
+      display: none;
+    }
+    .model-stats .annotation-download-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .model-stats .annotation-download-button {
+      padding: 0;
+      border: 0;
+      color: #bfdbfe;
+      background: transparent;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .model-stats .annotation-download-button:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
         @media (max-width: 640px) {
             #modeToggleContainer {
@@ -436,8 +438,9 @@
                 padding: 6px 7px;
             }
 
-            .loaded-hint.visible {
-                display: none;
+
+            .camera-snippet {
+                bottom: 82px;
             }
         }
 
@@ -463,8 +466,8 @@
     <!-- Drag and drop overlay (hidden by default) -->
   <div class="drag-drop-overlay" id="dragOverlay">
     <div class="panel">
-      <div class="dd-title">Drop a shipwreck .glb to load</div>
-      <div class="dd-sub">Or click Choose file</div>
+      <div class="dd-title">Drop a .glb or annotations JSON</div>
+      <div class="dd-sub">Load a model, right-click to annotate, or continue an existing layer</div>
     </div>
   </div>
     
@@ -474,8 +477,8 @@
     <h2>Drop a shipwreck model</h2>
     <p class="intro">
       <a href="https://belowjs.com/" target="_blank" rel="noopener">BelowJS</a>
-      is for exploring shipwreck 3D models. Drop a .glb to inspect, measure, and try
-      Survey or Dive mode.
+      is for exploring shipwreck 3D models. Drop a .glb to inspect and measure it,
+      then right-click to annotate or drop an existing annotations JSON.
     </p>
     <div class="resource-links" aria-label="Helpful links">
       <a href="https://belowjs.com/guides/model-setup.html" target="_blank" rel="noopener">Set up models</a>
@@ -483,7 +486,7 @@
       <a href="https://belowjs.com/guides/sketchfab-models.html" target="_blank" rel="noopener">Move from Sketchfab</a>
     </div>
     <button class="file-select-button" onclick="document.getElementById('fileInput').click()">Choose file</button>
-    <input type="file" id="fileInput" accept=".glb" />
+    <input type="file" id="fileInput" accept=".glb,.json,application/json" multiple />
   </div>
     
   <!-- Survey/Dive toggle -->
@@ -502,15 +505,16 @@
         </div>
     </div>
     
-    <!-- Loaded state hint (hidden by default) -->
-  <div class="loaded-hint" id="loadedHint">Drop another .glb to replace</div>
-
   <!-- Model stats panel -->
   <div class="model-stats" id="modelStats" aria-live="polite">
   <div class="row"><span class="label">triangles</span><span class="value" id="statTris"><span class="warn-icon">*</span>—</span></div>
   <div class="row"><span class="label">disk</span><span class="value" id="statDisk"><span class="warn-icon">*</span>—</span></div>
   <div class="row"><span class="label">vram</span><span class="value" id="statVram"><span class="warn-icon">*</span>—</span></div>
   <div class="row"><span class="label">draws</span><span class="value" id="statDraws">—</span></div>
+  <div class="row annotation-download-row" id="annotationExportRow" hidden>
+    <span class="label annotation-download-label">annotations <button type="button" class="annotation-download-button" id="downloadAnnotations" aria-label="Download annotations JSON" title="Download annotations JSON">↓</button></span>
+    <span class="value" id="statAnnotations">0</span>
+  </div>
   <div class="stats-note" id="statsNote">
     * <a href="https://belowjs.com/guides/optimisation.html" target="_blank" rel="noopener">optimisation guide</a>
   </div>
@@ -558,6 +562,13 @@
           enableScreenshot: true,
           showInfo: false,
           showLoadingIndicator: true,
+          annotations: {
+            enabled: true,
+            mode: 'author',
+            showToggle: true,
+            showExport: false,
+            xr: { enabled: true, interaction: 'select' }
+          },
           // No initial model - starts empty
           viewerConfig: {
             scene: {
@@ -568,7 +579,6 @@
 
         const dragOverlay = document.getElementById('dragOverlay');
         const emptyState = document.getElementById('emptyState');
-        const loadedHint = document.getElementById('loadedHint');
         const fileInput = document.getElementById('fileInput');
         const cameraSnippet = document.getElementById('cameraSnippet');
         const modelStats = document.getElementById('modelStats');
@@ -578,10 +588,71 @@
   const statDisk = document.getElementById('statDisk');
   const statVram = document.getElementById('statVram');
   const statDraws = document.getElementById('statDraws');
+  const statAnnotations = document.getElementById('statAnnotations');
+  const annotationExportRow = document.getElementById('annotationExportRow');
+  const downloadAnnotations = document.getElementById('downloadAnnotations');
   const statsNote = document.getElementById('statsNote');
         let dragCounter = 0;
         let hasModel = false;
+        let activeModelUrl = null;
+        let annotationsDirty = false;
+        let modelBaseName = 'model';
         let lastBlobSize = null; // bytes
+        const DROPPED_MODEL_KEY = 'dropped-model';
+
+        const cleanBaseName = (filename) => filename
+          .replace(/\.annotations\.json$/i, '')
+          .replace(/\.(glb|json)$/i, '')
+          .replace(/[^A-Za-z0-9_-]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'model';
+
+        const blankAnnotationDocument = () => ({
+          format: 'belowjs-annotations',
+          version: 1,
+          layer: { name: modelBaseName, coordinate_space: 'model' },
+          annotations: [],
+          scale_bars: []
+        });
+
+        function updateAnnotationUi() {
+          const count = viewer.annotations?.list?.().length || 0;
+          statAnnotations.textContent = String(count);
+          annotationExportRow.hidden = count === 0;
+        }
+
+        async function loadAnnotationFile(file) {
+          if (!hasModel || !viewer.annotations) {
+            alert('Load a .glb model before adding annotations.');
+            return false;
+          }
+          if (!file.name.toLowerCase().endsWith('.json')) {
+            alert('Please select a BelowJS annotations JSON file.');
+            return false;
+          }
+          try {
+            const documentValue = JSON.parse(await file.text());
+            await viewer.annotations.load(documentValue);
+            annotationsDirty = false;
+            viewer.annotations.setMode('author');
+            viewer.annotations.setVisible(true);
+            return true;
+          } catch (error) {
+            alert(`Could not load annotations: ${error.message}`);
+            return false;
+          }
+        }
+
+        async function handleFiles(files) {
+          const selectedFiles = Array.from(files || []);
+          const modelFile = selectedFiles.find((file) => file.name.toLowerCase().endsWith('.glb'));
+          const annotationFile = selectedFiles.find((file) => file.name.toLowerCase().endsWith('.json'));
+          if (!modelFile && !annotationFile) {
+            alert('Drop a .glb model or a BelowJS annotations JSON file.');
+            return;
+          }
+          if (modelFile) await loadModelFile(modelFile);
+          if (annotationFile) await loadAnnotationFile(annotationFile);
+        }
 
   // Format a number to 2 decimals, keep trailing zeros to avoid width changes
   const fmt = (n) => Number(n).toFixed(2);
@@ -769,10 +840,13 @@
 
         // Handle file input selection
         fileInput.addEventListener('change', async (e) => {
-          const file = e.target.files[0];
-          if (file) {
-            await loadModelFile(file);
-          }
+          await handleFiles(e.target.files);
+          e.target.value = '';
+        });
+
+        downloadAnnotations.addEventListener('click', () => {
+          viewer.annotations?.download();
+          annotationsDirty = false;
         });
 
         // Function to load a model file and update UI state
@@ -782,20 +856,39 @@
             return;
           }
 
+          if (hasModel && annotationsDirty
+            && !confirm('Replace this model? Unsaved annotations will be lost. Use "Download annotations" first to keep them.')) {
+            return;
+          }
+
           const url = URL.createObjectURL(file);
+          const previousUrl = activeModelUrl;
+          const previousConfig = viewer.config.models[DROPPED_MODEL_KEY];
+          const previousBaseName = modelBaseName;
           lastBlobSize = file.size;
           try {
-            // Clear any existing models and load the new one
-            if (hasModel) {
-              viewer.belowViewer.clearModels();
-            }
-            await viewer.belowViewer.loadModel(url, { autoFrame: true });
+            modelBaseName = cleanBaseName(file.name);
+            viewer.config.models[DROPPED_MODEL_KEY] = {
+              url,
+              name: modelBaseName,
+              measurable: true
+            };
+            await viewer.loadModel(DROPPED_MODEL_KEY);
+            // loadModel reports failure by leaving no model loaded rather than throwing.
+            const currentModel = viewer.belowViewer.loadedModels?.find((entry) => entry.url === url);
+            if (!currentModel) throw new Error('No model was returned.');
+            await viewer.annotations.load(blankAnnotationDocument());
+            annotationsDirty = false;
+            viewer.annotations.setMode('author');
+            viewer.annotations.setVisible(true);
+            viewer.belowViewer.frameModel(currentModel.model || currentModel);
+            if (previousUrl) URL.revokeObjectURL(previousUrl);
+            activeModelUrl = url;
             
-            // Hide empty state and show loaded hint when model loads successfully
+            // Hide empty state and reveal model tools when loading succeeds.
             emptyState.style.display = 'none';
             modelStats.style.display = 'block';
             cameraSnippet.style.display = 'block';
-            loadedHint.classList.add('visible');
             hasModel = true;
             
             updateCameraSnippet();
@@ -805,9 +898,17 @@
             const stats = collectModelStats(modelRoot);
             updateStatsDisplay(stats);
           } catch (err) {
-            alert('Failed to load the model.');
-          } finally {
+            // Point the viewer (and any queued auto-recovery) back at the last
+            // good model before releasing the failed file's URL.
+            modelBaseName = previousBaseName;
+            if (previousConfig) {
+              viewer.config.models[DROPPED_MODEL_KEY] = previousConfig;
+            } else {
+              delete viewer.config.models[DROPPED_MODEL_KEY];
+            }
             URL.revokeObjectURL(url);
+            alert('Failed to load the model.');
+            if (previousConfig) await viewer.loadModel(DROPPED_MODEL_KEY);
           }
         }
 
@@ -837,11 +938,15 @@
           dragCounter = 0;
           dragOverlay.classList.remove('visible');
           
-          const file = e.dataTransfer.files[0];
-          if (!file) return;
-          
-          await loadModelFile(file);
+          await handleFiles(e.dataTransfer.files);
         });
+
+        viewer.on('annotations-loaded', updateAnnotationUi);
+        viewer.on('annotation-changed', (event) => {
+          annotationsDirty = true;
+          updateAnnotationUi(event);
+        });
+        viewer.on('annotations-cleared', updateAnnotationUi);
 
         // Subscribe to camera changes to keep snippet live-updated
         if (viewer?.belowViewer?.on) {
@@ -850,6 +955,11 @@
 
         // Initial update
         updateCameraSnippet();
+        updateAnnotationUi();
+
+        window.addEventListener('beforeunload', () => {
+          if (activeModelUrl) URL.revokeObjectURL(activeModelUrl);
+        });
 
         // Periodically refresh stats (in case textures finish loading later)
         setInterval(() => {

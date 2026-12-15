@@ -5,63 +5,102 @@ All notable changes to BelowJS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-15
+
+### Added
+- First-class per-model annotations for GLBs and streamed tilesets, loaded from a URL or inline JSON.
+- Public `viewer.annotations` API for display, authoring, scale bars, export, and collaboration.
+- Desktop and touch tools for creating, editing, moving, deleting, and measuring annotations, including collapsible scale-bar endpoints.
+- VR annotation viewing and authoring, including creation, movement, text replacement, deletion, scale bars, and live collaboration presence.
+- Model-local annotation anchoring that follows model scale, rotation, and AR placement while remaining compatible with existing version 1 JSON.
+- Shared annotation styling in `belowjs.css`, with CSS custom properties for theming across desktop, touch, and XR.
+- XR markers that remain sharp and stable as the headset moves, fade cleanly behind model geometry, and show pointing rays only when targeted.
+- The drag-and-drop viewer can create, import, and download annotation JSON.
+- `scene.setBackground(color)` for checking or changing the scene background from the console.
+- A `--belowjs-bottom-inset` CSS variable lifts the bottom-right controls together, so host pages can make room for a bottom bar without overriding each button.
+- `AnnotationSystem`, `normalizeAnnotationDocument` and `serializeAnnotationDocument` are exported for custom integrations.
+- A `stereo-changed` event, and `setStereo*()` methods now return the active stereo settings.
+
+### Changed
+- `ModelViewer` now frames every model that has no desktop `initialPositions` (previously only tilesets), instead of keeping the previous camera. Set `autoFrame: false` on a model to keep the old behaviour, for example when swapping models while keeping the current view.
+- Editing or moving an annotation in VR straight after creating it, before a collaboration server had confirmed it, no longer gets stuck on the edit card with Save doing nothing.
+- Default model framing now opens on a three-quarter view of the hull, fitted to the model's area-weighted geometry, so stray mesh fragments no longer shrink or shift the view and large models are no longer cut off. Tilesets, the orthographic camera and `camera.frameObject()` are unchanged.
+- `camera.setStereo()` now enables side-by-side stereo by default; use `camera.getStereo()` to inspect its settings.
+- Collaboration adapters receive protocol-neutral annotation operations, so any backend can translate them.
+- Annotations are view-only in AR; authoring is VR, desktop and touch only for now.
+- Switching to the orthographic camera turns stereo off, and enabling stereo returns to the perspective camera.
+- VR sessions now request the optional `dom-overlay` feature so Quest's system keyboard can edit annotation text.
+- On screens up to 640px wide the measure panel is a fixed one-line button that shows MEASURE, TAP POINT 1, TAP POINT 2 (CLICK with a mouse), then the distance. It exposes the point count as `data-points`.
+- The bundle includes annotations: `belowjs.js` is about 1 MB (253 KB gzipped, up from 197 KB) and `belowjs.css` about 46 KB.
+
+### Fixed
+- AR hand pinches used to move, rotate or scale the model can no longer create or delete annotations.
+- Older annotation files without a `coordinate_space` are converted from world space, so markers land in the right place on recentred models.
+- Viewer auto-recovery and repeated loads of the same model keep unsaved annotation edits.
+- A slow annotation file from a previous model can no longer clear the current model's annotations or report the wrong model as loaded.
+- Leaving VR or switching models mid-edit no longer leaves a draft, edit lock or hidden keyboard field behind.
+- Edits made through the built-in annotation panels now emit `annotation-changed` without an adapter.
+- `annotations.update()` with a `position` now also applies the title, notes and collapsed changes in the same call.
+- The drag-and-drop viewer asks before discarding unsaved annotations and recovers cleanly from a failed model drop.
+- Viewer canvases now stay fitted to their containers after layout or camera-projection changes.
+- Survey lighting no longer paints fine stripes (shadow acne) on photogrammetry: the sun's shadow map is fitted to the loaded models and its bias sized in shadow texels, so shadow detail scales with the model while the light direction and shading stay the same.
+- Specular-glossiness materials with zero specular (common in vertex-coloured Sketchfab photogrammetry) now render matte instead of as glossy plastic with banded highlights.
+- On phones, tapping an annotation marker no longer flashes its hover title before the card opens.
+- Side-by-side stereo now keeps the correct eye proportions and mirrors viewer controls in `ModelViewer` examples.
 
 ## [1.9.1] - 2026-08-27
 
 ### Fixed
-- AR hand slots now rebuild a retained mesh when Quest reconnects that slot with the opposite handedness, preventing an intermittently twisted or inside-out-looking single hand while preserving translucent depth shading.
-- Desktop focus and resize recovery no longer render into or resize an active WebXR projection target, preventing Quest from invalidating the resumed session framebuffer and turning the headset view black.
+- AR hands keep the correct handedness when Quest reconnects a controller slot.
+- Quest no longer shows a black view after resuming WebXR.
 - AR now leaves headset doff/don suspension entirely to the WebXR runtime and offers an explicit `ENTER AR` restart only after a genuine session end.
-- AR now detects the Quest-specific failed-resume signature where a retained session briefly becomes visible before returning hidden with no inputs, then exits that stalled session to a one-tap `RECOVER AR` state.
-- AR now also retires sessions that remain hidden or stop producing XR frames, and mirrors Three.js VR mode by keeping a single native `offerSession()` re-entry path available after a session ends.
+- Failed Quest AR resumes now return to a one-tap `RECOVER AR` state.
+- Stalled AR sessions now end cleanly and can be restarted.
 
 ## [1.9.0] - 2026-08-27
 
 ### Added
-- Added `camera.setMaxDistance(n)` for adjusting the desktop orbit zoom-out limit from the console.
-- Added `loadAncestors` and `ktxWorkerLimit` tileset options for explicit refinement continuity and texture-transcoding control.
-- Added single-tab Quest route capture and replay tooling so real headset paths can be benchmarked without storing model data in the repository.
-- Added measurement scale calibration: right-click or long-press a completed measurement, enter the known distance or scale multiplier, and BelowJS rescales the model around its original origin while preserving the current view. On small screens this opens in a compact, keyboard-safe modal.
-- Added deliberate VR endpoint deletion with close-proximity trigger holds, radial progress, cancellation tolerance, and haptic confirmation.
-- Added `measurement-changed` and `model-scale-calibrated` viewer events so integrations can respond immediately to point deletion and model rescaling.
+- `camera.setMaxDistance(n)` for adjusting the desktop zoom limit.
+- `loadAncestors` and `ktxWorkerLimit` options for tileset refinement and texture workers.
+- Quest route capture and replay for repeatable headset performance testing.
+- Measurement scale calibration from a known distance or scale multiplier, including a mobile-friendly dialog.
+- Hold a VR measurement endpoint to delete it, with progress and haptic feedback.
+- `measurement-changed` and `model-scale-calibrated` events for integrations.
 
 ### Changed
-- Increased the default desktop orbit max distance from 100 to 150.
-- Upgraded `3d-tiles-renderer` to 0.5.0 and aligned BelowJS with its current traversal defaults, including ancestor fallback and unlimited hierarchy depth.
-- Synced the renderer scheduler with the active WebXR session so queued tile work follows the headset animation frame.
-- Standalone VR now uses two KTX2 transcoder workers to reduce streaming bursts; PCVR keeps four workers for faster loading on more capable hardware.
-- `PerfMonitor` tileset telemetry now includes queued and cached tile counts plus the active per-frame processing limit.
-- Measurement scale calibration is enabled by default and can be disabled with `enableMeasurementScaleCalibration: false`; the model comparison example opts out.
+- Default desktop zoom limit increased from 100 to 150.
+- Upgraded `3d-tiles-renderer` to 0.5.0 with ancestor fallback and unlimited hierarchy depth.
+- Tile scheduling now follows the active WebXR animation frame.
+- Quest uses two KTX2 workers for steadier streaming; PCVR keeps four for faster loading.
+- `PerfMonitor` now reports queued and cached tiles and the active processing limit.
+- Scale calibration is on by default; disable it with `enableMeasurementScaleCalibration: false`.
 
 ### Fixed
-- Removed the old implicit tileset depth cap that could leave deeply nested model sections missing.
-- VR measurement deletion progress now runs on the active WebXR animation loop, so the ring fills smoothly and deletion completes reliably in-headset.
+- Deeply nested tileset sections no longer disappear because of an implicit depth cap.
+- VR measurement deletion now progresses smoothly and completes reliably.
 
 ## [1.8.0] - 2026-07-17
 
 ### Added
-- Added configurable asset paths for better offline and local-network support.
-- Added model comparison controls for already-aligned models and C2C/ICP sample counts.
-- Added `PerfMonitor` (`viewerConfig.perfStats`, `?stats=1` in the tileset example, `perfStats()` debug command) publishing frame times, draw calls and tileset streaming stats as `[BelowPerf]` console JSON for headless capture.
-- Added tileset performance options: `idleGating` (+ epsilons/heartbeat), `vrErrorTargetFloor`, `vrMaxDepth`, `vrMaxTriangles`, `vrPerformanceProfile`, `tileCastShadow`, `tileReceiveShadow`, `tileLighting: 'lambert'`, `boundsUpdateIntervalMs`, and VR tile shadow caster caps (`vrShadowCasterMode`, `vrMaxShadowCastingTiles`, `vrShadowCasterRadius`).
-- Added automatic VR performance profiles (`viewerConfig.vr.performanceProfile: 'auto' | 'standalone' | 'pcvr'`) plus `viewerConfig.vr.shadowProfile`, `viewerConfig.vr.foveation`, and `viewerConfig.vr.framebufferScaleFactor`.
-- Added an autonomous Quest perf harness (`scripts/quest-perf-test.mjs`, `scripts/quest-adb.sh`) that drives the tileset example through a scripted VR tour over adb + Chrome DevTools Protocol and reports page + compositor metrics per A/B variant.
-- Added console helpers for orthographic view, clipping distance, scene brightness, and stereo control.
+- Configurable asset paths for offline and local-network use.
+- Model comparison controls for aligned models and C2C/ICP sample counts.
+- `PerfMonitor` diagnostics for frame times, draw calls, and tileset streaming.
+- Tileset controls for idle updates, VR detail, triangle budgets, lighting, and shadows.
+- Automatic Quest and PCVR performance profiles, with foveation and framebuffer controls.
+- A scripted Quest performance harness using adb and Chrome DevTools.
+- Console helpers: `camera.setOrthographic()`, `camera.setPerspective()`, `camera.setFar(n)`, `camera.setClipping(near, far)`, `camera.fitClipping(multiplier)`, `scene.setBrightness(n)`, and `camera.setStereo(enabled, eyeSeparation)`.
 
 ### Changed
-- Model loads now keep the camera far clipping plane at least 2x the model size.
-- Tileset traversal now registers a single XR camera by default (`usePerEyeCameras: false`), halving per-frame tiles traversal in VR; per-frame camera/resolution sync is now allocation-free and change-detected.
-- Tileset updates are skipped while the camera is still and no tiles are streaming (idle gating with a 250 ms heartbeat), removing steady-state CPU cost in VR.
-- In VR, adaptive tileset quality no longer refines below `vrErrorTargetFloor` when holding still — this was the main close-range frame-rate collapse.
-- Tileset bounds recomputation is debounced (500 ms) and skipped entirely while presenting once a valid bounding box exists.
-- The tileset example no longer enables `logarithmicDepthBuffer` by default (it defeats early-Z on standalone headsets); `?logdepth=1` restores it for A/B.
-- The tileset example now scales automatically: standalone Quest gets the measured `0.9` framebuffer / conservative tile profile, while desktop PCVR gets higher framebuffer scale, lower tile error floor, fuller shadows, and a larger VR triangle budget.
-- Desktop tile streaming now budgets queue work per frame and pre-uploads tile textures at load, removing the intermittent ~140 ms hitches when several tiles landed in one frame.
+- The camera far clipping plane now scales automatically with the model.
+- VR tilesets avoid duplicate traversal and unnecessary per-frame work.
+- VR keeps useful close-range detail and stops recomputing model bounds once stable.
+- The tileset example disables logarithmic depth by default; `?logdepth=1` restores it.
+- The tileset example selects conservative Quest settings and higher-quality PCVR settings automatically.
+- Desktop tile streaming is smoother when several tiles arrive together.
 
 ### Fixed
 - Model comparison now frames dropped models after loading.
-- `viewerConfig.vr` settings are no longer clobbered by `enableVR` in ModelViewer.
+- `enableVR` no longer overwrites `viewerConfig.vr` settings.
 
 ## [1.7.6] - 2026-04-28
 

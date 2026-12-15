@@ -6,7 +6,7 @@
 
 📖 **[Full Documentation & Examples](https://patrick-morrison.github.io/belowjs/)**
 
-> **Current Version:** `1.9.1` - Quest AR session recovery plus the v1.9 measurement calibration, VR endpoint deletion, and integration events.
+> **Next Version:** `2.0.0` (unreleased) - First-class static, authored, collaborative, and XR annotations with model-local anchoring.
 
 **Dive Shipwrecks in Virtual Reality**
 
@@ -60,11 +60,11 @@ This gives you a complete VR-ready 3D viewer with dive lighting, measurement too
     {
         "imports": {
             "three": "https://cdn.jsdelivr.net/npm/three@0.179.1/+esm",
-            "belowjs": "https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.js"
+            "belowjs": "https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.js"
         }
     }
     </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.css">
     <style>
         body, html { margin: 0; padding: 0; overflow: hidden; }
     </style>
@@ -108,14 +108,14 @@ npm install && npm run build
 ```
 
 - `npm run dev` — Full-featured viewer with model selection and all systems enabled
-- `npm run dev:dragdrop` — Load a GLB, check measurements and correct its scale
+- `npm run dev:dragdrop` — Load a GLB, inspect measurements, then right-click to create or drop an annotations JSON
 - `npm run dev:embed` — Lightweight viewer designed for iframe embedding
 - `npm run dev:tileset` — 3D Tiles streaming example for large datasets
 
 ### Live Examples
 
 - [Basic Viewer](https://patrick-morrison.github.io/belowjs/examples/basic/) — Full-featured multi-model viewer
-- [Drag & Drop](https://patrick-morrison.github.io/belowjs/examples/dragdrop/) — Load a GLB, check measurements and correct its scale
+- [Drag & Drop](https://patrick-morrison.github.io/belowjs/examples/dragdrop/) — Load a GLB, inspect measurements, then right-click to create or drop an annotations JSON
 - [Embed Viewer](https://patrick-morrison.github.io/belowjs/examples/embed/) — Lightweight iframe-ready viewer
 - [Tileset Viewer](https://patrick-morrison.github.io/belowjs/examples/tileset/) — 3D Tiles streaming example
 
@@ -136,8 +136,8 @@ npm run build
 ```
 
 This builds the necessary files into the `/dist` directory:
-- `belowjs.js` (~419 KB) — ES modules version  
-- `belowjs.css` (~20 KB) — Complete stylesheet
+- `belowjs.js` (~1 MB, ~250 KB gzipped) — ES modules version
+- `belowjs.css` (~46 KB) — Complete stylesheet
 
 ## Deployment
 
@@ -182,6 +182,51 @@ new ModelViewer('#container', {
   }
 });
 ```
+
+### Per-model annotations
+
+Annotations are read-only by default. Point a model at a portable version 1 JSON document, or pass the document inline. The drag-and-drop viewer opts into authoring and adds a compact JSON download action only after an annotation exists; ordinary viewers and hosted workspaces do not show export UI. Without a persistence adapter, author-mode edits remain in memory until `download()` is called. New documents declare `layer.coordinate_space: "model"`; legacy version 1 documents without this metadata are interpreted as world space and normalized against the active model when they load.
+
+```javascript
+const viewer = new ModelViewer('#container', {
+  annotations: {
+    mode: 'view',
+    occlusionFade: true,
+    diveLighting: true,
+    xr: { enabled: true, interaction: 'select' }
+  },
+  models: {
+    wreck: {
+      url: './models/wreck.glb',
+      annotations: './annotations/wreck.annotations.json',
+      annotationsVisible: true
+    }
+  }
+});
+
+viewer.annotations.setMode('author');
+viewer.annotations.download();
+```
+
+The stable facade also provides `load`, `clear`, `getDocument`, `setVisible`, `setAdapter`, CRUD operations, scale-bar operations, selection, follow-mode presence, and transient-UI dismissal. Set `annotations.enabled: false` for a hard opt-out. A viewer can explicitly request a built-in export glyph with `showExport: true`, but it is off by default.
+
+In immersive VR and AR, annotations keep the desktop visual language: model-attached numbered blue badges maintain a readable angular size, and the selected annotation opens in a dark camera-facing detail card. Point directly at a badge to reveal the contextual controller or hand ray, then trigger to inspect it. Annotation hits are isolated from the controller-proximity measurement orb.
+
+Collaborative hosts provide persistence through a small transport adapter; BelowJS remains responsible for state and presentation:
+
+```javascript
+viewer.annotations.setAdapter({
+  setContext({ modelKey, modelConfig }) {},
+  requestSnapshot() {},
+  send(operation) {},
+  subscribe(listener) { return () => {}; },
+  getCurrentParticipantId() { return null; },
+  hasLocalFollowAudience() { return false; },
+  dispose() {}
+});
+```
+
+`send()` receives protocol-neutral commands such as `create`, `update`, `move`, `remove`, `createScaleBar`, `removeScaleBar`, `ping`, and `focus`, using camel-cased fields. Adapter listeners return generic `snapshot`, `operation`, `preview`, `presence`, and `error` events in the same form. The host adapter alone translates those commands to its storage or WebSocket protocol. Static sites omit the adapter entirely.
 
 ### Correcting Model Scale
 
@@ -253,6 +298,15 @@ The embed example supports URL parameters for dynamic configuration:
   width="800" height="600">
 </iframe>
 ```
+
+### Making room for a bottom bar
+If your page overlays a bar along the bottom of the viewer, set `--belowjs-bottom-inset` on the viewer container (or any ancestor) to lift the bottom-right controls together: the measure panel, fullscreen, screenshot and annotation buttons.
+
+```css
+#viewer { --belowjs-bottom-inset: 56px; }
+```
+
+It defaults to `0px`. Set it once the bar has settled; changing it moves the buttons.
 
 ## Development
 

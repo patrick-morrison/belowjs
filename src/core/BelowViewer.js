@@ -11,6 +11,7 @@ import { ARManager } from './ARManager.js';
 import { DebugCommands } from './DebugCommands.js';
 import { PerfMonitor } from '../utils/PerfMonitor.js';
 import { applyVRRenderProfileDefaults } from '../utils/VRPerformanceProfile.js';
+import { computeModelFraming } from './ModelFraming.js';
 
 /**
  * @typedef {Object} BelowViewerConfig
@@ -109,6 +110,9 @@ export class BelowViewer extends EventSystem {
     super();
     
     this.container = container;
+    // Lets overlay systems select the ordered UI projection phase while
+    // retaining a `before-render` fallback for custom viewer hosts.
+    this._hasBeforeRenderUiPhase = true;
 
     const schema = {
       scene: {
@@ -250,6 +254,8 @@ export class BelowViewer extends EventSystem {
     this.pixelRatioBeforeThrottle = 1;
     this.originalPixelRatio = 1;
     this.isConstrainedSafari = false;
+    this._boundOnWindowResize = null;
+    this._containerResizeObserver = null;
     
     this.init();
   }
@@ -588,7 +594,15 @@ export class BelowViewer extends EventSystem {
   }
 
   setupEventListeners() {
-    window.addEventListener('resize', this.onWindowResize.bind(this));
+    this._boundOnWindowResize ||= () => this.onWindowResize();
+    window.addEventListener('resize', this._boundOnWindowResize);
+
+    const ContainerResizeObserver = window.ResizeObserver;
+    if (typeof ContainerResizeObserver === 'function' && this.container) {
+      this._containerResizeObserver?.disconnect();
+      this._containerResizeObserver = new ContainerResizeObserver(() => this.onWindowResize());
+      this._containerResizeObserver.observe(this.container);
+    }
     
     if (this.cameraManager) {
       this.cameraManager.on('change', () => {
@@ -605,8 +619,9 @@ export class BelowViewer extends EventSystem {
     // projection target just after Quest resumes the XR activity.
     if (this.renderer?.xr?.isPresenting) return;
     
-    const width = this.container.clientWidth;
-    const height = this.container.clientHeight;
+    const width = Math.round(this.container.clientWidth);
+    const height = Math.round(this.container.clientHeight);
+    if (width <= 0 || height <= 0) return;
     
     this.cameraManager.setSize(width, height);
     this.renderer.setSize(width, height);
@@ -815,6 +830,19 @@ export class BelowViewer extends EventSystem {
   }
 
   frameModel(model) {
+    // Mesh models get a three-quarter view fitted to their area-weighted,
+    // trimmed geometry, so stray fragments neither shrink nor shift the model.
+    // Streamed tilesets hold only some tiles yet, so they keep box framing.
+    const isTileset = this.loadedModels.some((entry) => entry.model === model && entry.tileset);
+    const camera = this.cameraManager?.camera;
+    if (!isTileset && camera?.isPerspectiveCamera && this.cameraManager.applyFraming) {
+      const framing = computeModelFraming(model, { fov: camera.fov, aspect: camera.aspect });
+      if (framing) {
+        this.cameraManager.applyFraming(framing);
+        return;
+      }
+    }
+
     const box = this.getValidModelBoundingBox(model);
     if (!box) {
       return;
@@ -971,11 +999,25 @@ export class BelowViewer extends EventSystem {
       if (this.cameraManager) {
         this.cameraManager.update();
       }
-      
+
+      const isXRPresenting = this.renderer?.xr?.isPresenting;
+      // WebXRManager receives the current viewer pose before this animation
+      // callback, but normally resolves its world matrices only inside
+      // renderer.render(). Frame consumers run from `before-render`, so give
+      // them the same current, parent-aware XR camera that rendering will use.
+      // WebGLRenderer performs this idempotent update again before drawing.
+      if (isXRPresenting && this.renderer.xr.cameraAutoUpdate !== false && this.cameraManager?.camera) {
+        this.renderer.xr.updateCamera(this.cameraManager.camera);
+      }
 
       this.emit('before-render', deltaTime);
-      
-      const isXRPresenting = this.renderer?.xr?.isPresenting;
+      // World/camera-driving integrations update in `before-render`. DOM and
+      // XR overlays then consume those final transforms in a distinct phase,
+      // still before the same scene render. Keeping projection out of the
+      // general update phase prevents followed cameras from leaving overlays
+      // one frame behind.
+      this.emit('before-render-ui', deltaTime);
+
       if (this.renderer && this.sceneManager && this.cameraManager) {
         const renderScene = () => {
           if (!this.skipRenderDuringLoad || isXRPresenting) {
@@ -1053,8 +1095,9 @@ export class BelowViewer extends EventSystem {
     const halfWidth = Math.floor(width / 2);
     const rightWidth = width - halfWidth;
 
-    // Calculate aspect ratio for each eye viewport (width/height)
-    this.stereoCamera.aspect = height > 0 ? halfWidth / height : 1.0;
+    // StereoCamera.aspect multiplies the base camera aspect; each SBS eye
+    // occupies half of the full canvas width.
+    this.stereoCamera.aspect = width > 0 ? halfWidth / width : 0.5;
     this.stereoCamera.update(this.cameraManager.camera);
 
     this.renderer.setScissorTest(true);
@@ -1081,10 +1124,19 @@ export class BelowViewer extends EventSystem {
    * @param {boolean} enabled - Whether stereo rendering is enabled.
    */
   setStereoEnabled(enabled) {
-    this.stereoEnabled = enabled === true;
+    const nextEnabled = enabled === true;
+    if (nextEnabled && this.cameraManager?.camera?.isOrthographicCamera) {
+      this.setPerspectiveCamera();
+    }
+
+    this.stereoEnabled = nextEnabled;
     if (this.stereoEnabled) {
       this.initStereo();
     }
+
+    const settings = this.getStereoSettings();
+    this.emit('stereo-changed', settings);
+    return settings;
   }
 
   /**
@@ -1108,6 +1160,9 @@ export class BelowViewer extends EventSystem {
     if (this.stereoCamera) {
       this.stereoCamera.eyeSep = clampedSeparation;
     }
+    const settings = this.getStereoSettings();
+    this.emit('stereo-changed', settings);
+    return settings;
   }
 
   /**
@@ -1117,9 +1172,12 @@ export class BelowViewer extends EventSystem {
    */
   setStereoMode(mode) {
     if (mode !== 'sbs') {
-      return;
+      return this.getStereoSettings();
     }
     this.stereoMode = mode;
+    const settings = this.getStereoSettings();
+    this.emit('stereo-changed', settings);
+    return settings;
   }
 
   /**
@@ -1182,6 +1240,10 @@ export class BelowViewer extends EventSystem {
   setOrthographicCamera() {
     if (!this.cameraManager) {
       return null;
+    }
+
+    if (this.stereoEnabled) {
+      this.setStereoEnabled(false);
     }
 
     const camera = this.cameraManager.setOrthographic(
@@ -1405,7 +1467,12 @@ export class BelowViewer extends EventSystem {
       this.perfMonitor = null;
     }
 
-    window.removeEventListener('resize', this.onWindowResize.bind(this));
+    this._containerResizeObserver?.disconnect();
+    this._containerResizeObserver = null;
+    if (this._boundOnWindowResize) {
+      window.removeEventListener('resize', this._boundOnWindowResize);
+      this._boundOnWindowResize = null;
+    }
     
     this.removeAllListeners();
     

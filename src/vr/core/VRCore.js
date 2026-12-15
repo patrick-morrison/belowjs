@@ -106,7 +106,8 @@ export class VRCore {
 
       this.waitForVRCSS().then(() => {
         const sessionInit = {
-          optionalFeatures: this.getOptionalFeatures()
+          optionalFeatures: this.getOptionalFeatures(),
+          domOverlay: { root: this.container }
         };
         this.vrButton = VRButton.createButton(this.renderer, sessionInit);
         this.vrButton.innerHTML = '<span class="vr-icon">🥽</span>ENTER VR';
@@ -133,7 +134,7 @@ export class VRCore {
   }
 
   getOptionalFeatures() {
-    const features = ['hand-tracking', 'local-floor'];
+    const features = ['hand-tracking', 'local-floor', 'dom-overlay'];
 
     try {
       if (this.supportsBoundedFloor()) {

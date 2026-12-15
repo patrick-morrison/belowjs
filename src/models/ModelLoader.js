@@ -5,6 +5,50 @@ import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { clearThreeGlobalCache } from '../utils/ThreeCleanupUtils.js';
 import { resolveAssetPaths } from '../utils/AssetPathUtils.js';
+import { specGlossToStandardParams } from './specGlossMaterial.js';
+
+// Vertex normals averaged over every face that meets at a position. three's computeVertexNormals()
+// averages only faces sharing a vertex index, and photogrammetry meshes split vertices along every
+// texture-island seam, so its normals break at each seam and the lighting shows the atlas as patches.
+export function computeWeldedNormals(geometry) {
+  const position = geometry.getAttribute('position');
+  if (!position) return;
+  const count = position.count;
+  const weld = new Uint32Array(count);
+  const ids = new Map();
+  for (let i = 0; i < count; i++) {
+    const key = `${position.getX(i)},${position.getY(i)},${position.getZ(i)}`;
+    let id = ids.get(key);
+    if (id === undefined) {
+      id = ids.size;
+      ids.set(key, id);
+    }
+    weld[i] = id;
+  }
+  const sums = new Float32Array(ids.size * 3);
+  const index = geometry.index;
+  const corners = index ? index.count : count;
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let t = 0; t + 2 < corners; t += 3) {
+    const ia = index ? index.getX(t) : t, ib = index ? index.getX(t + 1) : t + 1, ic = index ? index.getX(t + 2) : t + 2;
+    a.fromBufferAttribute(position, ia);
+    b.fromBufferAttribute(position, ib).sub(a);
+    c.fromBufferAttribute(position, ic).sub(a);
+    b.cross(c); // area-weighted face normal
+    for (const v of [ia, ib, ic]) {
+      const s = weld[v] * 3;
+      sums[s] += b.x; sums[s + 1] += b.y; sums[s + 2] += b.z;
+    }
+  }
+  const normals = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const s = weld[i] * 3;
+    const x = sums[s], y = sums[s + 1], z = sums[s + 2];
+    const length = Math.hypot(x, y, z) || 1;
+    normals[i * 3] = x / length; normals[i * 3 + 1] = y / length; normals[i * 3 + 2] = z / length;
+  }
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+}
 
 export class ModelLoader {
   constructor(renderer = null, options = {}) {
@@ -42,18 +86,12 @@ export class ModelLoader {
             materialParams.map = await parser.getDependency('texture', sgExt.diffuseTexture.index);
           }
 
-          // Convert diffuse factor to color
-          if (sgExt.diffuseFactor !== undefined) {
-            materialParams.color = new THREE.Color().fromArray(sgExt.diffuseFactor);
-          }
-
-          // Convert glossiness to roughness (roughness = 1 - glossiness)
-          if (sgExt.glossinessFactor !== undefined) {
-            materialParams.roughness = 1.0 - sgExt.glossinessFactor;
-          }
-
-          // Assume non-metallic for specular-glossiness workflows
-          materialParams.metalness = 0.0;
+          // Diffuse colour, glossiness to roughness (fully rough when there is
+          // no specular at all), and non-metallic.
+          const params = specGlossToStandardParams(sgExt);
+          if (params.color) materialParams.color = new THREE.Color().fromArray(params.color);
+          if (params.roughness !== undefined) materialParams.roughness = params.roughness;
+          materialParams.metalness = params.metalness;
 
           return Promise.resolve();
         }
@@ -255,10 +293,10 @@ export class ModelLoader {
         obj.material = Array.isArray(obj.material) ? normalizedMaterials : normalizedMaterials[0];
 
         if (obj.geometry) {
-          if (normalizePhotogrammetry) {
-            obj.geometry.computeVertexNormals();
-          } else if (!obj.geometry.attributes?.normal) {
-            obj.geometry.computeVertexNormals();
+          // A file's own normals are kept: they come from the full-resolution mesh. Only missing ones are
+          // made, welded across texture seams (see computeWeldedNormals).
+          if (!obj.geometry.attributes?.normal) {
+            computeWeldedNormals(obj.geometry);
           }
           obj.geometry.normalizeNormals();
 
@@ -404,17 +442,22 @@ export class ModelLoader {
     }
 
     // Large photogrammetry exports often carry a baked color atlas as the
-    // shading source. In that workflow, stale exporter normals, double-sided
-    // flags, and glossy defaults can show up as broad bands. If authored
-    // lighting maps exist, leave the material/normal authoring intact.
+    // shading source. In that workflow, mipmapped atlas sampling, double-sided
+    // flags and glossy defaults can show up as broad bands. If authored
+    // lighting maps exist, leave the material authoring intact.
+    // Sketchfab's GLB downloads use KHR_materials_pbrSpecularGlossiness, whose colour atlas is the
+    // diffuseTexture: the same photogrammetry atlas, so it needs the same treatment.
+    const specGloss = (materialDef) => materialDef?.extensions?.KHR_materials_pbrSpecularGlossiness;
     const hasBaseColorTexture = materials.some((materialDef) =>
-      materialDef?.pbrMetallicRoughness?.baseColorTexture !== undefined
+      materialDef?.pbrMetallicRoughness?.baseColorTexture !== undefined ||
+      specGloss(materialDef)?.diffuseTexture !== undefined
     );
     const hasGeneratedLightingMaps = materials.some((materialDef) =>
       materialDef?.normalTexture ||
       materialDef?.occlusionTexture ||
       materialDef?.emissiveTexture ||
-      materialDef?.pbrMetallicRoughness?.metallicRoughnessTexture
+      materialDef?.pbrMetallicRoughness?.metallicRoughnessTexture ||
+      specGloss(materialDef)?.specularGlossinessTexture
     );
 
     if (!hasBaseColorTexture || hasGeneratedLightingMaps) {

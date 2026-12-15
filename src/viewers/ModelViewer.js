@@ -6,6 +6,7 @@ import { MeasurementSystem } from '../measurement/MeasurementSystem.js';
 import { VRComfortGlyph } from '../vr/ui/VRComfortGlyph.js';
 import { DiveSystem } from '../dive/DiveSystem.js';
 import { FlyControls } from '../core/FlyControls.js';
+import { AnnotationSystem } from '../annotations/AnnotationSystem.js';
 
 /**
  * @typedef {Object} ModelConfig
@@ -33,7 +34,10 @@ import { FlyControls } from '../core/FlyControls.js';
  * @property {boolean} [enableGltfExtensions=true] - Enable GLTFExtensionsPlugin (DRACO/KTX2/RTC) for tilesets
  * @property {string} [dracoDecoderPath] - Optional DRACO decoder path for GLTFExtensionsPlugin
  * @property {string} [ktx2TranscoderPath] - Optional KTX2 transcoder path for GLTFExtensionsPlugin
+ * @property {boolean} [autoFrame=true] - Frame the model on load when it has no desktop initialPositions; false keeps the current camera
  * @property {Object} [initialPositions] - Camera and target positions for this model
+ * @property {string|Object} [annotations] - Portable annotation document URL or inline document
+ * @property {boolean} [annotationsVisible=true] - Initial annotation visibility for this model
  * @property {Object} [initialPositions.desktop] - Desktop viewing positions
  * @property {Object} [initialPositions.desktop.camera] - Camera position {x, y, z}
  * @property {Object} [initialPositions.desktop.target] - Camera target {x, y, z}
@@ -125,6 +129,16 @@ import { FlyControls } from '../core/FlyControls.js';
  * @property {boolean} [enableAutoRecovery=true] - Retry loading when tab focus/context interruptions leave the viewer blank
  * @property {string} [initialModel] - Key of model to load initially
  * @property {Object} [initialPositions] - Override initial positions for loaded model
+ * @property {Object} [annotations] - Annotation system configuration
+ * @property {boolean} [annotations.enabled] - Explicitly enable or disable annotations
+ * @property {string} [annotations.mode='view'] - Annotation mode ('view' or 'author')
+ * @property {boolean} [annotations.showToggle=true] - Show the annotation visibility control
+ * @property {boolean} [annotations.showExport=false] - Show the built-in JSON export control in author mode
+ * @property {boolean} [annotations.occlusionFade=true] - Fade markers occluded by model geometry
+ * @property {boolean} [annotations.diveLighting=true] - Dim markers outside the active dive light
+ * @property {Object} [annotations.xr] - Immersive marker presentation settings
+ * @property {boolean} [annotations.xr.enabled=true] - Show model-attached markers in immersive sessions
+ * @property {string} [annotations.xr.interaction='auto'] - XR marker interaction: 'auto' allows VR authoring in author mode; 'select' only selects. AR is always view-only
  */
 
 /**
@@ -204,7 +218,7 @@ export class ModelViewer extends EventSystem {
 
   /**
    * Creates a new ModelViewer instance
-   * 
+   *
    * @param {HTMLElement|string} container - DOM element or CSS selector for the viewer container
    * @param {ModelViewerOptions} [options={}] - Configuration options
    */
@@ -253,7 +267,8 @@ export class ModelViewer extends EventSystem {
         }
       },
       initialModel: { type: 'string', default: null },
-      initialPositions: { type: 'object', default: null }
+      initialPositions: { type: 'object', default: null },
+      annotations: { type: 'object', default: {} }
     };
 
     this.config = new ConfigValidator(schema).validate(options);
@@ -268,6 +283,7 @@ export class ModelViewer extends EventSystem {
     this.stereoUiSyncQueued = false;
     this.stereoUiActive = false;
     this.measurementSystem = null;
+    this.annotations = null;
     this.comfortGlyph = null;
     this.diveSystem = null;
     this.fullscreenButton = null;
@@ -348,6 +364,7 @@ export class ModelViewer extends EventSystem {
       this._maybeAttachScreenshotButton();
       this._maybeAttachFullscreenButton();
       this._maybeAttachFlyControls();
+      this._maybeAttachAnnotationSystem();
     });
 
 
@@ -360,6 +377,7 @@ export class ModelViewer extends EventSystem {
       this._maybeAttachScreenshotButton();
       this._maybeAttachFullscreenButton();
       this._maybeAttachFlyControls();
+      this._maybeAttachAnnotationSystem();
     }
 
     if (Object.keys(this.config.models).length > 0) {
@@ -371,6 +389,29 @@ export class ModelViewer extends EventSystem {
         const firstModelKey = Object.keys(this.config.models)[0];
         setTimeout(() => this.loadModel(firstModelKey), 100);
       }
+    }
+  }
+
+  _maybeAttachAnnotationSystem() {
+    if (this.annotations) return;
+    const config = this.config.annotations || {};
+    const hasModelSources = Object.values(this.config.models || {}).some((model) => !!model?.annotations);
+    const enabled = config.enabled === true || (config.enabled !== false && hasModelSources);
+    if (!enabled) return;
+
+    this.annotations = new AnnotationSystem(this, {
+      ...config,
+      container: config.container || this.container
+    });
+    for (const eventName of [
+      'annotations-loaded',
+      'annotations-cleared',
+      'annotation-changed',
+      'annotation-selection-changed',
+      'annotation-visibility-changed',
+      'annotation-error'
+    ]) {
+      this.annotations.on(eventName, (data) => this.emit(eventName, data));
     }
   }
 
@@ -605,6 +646,7 @@ export class ModelViewer extends EventSystem {
 
     const update = (deltaTime) => {
       if (this.diveSystem) {
+        this._syncSurveyShadowBounds();
         const currentTime = performance.now();
         this.diveSystem.update(currentTime, deltaTime);
         
@@ -661,6 +703,48 @@ export class ModelViewer extends EventSystem {
 
   }
 
+
+  /**
+   * Keep the survey sun's shadow frustum fitted to the loaded models. Each
+   * model's bounds are captured once in its own local space, then re-placed
+   * with its current world matrix, so loading, removal, scale calibration and
+   * AR placement all refit without hooking each path. Cheap when nothing moved.
+   * @private
+   */
+  _syncSurveyShadowBounds() {
+    const lighting = this.diveSystem?.lighting;
+    const models = this.belowViewer?.getLoadedModels?.() || [];
+    if (!lighting?.fitShadowToBounds || !models.length) return;
+
+    let signature = '';
+    for (const { model } of models) {
+      if (!model) continue;
+      signature += `${model.uuid}:${model.matrixWorld.elements.join(',')};`;
+    }
+    if (signature === this._surveyShadowSignature) return;
+
+    this._surveyShadowLocalBounds ??= new WeakMap();
+    const union = new THREE.Box3();
+    for (const { model, tileset } of models) {
+      if (!model) continue;
+      let local = this._surveyShadowLocalBounds.get(model);
+      if (!local) {
+        model.updateMatrixWorld(true);
+        // Streamed tilesets only hold the tiles loaded so far, so use their
+        // full-site bounds; a GLB is measured as it stands now.
+        const world = tileset
+          ? this.belowViewer.getValidModelBoundingBox?.(model)
+          : new THREE.Box3().setFromObject(model);
+        if (!world || world.isEmpty()) continue;
+        local = world.clone().applyMatrix4(model.matrixWorld.clone().invert());
+        this._surveyShadowLocalBounds.set(model, local);
+      }
+      union.union(local.clone().applyMatrix4(model.matrixWorld));
+    }
+    if (union.isEmpty()) return;
+    this._surveyShadowSignature = signature;
+    lighting.fitShadowToBounds(union);
+  }
 
   _maybeAttachScreenshotButton() {
     if (!this.config.enableScreenshot || this.screenshotButton) return;
@@ -746,6 +830,7 @@ export class ModelViewer extends EventSystem {
 
     this.flyControls.on('fly-mode-change', (data) => {
       this.emit('fly-mode-change', data);
+      if (data.active) this.annotations?.dismissTransientUi();
       if (this.ui.flyIndicator) {
         this.ui.flyIndicator.classList.toggle('visible', data.active);
       }
@@ -1074,6 +1159,12 @@ export class ModelViewer extends EventSystem {
    * @since 1.0.0
    */
   takeScreenshot() {
+    if (this.annotations) {
+      this.annotations.captureScreenshot().catch((err) => {
+        console.error('[ModelViewer] Failed to capture annotated screenshot', err);
+      });
+      return;
+    }
     try {
       const captured = this.captureScreenshotCanvas();
       const dataURL = captured.canvas.toDataURL('image/png');
@@ -1127,7 +1218,11 @@ export class ModelViewer extends EventSystem {
     });
     this.belowViewer.on('model-load-cancelled', (data) => this.emit('model-load-cancelled', data));
     this.belowViewer.on('error', (data) => this.emit('error', data));
-    
+    this.belowViewer.on('stereo-changed', (data) => {
+      this.updateStereoUiState();
+      this.emit('stereo-changed', data);
+    });
+
 
     this.belowViewer.on('vr-session-start', (data) => {
       this.emit('vr-session-start', data);
@@ -1353,8 +1448,9 @@ export class ModelViewer extends EventSystem {
       if (eyeWidth > 0) {
         normX = (eyeX / eyeWidth) * 2 - 1;
       }
-      // Calculate aspect ratio for each eye viewport (width/height)
-      stereoCamera.aspect = rect.height > 0 ? halfWidth / rect.height : 1.0;
+      // StereoCamera.aspect multiplies the base camera aspect; each SBS eye
+      // occupies half of the full canvas width.
+      stereoCamera.aspect = rect.width > 0 ? halfWidth / rect.width : 0.5;
       stereoCamera.update(baseCamera);
       camera = isLeft ? stereoCamera.cameraL : stereoCamera.cameraR;
     }
@@ -1976,8 +2072,13 @@ export class ModelViewer extends EventSystem {
       console.error('Model not found:', modelKey);
       return;
     }
+    // Manual callers can race BelowViewer's initialized event. Attach here as
+    // well so a declared annotation document always starts loading alongside
+    // its model, even on the first request.
+    this._maybeAttachAnnotationSystem();
     this.lastRequestedModelKey = modelKey;
     this.currentModelKey = modelKey;
+    this.annotations?.prepareModel(modelKey, modelConfig);
     this.hadContextLoss = false;
     if (this.recoveryTimer) {
       clearTimeout(this.recoveryTimer);
@@ -2062,16 +2163,23 @@ export class ModelViewer extends EventSystem {
         ktx2TranscoderPath: modelConfig.ktx2TranscoderPath
       });
       if (model) {
+        if (this.currentModelKey !== modelKey) return;
         const hasInitialDesktopPosition = Boolean(modelConfig.initialPositions?.desktop);
         this.applyInitialPositions(modelConfig, model);
         this.belowViewer.cameraManager?.resetControlInteractionState?.();
-        const shouldAutoFrameTileset = modelConfig.type === 'tileset'
+        // Frame every model that has no desktop start view (frameModel keeps
+        // box framing for tilesets). Set autoFrame: false on a model to keep
+        // the current camera instead.
+        const shouldAutoFrame = modelConfig.autoFrame !== false
           && !hasInitialDesktopPosition
           && !this.belowViewer.isVRPresenting();
-        if (shouldAutoFrameTileset) {
+        if (shouldAutoFrame) {
           this.belowViewer.frameModel(model);
         }
 
+        await this.annotations?.activateModel(modelKey, model, modelConfig);
+        // Annotation sources can settle after the user has moved on.
+        if (this.currentModelKey !== modelKey) return;
         this.hideLoading();
         this.updateStatus(`Loaded: ${modelConfig.name || modelKey}`);
 
@@ -2095,6 +2203,7 @@ export class ModelViewer extends EventSystem {
 
         this.applyModelMeasurementConfig(modelConfig, null);
         if (this.currentModelKey === modelKey) {
+          this.annotations?.clear();
           const shouldRetryNow = typeof document === 'undefined' || !document.hidden;
           if (shouldRetryNow) {
             this.queueRecovery('model-load-error', { forceReload: true, delayMs: 500 });
@@ -2700,9 +2809,9 @@ export class ModelViewer extends EventSystem {
    */
   setStereoEnabled(enabled) {
     if (this.belowViewer && this.belowViewer.setStereoEnabled) {
-      this.belowViewer.setStereoEnabled(enabled);
+      return this.belowViewer.setStereoEnabled(enabled);
     }
-    this.updateStereoUiState();
+    return null;
   }
 
   /**
@@ -2712,8 +2821,9 @@ export class ModelViewer extends EventSystem {
    */
   setStereoEyeSeparation(eyeSeparation) {
     if (this.belowViewer && this.belowViewer.setStereoEyeSeparation) {
-      this.belowViewer.setStereoEyeSeparation(eyeSeparation);
+      return this.belowViewer.setStereoEyeSeparation(eyeSeparation);
     }
+    return null;
   }
 
   /**
@@ -2723,9 +2833,9 @@ export class ModelViewer extends EventSystem {
    */
   setStereoMode(mode) {
     if (this.belowViewer && this.belowViewer.setStereoMode) {
-      this.belowViewer.setStereoMode(mode);
+      return this.belowViewer.setStereoMode(mode);
     }
-    this.updateStereoUiState();
+    return null;
   }
 
   /**
@@ -2791,6 +2901,10 @@ export class ModelViewer extends EventSystem {
     if (this.measurementSystem) {
       this.measurementSystem.dispose();
       this.measurementSystem = null;
+    }
+    if (this.annotations) {
+      this.annotations.destroy();
+      this.annotations = null;
     }
     if (this.comfortGlyph) {
       this.comfortGlyph.dispose();

@@ -68,6 +68,9 @@ import { Line2, LineMaterial, LineGeometry } from './ThickLine.js';
  * 
  * @since 1.0.0
  */
+/** Screens where the measure panel becomes a one-line, fixed-size button. */
+const COMPACT_PANEL_MEDIA = '(max-width: 640px)';
+
 export class MeasurementSystem {
   /**
    * Set the objects to use for raycasting during measurement
@@ -299,6 +302,11 @@ export class MeasurementSystem {
     this.dragStartPosition = { x: 0, y: 0 };
 
     this.createMeasurementPanel();
+    this._compactPanelQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(COMPACT_PANEL_MEDIA)
+      : null;
+    this._onCompactPanelChange = () => this.updateMeasurementPanel();
+    this._compactPanelQuery?.addEventListener?.('change', this._onCompactPanelChange);
     this.updateMeasurementPanel();
 
     this._boundOnMouseClick = this.onMouseClick.bind(this);
@@ -780,6 +788,19 @@ export class MeasurementSystem {
   _handleVRTriggerUp(event) {
     const controller = event.target;
 
+    // Annotation selection owns a trigger that began over an XR annotation
+    // marker. Do not also place or delete a measurement point when that same
+    // trigger is released; all other triggers retain the orb workflow.
+    if (controller?.userData?.belowjsAnnotationTrigger) {
+      controller.userData.belowjsAnnotationTrigger = false;
+      const annotationDeleteState = this._vrDeleteStates.get(controller);
+      if (annotationDeleteState) {
+        this._disposeVRDeleteVisual(annotationDeleteState);
+        this._vrDeleteStates.delete(controller);
+      }
+      return;
+    }
+
     const deleteState = this._vrDeleteStates.get(controller);
     if (deleteState) {
       const deletionCompleted = deleteState.completedAt !== null
@@ -840,6 +861,36 @@ export class MeasurementSystem {
       target.add(forward);
     }
     return target;
+  }
+
+  /**
+   * Current world-space position of BelowJS's VR placement orb. Annotation
+   * authoring deliberately shares this point so placing and moving objects
+   * feels identical to measurement instead of introducing a second cursor.
+   */
+  getVRPlacementPosition(controller, target = new THREE.Vector3()) {
+    if (!controller) return null;
+    return this._getVRControllerPosition(controller, target);
+  }
+
+  setVRPlacementOrbVisible(controller, visible) {
+    const orb = this._getGhostSphereForController(controller);
+    if (!orb) return false;
+    orb.visible = visible !== false && this.measurementAvailable && this.measurementSystemEnabled;
+    return true;
+  }
+
+  cancelVRTriggerAction(controller) {
+    const state = this._vrDeleteStates.get(controller);
+    if (state) {
+      this._disposeVRDeleteVisual(state);
+      this._vrDeleteStates.delete(controller);
+    }
+    this._vrDeleteHoverStates.delete(controller);
+  }
+
+  isVRTriggerActionActive(controller) {
+    return !!(controller && this._vrDeleteStates.has(controller));
   }
 
   _getGhostSphereForController(controller) {
@@ -1398,6 +1449,8 @@ export class MeasurementSystem {
    * @since 1.0.0
    */
   dispose() {
+    this._compactPanelQuery?.removeEventListener?.('change', this._onCompactPanelChange);
+    this._compactPanelQuery = null;
     clearTimeout(this._suppressPanelClickTimer);
     this._suppressPanelClickTimer = null;
     this.cancelScaleCalibration();
@@ -1949,7 +2002,10 @@ export class MeasurementSystem {
     }
     
 
+    const compact = !!this._compactPanelQuery?.matches;
     panel.classList.remove('disabled', 'active', 'measured', 'unavailable', 'editing-scale');
+    panel.classList.toggle('compact', compact);
+    panel.dataset.points = String(hasPoints);
     panel.style.opacity = '';
     panel.style.cursor = 'pointer';
     panel.setAttribute('aria-disabled', 'false');
@@ -1996,7 +2052,12 @@ export class MeasurementSystem {
     } else {
       panel.classList.add('active');
       const instruction = isVR ? 'Use triggers' : 'Click points';
-      primary.textContent = 'MEASURE: ON';
+      if (compact) {
+        const verb = window.matchMedia?.('(pointer: coarse)').matches ? 'TAP' : 'CLICK';
+        primary.textContent = isVR ? 'USE TRIGGERS' : `${verb} POINT ${Math.min(hasPoints + 1, 2)}`;
+      } else {
+        primary.textContent = 'MEASURE: ON';
+      }
       statusHint.textContent = `${instruction} (${hasPoints}/2)`;
     }
   }

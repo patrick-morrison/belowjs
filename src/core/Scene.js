@@ -31,6 +31,18 @@ export class Scene {
     return this.scene;
   }
 
+  setBackground(value) {
+    const background = value?.isColor ? value.clone() : new THREE.Color(value);
+    this.scene.background = background;
+
+    const normalizedValue = `#${background.getHexString()}`;
+    this.config.background = (this.config.background && typeof this.config.background === 'object')
+      ? { ...this.config.background, type: 'color', value: normalizedValue }
+      : normalizedValue;
+
+    return background;
+  }
+
   dispose() {
     this.scene.clear();
   }
