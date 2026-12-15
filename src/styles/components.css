@@ -175,7 +175,7 @@
 /* Status Indicator */
 .status {
   position: absolute;
-  bottom: 20px;
+  bottom: calc(20px + var(--belowjs-bottom-inset, 0px));
   right: 20px;
   background: rgba(0, 0, 0, 0.7);
   padding: 10px 15px;
@@ -209,7 +209,7 @@
 /* Screenshot Button */
 .screenshot-button {
   position: absolute;
-  bottom: 140px;
+  bottom: calc(140px + var(--belowjs-bottom-inset, 0px));
   right: 20px;
   width: 36px;
   height: 36px;
@@ -264,13 +264,13 @@
 }
 
 .screenshot-button.no-measurement {
-  bottom: 70px !important;
+  bottom: calc(70px + var(--belowjs-bottom-inset, 0px)) !important;
 }
 
 /* Fullscreen Button */
 .fullscreen-button {
   position: absolute;
-  bottom: 90px;
+  bottom: calc(90px + var(--belowjs-bottom-inset, 0px));
   right: 20px;
   width: 36px;
   height: 36px;
@@ -317,7 +317,7 @@
 
 /* Sketchfab-style bottom-right positioning when no measurement system */
 .fullscreen-button.no-measurement {
-  bottom: 20px !important;
+  bottom: calc(20px + var(--belowjs-bottom-inset, 0px)) !important;
 }
 
 /* Fly mode overlay */

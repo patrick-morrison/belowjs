@@ -200,19 +200,19 @@
 
             <div class="npm-install">
                 <strong>Latest Release:</strong><br>
-                <code>npm install belowjs@1.9.1</code>
+                <code>npm install belowjs@2.0.0</code>
                 <div style="margin-top: 0.75rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.85rem;">
                     or download directly:
-                    <a href="#" onclick="saveFile('https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.js','belowjs.js');return false" style="margin-left: 0.5rem; color: #0d3b66; text-decoration: underline; cursor: pointer;">belowjs.js</a>
-                    <a href="#" onclick="saveFile('https://cdn.jsdelivr.net/npm/belowjs@1.9.1/dist/belowjs.css','belowjs.css');return false" style="margin-left: 0.5rem; color: #0d3b66; text-decoration: underline; cursor: pointer;">belowjs.css</a>
+                    <a href="#" onclick="saveFile('https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.js','belowjs.js');return false" style="margin-left: 0.5rem; color: #0d3b66; text-decoration: underline; cursor: pointer;">belowjs.js</a>
+                    <a href="#" onclick="saveFile('https://cdn.jsdelivr.net/npm/belowjs@2.0.0/dist/belowjs.css','belowjs.css');return false" style="margin-left: 0.5rem; color: #0d3b66; text-decoration: underline; cursor: pointer;">belowjs.css</a>
                 </div>
             </div>
 
             <div class="version-section">
                 <div class="version-header">
                     <div class="version-number">2.0.0</div>
-                    <div class="version-date">Unreleased</div>
-                    <div class="version-tag">Upcoming</div>
+                    <div class="version-date">December 15, 2026</div>
+                    <div class="version-tag">Latest Release</div>
                 </div>
 
                 <div class="changes-list">
@@ -227,16 +227,37 @@
                         <li><span class="change-type new">New</span> XR markers that remain sharp and stable as the headset moves, fade cleanly behind model geometry, and show pointing rays only when targeted</li>
                         <li><span class="change-type new">New</span> The drag-and-drop viewer can create, import, and download annotation JSON</li>
                         <li><span class="change-type new">New</span> <code>scene.setBackground(color)</code> for checking or changing the scene background from the console</li>
+                        <li><span class="change-type new">New</span> A <code>--belowjs-bottom-inset</code> CSS variable lifts the bottom-right controls together, so host pages can make room for a bottom bar without overriding each button</li>
+                        <li><span class="change-type new">New</span> <code>AnnotationSystem</code>, <code>normalizeAnnotationDocument</code> and <code>serializeAnnotationDocument</code> are exported for custom integrations</li>
+                        <li><span class="change-type new">New</span> A <code>stereo-changed</code> event, and <code>setStereo*()</code> methods now return the active stereo settings</li>
                     </ul>
                     <h4>Changed</h4>
                     <ul>
+                        <li><span class="change-type improved">Improved</span> <code>ModelViewer</code> now frames every model that has no desktop <code>initialPositions</code> (previously only tilesets), instead of keeping the previous camera. Set <code>autoFrame: false</code> on a model to keep the old behaviour, for example when swapping models while keeping the current view</li>
+                        <li><span class="change-type fixed">Fixed</span> Editing or moving an annotation in VR straight after creating it, before a collaboration server had confirmed it, no longer gets stuck on the edit card with Save doing nothing</li>
+                        <li><span class="change-type improved">Improved</span> Default model framing now opens on a three-quarter view of the hull, fitted to the model's area-weighted geometry, so stray mesh fragments no longer shrink or shift the view and large models are no longer cut off. Tilesets, the orthographic camera and <code>camera.frameObject()</code> are unchanged</li>
                         <li><span class="change-type improved">Improved</span> <code>camera.setStereo()</code> now enables side-by-side stereo by default; use <code>camera.getStereo()</code> to inspect its settings</li>
-                        <li><span class="change-type improved">Improved</span> Collaboration adapters now receive clean annotation operations instead of BelowVR WebSocket messages</li>
+                        <li><span class="change-type improved">Improved</span> Collaboration adapters receive protocol-neutral annotation operations, so any backend can translate them</li>
+                        <li><span class="change-type improved">Improved</span> Annotations are view-only in AR; authoring is VR, desktop and touch only for now</li>
+                        <li><span class="change-type improved">Improved</span> Switching to the orthographic camera turns stereo off, and enabling stereo returns to the perspective camera</li>
+                        <li><span class="change-type improved">Improved</span> VR sessions now request the optional <code>dom-overlay</code> feature so Quest's system keyboard can edit annotation text</li>
+                        <li><span class="change-type improved">Improved</span> On screens up to 640px wide the measure panel is a fixed one-line button that shows MEASURE, TAP POINT 1, TAP POINT 2 (CLICK with a mouse), then the distance. It exposes the point count as <code>data-points</code></li>
+                        <li><span class="change-type improved">Improved</span> The bundle includes annotations: <code>belowjs.js</code> is about 1 MB (253 KB gzipped, up from 197 KB) and <code>belowjs.css</code> about 46 KB</li>
                     </ul>
                     <h4>Fixed</h4>
                     <ul>
-                        <li><span class="change-type fixed">Fixed</span> AR model manipulation no longer starts annotation creation</li>
+                        <li><span class="change-type fixed">Fixed</span> AR hand pinches used to move, rotate or scale the model can no longer create or delete annotations</li>
+                        <li><span class="change-type fixed">Fixed</span> Older annotation files without a <code>coordinate_space</code> are converted from world space, so markers land in the right place on recentred models</li>
+                        <li><span class="change-type fixed">Fixed</span> Viewer auto-recovery and repeated loads of the same model keep unsaved annotation edits</li>
+                        <li><span class="change-type fixed">Fixed</span> A slow annotation file from a previous model can no longer clear the current model's annotations or report the wrong model as loaded</li>
+                        <li><span class="change-type fixed">Fixed</span> Leaving VR or switching models mid-edit no longer leaves a draft, edit lock or hidden keyboard field behind</li>
+                        <li><span class="change-type fixed">Fixed</span> Edits made through the built-in annotation panels now emit <code>annotation-changed</code> without an adapter</li>
+                        <li><span class="change-type fixed">Fixed</span> <code>annotations.update()</code> with a <code>position</code> now also applies the title, notes and collapsed changes in the same call</li>
+                        <li><span class="change-type fixed">Fixed</span> The drag-and-drop viewer asks before discarding unsaved annotations and recovers cleanly from a failed model drop</li>
                         <li><span class="change-type fixed">Fixed</span> Viewer canvases now stay fitted to their containers after layout or camera-projection changes</li>
+                        <li><span class="change-type fixed">Fixed</span> Survey lighting no longer paints fine stripes (shadow acne) on photogrammetry: the sun's shadow map is fitted to the loaded models and its bias sized in shadow texels, so shadow detail scales with the model while the light direction and shading stay the same</li>
+                        <li><span class="change-type fixed">Fixed</span> Specular-glossiness materials with zero specular (common in vertex-coloured Sketchfab photogrammetry) now render matte instead of as glossy plastic with banded highlights</li>
+                        <li><span class="change-type fixed">Fixed</span> On phones, tapping an annotation marker no longer flashes its hover title before the card opens</li>
                         <li><span class="change-type fixed">Fixed</span> Side-by-side stereo now keeps the correct eye proportions and mirrors viewer controls in <code>ModelViewer</code> examples</li>
                     </ul>
                 </div>
@@ -246,7 +267,7 @@
                 <div class="version-header">
                     <div class="version-number">1.9.1</div>
                     <div class="version-date">August 27, 2026</div>
-                    <div class="version-tag">Latest Release</div>
+                    <div class="version-tag">Patch</div>
                 </div>
 
                 <div class="changes-list">

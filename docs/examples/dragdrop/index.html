@@ -595,6 +595,7 @@
         let dragCounter = 0;
         let hasModel = false;
         let activeModelUrl = null;
+        let annotationsDirty = false;
         let modelBaseName = 'model';
         let lastBlobSize = null; // bytes
         const DROPPED_MODEL_KEY = 'dropped-model';
@@ -631,6 +632,7 @@
           try {
             const documentValue = JSON.parse(await file.text());
             await viewer.annotations.load(documentValue);
+            annotationsDirty = false;
             viewer.annotations.setMode('author');
             viewer.annotations.setVisible(true);
             return true;
@@ -842,7 +844,10 @@
           e.target.value = '';
         });
 
-        downloadAnnotations.addEventListener('click', () => viewer.annotations?.download());
+        downloadAnnotations.addEventListener('click', () => {
+          viewer.annotations?.download();
+          annotationsDirty = false;
+        });
 
         // Function to load a model file and update UI state
         async function loadModelFile(file) {
@@ -851,8 +856,15 @@
             return;
           }
 
+          if (hasModel && annotationsDirty
+            && !confirm('Replace this model? Unsaved annotations will be lost. Use "Download annotations" first to keep them.')) {
+            return;
+          }
+
           const url = URL.createObjectURL(file);
           const previousUrl = activeModelUrl;
+          const previousConfig = viewer.config.models[DROPPED_MODEL_KEY];
+          const previousBaseName = modelBaseName;
           lastBlobSize = file.size;
           try {
             modelBaseName = cleanBaseName(file.name);
@@ -862,11 +874,13 @@
               measurable: true
             };
             await viewer.loadModel(DROPPED_MODEL_KEY);
+            // loadModel reports failure by leaving no model loaded rather than throwing.
+            const currentModel = viewer.belowViewer.loadedModels?.find((entry) => entry.url === url);
+            if (!currentModel) throw new Error('No model was returned.');
             await viewer.annotations.load(blankAnnotationDocument());
+            annotationsDirty = false;
             viewer.annotations.setMode('author');
             viewer.annotations.setVisible(true);
-            const currentModel = viewer.belowViewer.getCurrentModel?.();
-            if (!currentModel) throw new Error('No model was returned.');
             viewer.belowViewer.frameModel(currentModel.model || currentModel);
             if (previousUrl) URL.revokeObjectURL(previousUrl);
             activeModelUrl = url;
@@ -884,8 +898,17 @@
             const stats = collectModelStats(modelRoot);
             updateStatsDisplay(stats);
           } catch (err) {
+            // Point the viewer (and any queued auto-recovery) back at the last
+            // good model before releasing the failed file's URL.
+            modelBaseName = previousBaseName;
+            if (previousConfig) {
+              viewer.config.models[DROPPED_MODEL_KEY] = previousConfig;
+            } else {
+              delete viewer.config.models[DROPPED_MODEL_KEY];
+            }
             URL.revokeObjectURL(url);
             alert('Failed to load the model.');
+            if (previousConfig) await viewer.loadModel(DROPPED_MODEL_KEY);
           }
         }
 
@@ -919,7 +942,10 @@
         });
 
         viewer.on('annotations-loaded', updateAnnotationUi);
-        viewer.on('annotation-changed', updateAnnotationUi);
+        viewer.on('annotation-changed', (event) => {
+          annotationsDirty = true;
+          updateAnnotationUi(event);
+        });
         viewer.on('annotations-cleared', updateAnnotationUi);
 
         // Subscribe to camera changes to keep snippet live-updated

@@ -11,6 +11,7 @@ import { ARManager } from './ARManager.js';
 import { DebugCommands } from './DebugCommands.js';
 import { PerfMonitor } from '../utils/PerfMonitor.js';
 import { applyVRRenderProfileDefaults } from '../utils/VRPerformanceProfile.js';
+import { computeModelFraming } from './ModelFraming.js';
 
 /**
  * @typedef {Object} BelowViewerConfig
@@ -829,6 +830,19 @@ export class BelowViewer extends EventSystem {
   }
 
   frameModel(model) {
+    // Mesh models get a three-quarter view fitted to their area-weighted,
+    // trimmed geometry, so stray fragments neither shrink nor shift the model.
+    // Streamed tilesets hold only some tiles yet, so they keep box framing.
+    const isTileset = this.loadedModels.some((entry) => entry.model === model && entry.tileset);
+    const camera = this.cameraManager?.camera;
+    if (!isTileset && camera?.isPerspectiveCamera && this.cameraManager.applyFraming) {
+      const framing = computeModelFraming(model, { fov: camera.fov, aspect: camera.aspect });
+      if (framing) {
+        this.cameraManager.applyFraming(framing);
+        return;
+      }
+    }
+
     const box = this.getValidModelBoundingBox(model);
     if (!box) {
       return;

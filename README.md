@@ -136,8 +136,8 @@ npm run build
 ```
 
 This builds the necessary files into the `/dist` directory:
-- `belowjs.js` (~419 KB) — ES modules version  
-- `belowjs.css` (~20 KB) — Complete stylesheet
+- `belowjs.js` (~1 MB, ~250 KB gzipped) — ES modules version
+- `belowjs.css` (~46 KB) — Complete stylesheet
 
 ## Deployment
 
@@ -298,6 +298,15 @@ The embed example supports URL parameters for dynamic configuration:
   width="800" height="600">
 </iframe>
 ```
+
+### Making room for a bottom bar
+If your page overlays a bar along the bottom of the viewer, set `--belowjs-bottom-inset` on the viewer container (or any ancestor) to lift the bottom-right controls together: the measure panel, fullscreen, screenshot and annotation buttons.
+
+```css
+#viewer { --belowjs-bottom-inset: 56px; }
+```
+
+It defaults to `0px`. Set it once the bar has settled; changing it moves the buttons.
 
 ## Development
 

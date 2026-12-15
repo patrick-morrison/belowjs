@@ -37,9 +37,12 @@ import {
     normalizeAnnotationDocument,
     normalizePosition,
     serializeAnnotationDocument,
+    resolveAnnotationCoordinateSpace,
 } from './AnnotationCodec.js';
 import { AnnotationStore } from './AnnotationStore.js';
 import { AnnotationXRLayer } from './AnnotationXRLayer.js';
+
+const NOTIFYING_ACTIONS = new Set(['update', 'move', 'remove', 'createScaleBar', 'removeScaleBar']);
 
 const TITLE_MAX_LENGTH = 120;
 const NOTES_MAX_LENGTH = 4000;
@@ -233,7 +236,7 @@ export class AnnotationDesktopLayer extends EventSystem {
     }
 
     convertDocumentToModelSpace(input, model = this.getActiveModelRoot()) {
-        if (!input || input.layer?.coordinate_space !== 'world') return input;
+        if (!input || resolveAnnotationCoordinateSpace(input) !== 'world') return input;
         if (!model?.worldToLocal || !model?.position?.clone) {
             throw new Error('World-space annotations require an active model before loading.');
         }
@@ -259,15 +262,28 @@ export class AnnotationDesktopLayer extends EventSystem {
 
     prepareModel(modelKey, modelConfig = {}) {
         const generation = ++this._loadGeneration;
+        // Reloading the model that is already showing (auto-recovery after a
+        // lost GPU context, or a repeated loadModel call) must keep in-memory
+        // edits rather than re-reading the original source and discarding them.
+        const carriedDocument = !this.adapter
+            && this._modelReady
+            && modelKey === this._activeModelKey
+            && (modelConfig?.url ?? null) === (this._activeModelUrl ?? null)
+            && (this.sortedAnnotations().length > 0 || this.scaleBars.size > 0)
+            ? this.getDocument()
+            : null;
         // Per-model fetches can be left to settle: generation checks below make
         // them inert. Aborting an unawaited fetch here produced an unhandled
         // AbortError in Chromium during immediate A -> B model reversals.
+        // An in-flight XR create/edit/move belongs to the previous model.
+        this.xrLayer?.cancelAuthoring?.();
         this._activeModelKey = modelKey;
+        this._activeModelUrl = modelConfig?.url ?? null;
         this._activeModel = null;
         this._modelReady = false;
         if (this.overlayEl) this.overlayEl.style.visibility = 'hidden';
         this.adapter?.setContext?.({ modelKey, modelConfig });
-        const source = modelConfig?.annotations;
+        const source = carriedDocument || modelConfig?.annotations;
         if (this.adapter || !source) {
             this._pendingSource = Promise.resolve({ generation, source: null });
             return;
@@ -294,6 +310,9 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.xrLayer.attach(this._activeModel);
         try {
             const pending = await this._pendingSource;
+            // A newer model may have been prepared while this source settled.
+            // Its own activation owns the annotation state; never clear it here.
+            if (modelKey !== this._activeModelKey) return;
             if (this.adapter) {
                 this.adapter.requestSnapshot?.();
             } else if (pending && pending.generation === this._loadGeneration && pending.source) {
@@ -402,8 +421,13 @@ export class AnnotationDesktopLayer extends EventSystem {
 
     update(annotationId, patch = {}) {
         if (this.readOnly || !this.annotations.has(annotationId)) return null;
+        if (patch.position) {
+            const { position, ...rest } = patch;
+            const moved = this.move(annotationId, position);
+            if (!moved || Object.keys(rest).length === 0) return moved;
+            patch = rest;
+        }
         const current = this.annotations.get(annotationId);
-        if (patch.position) return this.move(annotationId, patch.position);
         const annotation = { ...current, ...patch };
         this.upsertAnnotation(annotation);
         const clientId = this.createClientId();
@@ -416,7 +440,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         if (Object.hasOwn(patch, 'collapsed')) changes.collapsed = !!annotation.collapsed;
         const sent = this.sendOperation({
             action: 'update', annotationId, clientId, changes,
-        }, { quiet: !this.adapter });
+        }, { quiet: !this.adapter, notify: false });
         if (!sent) this.rollbackOptimisticOperation(clientId);
         else if (!this.adapter) this.pendingOperations.delete(clientId);
         this.emit('annotation-changed', { action: 'update', annotation });
@@ -434,7 +458,7 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.pendingOperations.set(clientId, { annotation: previous });
         const sent = this.sendOperation({
             action: 'move', annotationId, clientId, position: normalized, preview: false,
-        });
+        }, { notify: false });
         if (!sent) this.rollbackOptimisticOperation(clientId);
         else if (!this.adapter) this.pendingOperations.delete(clientId);
         this.emit('annotation-changed', { action: 'move', annotation });
@@ -443,7 +467,7 @@ export class AnnotationDesktopLayer extends EventSystem {
 
     remove(annotationId) {
         if (this.readOnly || !this.annotations.has(annotationId)) return false;
-        this.sendOperation({ action: 'remove', annotationId });
+        this.sendOperation({ action: 'remove', annotationId }, { notify: false });
         this.emit('annotation-changed', { action: 'remove', annotationId });
         return true;
     }
@@ -457,7 +481,13 @@ export class AnnotationDesktopLayer extends EventSystem {
             return { a, b };
         }
         const data = this.store.createScaleBar(a, b);
-        if (data) this.addScaleBar(data);
+        if (data) {
+            this.addScaleBar(data);
+            this.emit('annotation-changed', {
+                action: 'createScaleBar', annotation: null, annotationId: null,
+                scaleBar: data, scaleBarId: data.id ?? null,
+            });
+        }
         return data;
     }
 
@@ -1025,7 +1055,16 @@ export class AnnotationDesktopLayer extends EventSystem {
                     id === optimisticUi.tempId ? data.annotation.id : id
                 );
                 if (selection.includes(data.annotation.id)) this.select(selection);
-                if (optimisticUi.open) {
+                // An XR edit or move may have started on the optimistic id
+                // before the server confirmed it; carry it over to the real id
+                // so Save/Move still reach the annotation.
+                const editingTemp = this._editingId === optimisticUi.tempId;
+                if (editingTemp) this._editingId = data.annotation.id;
+                this.xrLayer?.authoring?.rekey?.(optimisticUi.tempId, data.annotation.id);
+                if (editingTemp) {
+                    this.openPanelFor = data.annotation.id;
+                    this.sendFocus();
+                } else if (optimisticUi.open) {
                     this.openPanelFor = data.annotation.id;
                     this._xrPanelMode = 'view';
                     if (optimisticUi.desktopView) this.openViewPanel(data.annotation.id);
@@ -4502,24 +4541,39 @@ export class AnnotationDesktopLayer extends EventSystem {
         this.adapter?.requestSnapshot?.();
     }
 
-    sendOperation(operation, { quiet = false } = {}) {
+    sendOperation(operation, { quiet = false, notify = true } = {}) {
         if (this.adapter?.send) {
             const result = this.adapter.send(operation);
             if (result === false && !quiet) this.showToast('Not connected - annotation not saved');
             return result !== false;
         }
         if (this.readOnly) return false;
+        let scaleBar = null;
         if (operation.action === 'remove') {
             this.removeAnnotationLocal(operation.annotationId);
         } else if (operation.action === 'removeScaleBar') {
             this.removeScaleBarVisual(operation.scaleBarId);
         } else if (operation.action === 'createScaleBar') {
             const [a, b] = operation.annotationIds || [];
-            const bar = this.store.createScaleBar(a, b);
-            if (bar) this.addScaleBar(bar);
+            scaleBar = this.store.createScaleBar(a, b);
+            if (scaleBar) this.addScaleBar(scaleBar);
         } else if (operation.action === 'update') {
             const annotation = this.annotations.get(operation.annotationId);
             if (annotation) this.upsertAnnotation({ ...annotation, ...operation.changes });
+        }
+        // Without an adapter there is no server echo, so built-in UI edits
+        // (edit panel, drag/move, scale-bar menus) report changes here.
+        // Public commands that emit their own event pass notify: false.
+        if (notify && NOTIFYING_ACTIONS.has(operation.action) && !operation.preview) {
+            this.emit('annotation-changed', {
+                action: operation.action,
+                annotation: (operation.annotationId !== null && operation.annotationId !== undefined)
+                    ? this.annotations.get(operation.annotationId) || null
+                    : null,
+                annotationId: operation.annotationId ?? null,
+                scaleBar: scaleBar || null,
+                scaleBarId: operation.scaleBarId ?? scaleBar?.id ?? null,
+            });
         }
         return true;
     }

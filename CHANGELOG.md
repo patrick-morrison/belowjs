@@ -5,7 +5,7 @@ All notable changes to BelowJS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-15
 
 ### Added
 - First-class per-model annotations for GLBs and streamed tilesets, loaded from a URL or inline JSON.
@@ -17,14 +17,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - XR markers that remain sharp and stable as the headset moves, fade cleanly behind model geometry, and show pointing rays only when targeted.
 - The drag-and-drop viewer can create, import, and download annotation JSON.
 - `scene.setBackground(color)` for checking or changing the scene background from the console.
+- A `--belowjs-bottom-inset` CSS variable lifts the bottom-right controls together, so host pages can make room for a bottom bar without overriding each button.
+- `AnnotationSystem`, `normalizeAnnotationDocument` and `serializeAnnotationDocument` are exported for custom integrations.
+- A `stereo-changed` event, and `setStereo*()` methods now return the active stereo settings.
 
 ### Changed
+- `ModelViewer` now frames every model that has no desktop `initialPositions` (previously only tilesets), instead of keeping the previous camera. Set `autoFrame: false` on a model to keep the old behaviour, for example when swapping models while keeping the current view.
+- Editing or moving an annotation in VR straight after creating it, before a collaboration server had confirmed it, no longer gets stuck on the edit card with Save doing nothing.
+- Default model framing now opens on a three-quarter view of the hull, fitted to the model's area-weighted geometry, so stray mesh fragments no longer shrink or shift the view and large models are no longer cut off. Tilesets, the orthographic camera and `camera.frameObject()` are unchanged.
 - `camera.setStereo()` now enables side-by-side stereo by default; use `camera.getStereo()` to inspect its settings.
-- Collaboration adapters now receive clean annotation operations instead of BelowVR WebSocket messages.
+- Collaboration adapters receive protocol-neutral annotation operations, so any backend can translate them.
+- Annotations are view-only in AR; authoring is VR, desktop and touch only for now.
+- Switching to the orthographic camera turns stereo off, and enabling stereo returns to the perspective camera.
+- VR sessions now request the optional `dom-overlay` feature so Quest's system keyboard can edit annotation text.
+- On screens up to 640px wide the measure panel is a fixed one-line button that shows MEASURE, TAP POINT 1, TAP POINT 2 (CLICK with a mouse), then the distance. It exposes the point count as `data-points`.
+- The bundle includes annotations: `belowjs.js` is about 1 MB (253 KB gzipped, up from 197 KB) and `belowjs.css` about 46 KB.
 
 ### Fixed
-- AR model manipulation no longer starts annotation creation.
+- AR hand pinches used to move, rotate or scale the model can no longer create or delete annotations.
+- Older annotation files without a `coordinate_space` are converted from world space, so markers land in the right place on recentred models.
+- Viewer auto-recovery and repeated loads of the same model keep unsaved annotation edits.
+- A slow annotation file from a previous model can no longer clear the current model's annotations or report the wrong model as loaded.
+- Leaving VR or switching models mid-edit no longer leaves a draft, edit lock or hidden keyboard field behind.
+- Edits made through the built-in annotation panels now emit `annotation-changed` without an adapter.
+- `annotations.update()` with a `position` now also applies the title, notes and collapsed changes in the same call.
+- The drag-and-drop viewer asks before discarding unsaved annotations and recovers cleanly from a failed model drop.
 - Viewer canvases now stay fitted to their containers after layout or camera-projection changes.
+- Survey lighting no longer paints fine stripes (shadow acne) on photogrammetry: the sun's shadow map is fitted to the loaded models and its bias sized in shadow texels, so shadow detail scales with the model while the light direction and shading stay the same.
+- Specular-glossiness materials with zero specular (common in vertex-coloured Sketchfab photogrammetry) now render matte instead of as glossy plastic with banded highlights.
+- On phones, tapping an annotation marker no longer flashes its hover title before the card opens.
 - Side-by-side stereo now keeps the correct eye proportions and mirrors viewer controls in `ModelViewer` examples.
 
 ## [1.9.1] - 2026-08-27

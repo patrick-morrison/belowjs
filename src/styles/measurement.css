@@ -1,6 +1,6 @@
 .measurement-panel {
   position: absolute;
-  bottom: 20px;
+  bottom: calc(20px + var(--belowjs-bottom-inset, 0px));
   right: 20px;
   background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.9);
@@ -260,6 +260,35 @@
   .measurement-panel:hover,
   .measurement-panel.light-theme:hover {
     transform: none;
+  }
+}
+/* Phones: a fixed one-line button. The primary text carries the state
+   (MEASURE, TAP POINT 1/2, then the distance) and data-points holds the
+   point count for host styling. Scale editing may still grow it. */
+@media (max-width: 640px) {
+  .measurement-panel.compact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 112px;
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .measurement-panel.compact .measurement-status-primary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .measurement-panel.compact .measurement-panel-hint {
+    display: none;
+  }
+  .measurement-panel.compact.editing-scale {
+    width: auto;
+    height: auto;
+    padding: 10px 12px;
   }
 }
 @media (min-width: 641px) {

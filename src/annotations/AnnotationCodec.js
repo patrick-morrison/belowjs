@@ -91,11 +91,7 @@ export function normalizeAnnotationDocument(input, options = {}) {
   });
 
   const declaredCoordinateSpace = input.layer?.coordinate_space;
-  const coordinateSpace = declaredCoordinateSpace === 'model' || declaredCoordinateSpace === 'world'
-    ? declaredCoordinateSpace
-    : declaredCoordinateSpace
-      ? 'model'
-      : 'world';
+  const coordinateSpace = resolveAnnotationCoordinateSpace(input);
   if (declaredCoordinateSpace && coordinateSpace !== declaredCoordinateSpace) {
     warnings.push({ path: 'layer.coordinate_space', message: 'Coordinate space must be "model" or "world".' });
   }
@@ -148,4 +144,17 @@ export function serializeAnnotationDocument({ layer, annotations, scaleBars }) {
     })),
     scale_bars: serializedBars
   };
+}
+
+/**
+ * Coordinate space of an annotation document. Documents written before
+ * `coordinate_space` existed (legacy version 1) are world space; an
+ * unrecognised value is treated as model space.
+ * @param {object} input
+ * @returns {'model'|'world'}
+ */
+export function resolveAnnotationCoordinateSpace(input) {
+  const declared = input?.layer?.coordinate_space;
+  if (declared === 'model' || declared === 'world') return declared;
+  return declared ? 'model' : 'world';
 }

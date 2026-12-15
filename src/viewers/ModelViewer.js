@@ -34,6 +34,7 @@ import { AnnotationSystem } from '../annotations/AnnotationSystem.js';
  * @property {boolean} [enableGltfExtensions=true] - Enable GLTFExtensionsPlugin (DRACO/KTX2/RTC) for tilesets
  * @property {string} [dracoDecoderPath] - Optional DRACO decoder path for GLTFExtensionsPlugin
  * @property {string} [ktx2TranscoderPath] - Optional KTX2 transcoder path for GLTFExtensionsPlugin
+ * @property {boolean} [autoFrame=true] - Frame the model on load when it has no desktop initialPositions; false keeps the current camera
  * @property {Object} [initialPositions] - Camera and target positions for this model
  * @property {string|Object} [annotations] - Portable annotation document URL or inline document
  * @property {boolean} [annotationsVisible=true] - Initial annotation visibility for this model
@@ -137,7 +138,7 @@ import { AnnotationSystem } from '../annotations/AnnotationSystem.js';
  * @property {boolean} [annotations.diveLighting=true] - Dim markers outside the active dive light
  * @property {Object} [annotations.xr] - Immersive marker presentation settings
  * @property {boolean} [annotations.xr.enabled=true] - Show model-attached markers in immersive sessions
- * @property {string} [annotations.xr.interaction='select'] - XR marker interaction mode
+ * @property {string} [annotations.xr.interaction='auto'] - XR marker interaction: 'auto' allows VR authoring in author mode; 'select' only selects. AR is always view-only
  */
 
 /**
@@ -645,6 +646,7 @@ export class ModelViewer extends EventSystem {
 
     const update = (deltaTime) => {
       if (this.diveSystem) {
+        this._syncSurveyShadowBounds();
         const currentTime = performance.now();
         this.diveSystem.update(currentTime, deltaTime);
         
@@ -701,6 +703,48 @@ export class ModelViewer extends EventSystem {
 
   }
 
+
+  /**
+   * Keep the survey sun's shadow frustum fitted to the loaded models. Each
+   * model's bounds are captured once in its own local space, then re-placed
+   * with its current world matrix, so loading, removal, scale calibration and
+   * AR placement all refit without hooking each path. Cheap when nothing moved.
+   * @private
+   */
+  _syncSurveyShadowBounds() {
+    const lighting = this.diveSystem?.lighting;
+    const models = this.belowViewer?.getLoadedModels?.() || [];
+    if (!lighting?.fitShadowToBounds || !models.length) return;
+
+    let signature = '';
+    for (const { model } of models) {
+      if (!model) continue;
+      signature += `${model.uuid}:${model.matrixWorld.elements.join(',')};`;
+    }
+    if (signature === this._surveyShadowSignature) return;
+
+    this._surveyShadowLocalBounds ??= new WeakMap();
+    const union = new THREE.Box3();
+    for (const { model, tileset } of models) {
+      if (!model) continue;
+      let local = this._surveyShadowLocalBounds.get(model);
+      if (!local) {
+        model.updateMatrixWorld(true);
+        // Streamed tilesets only hold the tiles loaded so far, so use their
+        // full-site bounds; a GLB is measured as it stands now.
+        const world = tileset
+          ? this.belowViewer.getValidModelBoundingBox?.(model)
+          : new THREE.Box3().setFromObject(model);
+        if (!world || world.isEmpty()) continue;
+        local = world.clone().applyMatrix4(model.matrixWorld.clone().invert());
+        this._surveyShadowLocalBounds.set(model, local);
+      }
+      union.union(local.clone().applyMatrix4(model.matrixWorld));
+    }
+    if (union.isEmpty()) return;
+    this._surveyShadowSignature = signature;
+    lighting.fitShadowToBounds(union);
+  }
 
   _maybeAttachScreenshotButton() {
     if (!this.config.enableScreenshot || this.screenshotButton) return;
@@ -2123,14 +2167,19 @@ export class ModelViewer extends EventSystem {
         const hasInitialDesktopPosition = Boolean(modelConfig.initialPositions?.desktop);
         this.applyInitialPositions(modelConfig, model);
         this.belowViewer.cameraManager?.resetControlInteractionState?.();
-        const shouldAutoFrameTileset = modelConfig.type === 'tileset'
+        // Frame every model that has no desktop start view (frameModel keeps
+        // box framing for tilesets). Set autoFrame: false on a model to keep
+        // the current camera instead.
+        const shouldAutoFrame = modelConfig.autoFrame !== false
           && !hasInitialDesktopPosition
           && !this.belowViewer.isVRPresenting();
-        if (shouldAutoFrameTileset) {
+        if (shouldAutoFrame) {
           this.belowViewer.frameModel(model);
         }
 
         await this.annotations?.activateModel(modelKey, model, modelConfig);
+        // Annotation sources can settle after the user has moved on.
+        if (this.currentModelKey !== modelKey) return;
         this.hideLoading();
         this.updateStatus(`Loaded: ${modelConfig.name || modelKey}`);
 

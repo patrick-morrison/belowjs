@@ -25,6 +25,20 @@ export class AnnotationXRAuthoring {
     return this.state;
   }
 
+  /** Follow an optimistic annotation id to the id the server assigned. */
+  rekey(oldId, newId) {
+    const state = this.state;
+    if (!state || oldId === newId) return false;
+    const hit = state.annotationId === oldId || state.hoverId === oldId;
+    if (!hit) return false;
+    this.setState({
+      ...state,
+      ...(state.annotationId === oldId ? { annotationId: newId } : {}),
+      ...(state.hoverId === oldId ? { hoverId: newId } : {})
+    });
+    return true;
+  }
+
   beginCreate(position) {
     if (!this.enabled || !position) return false;
     this.cancel();

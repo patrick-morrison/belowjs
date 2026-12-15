@@ -332,6 +332,44 @@ test('optimistic create acknowledgement keeps the finished card and selection op
   assert.equal(reopened, 8);
 });
 
+test('an XR edit opened on an optimistic annotation follows it to the confirmed id', () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  const real = { id: 8, title: 'Frame', notes: '', position: { x: 1, y: 2, z: 3 } };
+  system.readOnly = false;
+  system.pendingOperations = new Map();
+  system.pendingCreates = new Map([['create-a', -1]]);
+  system.annotations = new Map([[-1, { ...real, id: -1, pending: true }]]);
+  system.selection = [-1];
+  system.openPanelFor = -1;
+  system.panelEl = null;
+  system.remoteEditorOf = () => null;
+  system.getMessageParticipantId = () => 'local';
+  system.getLocalParticipantId = () => 'local';
+  system.removeAnnotationLocal = (id) => {
+    system.annotations.delete(id);
+    system.selection = system.selection.filter((selected) => selected !== id);
+  };
+  system.upsertAnnotation = (annotation) => system.annotations.set(annotation.id, annotation);
+  system.select = (ids) => { system.selection = [...ids]; return system.selection; };
+  system.sendFocus = () => {};
+  system.flashMarker = () => {};
+  system.renumberMarkers = () => {};
+  system.emit = () => {};
+  const authoring = new AnnotationXRAuthoring(system);
+  system.xrLayer = { authoring };
+
+  assert.equal(authoring.beginEdit(-1), true);
+  authoring.setState({ ...authoring.state, title: 'Typed' });
+  system.applyUpdate({ action: 'create', clientId: 'create-a', annotation: real });
+
+  assert.equal(authoring.state.mode, 'edit');
+  assert.equal(authoring.state.annotationId, 8);
+  assert.equal(authoring.state.title, 'Typed');
+  assert.equal(system._editingId, 8);
+  assert.equal(system._xrPanelMode, 'edit');
+  assert.equal(system.openPanelFor, 8);
+});
+
 test('optimistic edit errors restore the last committed annotation', () => {
   const system = Object.create(AnnotationDesktopLayer.prototype);
   const committed = { id: 1, title: 'Committed', notes: '', position: { x: 0, y: 0, z: 0 } };
@@ -1974,4 +2012,143 @@ test('XR controller interaction remains active when it bound after the controlle
 
   assert.equal(ray.visible, true);
   assert.deepEqual([...layer.hoveredIds], [annotation.id]);
+});
+
+test('legacy documents without coordinate_space convert from world space on load', () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  const model = new THREE.Group();
+  model.position.set(10, 0, 0);
+  model.updateWorldMatrix(true, false);
+  const converted = system.convertDocumentToModelSpace({
+    format: 'belowjs-annotations',
+    version: 1,
+    layer: { name: 'Legacy' },
+    annotations: [{ title: 'Old point', position: { x: 10, y: 0, z: 0 } }],
+  }, model);
+  assert.equal(converted.layer.coordinate_space, 'model');
+  assert.deepEqual(converted.annotations[0].position, { x: 0, y: 0, z: 0 });
+});
+
+test('a late annotation source for a previous model never clears the current model', async () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system._loadGeneration = 0;
+  system.adapter = null;
+  system.overlayEl = null;
+  system.xrLayer = { attach: () => {}, cancelAuthoring: () => {} };
+  system.setAnnotationsVisible = () => {};
+  let clears = 0;
+  system.clear = () => { clears += 1; };
+  system.emit = () => {};
+  system.loadStaticData = (document) => ({ document, warnings: [] });
+  system.getDocument = () => fixture;
+  let resolveFirst;
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = () => new Promise((resolve) => { resolveFirst = resolve; });
+  try {
+    system.prepareModel('first', { annotations: '/first.annotations.json' });
+    const firstActivation = system.activateModel('first', new THREE.Group(), {});
+    system.prepareModel('second', { annotations: { ...fixture, layer: { name: 'Second' } } });
+    await system.activateModel('second', new THREE.Group(), {});
+    resolveFirst({ ok: true, json: async () => fixture });
+    await firstActivation;
+    assert.equal(clears, 0);
+  } finally {
+    globalThis.fetch = previousFetch;
+  }
+});
+
+test('reloading the same model keeps in-memory annotation edits', async () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system._loadGeneration = 0;
+  system.adapter = null;
+  system.overlayEl = null;
+  system.scaleBars = new Map();
+  system.xrLayer = { attach: () => {}, cancelAuthoring: () => {} };
+  system.setAnnotationsVisible = () => {};
+  system.clear = () => {};
+  system.emit = () => {};
+  const edited = { ...fixture, layer: { name: 'Edited', coordinate_space: 'model' } };
+  system.sortedAnnotations = () => edited.annotations;
+  system.getDocument = () => edited;
+  const loaded = [];
+  system.loadStaticData = (document) => { loaded.push(document.layer.name); return { document, warnings: [] }; };
+  system._activeModelKey = 'wreck';
+  system._activeModelUrl = '/wreck.glb';
+  system._modelReady = true;
+  system.prepareModel('wreck', { url: '/wreck.glb', annotations: { ...fixture, layer: { name: 'Original' } } });
+  await system.activateModel('wreck', new THREE.Group(), {});
+  assert.deepEqual(loaded, ['Edited']);
+
+  system._modelReady = true;
+  system.prepareModel('wreck', { url: '/other.glb' });
+  await system.activateModel('wreck', new THREE.Group(), {});
+  assert.deepEqual(loaded, ['Edited'], 'a different model under the same key starts empty');
+});
+
+test('AR sessions show annotations read-only', () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system.readOnly = false;
+  system.viewer = { belowViewer: { arManager: { isActive: () => true } } };
+  const layer = new AnnotationXRLayer(system);
+  assert.equal(layer.canAuthor, false);
+  system.viewer.belowViewer.arManager.isActive = () => false;
+  assert.equal(layer.canAuthor, true);
+});
+
+test('ending the XR session cancels in-progress authoring', () => {
+  const listeners = {};
+  const renderer = {
+    xr: {
+      addEventListener: (type, fn) => { listeners[type] = fn; },
+      removeEventListener: () => {},
+      getController: () => null,
+      getSession: () => null,
+    },
+  };
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system.readOnly = false;
+  system.getRenderer = () => renderer;
+  const layer = new AnnotationXRLayer(system);
+  let cancelled = 0;
+  layer.cancelAuthoring = () => { cancelled += 1; };
+  layer.bindControllers();
+  listeners.sessionstart({ type: 'sessionstart' });
+  assert.equal(cancelled, 0, 'entering VR keeps authoring available');
+  listeners.sessionend({ type: 'sessionend' });
+  assert.equal(cancelled, 1);
+});
+
+test('built-in UI edits emit annotation-changed without an adapter', () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system.adapter = null;
+  system.readOnly = false;
+  system.annotations = new Map([[1, { id: 1, title: 'Bow', position: { x: 0, y: 0, z: 0 } }]]);
+  system.upsertAnnotation = (annotation) => system.annotations.set(annotation.id, annotation);
+  const events = [];
+  system.emit = (name, data) => events.push([name, data.action]);
+  system.sendOperation({ action: 'update', annotationId: 1, changes: { title: 'Stem' } });
+  system.sendOperation({ action: 'move', annotationId: 1, position: { x: 1, y: 0, z: 0 }, preview: true });
+  system.sendOperation({ action: 'move', annotationId: 1, position: { x: 1, y: 0, z: 0 }, preview: false });
+  system.sendOperation({ action: 'ping', position: { x: 0, y: 0, z: 0 } }, { quiet: true });
+  assert.deepEqual(events, [['annotation-changed', 'update'], ['annotation-changed', 'move']]);
+});
+
+test('public update with a position keeps the other changed fields', () => {
+  const system = Object.create(AnnotationDesktopLayer.prototype);
+  system.readOnly = false;
+  system.annotations = new Map([[1, { id: 1, title: 'Bow', notes: '', position: { x: 0, y: 0, z: 0 } }]]);
+  system.pendingOperations = new Map();
+  const sent = [];
+  system.adapter = { send: (payload) => { sent.push(payload); return true; } };
+  system.upsertAnnotation = (annotation) => system.annotations.set(annotation.id, annotation);
+  system.emit = () => {};
+  const updated = system.update(1, { title: 'Stern', notes: 'Rudder post', position: { x: 2, y: 1, z: 0 } });
+  assert.equal(updated.title, 'Stern');
+  assert.equal(updated.notes, 'Rudder post');
+  assert.deepEqual(updated.position, { x: 2, y: 1, z: 0 });
+  assert.deepEqual(system.annotations.get(1), updated);
+  assert.deepEqual(sent.map((op) => op.action), ['move', 'update']);
+  assert.deepEqual(sent[1].changes, { title: 'Stern', notes: 'Rudder post' });
+  assert.equal(system.update(1, { title: 'Nope', position: { x: Number.NaN, y: 0, z: 0 } }), null);
+  assert.equal(system.annotations.get(1).title, 'Stern');
 });

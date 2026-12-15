@@ -352,6 +352,29 @@ export class Camera extends EventSystem {
   }
 
   /**
+   * Apply a framing computed by computeModelFraming: place the camera, aim the
+   * controls, and widen the far plane and zoom range so the whole model stays
+   * visible and reachable.
+   *
+   * @param {{ target: THREE.Vector3, position: THREE.Vector3, distance: number, diagonal?: number }} framing
+   * @returns {void}
+   * @since 2.0.0
+   */
+  applyFraming({ target, position, distance, diagonal = 0 }) {
+    if (!this.camera || !(distance > 0)) return;
+    this.ensureMinimumFar(2 * distance + 2 * diagonal);
+    this.camera.position.copy(position);
+    this.camera.lookAt(target);
+
+    if (this.controls) {
+      this.controls.target.copy(target);
+      this.controls.maxDistance = Math.max(this.controls.maxDistance, distance * 4);
+      this.controls.minDistance = Math.min(this.controls.minDistance, Math.max(distance * 0.02, 0.05));
+      this.controls.update();
+    }
+  }
+
+  /**
    * Smoothly focus the camera on a target point
    * 
    * @method focusOn

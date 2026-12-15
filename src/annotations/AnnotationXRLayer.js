@@ -198,7 +198,18 @@ export class AnnotationXRLayer {
   }
 
   get canAuthor() {
-    return this.interaction !== 'select' && this.authoring.enabled;
+    return this.interaction !== 'select' && this.authoring.enabled && !this.isARSession();
+  }
+
+  /**
+   * AR shows annotations read-only. Hand pinches there already drive model
+   * placement, so annotation holds would compete with (and delete through)
+   * the same gesture.
+   */
+  isARSession() {
+    if (this.system.viewer?.belowViewer?.arManager?.isActive?.()) return true;
+    const blendMode = this.system.getRenderer?.()?.xr?.getSession?.()?.environmentBlendMode;
+    return blendMode === 'additive' || blendMode === 'alpha-blend';
   }
 
   hidePlacementOrb(controller) {
@@ -248,6 +259,16 @@ export class AnnotationXRLayer {
   bindControllers() {
     const renderer = this.system.getRenderer?.();
     if (!renderer?.xr || this.controllers.length) return;
+    if (!this._onXRSessionChange && renderer.xr.addEventListener) {
+      // Leaving the headset (or entering read-only AR) must not strand a
+      // half-finished create, edit lock, move preview or hidden text field.
+      this._xrSessionRenderer = renderer;
+      this._onXRSessionChange = (event) => {
+        if (event?.type === 'sessionend' || this.isARSession()) this.cancelAuthoring();
+      };
+      renderer.xr.addEventListener('sessionstart', this._onXRSessionChange);
+      renderer.xr.addEventListener('sessionend', this._onXRSessionChange);
+    }
     for (let index = 0; index < 2; index += 1) {
       const controller = renderer.xr.getController?.(index);
       if (!controller) continue;
@@ -2061,8 +2082,12 @@ export class AnnotationXRLayer {
       points.needsUpdate = true;
       const selected = entry.preview || this._selectedScaleBarId === entry.id;
       visual.line.material.color.set(selected ? this._theme.accent : 0xffffff);
-      const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
-      const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      // Measured in world units, as the desktop layer does: the endpoints sit in the model's
+      // frame, and a model loaded with a scale (or calibrated by a measurement) must read the same.
+      this._barStart ??= new THREE.Vector3();
+      this._barEnd ??= new THREE.Vector3();
+      const distance = this.group.localToWorld(this._barStart.set(a.x, a.y, a.z))
+        .distanceTo(this.group.localToWorld(this._barEnd.set(b.x, b.y, b.z)));
       const endpointsCollapsed = [entry.data.a, entry.data.b].every(
         (id) => this.system.annotations.get(id)?.collapsed
       );
@@ -2776,6 +2801,12 @@ export class AnnotationXRLayer {
       ray.material.dispose();
     }
     this.controllers = [];
+    if (this._onXRSessionChange) {
+      this._xrSessionRenderer?.xr?.removeEventListener?.('sessionstart', this._onXRSessionChange);
+      this._xrSessionRenderer?.xr?.removeEventListener?.('sessionend', this._onXRSessionChange);
+      this._onXRSessionChange = null;
+      this._xrSessionRenderer = null;
+    }
     this.disposeMarkerMeshes();
     for (const sprite of this.presenceSprites.values()) this.disposePresenceSprite(sprite);
     this.presenceSprites.clear();

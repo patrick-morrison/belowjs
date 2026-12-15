@@ -37,10 +37,16 @@
             .bv-annotation-marker--collapsed {
                 z-index: 0;
             }
-            .bv-annotation-marker:has(.bv-annotation-marker__dot:hover),
             .bv-annotation-marker--selected,
             .bv-annotation-marker--bar-hover {
                 z-index: 70;
+            }
+            /* Hover rules apply only to real hover pointers: phones set :hover
+               on tap, which would flash the title chip before the card opens. */
+            @media (hover: hover) {
+                .bv-annotation-marker:has(.bv-annotation-marker__dot:hover) {
+                    z-index: 70;
+                }
             }
             .bv-annotation-marker--remote-editing {
                 z-index: 80;
@@ -85,10 +91,15 @@
                     height: 44px;
                 }
             }
-            .bv-annotation-marker__dot:hover,
             .bv-annotation-marker--active .bv-annotation-marker__dot {
                 background: var(--belowjs-annotation-accent-soft);
                 border-color: rgba(255, 255, 255, 1);
+            }
+            @media (hover: hover) {
+                .bv-annotation-marker__dot:hover {
+                    background: var(--belowjs-annotation-accent-soft);
+                    border-color: rgba(255, 255, 255, 1);
+                }
             }
             .bv-annotation-marker--pending .bv-annotation-marker__dot {
                 opacity: 0.55;
@@ -139,11 +150,16 @@
                 transition: opacity 0.15s ease, transform 0.15s ease;
                 pointer-events: none;
             }
-            .bv-annotation-marker__dot:hover + .bv-annotation-marker__title,
             .bv-annotation-marker--selected .bv-annotation-marker__title,
             .bv-annotation-marker--remote-editing .bv-annotation-marker__title {
                 opacity: 1;
                 transform: translateY(-50%) translateX(0);
+            }
+            @media (hover: hover) {
+                .bv-annotation-marker__dot:hover + .bv-annotation-marker__title {
+                    opacity: 1;
+                    transform: translateY(-50%) translateX(0);
+                }
             }
             /* Once clicked open, the panel shows the details - the hover chip
                steps aside and STAYS aside while the card is open (the second
@@ -468,7 +484,7 @@
             /* Same dress as the belowjs screenshot button, one slot above it. */
             .bv-annotation-vis-button {
                 position: absolute;
-                bottom: 190px;
+                bottom: calc(190px + var(--belowjs-bottom-inset, 0px));
                 right: 20px;
                 /* Match the screenshot/fullscreen buttons' 38px outer box
                    (36px content + 1px border, content-box) so the bottom-right
@@ -502,7 +518,7 @@
                 height: 16px;
             }
             .bv-annotation-export-button {
-                bottom: 240px;
+                bottom: calc(240px + var(--belowjs-bottom-inset, 0px));
             }
             .bv-annotation-vis-button--off {
                 color: rgba(255, 255, 255, 0.38);
